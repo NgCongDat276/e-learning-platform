@@ -1,11 +1,19 @@
 import "dotenv/config";
+import http from "http";
 import app from "./app";
 import { envConfig } from "./config/env.config";
+import { initSocketServer } from "./common/socket/socket";
+import { startPayoutScheduler } from "./modules/revenue/payout.scheduler";
 
 const PORT = envConfig.PORT;
+const httpServer = http.createServer(app);
 
-app.listen(PORT, () => {
+initSocketServer(httpServer);
+
+httpServer.listen(PORT, () => {
   console.log(`🚀 Server is running on http://localhost:${PORT}`);
+  console.log(`🔌 WebSocket (Socket.IO) server initialized`);
   console.log(`📚 Swagger Docs available at http://localhost:${PORT}/api-docs`);
+  startPayoutScheduler();
 });
 // Cloudflare R2 bucket: elearning-platform-storage

@@ -11,6 +11,7 @@ import {
   Input,
   Alert,
   Divider,
+  Popconfirm,
   App,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
@@ -19,10 +20,12 @@ import {
   CloseCircleOutlined,
   QrcodeOutlined,
   ReloadOutlined,
+  ThunderboltOutlined,
 } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
 import {
   completeAdminPayoutApi,
+  generateAdminPayoutCycleApi,
   getAdminPayoutsApi,
   rejectAdminPayoutApi,
 } from '../../../../api/revenue.api';
@@ -60,6 +63,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
   );
   const [modalMode, setModalMode] = useState<'complete' | 'reject' | null>(null);
   const [submitting, setSubmitting] = useState<boolean>(false);
+  const [generatingCycle, setGeneratingCycle] = useState<boolean>(false);
 
   const [completeForm] = Form.useForm();
   const [rejectForm] = Form.useForm();
@@ -156,9 +160,54 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
     }
   };
 
+  const handleGenerateCycle = async () => {
+    setGeneratingCycle(true);
+    try {
+      const res = await generateAdminPayoutCycleApi();
+      if (res.success && res.data) {
+        const d = res.data;
+        if (d.createdCount > 0) {
+          message.success(
+            `Generated ${d.createdCount} payout(s) for ${d.cycleMonth} totaling ${d.totalAmount.toLocaleString('vi-VN')} ₫.`
+          );
+        } else {
+          message.info(
+            `No new eligible balances for ${d.cycleMonth}${
+              d.skippedMissingBankCount > 0
+                ? ` (${d.skippedMissingBankCount} lecturer(s) missing bank account)`
+                : ''
+            }.`
+          );
+        }
+        await fetchPayouts();
+        if (onPayoutUpdated) onPayoutUpdated();
+      }
+    } catch (error: unknown) {
+      if (isAxiosError(error) && error.response?.data?.message) {
+        message.error(error.response.data.message);
+      } else {
+        message.error('Failed to run monthly payout cycle');
+      }
+    } finally {
+      setGeneratingCycle(false);
+    }
+  };
+
   const formatVnd = (v: number) => `${v.toLocaleString('vi-VN')} ₫`;
 
   const columns: ColumnsType<PayoutRequestItem> = [
+    {
+      title: 'Cycle',
+      dataIndex: 'cycleMonth',
+      render: (cycle: string | null | undefined) =>
+        cycle ? (
+          <Tag color="blue" style={{ borderRadius: 9999, fontWeight: 600 }}>
+            {cycle}
+          </Tag>
+        ) : (
+          <Text type="secondary">Manual</Text>
+        ),
+    },
     {
       title: 'Lecturer',
       render: (_, r) => (
@@ -288,13 +337,38 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
           ]}
         />
 
-        <Button
-          icon={<ReloadOutlined />}
-          onClick={() => void fetchPayouts()}
-          style={{ borderRadius: 4 }}
-        >
-          Refresh
-        </Button>
+        <Space>
+          <Popconfirm
+            title="Run Monthly Payout Cycle now?"
+            description="All lecturers with available balance >= minimum threshold and valid bank account will be queued for payout."
+            onConfirm={() => void handleGenerateCycle()}
+            okText="Run Cycle"
+            cancelText="Cancel"
+          >
+            <Button
+              type="primary"
+              icon={<ThunderboltOutlined />}
+              loading={generatingCycle}
+              style={{
+                backgroundColor: '#a3e635',
+                borderColor: '#262626',
+                color: '#262626',
+                fontWeight: 700,
+                borderRadius: 4,
+                boxShadow: '2px 2px 0 0 #262626',
+              }}
+            >
+              Run Payout Cycle (10th)
+            </Button>
+          </Popconfirm>
+          <Button
+            icon={<ReloadOutlined />}
+            onClick={() => void fetchPayouts()}
+            style={{ borderRadius: 4 }}
+          >
+            Refresh
+          </Button>
+        </Space>
       </div>
 
       <Table

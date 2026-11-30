@@ -25,6 +25,7 @@ import {
   DollarOutlined,
 } from "@ant-design/icons";
 import { useAuth } from "../context/useAuth";
+import { NotificationBell } from "../components/NotificationBell";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
@@ -290,6 +291,8 @@ export const MainLayout: React.FC = () => {
             >
               {user.role}
             </Tag>
+
+            <NotificationBell />
 
             <Dropdown
               menu={{ items: userMenuItems }}

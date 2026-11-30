@@ -5,6 +5,7 @@ import {
   ReviewLecturerRequestInput,
 } from "./lecturer-requests.schema";
 import { NotFoundError, BadRequestError } from "../../common/errors/app-error";
+import { notificationsService } from "../notifications/notifications.service";
 
 export class LecturerRequestsService {
   /**
@@ -224,6 +225,23 @@ export class LecturerRequestsService {
       }
 
       return updated;
+    });
+
+    const isApproved = data.status === lecturer_request_status.approved;
+    await notificationsService.createAndEmit({
+      userId: candidateId,
+      type: "lecturer_request_reviewed",
+      title: isApproved
+        ? "Lecturer Application Approved"
+        : "Lecturer Application Rejected",
+      message: isApproved
+        ? "Congratulations! Your lecturer application has been approved. You can now create and publish courses."
+        : `Your lecturer application was rejected.${data.note ? ` Note: ${data.note}` : ""}`,
+      link: "/profile",
+      metadata: {
+        requestId: result.id,
+        status: data.status,
+      },
     });
 
     return {

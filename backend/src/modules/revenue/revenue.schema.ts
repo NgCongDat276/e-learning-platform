@@ -32,16 +32,15 @@ export const updateBankAccountSchema = z.object({
   bankAccountName: z.string().trim().min(2).max(100),
 });
 
-export const createPayoutSchema = z.object({
-  amount: z.coerce
-    .number()
-    .positive("Withdrawal amount must be greater than 0")
-    .max(1_000_000_000, "Amount exceeds maximum allowed limit"),
-  lecturerNote: z.string().trim().max(500).optional(),
-});
-
 export const payoutIdParamSchema = z.object({
   id: z.string().uuid("Invalid payout ID"),
+});
+
+export const generatePayoutCycleSchema = z.object({
+  cycleMonth: z
+    .string()
+    .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "cycleMonth must be in YYYY-MM format")
+    .optional(),
 });
 
 export const lecturerPayoutsQuerySchema = z.object({
@@ -125,7 +124,9 @@ export type LecturerTransactionsQueryInput = z.infer<
   typeof lecturerTransactionsQuerySchema
 >;
 export type UpdateBankAccountInput = z.infer<typeof updateBankAccountSchema>;
-export type CreatePayoutInput = z.infer<typeof createPayoutSchema>;
+export type GeneratePayoutCycleInput = z.infer<
+  typeof generatePayoutCycleSchema
+>;
 export type LecturerPayoutsQueryInput = z.infer<
   typeof lecturerPayoutsQuerySchema
 >;

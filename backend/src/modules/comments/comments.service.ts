@@ -9,6 +9,8 @@ import {
   ForbiddenError,
   BadRequestError,
 } from "../../common/errors/app-error";
+import { notificationsService } from "../notifications/notifications.service";
+import { emitToLesson } from "../../common/socket/socket";
 import type {
   CreateCommentInput,
   UpdateCommentInput,
@@ -56,6 +58,7 @@ export class CommentsService {
             courses: {
               select: {
                 id: true,
+                slug: true,
                 lecturer_id: true,
                 status: true,
               },
@@ -102,6 +105,7 @@ export class CommentsService {
     return {
       lesson,
       courseId: course.id,
+      courseSlug: course.slug,
       courseLecturerId: course.lecturer_id,
     };
   }
@@ -240,19 +244,18 @@ export class CommentsService {
     userRole: user_role,
     input: CreateCommentInput,
   ) {
-    const { courseLecturerId } = await this.verifyLessonAccess(
-      lessonId,
-      userId,
-      userRole,
-    );
+    const { lesson, courseSlug, courseLecturerId } =
+      await this.verifyLessonAccess(lessonId, userId, userRole);
 
     let targetParentId: string | null = null;
+    let parentAuthorId: string | null = null;
 
     if (input.parent_comment_id) {
       const parentComment = await prisma.comments.findUnique({
         where: { id: input.parent_comment_id },
         select: {
           id: true,
+          user_id: true,
           lesson_id: true,
           parent_comment_id: true,
           status: true,
@@ -272,6 +275,7 @@ export class CommentsService {
       // Quy tắc tối đa 2 cấp (2-level threading):
       // Nếu người dùng bấm trả lời vào 1 reply cấp 2, tự động quy về bình luận gốc cấp 1
       targetParentId = parentComment.parent_comment_id || parentComment.id;
+      parentAuthorId = parentComment.user_id;
     }
 
     const created = await prisma.comments.create({
@@ -308,7 +312,43 @@ export class CommentsService {
       },
     });
 
-    return this.formatComment(created, courseLecturerId);
+    const lessonLink = `/courses/${courseSlug}/learn/${lessonId}`;
+    const commenterName = created.users.full_name;
+    const notifyTasks: Promise<void>[] = [];
+
+    if (parentAuthorId && parentAuthorId !== userId) {
+      notifyTasks.push(
+        notificationsService.createAndEmit({
+          userId: parentAuthorId,
+          type: "lesson_comment",
+          title: "New Reply to Your Comment",
+          message: `${commenterName} replied to your comment in "${lesson.title}".`,
+          link: lessonLink,
+          metadata: { lessonId, commentId: created.id },
+        }),
+      );
+    }
+
+    if (courseLecturerId !== userId && courseLecturerId !== parentAuthorId) {
+      notifyTasks.push(
+        notificationsService.createAndEmit({
+          userId: courseLecturerId,
+          type: "lesson_comment",
+          title: "New Lesson Comment",
+          message: `${commenterName} commented on "${lesson.title}".`,
+          link: lessonLink,
+          metadata: { lessonId, commentId: created.id },
+        }),
+      );
+    }
+
+    if (notifyTasks.length > 0) {
+      await Promise.all(notifyTasks);
+    }
+
+    const formatted = this.formatComment(created, courseLecturerId);
+    emitToLesson(lessonId, "comment:created", formatted);
+    return formatted;
   }
 
   /**
@@ -378,7 +418,9 @@ export class CommentsService {
       },
     });
 
-    return this.formatComment(updated, courseLecturerId);
+    const formatted = this.formatComment(updated, courseLecturerId);
+    emitToLesson(existing.lesson_id, "comment:updated", formatted);
+    return formatted;
   }
 
   /**
@@ -423,6 +465,12 @@ export class CommentsService {
 
     await prisma.comments.delete({
       where: { id: commentId },
+    });
+
+    emitToLesson(existing.lesson_id, "comment:deleted", {
+      deleted_id: commentId,
+      parent_comment_id: existing.parent_comment_id,
+      lesson_id: existing.lesson_id,
     });
 
     return {

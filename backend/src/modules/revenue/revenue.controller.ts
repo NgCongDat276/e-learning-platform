@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { sendCreated, sendSuccess } from "../../common/utils/api-response";
+import { sendSuccess } from "../../common/utils/api-response";
 import { revenueService } from "./revenue.service";
 import {
   AdminFinanceSummaryQueryInput,
@@ -70,31 +70,22 @@ export class RevenueController {
     return sendSuccess(
       res,
       result.items,
-      "Lecturer payout requests retrieved",
+      "Lecturer payout history retrieved",
       200,
       result.pagination,
     );
   }
 
-  async createPayoutRequest(req: Request, res: Response): Promise<Response> {
-    const result = await revenueService.createPayoutRequest(
-      req.user!.id,
-      req.body,
-    );
-    return sendCreated(res, result, "Payout request created successfully");
-  }
-
-  async cancelPayoutRequest(req: Request, res: Response): Promise<Response> {
-    const result = await revenueService.cancelPayoutRequest(
-      req.user!.id,
-      req.params.id as string,
-    );
-    return sendSuccess(res, result, "Payout request cancelled successfully");
-  }
-
   // ============================================================================
   // B. ADMIN ENDPOINTS
   // ============================================================================
+
+  async generatePayoutCycle(req: Request, res: Response): Promise<Response> {
+    const result = await revenueService.generateMonthlyPayoutCycle(
+      req.body?.cycleMonth,
+    );
+    return sendSuccess(res, result, "Monthly payout cycle processed");
+  }
 
   async getAdminSummary(req: Request, res: Response): Promise<Response> {
     const query = req.query as unknown as AdminFinanceSummaryQueryInput;

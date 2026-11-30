@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { App, Button, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
 import { CommentOutlined, DownOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../../context/useAuth';
+import { useSocket } from '../../../../context/useSocket';
 import {
   getLessonCommentsApi,
   createLessonCommentApi,
@@ -26,6 +27,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { user } = useAuth();
+  const { socket } = useSocket();
 
   const [comments, setComments] = useState<LessonCommentItem[]>([]);
   const [totalComments, setTotalComments] = useState<number>(0);
@@ -70,14 +72,14 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
   // Reset & reload whenever lessonId changes
   useEffect(() => {
     let ignore = false;
-    setComments([]);
-    setTotalComments(0);
-    setPage(1);
-    setTotalPages(1);
 
     const run = async () => {
       await Promise.resolve();
       if (!ignore) {
+        setComments([]);
+        setTotalComments(0);
+        setPage(1);
+        setTotalPages(1);
         await fetchComments(1, false);
       }
     };
@@ -88,15 +90,136 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
     };
   }, [fetchComments]);
 
+  const applyCreatedComment = useCallback((incoming: LessonCommentItem) => {
+    let added = false;
+    setComments((prev) => {
+      if (incoming.parent_comment_id) {
+        const parentExists = prev.some((r) => r.id === incoming.parent_comment_id);
+        if (!parentExists) return prev;
+        return prev.map((rootItem) => {
+          if (rootItem.id !== incoming.parent_comment_id) return rootItem;
+          const replies = rootItem.replies || [];
+          if (replies.some((rep) => rep.id === incoming.id)) return rootItem;
+          added = true;
+          return { ...rootItem, replies: [...replies, incoming] };
+        });
+      }
+
+      if (prev.some((rootItem) => rootItem.id === incoming.id)) {
+        return prev;
+      }
+      added = true;
+      return [incoming, ...prev];
+    });
+    if (added) {
+      setTotalComments((count) => count + 1);
+    }
+  }, []);
+
+  const applyUpdatedComment = useCallback((updated: LessonCommentItem) => {
+    setComments((prev) =>
+      prev.map((rootItem) => {
+        if (rootItem.id === updated.id) {
+          return {
+            ...rootItem,
+            content: updated.content,
+            updated_at: updated.updated_at,
+          };
+        }
+        if (rootItem.replies && rootItem.replies.length > 0) {
+          return {
+            ...rootItem,
+            replies: rootItem.replies.map((reply) =>
+              reply.id === updated.id
+                ? {
+                    ...reply,
+                    content: updated.content,
+                    updated_at: updated.updated_at,
+                  }
+                : reply
+            ),
+          };
+        }
+        return rootItem;
+      })
+    );
+  }, []);
+
+  const applyDeletedComment = useCallback((commentId: string) => {
+    let removedCount = 0;
+    setComments((prev) => {
+      const targetRoot = prev.find((item) => item.id === commentId);
+      if (targetRoot) {
+        removedCount = 1 + (targetRoot.replies?.length || 0);
+        return prev.filter((item) => item.id !== commentId);
+      }
+
+      return prev.map((rootItem) => {
+        const replies = rootItem.replies || [];
+        if (!replies.some((reply) => reply.id === commentId)) {
+          return rootItem;
+        }
+        removedCount = 1;
+        return {
+          ...rootItem,
+          replies: replies.filter((reply) => reply.id !== commentId),
+        };
+      });
+    });
+    if (removedCount > 0) {
+      setTotalComments((count) => Math.max(0, count - removedCount));
+    }
+  }, []);
+
+  // Join lesson room and listen for real-time comment events
+  useEffect(() => {
+    if (!socket || !lessonId) return;
+
+    socket.emit('lesson:join', lessonId);
+
+    const handleCreated = (incoming: LessonCommentItem) => {
+      if (incoming.lesson_id !== lessonId) return;
+      applyCreatedComment(incoming);
+    };
+
+    const handleUpdated = (updated: LessonCommentItem) => {
+      if (updated.lesson_id !== lessonId) return;
+      applyUpdatedComment(updated);
+    };
+
+    const handleDeleted = (payload: {
+      deleted_id: string;
+      lesson_id: string;
+    }) => {
+      if (payload.lesson_id !== lessonId) return;
+      applyDeletedComment(payload.deleted_id);
+    };
+
+    socket.on('comment:created', handleCreated);
+    socket.on('comment:updated', handleUpdated);
+    socket.on('comment:deleted', handleDeleted);
+
+    return () => {
+      socket.off('comment:created', handleCreated);
+      socket.off('comment:updated', handleUpdated);
+      socket.off('comment:deleted', handleDeleted);
+      socket.emit('lesson:leave', lessonId);
+    };
+  }, [
+    socket,
+    lessonId,
+    applyCreatedComment,
+    applyUpdatedComment,
+    applyDeletedComment,
+  ]);
+
   // 2. Post a new root comment
   const handleCreateRootComment = async (content: string): Promise<boolean> => {
     setPostingRoot(true);
     try {
       const res = await createLessonCommentApi(lessonId, { content });
       if (res.success && res.data) {
-        const newComment = res.data;
-        setComments((prev) => [newComment, ...prev]);
-        setTotalComments((prev) => prev + 1);
+        applyCreatedComment(res.data);
         message.success('Comment posted');
         return true;
       }
@@ -121,18 +244,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       });
 
       if (res.success && res.data) {
-        const newReply = res.data;
-        setComments((prev) =>
-          prev.map((rootItem) =>
-            rootItem.id === parentCommentId
-              ? {
-                  ...rootItem,
-                  replies: [...(rootItem.replies || []), newReply],
-                }
-              : rootItem
-          )
-        );
-        setTotalComments((prev) => prev + 1);
+        applyCreatedComment(res.data);
         message.success('Reply posted');
         return true;
       }
@@ -151,33 +263,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
     try {
       const res = await updateCommentApi(commentId, { content });
       if (res.success && res.data) {
-        const updated = res.data;
-        setComments((prev) =>
-          prev.map((rootItem) => {
-            if (rootItem.id === commentId) {
-              return {
-                ...rootItem,
-                content: updated.content,
-                updated_at: updated.updated_at,
-              };
-            }
-            if (rootItem.replies && rootItem.replies.length > 0) {
-              return {
-                ...rootItem,
-                replies: rootItem.replies.map((reply) =>
-                  reply.id === commentId
-                    ? {
-                        ...reply,
-                        content: updated.content,
-                        updated_at: updated.updated_at,
-                      }
-                    : reply
-                ),
-              };
-            }
-            return rootItem;
-          })
-        );
+        applyUpdatedComment(res.data);
         message.success('Comment updated');
         return true;
       }
@@ -193,24 +279,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
     try {
       const res = await deleteCommentApi(commentId);
       if (res.success) {
-        setComments((prev) => {
-          // Check if it's a root comment
-          const targetRoot = prev.find((item) => item.id === commentId);
-          if (targetRoot) {
-            const removedCount = 1 + (targetRoot.replies?.length || 0);
-            setTotalComments((count) => Math.max(0, count - removedCount));
-            return prev.filter((item) => item.id !== commentId);
-          }
-
-          // Otherwise it's a reply
-          setTotalComments((count) => Math.max(0, count - 1));
-          return prev.map((rootItem) => ({
-            ...rootItem,
-            replies: (rootItem.replies || []).filter(
-              (reply) => reply.id !== commentId
-            ),
-          }));
-        });
+        applyDeletedComment(commentId);
         message.success('Comment deleted');
       }
     } catch {

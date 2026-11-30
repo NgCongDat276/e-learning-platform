@@ -10,6 +10,7 @@ import {
   ForbiddenError,
   BadRequestError,
 } from "../../common/errors/app-error";
+import { notificationsService } from "../notifications/notifications.service";
 
 export class EnrollmentsService {
   /**
@@ -94,6 +95,7 @@ export class EnrollmentsService {
     });
 
     let enrollment = existingEnrollment;
+    let isNewOrReactivated = false;
 
     if (existingEnrollment) {
       // Nếu đã từng hủy, kích hoạt lại thành active
@@ -105,6 +107,7 @@ export class EnrollmentsService {
             enrolled_at: new Date(),
           },
         });
+        isNewOrReactivated = true;
       }
     } else {
       enrollment = await prisma.enrollments.create({
@@ -112,6 +115,25 @@ export class EnrollmentsService {
           user_id: userId,
           course_id: course.id,
           status: enrollment_status.active,
+        },
+      });
+      isNewOrReactivated = true;
+    }
+
+    if (isNewOrReactivated && course.lecturer_id !== userId) {
+      const student = await prisma.users.findUnique({
+        where: { id: userId },
+        select: { full_name: true },
+      });
+      await notificationsService.createAndEmit({
+        userId: course.lecturer_id,
+        type: "course_enrolled",
+        title: "New Student Enrolled",
+        message: `${student?.full_name || "A student"} enrolled in your free course "${course.title}".`,
+        link: "/teacher/courses",
+        metadata: {
+          courseId: course.id,
+          studentId: userId,
         },
       });
     }

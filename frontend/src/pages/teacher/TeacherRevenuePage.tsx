@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   Row,
   Col,
@@ -10,30 +10,27 @@ import {
   Button,
   Space,
   Alert,
-  Popconfirm,
   Skeleton,
   theme,
   App,
-} from "antd";
-import type { ColumnsType } from "antd/es/table";
+} from 'antd';
+import type { ColumnsType } from 'antd/es/table';
 import {
   DollarOutlined,
   WalletOutlined,
   BankOutlined,
   HistoryOutlined,
   ReloadOutlined,
-  PlusOutlined,
   RiseOutlined,
   CheckCircleOutlined,
-} from "@ant-design/icons";
-import { isAxiosError } from "axios";
+  CalendarOutlined,
+} from '@ant-design/icons';
 import {
-  cancelPayoutRequestApi,
   getLecturerPaidOrdersApi,
   getLecturerPayoutsApi,
   getLecturerRevenueOverviewApi,
   getLecturerTransactionsApi,
-} from "../../api/revenue.api";
+} from '../../api/revenue.api';
 import type {
   BankAccountInfo,
   LecturerPaidOrderItem,
@@ -42,37 +39,31 @@ import type {
   PayoutStatus,
   WalletTransactionItem,
   WalletTxType,
-} from "../../types/revenue.types";
-import { BankAccountFormCard } from "./components/BankAccountFormCard";
-import { PayoutRequestModal } from "./components/PayoutRequestModal";
+} from '../../types/revenue.types';
+import { BankAccountFormCard } from './components/BankAccountFormCard';
 
 const { Title, Text } = Typography;
 
-const PAYOUT_STATUS_TAG: Record<
-  PayoutStatus,
-  { color: string; label: string }
-> = {
-  pending: { color: "warning", label: "Pending" },
-  completed: { color: "success", label: "Completed" },
-  rejected: { color: "error", label: "Rejected" },
-  cancelled: { color: "default", label: "Cancelled" },
+const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; label: string }> = {
+  pending: { color: 'warning', label: 'Pending Transfer' },
+  completed: { color: 'success', label: 'Paid' },
+  rejected: { color: 'error', label: 'Rejected' },
+  cancelled: { color: 'default', label: 'Cancelled' },
 };
 
 const TX_TYPE_TAG: Record<WalletTxType, { color: string; label: string }> = {
-  course_sale: { color: "success", label: "Course Sale" },
-  payout_hold: { color: "warning", label: "Payout Hold" },
-  payout_completed: { color: "blue", label: "Payout Completed" },
-  payout_refund: { color: "cyan", label: "Balance Refund" },
-  adjustment: { color: "purple", label: "Adjustment" },
+  course_sale: { color: 'success', label: 'Course Sale' },
+  payout_hold: { color: 'warning', label: 'Monthly Settlement Hold' },
+  payout_completed: { color: 'blue', label: 'Payout Completed' },
+  payout_refund: { color: 'cyan', label: 'Balance Refund' },
+  adjustment: { color: 'purple', label: 'Adjustment' },
 };
 
 export const TeacherRevenuePage: React.FC = () => {
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
-  const [overview, setOverview] = useState<LecturerRevenueOverview | null>(
-    null,
-  );
+  const [overview, setOverview] = useState<LecturerRevenueOverview | null>(null);
   const [orders, setOrders] = useState<LecturerPaidOrderItem[]>([]);
   const [ordersTotal, setOrdersTotal] = useState<number>(0);
   const [ordersPage, setOrdersPage] = useState<number>(1);
@@ -86,7 +77,7 @@ export const TeacherRevenuePage: React.FC = () => {
   const [txPage, setTxPage] = useState<number>(1);
 
   const [loading, setLoading] = useState<boolean>(true);
-  const [payoutModalOpen, setPayoutModalOpen] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<string>('orders');
 
   const loadAll = useCallback(
     async (oPage = ordersPage, pPage = payoutsPage, tPage = txPage) => {
@@ -112,12 +103,12 @@ export const TeacherRevenuePage: React.FC = () => {
           setTxTotal(txRes.pagination?.total || txRes.data.length);
         }
       } catch {
-        message.error("Failed to load lecturer revenue data");
+        message.error('Failed to load lecturer revenue data');
       } finally {
         setLoading(false);
       }
     },
-    [ordersPage, payoutsPage, txPage, message],
+    [ordersPage, payoutsPage, txPage, message]
   );
 
   useEffect(() => {
@@ -145,7 +136,7 @@ export const TeacherRevenuePage: React.FC = () => {
           setTxTotal(txRes.pagination?.total || txRes.data.length);
         }
       } catch {
-        if (!ignore) message.error("Failed to load revenue data");
+        if (!ignore) message.error('Failed to load revenue data');
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -156,23 +147,7 @@ export const TeacherRevenuePage: React.FC = () => {
     };
   }, [message]);
 
-  const handleCancelPayout = async (payoutId: string) => {
-    try {
-      const res = await cancelPayoutRequestApi(payoutId);
-      if (res.success) {
-        message.success("Payout request cancelled and balance refunded");
-        await loadAll();
-      }
-    } catch (error: unknown) {
-      if (isAxiosError(error) && error.response?.data?.message) {
-        message.error(error.response.data.message);
-      } else {
-        message.error("Failed to cancel payout request");
-      }
-    }
-  };
-
-  const formatVnd = (val: number) => `${val.toLocaleString("vi-VN")} ₫`;
+  const formatVnd = (val: number) => `${val.toLocaleString('vi-VN')} ₫`;
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
@@ -182,16 +157,16 @@ export const TeacherRevenuePage: React.FC = () => {
 
   const orderColumns: ColumnsType<LecturerPaidOrderItem> = [
     {
-      title: "Order ID",
-      dataIndex: "orderCode",
+      title: 'Order ID',
+      dataIndex: 'orderCode',
       render: (c: number) => <Text strong>#{c}</Text>,
     },
     {
-      title: "Course",
+      title: 'Course',
       render: (_, r) => <Text strong>{r.course.title}</Text>,
     },
     {
-      title: "Student",
+      title: 'Student',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text>{r.buyer.fullName}</Text>
@@ -202,14 +177,14 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: "Sale Price",
-      dataIndex: "grossAmount",
-      align: "right",
+      title: 'Sale Price',
+      dataIndex: 'grossAmount',
+      align: 'right',
       render: (v: number) => formatVnd(v),
     },
     {
-      title: "Platform Fee",
-      align: "right",
+      title: 'Platform Fee',
+      align: 'right',
       render: (_, r) => (
         <Text type="secondary">
           {r.platformFeeRate}% (-{formatVnd(r.platformFeeAmount)})
@@ -217,37 +192,49 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: "Net Earnings",
-      dataIndex: "lecturerNetAmount",
-      align: "right",
+      title: 'Net Earnings',
+      dataIndex: 'lecturerNetAmount',
+      align: 'right',
       render: (v: number) => (
-        <Text strong style={{ color: "#059669" }}>
+        <Text strong style={{ color: '#059669' }}>
           +{formatVnd(v)}
         </Text>
       ),
     },
     {
-      title: "Paid At",
-      dataIndex: "paidAt",
+      title: 'Paid At',
+      dataIndex: 'paidAt',
       render: (d: string | null) =>
-        d ? new Date(d).toLocaleString("en-GB") : "-",
+        d ? new Date(d).toLocaleString('en-GB') : '-',
     },
   ];
 
   const payoutColumns: ColumnsType<PayoutRequestItem> = [
     {
-      title: "Created At",
-      dataIndex: "createdAt",
-      render: (d: string) => new Date(d).toLocaleString("en-GB"),
+      title: 'Cycle',
+      dataIndex: 'cycleMonth',
+      render: (cycle: string | null | undefined) =>
+        cycle ? (
+          <Tag color="blue" style={{ borderRadius: 9999, fontWeight: 600 }}>
+            {cycle}
+          </Tag>
+        ) : (
+          <Text type="secondary">Manual</Text>
+        ),
     },
     {
-      title: "Amount",
-      dataIndex: "amount",
-      align: "right",
+      title: 'Settlement Date',
+      dataIndex: 'createdAt',
+      render: (d: string) => new Date(d).toLocaleString('en-GB'),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'amount',
+      align: 'right',
       render: (v: number) => <Text strong>{formatVnd(v)}</Text>,
     },
     {
-      title: "Destination Bank",
+      title: 'Destination Bank',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>
@@ -260,22 +247,19 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: "Status",
-      dataIndex: "status",
+      title: 'Status',
+      dataIndex: 'status',
       render: (status: PayoutStatus) => {
         const cfg = PAYOUT_STATUS_TAG[status];
         return (
-          <Tag
-            color={cfg.color}
-            style={{ borderRadius: 9999, fontWeight: 600 }}
-          >
+          <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
             {cfg.label}
           </Tag>
         );
       },
     },
     {
-      title: "Reference / Note",
+      title: 'Reference / Note',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           {r.transactionReference && <Text code>{r.transactionReference}</Text>}
@@ -284,81 +268,58 @@ export const TeacherRevenuePage: React.FC = () => {
               Admin: {r.adminNote}
             </Text>
           )}
-          {!r.transactionReference && !r.adminNote && (
-            <Text type="secondary">-</Text>
-          )}
+          {!r.transactionReference && !r.adminNote && <Text type="secondary">-</Text>}
         </Space>
       ),
-    },
-    {
-      title: "Actions",
-      align: "right",
-      render: (_, r) =>
-        r.status === "pending" ? (
-          <Popconfirm
-            title="Cancel payout request?"
-            description="The amount will be refunded to your Available Balance."
-            onConfirm={() => void handleCancelPayout(r.id)}
-            okText="Cancel Request"
-            cancelText="Close"
-          >
-            <Button danger size="small" style={{ borderRadius: 4 }}>
-              Cancel
-            </Button>
-          </Popconfirm>
-        ) : null,
     },
   ];
 
   const txColumns: ColumnsType<WalletTransactionItem> = [
     {
-      title: "Timestamp",
-      dataIndex: "createdAt",
-      render: (d: string) => new Date(d).toLocaleString("en-GB"),
+      title: 'Timestamp',
+      dataIndex: 'createdAt',
+      render: (d: string) => new Date(d).toLocaleString('en-GB'),
     },
     {
-      title: "Type",
-      dataIndex: "type",
+      title: 'Type',
+      dataIndex: 'type',
       render: (type: WalletTxType) => {
         const cfg = TX_TYPE_TAG[type];
         return (
-          <Tag
-            color={cfg.color}
-            style={{ borderRadius: 9999, fontWeight: 600 }}
-          >
+          <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
             {cfg.label}
           </Tag>
         );
       },
     },
     {
-      title: "Change",
-      dataIndex: "amount",
-      align: "right",
+      title: 'Change',
+      dataIndex: 'amount',
+      align: 'right',
       render: (v: number) => (
         <Text
           strong
-          style={{ color: v > 0 ? "#059669" : v < 0 ? "#ef4444" : "#525252" }}
+          style={{ color: v > 0 ? '#059669' : v < 0 ? '#ef4444' : '#525252' }}
         >
           {v > 0 ? `+${formatVnd(v)}` : formatVnd(v)}
         </Text>
       ),
     },
     {
-      title: "Balance After",
-      dataIndex: "balanceAfter",
-      align: "right",
+      title: 'Balance After',
+      dataIndex: 'balanceAfter',
+      align: 'right',
       render: (v: number) => formatVnd(v),
     },
     {
-      title: "Description",
-      dataIndex: "description",
+      title: 'Description',
+      dataIndex: 'description',
     },
   ];
 
   if (loading) {
     return (
-      <div style={{ padding: "24px 0" }}>
+      <div style={{ padding: '24px 0' }}>
         <Skeleton active paragraph={{ rows: 8 }} />
       </div>
     );
@@ -366,16 +327,15 @@ export const TeacherRevenuePage: React.FC = () => {
 
   const wallet = overview?.wallet;
 
-  console.log("🚀 ~ TeacherRevenuePage ~ overview:", overview);
   return (
-    <div style={{ maxWidth: 1200, margin: "0 auto", paddingBottom: 40 }}>
+    <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 40 }}>
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           marginBottom: 20,
-          flexWrap: "wrap",
+          flexWrap: 'wrap',
           gap: 12,
         }}
       >
@@ -386,56 +346,80 @@ export const TeacherRevenuePage: React.FC = () => {
               Revenue & Lecturer Wallet
             </Title>
             <Text type="secondary">
-              Track course sales earnings, revenue sharing rate, and payout
-              history
+              Track course sales earnings, revenue sharing rate, and monthly payouts
             </Text>
           </div>
         </Space>
 
-        <Space>
-          <Button
-            icon={<ReloadOutlined />}
-            onClick={() => void loadAll()}
-            style={{ borderRadius: 4 }}
-          >
-            Refresh
-          </Button>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={() => setPayoutModalOpen(true)}
-            style={{
-              backgroundColor: "#a3e635",
-              borderColor: "#262626",
-              color: "#262626",
-              fontWeight: 700,
-              borderRadius: 4,
-              boxShadow: "2px 2px 0 0 #262626",
-            }}
-          >
-            Request Payout
-          </Button>
-        </Space>
+        <Button
+          icon={<ReloadOutlined />}
+          onClick={() => void loadAll()}
+          style={{ borderRadius: 4 }}
+        >
+          Refresh
+        </Button>
       </div>
 
       {overview && (
-        <Alert
-          type="success"
-          showIcon
-          icon={<CheckCircleOutlined />}
-          message={
-            <Text strong>
-              Your current revenue share: Lecturer{" "}
-              {overview.commission.lecturerShareRate}% · Platform Fee{" "}
-              {overview.commission.platformFeeRate}% (
-              {overview.commission.source === "lecturer"
-                ? "Custom lecturer rate"
-                : "Global default rate"}
-              )
-            </Text>
-          }
-          style={{ marginBottom: 20, borderRadius: 8 }}
-        />
+        <Space direction="vertical" size="small" style={{ width: '100%', marginBottom: 20 }}>
+          <Alert
+            type="success"
+            showIcon
+            icon={<CheckCircleOutlined />}
+            message={
+              <Text strong>
+                Your revenue share: Lecturer {overview.commission.lecturerShareRate}% · Platform Fee{' '}
+                {overview.commission.platformFeeRate}% (
+                {overview.commission.source === 'lecturer'
+                  ? 'Custom lecturer rate'
+                  : 'Global default rate'}
+                )
+              </Text>
+            }
+            style={{ borderRadius: 8 }}
+          />
+
+          <Alert
+            type="info"
+            showIcon
+            icon={<CalendarOutlined />}
+            message={
+              <Text>
+                <Text strong>Automatic Monthly Payout:</Text> Balances of at least{' '}
+                <Text strong>{formatVnd(overview.minPayoutAmount)}</Text> are automatically settled on the{' '}
+                <Text strong>10th of every month</Text> (Next payout cycle:{' '}
+                <Text strong>{overview.payoutSchedule?.nextPayoutDate || '10th of next month'}</Text>).
+              </Text>
+            }
+            style={{ borderRadius: 8 }}
+          />
+
+          {!overview.bankAccount && (
+            <Alert
+              type="warning"
+              showIcon
+              message="Bank account not configured"
+              description="Please configure your payout bank account so the platform can automatically transfer your earnings on the 10th."
+              action={
+                <Button
+                  size="small"
+                  type="primary"
+                  onClick={() => setActiveTab('bank')}
+                  style={{
+                    backgroundColor: '#a3e635',
+                    borderColor: '#262626',
+                    color: '#262626',
+                    fontWeight: 600,
+                    borderRadius: 4,
+                  }}
+                >
+                  Setup Bank
+                </Button>
+              }
+              style={{ borderRadius: 8 }}
+            />
+          )}
+        </Space>
       )}
 
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
@@ -460,12 +444,11 @@ export const TeacherRevenuePage: React.FC = () => {
               <Text type="secondary">
                 <DollarOutlined /> Total Net Earned
               </Text>
-              <Title level={3} style={{ margin: 0, color: "#2563eb" }}>
+              <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
                 {formatVnd(wallet?.totalNetEarned || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Platform fee deducted:{" "}
-                {formatVnd(wallet?.totalPlatformFee || 0)}
+                Platform fee deducted: {formatVnd(wallet?.totalPlatformFee || 0)}
               </Text>
             </Space>
           </Card>
@@ -476,11 +459,11 @@ export const TeacherRevenuePage: React.FC = () => {
               <Text type="secondary">
                 <WalletOutlined /> Available Balance
               </Text>
-              <Title level={3} style={{ margin: 0, color: "#059669" }}>
+              <Title level={3} style={{ margin: 0, color: '#059669' }}>
                 {formatVnd(wallet?.availableBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Pending payout: {formatVnd(wallet?.pendingPayoutBalance || 0)}
+                Pending transfer: {formatVnd(wallet?.pendingPayoutBalance || 0)}
               </Text>
             </Space>
           </Card>
@@ -489,13 +472,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> Total Withdrawn
+                <BankOutlined /> Total Paid Out
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.withdrawnBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Min payout: {formatVnd(overview?.minPayoutAmount || 10000)}
+                Min threshold: {formatVnd(overview?.minPayoutAmount || 100000)}
               </Text>
             </Space>
           </Card>
@@ -504,10 +487,11 @@ export const TeacherRevenuePage: React.FC = () => {
 
       <Card style={cardStyle}>
         <Tabs
-          defaultActiveKey="orders"
+          activeKey={activeTab}
+          onChange={setActiveTab}
           items={[
             {
-              key: "orders",
+              key: 'orders',
               label: (
                 <span>
                   <DollarOutlined /> Paid Orders ({ordersTotal})
@@ -532,10 +516,10 @@ export const TeacherRevenuePage: React.FC = () => {
               ),
             },
             {
-              key: "payouts",
+              key: 'payouts',
               label: (
                 <span>
-                  <WalletOutlined /> Payout Requests ({payoutsTotal})
+                  <WalletOutlined /> Payout History ({payoutsTotal})
                 </span>
               ),
               children: (
@@ -557,7 +541,7 @@ export const TeacherRevenuePage: React.FC = () => {
               ),
             },
             {
-              key: "ledger",
+              key: 'ledger',
               label: (
                 <span>
                   <HistoryOutlined /> Balance Ledger
@@ -582,7 +566,7 @@ export const TeacherRevenuePage: React.FC = () => {
               ),
             },
             {
-              key: "bank",
+              key: 'bank',
               label: (
                 <span>
                   <BankOutlined /> Bank Account
@@ -593,7 +577,7 @@ export const TeacherRevenuePage: React.FC = () => {
                   bankAccount={overview?.bankAccount || null}
                   onSuccess={(updated: BankAccountInfo) => {
                     setOverview((prev) =>
-                      prev ? { ...prev, bankAccount: updated } : prev,
+                      prev ? { ...prev, bankAccount: updated } : prev
                     );
                   }}
                 />
@@ -602,17 +586,6 @@ export const TeacherRevenuePage: React.FC = () => {
           ]}
         />
       </Card>
-
-      <PayoutRequestModal
-        open={payoutModalOpen}
-        availableBalance={wallet?.availableBalance || 0}
-        minPayoutAmount={overview?.minPayoutAmount || 10000}
-        bankAccount={overview?.bankAccount || null}
-        onClose={() => setPayoutModalOpen(false)}
-        onSuccess={() => {
-          void loadAll();
-        }}
-      />
     </div>
   );
 };

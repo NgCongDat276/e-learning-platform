@@ -312,6 +312,7 @@ model users {
   payout_requests_lecturer                               payout_requests[]     @relation("payout_requests_lecturer")
   payout_requests_reviewer                               payout_requests[]     @relation("payout_requests_reviewer")
   platform_settings                                      platform_settings[]
+  notifications                                          notifications[]
 
   @@index([email], map: "idx_users_email")
 }
@@ -407,6 +408,8 @@ model payout_requests {
   wallet_id             String                @db.Uuid
   amount                Decimal               @db.Decimal(14, 2)
   status                payout_status         @default(pending)
+  cycle_month           String?               @db.VarChar(7)
+  is_auto_generated     Boolean               @default(true)
   bank_bin              String                @db.VarChar(20)
   bank_name             String                @db.VarChar(100)
   bank_account_number   String                @db.VarChar(50)
@@ -428,6 +431,24 @@ model payout_requests {
 
   @@index([lecturer_id, status], map: "idx_payout_requests_lecturer_status")
   @@index([status, created_at], map: "idx_payout_requests_status_created_at")
+  @@index([cycle_month, status], map: "idx_payout_requests_cycle_status")
+}
+
+model notifications {
+  id         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String            @db.Uuid
+  type       notification_type
+  title      String            @db.VarChar(255)
+  message    String
+  link       String?           @db.VarChar(500)
+  metadata   Json?
+  is_read    Boolean           @default(false)
+  read_at    DateTime?         @db.Timestamptz(6)
+  created_at DateTime          @default(now()) @db.Timestamptz(6)
+  users      users             @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([user_id, is_read, created_at(sort: Desc)], map: "idx_notifications_user_read_created")
+  @@index([user_id, created_at(sort: Desc)], map: "idx_notifications_user_created")
 }
 
 enum comment_status {
@@ -514,4 +535,15 @@ enum wallet_tx_type {
   payout_completed
   payout_refund
   adjustment
+}
+
+enum notification_type {
+  order_paid
+  course_sale
+  course_enrolled
+  payout_requested
+  payout_reviewed
+  lecturer_request_submitted
+  lecturer_request_reviewed
+  lesson_comment
 }

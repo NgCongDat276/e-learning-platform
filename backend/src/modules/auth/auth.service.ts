@@ -15,6 +15,7 @@ import {
 } from "../../common/utils/jwt.util";
 import { RegisterInput, LoginInput } from "./auth.schema";
 import { user_role } from "@prisma/client";
+import { notificationsService } from "../notifications/notifications.service";
 
 export class AuthService {
   /**
@@ -93,6 +94,16 @@ export class AuthService {
 
     // 1.5 Lấy thông tin user đầy đủ (bao gồm teacher_profile và lecturer_request)
     const fullUser = await this.getCurrentUser(newUser.id);
+
+    if (data.role === user_role.lecturer) {
+      await notificationsService.createAndEmitForAdmins({
+        type: "lecturer_request_submitted",
+        title: "New Lecturer Application",
+        message: `${newUser.full_name} (${newUser.email}) submitted a new lecturer application.`,
+        link: "/admin/users",
+        metadata: { userId: newUser.id },
+      });
+    }
 
     return {
       user: fullUser,
