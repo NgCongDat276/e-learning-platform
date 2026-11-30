@@ -87,6 +87,18 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
       );
     }
 
+    socket.on("lesson:join", (lessonId: unknown) => {
+      if (typeof lessonId === "string" && lessonId.trim()) {
+        socket.join(`lesson:${lessonId.trim()}`);
+      }
+    });
+
+    socket.on("lesson:leave", (lessonId: unknown) => {
+      if (typeof lessonId === "string" && lessonId.trim()) {
+        socket.leave(`lesson:${lessonId.trim()}`);
+      }
+    });
+
     socket.on("disconnect", (reason) => {
       if (envConfig.NODE_ENV === "development") {
         console.log(
@@ -148,4 +160,21 @@ export function emitToRole(
 ): void {
   if (!ioInstance) return;
   ioInstance.to(`role:${role}`).emit(event, payload);
+}
+
+/**
+ * Emit a real-time event to all users currently viewing a specific lesson room.
+ */
+export function emitToLesson(
+  lessonId: string,
+  event: string,
+  payload: unknown,
+): void {
+  if (envConfig.NODE_ENV === "development") {
+    console.log(
+      `[Socket.IO] Emit event=${event} room=lesson:${lessonId} ioReady=${Boolean(ioInstance)}`,
+    );
+  }
+  if (!ioInstance) return;
+  ioInstance.to(`lesson:${lessonId}`).emit(event, payload);
 }

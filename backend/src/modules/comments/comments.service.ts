@@ -10,6 +10,7 @@ import {
   BadRequestError,
 } from "../../common/errors/app-error";
 import { notificationsService } from "../notifications/notifications.service";
+import { emitToLesson } from "../../common/socket/socket";
 import type {
   CreateCommentInput,
   UpdateCommentInput,
@@ -345,7 +346,9 @@ export class CommentsService {
       await Promise.all(notifyTasks);
     }
 
-    return this.formatComment(created, courseLecturerId);
+    const formatted = this.formatComment(created, courseLecturerId);
+    emitToLesson(lessonId, "comment:created", formatted);
+    return formatted;
   }
 
   /**
@@ -415,7 +418,9 @@ export class CommentsService {
       },
     });
 
-    return this.formatComment(updated, courseLecturerId);
+    const formatted = this.formatComment(updated, courseLecturerId);
+    emitToLesson(existing.lesson_id, "comment:updated", formatted);
+    return formatted;
   }
 
   /**
@@ -460,6 +465,12 @@ export class CommentsService {
 
     await prisma.comments.delete({
       where: { id: commentId },
+    });
+
+    emitToLesson(existing.lesson_id, "comment:deleted", {
+      deleted_id: commentId,
+      parent_comment_id: existing.parent_comment_id,
+      lesson_id: existing.lesson_id,
     });
 
     return {

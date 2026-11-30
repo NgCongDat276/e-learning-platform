@@ -677,13 +677,7 @@ export class PaymentsService {
    * 7. Xử lý Webhook callback từ PayOS (Public endpoint - xác thực chữ ký HMAC-SHA256).
    */
   async handlePayOSWebhook(payload: Webhook) {
-    console.log(
-      `[PayOS Webhook] Received callback orderCode=${payload?.data?.orderCode} success=${payload?.success}`,
-    );
     const verifiedData = await payosGateway.verifyWebhook(payload);
-    console.log(
-      `[PayOS Webhook] Verified orderCode=${verifiedData.orderCode} code=${verifiedData.code} amount=${verifiedData.amount}`,
-    );
 
     // PayOS gửi orderCode = 123 để kiểm tra URL khi cấu hình Webhook trên Dashboard
     if (Number(verifiedData.orderCode) === 123) {
@@ -878,10 +872,6 @@ export class PaymentsService {
       return false;
     }
 
-    // Emit sau khi transaction commit thành công
-    console.log(
-      `[Payments] Order paid & committed: orderCode=${completedOrder.orderCode} buyerId=${completedOrder.buyerId} lecturerId=${completedOrder.lecturerId}`,
-    );
     this.emitOrderStatusUpdated(completedOrder.buyerId, {
       orderCode: completedOrder.orderCode,
       status: order_status.paid,
