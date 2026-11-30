@@ -6,6 +6,7 @@ import type {
   AdminFinanceSummary,
   AdminOrderItem,
   BankAccountInfo,
+  GeneratePayoutCycleResult,
   LecturerPaidOrderItem,
   LecturerRevenueOverview,
   PayoutRequestItem,
@@ -71,29 +72,19 @@ export const getLecturerPayoutsApi = async (params?: {
   return response;
 };
 
-export const createPayoutRequestApi = async (payload: {
-  amount: number;
-  lecturerNote?: string;
-}): Promise<ApiResponse<PayoutRequestItem>> => {
-  const response = (await axiosClient.post(
-    '/revenue/lecturer/payouts',
-    payload
-  )) as unknown as ApiResponse<PayoutRequestItem>;
-  return response;
-};
-
-export const cancelPayoutRequestApi = async (
-  payoutId: string
-): Promise<ApiResponse<PayoutRequestItem>> => {
-  const response = (await axiosClient.post(
-    `/revenue/lecturer/payouts/${payoutId}/cancel`
-  )) as unknown as ApiResponse<PayoutRequestItem>;
-  return response;
-};
-
 // ============================================================================
 // ADMIN APIs
 // ============================================================================
+
+export const generateAdminPayoutCycleApi = async (
+  cycleMonth?: string
+): Promise<ApiResponse<GeneratePayoutCycleResult>> => {
+  const response = (await axiosClient.post(
+    '/revenue/admin/payouts/generate-cycle',
+    cycleMonth ? { cycleMonth } : {}
+  )) as unknown as ApiResponse<GeneratePayoutCycleResult>;
+  return response;
+};
 
 export const getAdminFinanceSummaryApi = async (params?: {
   fromTime?: string;

@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppRoutes } from './routes/AppRoutes';
 import { lmsThemeConfig } from './theme/themeConfig';
 import { AuthProvider } from './context/AuthContext';
+import { SocketProvider } from './context/SocketContext';
+import { RealtimeListener } from './components/RealtimeListener';
 
 // Khởi tạo QueryClient cho toàn bộ ứng dụng
 const queryClient = new QueryClient({
@@ -22,7 +24,10 @@ function App() {
         <AntdApp>
           <BrowserRouter>
             <AuthProvider>
-              <AppRoutes />
+              <SocketProvider>
+                <RealtimeListener />
+                <AppRoutes />
+              </SocketProvider>
             </AuthProvider>
           </BrowserRouter>
         </AntdApp>

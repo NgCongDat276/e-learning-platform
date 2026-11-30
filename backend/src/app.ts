@@ -16,6 +16,7 @@ import commentsRoutes from "./modules/comments/comments.routes";
 import adminStatsRoutes from "./modules/admin-stats/admin-stats.routes";
 import paymentsRoutes from "./modules/payments/payments.routes";
 import revenueRoutes from "./modules/revenue/revenue.routes";
+import notificationsRoutes from "./modules/notifications/notifications.routes";
 // Import các tiện ích và middleware từ common
 import { NotFoundError } from "./common/errors/app-error";
 import { errorHandler } from "./common/middlewares/error-handler";
@@ -84,6 +85,7 @@ app.use("/comments", commentsRoutes);
 app.use("/admin/stats", adminStatsRoutes);
 app.use("/payments", paymentsRoutes);
 app.use("/revenue", revenueRoutes);
+app.use("/notifications", notificationsRoutes);
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(

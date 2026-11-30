@@ -40,6 +40,7 @@ import {
   syncOrderWithPayOSApi,
 } from '../../api/payment.api';
 import { findBankByBin } from '../../constants/vietnam-banks';
+import { useSocket } from '../../context/useSocket';
 import type { OrderItem } from '../../types/payment.types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -53,6 +54,7 @@ const cardStyle = (borderColor: string): React.CSSProperties => ({
 export const CheckoutPage: React.FC = () => {
   const { token } = theme.useToken();
   const { message } = App.useApp();
+  const { socket, isConnected } = useSocket();
   const { orderCode } = useParams<{ orderCode: string }>();
   const navigate = useNavigate();
 
@@ -138,9 +140,37 @@ export const CheckoutPage: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [order, fetchOrder]);
 
+  // Listen for real-time order status updates via WebSocket
+  useEffect(() => {
+    if (!socket || !orderCode || !order || order.status !== 'pending') return;
+
+    const handleOrderStatusUpdated = (payload: {
+      orderCode: number;
+      status: OrderItem['status'];
+    }) => {
+      if (Number(payload.orderCode) !== Number(orderCode)) return;
+
+      if (payload.status === 'paid') {
+        message.success('Payment successful! Your course is now unlocked.');
+      } else if (payload.status === 'cancelled') {
+        message.info('Order has been cancelled.');
+      } else if (payload.status === 'expired') {
+        message.warning('Order has expired.');
+      }
+      void fetchOrder();
+    };
+
+    socket.on('order:status_updated', handleOrderStatusUpdated);
+    return () => {
+      socket.off('order:status_updated', handleOrderStatusUpdated);
+    };
+  }, [socket, orderCode, order, fetchOrder, message]);
+
+  // Fallback polling (30s when WebSocket is connected, 3s when disconnected)
   useEffect(() => {
     if (!order || order.status !== 'pending' || !orderCode) return;
 
+    const pollIntervalMs = isConnected ? 30000 : 3000;
     const poller = window.setInterval(async () => {
       try {
         const res = await getOrderStatusApi(orderCode);
@@ -156,10 +186,10 @@ export const CheckoutPage: React.FC = () => {
       } catch {
         // Ignore transient network errors while polling
       }
-    }, 3000);
+    }, pollIntervalMs);
 
     return () => window.clearInterval(poller);
-  }, [order, orderCode, fetchOrder, message]);
+  }, [order, orderCode, isConnected, fetchOrder, message]);
 
   const handleCopy = async (value: string | null | undefined, label: string) => {
     if (!value) return;

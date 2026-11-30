@@ -21,11 +21,27 @@ import {
 } from "../revenue/commission.helper";
 import { payosGateway } from "./payos.gateway";
 import { MyOrdersQueryInput } from "./payments.schema";
+import { emitToUser } from "../../common/socket/socket";
+import { notificationsService } from "../notifications/notifications.service";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export class PaymentsService {
+  private emitOrderStatusUpdated(
+    userId: string,
+    payload: {
+      orderCode: number;
+      status: order_status;
+      courseId?: string;
+      courseTitle?: string;
+      paidAt?: string | null;
+      cancelledAt?: string | null;
+    },
+  ): void {
+    emitToUser(userId, "order:status_updated", payload);
+  }
+
   /**
    * Tạo mã đơn hàng số nguyên dương duy nhất cho PayOS (tối đa 13 chữ số, an toàn với JS Number & PostgreSQL BigInt).
    */
@@ -528,6 +544,7 @@ export class PaymentsService {
       select: {
         id: true,
         user_id: true,
+        course_id: true,
         status: true,
         gross_amount: true,
       },
@@ -564,13 +581,20 @@ export class PaymentsService {
       paymentLinkInfo.status === "CANCELLED" &&
       order.status === order_status.pending
     ) {
+      const cancelledAt = new Date();
       await prisma.orders.update({
         where: { id: order.id },
         data: {
           status: order_status.cancelled,
-          cancelled_at: new Date(),
-          updated_at: new Date(),
+          cancelled_at: cancelledAt,
+          updated_at: cancelledAt,
         },
+      });
+      this.emitOrderStatusUpdated(order.user_id, {
+        orderCode,
+        status: order_status.cancelled,
+        courseId: order.course_id,
+        cancelledAt: cancelledAt.toISOString(),
       });
     } else if (
       paymentLinkInfo.status === "EXPIRED" &&
@@ -582,6 +606,11 @@ export class PaymentsService {
           status: order_status.expired,
           updated_at: new Date(),
         },
+      });
+      this.emitOrderStatusUpdated(order.user_id, {
+        orderCode,
+        status: order_status.expired,
+        courseId: order.course_id,
       });
     }
 
@@ -624,13 +653,21 @@ export class PaymentsService {
       );
     }
 
+    const cancelledAt = new Date();
     await prisma.orders.update({
       where: { id: order.id },
       data: {
         status: order_status.cancelled,
-        cancelled_at: new Date(),
-        updated_at: new Date(),
+        cancelled_at: cancelledAt,
+        updated_at: cancelledAt,
       },
+    });
+
+    this.emitOrderStatusUpdated(order.user_id, {
+      orderCode,
+      status: order_status.cancelled,
+      courseId: order.course_id,
+      cancelledAt: cancelledAt.toISOString(),
     });
 
     return this.getOrderDetail(userId, userRole, orderCode);
@@ -640,7 +677,13 @@ export class PaymentsService {
    * 7. Xử lý Webhook callback từ PayOS (Public endpoint - xác thực chữ ký HMAC-SHA256).
    */
   async handlePayOSWebhook(payload: Webhook) {
+    console.log(
+      `[PayOS Webhook] Received callback orderCode=${payload?.data?.orderCode} success=${payload?.success}`,
+    );
     const verifiedData = await payosGateway.verifyWebhook(payload);
+    console.log(
+      `[PayOS Webhook] Verified orderCode=${verifiedData.orderCode} code=${verifiedData.code} amount=${verifiedData.amount}`,
+    );
 
     // PayOS gửi orderCode = 123 để kiểm tra URL khi cấu hình Webhook trên Dashboard
     if (Number(verifiedData.orderCode) === 123) {
@@ -708,7 +751,7 @@ export class PaymentsService {
       rawPayload?: Prisma.InputJsonValue;
     },
   ): Promise<boolean> {
-    return prisma.$transaction(async (tx) => {
+    const completedOrder = await prisma.$transaction(async (tx) => {
       const now = new Date();
 
       const updated = await tx.orders.updateMany({
@@ -731,7 +774,7 @@ export class PaymentsService {
 
       // Nếu count === 0 nghĩa là đơn đã được xử lý trước đó -> thoát an toàn (Idempotent)
       if (updated.count === 0) {
-        return false;
+        return null;
       }
 
       const order = await tx.orders.findUnique({
@@ -744,7 +787,7 @@ export class PaymentsService {
       });
 
       if (!order) {
-        return false;
+        return null;
       }
 
       // Tự động ghi danh khóa học cho học viên
@@ -819,8 +862,73 @@ export class PaymentsService {
         });
       }
 
-      return true;
+      return {
+        orderCode,
+        buyerId: order.user_id,
+        lecturerId: order.lecturer_id,
+        courseId: order.course_id,
+        courseTitle: order.courses.title,
+        grossAmount,
+        lecturerNetAmount,
+        paidAt: now.toISOString(),
+      };
     });
+
+    if (!completedOrder) {
+      return false;
+    }
+
+    // Emit sau khi transaction commit thành công
+    console.log(
+      `[Payments] Order paid & committed: orderCode=${completedOrder.orderCode} buyerId=${completedOrder.buyerId} lecturerId=${completedOrder.lecturerId}`,
+    );
+    this.emitOrderStatusUpdated(completedOrder.buyerId, {
+      orderCode: completedOrder.orderCode,
+      status: order_status.paid,
+      courseId: completedOrder.courseId,
+      courseTitle: completedOrder.courseTitle,
+      paidAt: completedOrder.paidAt,
+    });
+
+    emitToUser(completedOrder.lecturerId, "lecturer:new_sale", {
+      orderCode: completedOrder.orderCode,
+      courseId: completedOrder.courseId,
+      courseTitle: completedOrder.courseTitle,
+      buyerId: completedOrder.buyerId,
+      grossAmount: completedOrder.grossAmount,
+      lecturerNetAmount: completedOrder.lecturerNetAmount,
+      paidAt: completedOrder.paidAt,
+    });
+
+    await Promise.all([
+      notificationsService.createAndEmit({
+        userId: completedOrder.buyerId,
+        type: "order_paid",
+        title: "Course Purchased Successfully",
+        message: `Your payment for "${completedOrder.courseTitle}" (Order #${completedOrder.orderCode}) is confirmed. You can start learning now.`,
+        link: "/my-courses",
+        metadata: {
+          orderCode: completedOrder.orderCode,
+          courseId: completedOrder.courseId,
+          grossAmount: completedOrder.grossAmount,
+        },
+      }),
+      notificationsService.createAndEmit({
+        userId: completedOrder.lecturerId,
+        type: "course_sale",
+        title: "New Course Sale",
+        message: `You earned ${completedOrder.lecturerNetAmount.toLocaleString("vi-VN")} VND from "${completedOrder.courseTitle}" (Order #${completedOrder.orderCode}).`,
+        link: "/teacher/revenue",
+        metadata: {
+          orderCode: completedOrder.orderCode,
+          courseId: completedOrder.courseId,
+          grossAmount: completedOrder.grossAmount,
+          lecturerNetAmount: completedOrder.lecturerNetAmount,
+        },
+      }),
+    ]);
+
+    return true;
   }
 }
 

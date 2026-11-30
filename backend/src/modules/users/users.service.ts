@@ -13,6 +13,7 @@ import {
   QueryUsersInput,
 } from "./users.schema";
 import { Prisma, user_role } from "@prisma/client";
+import { notificationsService } from "../notifications/notifications.service";
 
 export class UsersService {
   /**
@@ -316,6 +317,8 @@ export class UsersService {
       where: { id: userId },
       select: {
         id: true,
+        full_name: true,
+        email: true,
         role: true,
         lecturer_requests_lecturer_requests_user_idTousers: true,
       },
@@ -363,6 +366,17 @@ export class UsersService {
         },
       });
     }
+
+    await notificationsService.createAndEmitForAdmins({
+      type: "lecturer_request_submitted",
+      title: "New Lecturer Application",
+      message: `${user.full_name} (${user.email}) submitted a lecturer application for review.`,
+      link: "/admin/users",
+      metadata: {
+        userId,
+        requestId: updatedRequest.id,
+      },
+    });
 
     return updatedRequest;
   }

@@ -10,7 +10,7 @@ import {
   adminPayoutsQuerySchema,
   completePayoutSchema,
   courseIdParamSchema,
-  createPayoutSchema,
+  generatePayoutCycleSchema,
   lecturerIdParamSchema,
   lecturerOrdersQuerySchema,
   lecturerPayoutsQuerySchema,
@@ -64,23 +64,16 @@ router.get(
   revenueController.getLecturerPayouts,
 );
 
-router.post(
-  "/lecturer/payouts",
-  authorize(user_role.lecturer, user_role.admin),
-  validate({ body: createPayoutSchema }),
-  revenueController.createPayoutRequest,
-);
-
-router.post(
-  "/lecturer/payouts/:id/cancel",
-  authorize(user_role.lecturer, user_role.admin),
-  validate({ params: payoutIdParamSchema }),
-  revenueController.cancelPayoutRequest,
-);
-
 // ============================================================================
 // ADMIN ROUTES (Quản trị viên)
 // ============================================================================
+
+router.post(
+  "/admin/payouts/generate-cycle",
+  authorize(user_role.admin),
+  validate({ body: generatePayoutCycleSchema }),
+  revenueController.generatePayoutCycle,
+);
 
 router.get(
   "/admin/summary",
