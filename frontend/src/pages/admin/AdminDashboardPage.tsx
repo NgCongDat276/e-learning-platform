@@ -20,6 +20,7 @@ import { RecentPendingRequestsCard } from './components/dashboard/RecentPendingR
 import { CourseStatsTable } from './components/dashboard/CourseStatsTable';
 import { LecturerStatsTable } from './components/dashboard/LecturerStatsTable';
 import { CourseCompletionRankings } from './components/dashboard/CourseCompletionRankings';
+import { useIsMobile } from '../../hooks/useIsMobile';
 // import { LearningQualityTab } from './components/dashboard/LearningQualityTab';
 
 const { Title, Paragraph } = Typography;
@@ -38,6 +39,7 @@ function getPresetRange(preset: Exclude<PresetKey, 'custom'>): [Dayjs, Dayjs] {
 export const AdminDashboardPage: React.FC = () => {
   const { token } = theme.useToken();
   const queryClient = useQueryClient();
+  const isMobile = useIsMobile();
 
   const [activePreset, setActivePreset] = useState<PresetKey>('30d');
   const [dateRange, setDateRange] = useState<[Dayjs, Dayjs]>(() =>
@@ -87,7 +89,7 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: 1360, margin: '0 auto', padding: '24px 20px' }}>
+    <div style={{ maxWidth: 1360, margin: '0 auto', padding: isMobile ? '8px 0 24px' : '24px 20px' }}>
       {/* Header + Filter */}
       <div
         style={{
