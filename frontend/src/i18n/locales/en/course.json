@@ -8,9 +8,9 @@
   "enrolled_other": "{{count}} enrolled",
   "catalog": {
     "loadFailed": "Failed to load courses catalog",
-    "kicker": "Curriculum Directory",
-    "title": "Explore Verified Engineering Courses",
-    "subtitle": "Master production-grade stacks with rigorous vertical curricula, architectural deep-dives, and hands-on exercises built by certified practitioners.",
+    "kicker": "Course Catalog",
+    "title": "Explore Engineering Courses",
+    "subtitle": "Learn tools used in production through hands-on exercises, from verified instructors.",
     "searchPlaceholder": "Search by title or topic...",
     "allLevels": "All Levels",
     "allPricing": "All Pricing",
@@ -23,15 +23,15 @@
       "priceDesc": "Price: High to Low"
     },
     "resetFilters": "Reset Filters",
-    "showing": "Showing <strong>{{shown}}</strong> courses (Total available: <strong>{{total}}</strong>)",
-    "activeFilters": "Active Filters Applied",
+    "showing": "Showing <strong>{{shown}}</strong> of <strong>{{total}}</strong> courses",
+    "activeFilters": "Active filters",
     "noResults": {
-      "title": "No courses found matching your criteria",
-      "hint": "Try adjusting your keywords, switching levels, or clearing price filters."
+      "title": "No matching courses",
+      "hint": "Try different keywords or levels, or clear the price filter."
     },
     "clearAllFilters": "Clear All Filters",
     "verifiedLecturer": "Verified Lecturer",
-    "defaultDescription": "Comprehensive vertical curriculum with real-world stacks and architectural deep dives.",
+    "defaultDescription": "A course with hands-on exercises and a complete project.",
     "courseAuthor": "Course Author",
     "details": "Details"
   },
@@ -45,11 +45,11 @@
     },
     "signInToEnroll": "Please sign in to enroll in this course",
     "paymentOrderFailed": "Failed to create payment order. Please try again.",
-    "enrollSuccess": "Successfully enrolled in course! Welcome aboard.",
+    "enrollSuccess": "You're enrolled! Welcome aboard.",
     "enrollFailed": "Failed to enroll in course. Please try again.",
     "notFound": {
       "title": "Course Not Found",
-      "description": "The requested course slug might have been renamed, removed, or is still in draft mode."
+      "description": "This course may have been renamed, removed or not published yet."
     },
     "backToCatalog": "Back to Catalog",
     "verifiedLecturer": "Verified Lecturer",
@@ -57,18 +57,18 @@
     "breadcrumbCourses": "Courses",
     "draftPreview": "Draft Preview",
     "slugLabel": "Slug:",
-    "defaultDescription": "Comprehensive vertical curriculum with real-world stacks and architectural deep dives.",
+    "defaultDescription": "A course with hands-on exercises and a complete project.",
     "courseInstructor": "Course Instructor",
     "stats": {
       "chapter_one": "Chapter",
       "chapter_other": "Chapters",
       "lesson_one": "Lesson",
       "lesson_other": "Lessons",
-      "enrolled": "Enrolled"
+      "enrolled": "Students"
     },
     "syllabus": {
-      "title": "Curriculum Structure",
-      "drafting": "Curriculum is currently being drafted by the instructor.",
+      "title": "Course Content",
+      "drafting": "The instructor is still writing this course.",
       "chapterLabel": "Chapter {{number}}: {{title}}",
       "minutes_one": "{{count}} min",
       "minutes_other": "{{count}} min",
@@ -77,7 +77,7 @@
     "instructorProfile": "Instructor Profile",
     "leadInstructor": "Lead Instructor",
     "specialist": "Specialist in {{expertise}}",
-    "defaultBio": "Dedicated instructor committed to building production-grade learning curriculums with practical industry standards.",
+    "defaultBio": "A dedicated instructor building practical, real-world courses.",
     "enrollment": {
       "instructorView": "Instructor View",
       "enrolled": "Enrolled",
@@ -90,7 +90,7 @@
     },
     "cta": {
       "enterClassroom": "Enter Classroom (Instructor)",
-      "review": "Review Course Material",
+      "review": "Review Course",
       "continue": "Continue Learning",
       "signInToBuy": "Sign in to Buy · {{price}}",
       "buy": "Buy Course · {{price}}",
@@ -100,7 +100,7 @@
     "checklist": {
       "lifetimeAccess": "Full lifetime access to all lessons",
       "exercises": "Hands-on exercises & code samples",
-      "record": "Official course completion record",
+      "record": "Course completion record",
       "selfPaced": "Self-paced learning on any device"
     }
   }

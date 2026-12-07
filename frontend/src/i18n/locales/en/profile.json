@@ -2,14 +2,14 @@
   "messages": {
     "profileUpdated": "Profile updated successfully!",
     "profileUpdateError": "Failed to update profile. Please try again.",
-    "passwordChanged": "Password changed successfully! Please use your new password next time.",
+    "passwordChanged": "Password changed. Use your new password next time you sign in.",
     "passwordChangeError": "Failed to change password. Please check your current password.",
-    "reapplied": "Your application has been resubmitted for review!",
+    "reapplied": "Application resubmitted for review.",
     "reapplyError": "Failed to resubmit application. Please try again."
   },
   "header": {
     "title": "Account Settings",
-    "subtitle": "Manage your personal profile, credentials, and security preferences."
+    "subtitle": "Manage your profile, credentials and security."
   },
   "overview": {
     "applicantPending": "Lecturer Applicant (Pending)",
@@ -22,28 +22,28 @@
   },
   "alerts": {
     "pendingTitle": "Lecturer Application Pending Review",
-    "pendingDescription": "Your application to become a lecturer is currently under review by our administrator. You can review and update your qualifications below while waiting.",
+    "pendingDescription": "An administrator is reviewing your application. You can update your credentials below while you wait.",
     "declinedTitle": "Lecturer Application Declined",
-    "declinedDescription": "Your application to become an instructor was reviewed and not approved at this time.",
+    "declinedDescription": "Your application wasn't approved this time.",
     "adminFeedback": "Admin Feedback",
-    "reapplyHint": "Please update your qualifications and CV below, then submit a new application.",
+    "reapplyHint": "Update your credentials and CV below, then resubmit.",
     "reapplyConfirmTitle": "Resubmit Lecturer Application",
-    "reapplyConfirmDescription": "Have you updated your credentials and CV below? Click confirm to submit your application for review.",
+    "reapplyConfirmDescription": "Have you updated your credentials and CV? Confirm to submit your application.",
     "reapplyOk": "Yes, Re-apply",
     "reapplyButton": "Re-apply for Lecturer",
-    "awaitingDescription": "Your application to become a lecturer is currently awaiting review by the administrator. You can review and update your credentials below."
+    "awaitingDescription": "Your application is waiting for an administrator's review. You can update your credentials below."
   },
   "form": {
     "fullName": "Full Name",
     "fullNameRequired": "Please enter your full name",
     "fullNameMin": "Full name must be at least 2 characters",
-    "email": "Email Address",
+    "email": "Email",
     "avatarUrl": "Avatar Image URL",
     "avatarUrlHint": "Direct link to photo",
     "avatarUrlInvalid": "Please enter a valid image URL (http:// or https://)",
     "avatarUrlPlaceholder": "https://images.unsplash.com/... or cloud avatar URL",
-    "credentialsTitle": "Teaching & Academic Credentials",
-    "degree": "Highest Degree / Qualification",
+    "credentialsTitle": "Teaching Credentials",
+    "degree": "Highest Qualification",
     "degreePlaceholder": "Select degree",
     "degreeBachelor": "Bachelor's Degree",
     "degreeEngineer": "Engineer's Degree",
@@ -53,14 +53,14 @@
     "degreeIndustryExpert": "Industry Expert",
     "expertise": "Primary Expertise",
     "expertisePlaceholder": "e.g. AI, Fullstack, Cloud...",
-    "cvUrl": "CV / Portfolio / LinkedIn URL",
+    "cvUrl": "CV or LinkedIn URL",
     "optional": "Optional",
     "cvUrlInvalid": "Invalid URL format",
     "certificates": "Professional Certifications",
     "certificatesPlaceholder": "e.g. AWS Solutions Architect, PMP...",
     "bio": "Bio & Teaching Experience",
     "bioPlaceholder": "Briefly describe your background, teaching philosophy, and achievements...",
-    "saveProfile": "Save Profile Changes"
+    "saveProfile": "Save Changes"
   },
   "password": {
     "current": "Current Password",
@@ -71,7 +71,7 @@
     "newPlaceholder": "At least 8 characters",
     "confirm": "Confirm New Password",
     "confirmRequired": "Please confirm your new password",
-    "mismatch": "Passwords do not match!",
+    "mismatch": "Passwords don't match",
     "confirmPlaceholder": "Re-enter new password",
     "update": "Update Password"
   }
