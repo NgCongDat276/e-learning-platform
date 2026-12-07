@@ -14,13 +14,7 @@ import {
   Row,
   Col,
 } from 'antd';
-import {
-  BookOutlined,
-  DollarOutlined,
-  LinkOutlined,
-  PictureOutlined,
-  SaveOutlined,
-} from '@ant-design/icons';
+import { BookIcon, DollarSignIcon, ImageIcon, Link2Icon, SaveIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { createCourseApi, updateCourseApi } from '../../../api/course.api';
@@ -142,7 +136,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
       open={open}
       title={
         <Space align="center" size="small">
-          <BookOutlined style={{ color: token.colorText, fontSize: 18 }} />
+          <BookIcon style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18, letterSpacing: -0.3 }}>
             {isEditing ? t('courseForm.editTitle') : t('courseForm.createTitle')}
           </Text>
@@ -157,7 +151,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
         <Button
           key="submit"
           type="primary"
-          icon={<SaveOutlined />}
+          icon={<SaveIcon />}
           loading={submitting}
           onClick={handleSubmit}
           style={{
@@ -230,7 +224,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             >
               <InputNumber<number>
                 style={{ width: '100%', borderRadius: 4 }}
-                prefix={<DollarOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<DollarSignIcon style={{ color: token.colorTextSecondary }} />}
                 formatter={(val) => `${val}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
                 parser={(val) => Number(val?.replace(/\$\s?|(,*)/g, '') || 0)}
                 step={50000}
@@ -248,7 +242,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
           tooltip={t('courseForm.thumbnailTooltip')}
         >
           <Input
-            prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
+            prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
             placeholder="https://example.com/course-cover.jpg"
             style={{ borderRadius: 4 }}
             allowClear
@@ -297,7 +291,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             }}
           >
             <Space size="small">
-              <PictureOutlined style={{ color: token.colorTextSecondary }} />
+              <ImageIcon style={{ color: token.colorTextSecondary }} />
               <Text type="secondary" style={{ fontSize: 12 }}>
                 {t('courseForm.thumbnailEmptyHint')}
               </Text>

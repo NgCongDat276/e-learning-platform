@@ -1,13 +1,6 @@
 import React from 'react';
 import { Card, Typography, Progress, Button, Tag, Space, Skeleton, theme } from 'antd';
-import {
-  PlayCircleOutlined,
-  PlayCircleFilled,
-  RightOutlined,
-  BookOutlined,
-  QuestionCircleOutlined,
-  ClockCircleOutlined,
-} from '@ant-design/icons';
+import { BookIcon, ChevronRightIcon, CircleHelpIcon, CirclePlayFilledIcon, CirclePlayIcon, ClockIcon } from "../../../components/icons";
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { QuickResumeLastLesson } from '../../../types/enrollment.types';
@@ -59,11 +52,11 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
   const renderLessonTypeIcon = (type: string) => {
     switch (type) {
       case 'video':
-        return <PlayCircleOutlined style={{ color: '#2563eb' }} />;
+        return <CirclePlayIcon style={{ color: '#2563eb' }} />;
       case 'quiz':
-        return <QuestionCircleOutlined style={{ color: '#7c3aed' }} />;
+        return <CircleHelpIcon style={{ color: '#7c3aed' }} />;
       default:
-        return <BookOutlined style={{ color: '#16a34a' }} />;
+        return <BookIcon style={{ color: '#16a34a' }} />;
     }
   };
 
@@ -118,7 +111,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             ) : (
-              <BookOutlined style={{ fontSize: 24, color: 'var(--c-text-subtle)' }} />
+              <BookIcon style={{ fontSize: 24, color: 'var(--c-text-subtle)' }} />
             )}
             <div
               style={{
@@ -186,7 +179,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               </Text>
               {hasWatched && (
                 <Space size={4}>
-                  <ClockCircleOutlined style={{ fontSize: 11, color: token.colorTextSecondary }} />
+                  <ClockIcon style={{ fontSize: 11, color: token.colorTextSecondary }} />
                   <Text type="secondary" style={{ fontSize: 11 }}>
                     {t('quickResume.pausedAt', { time: formatSeconds(lastLesson.lastWatchedPosition) })}
                   </Text>
@@ -231,7 +224,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
           <Button
             type="primary"
             size="large"
-            icon={<PlayCircleFilled style={{ color: 'var(--c-ink-fixed)' }} />}
+            icon={<CirclePlayFilledIcon style={{ color: 'var(--c-ink-fixed)' }} />}
             onClick={() => navigate(lastLesson.resumeUrl)}
             style={{
               backgroundColor: '#a3e635', // Primary CTA Lime Sprint
@@ -249,7 +242,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
             }}
           >
             {lastLesson.isCompleted ? t('quickResume.reviewLesson') : t('quickResume.resumeLearning')}
-            <RightOutlined style={{ fontSize: 12 }} />
+            <ChevronRightIcon style={{ fontSize: 12 }} />
           </Button>
         </div>
       </div>

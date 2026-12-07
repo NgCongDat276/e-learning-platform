@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography } from 'antd';
-import { ClockCircleOutlined } from '@ant-design/icons';
+import { ClockIcon } from "../../../../components/icons";
 import type { QuizTimerProps } from './types';
 
 const { Text } = Typography;
@@ -22,7 +22,7 @@ export const QuizTimer: React.FC<QuizTimerProps> = ({ remainingSeconds, formatTi
         border: `1px solid ${isUrgent ? 'var(--c-danger-border)' : 'var(--c-success-border)'}`,
       }}
     >
-      <ClockCircleOutlined
+      <ClockIcon
         style={{
           color: isUrgent ? 'var(--c-danger-text)' : 'var(--c-success-text)',
           fontSize: 16,

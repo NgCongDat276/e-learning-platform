@@ -17,22 +17,7 @@ import {
   theme,
   App,
 } from "antd";
-import {
-  PlayCircleOutlined,
-  BookOutlined,
-  ClockCircleOutlined,
-  UserOutlined,
-  TeamOutlined,
-  CheckCircleOutlined,
-  SafetyCertificateOutlined,
-  ArrowLeftOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  GlobalOutlined,
-  LoginOutlined,
-  RightOutlined,
-  CreditCardOutlined,
-} from "@ant-design/icons";
+import { ArrowLeftIcon, BookIcon, ChevronRightIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CreditCardIcon, FileTextIcon, GlobeIcon, LogInIcon, ShieldCheckIcon, UserIcon, UsersIcon } from "../../components/icons";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
@@ -289,7 +274,7 @@ export const CourseDetailPage: React.FC = () => {
           <Link to="/courses">
             <Button
               type="primary"
-              icon={<ArrowLeftOutlined />}
+              icon={<ArrowLeftIcon />}
               style={{
                 marginTop: 16,
                 backgroundColor: token.colorPrimary,
@@ -401,7 +386,7 @@ export const CourseDetailPage: React.FC = () => {
             <Avatar
               size={36}
               src={course.users?.avatar_url || undefined}
-              icon={<UserOutlined />}
+              icon={<UserIcon />}
               style={{
                 backgroundColor: token.colorPrimary,
                 color: "var(--c-ink-fixed)",
@@ -429,21 +414,21 @@ export const CourseDetailPage: React.FC = () => {
 
           <Space size="large" wrap>
             <Space size="small">
-              <BookOutlined style={{ color: token.colorTextSecondary }} />
+              <BookIcon style={{ color: token.colorTextSecondary }} />
               <Text style={{ fontSize: 13 }}>
                 <Text strong>{totalChapters}</Text> {t("detail.stats.chapter", { count: totalChapters })}
               </Text>
             </Space>
 
             <Space size="small">
-              <PlayCircleOutlined style={{ color: token.colorTextSecondary }} />
+              <CirclePlayIcon style={{ color: token.colorTextSecondary }} />
               <Text style={{ fontSize: 13 }}>
                 <Text strong>{totalLessons}</Text> {t("detail.stats.lesson", { count: totalLessons })}
               </Text>
             </Space>
 
             <Space size="small">
-              <ClockCircleOutlined
+              <ClockIcon
                 style={{ color: token.colorTextSecondary }}
               />
               <Text style={{ fontSize: 13 }}>
@@ -452,7 +437,7 @@ export const CourseDetailPage: React.FC = () => {
             </Space>
 
             <Space size="small">
-              <TeamOutlined style={{ color: token.colorTextSecondary }} />
+              <UsersIcon style={{ color: token.colorTextSecondary }} />
               <Text style={{ fontSize: 13 }}>
                 <Text strong>{enrolledCount}</Text> {t("detail.stats.enrolled")}
               </Text>
@@ -547,15 +532,15 @@ export const CourseDetailPage: React.FC = () => {
                           >
                             <Space size="middle">
                               {lesson.lesson_type === "quiz" ? (
-                                <QuestionCircleOutlined
+                                <CircleHelpIcon
                                   style={{ color: token.colorTextSecondary }}
                                 />
                               ) : lesson.lesson_type === "text" ? (
-                                <FileTextOutlined
+                                <FileTextIcon
                                   style={{ color: token.colorTextSecondary }}
                                 />
                               ) : (
-                                <PlayCircleOutlined
+                                <CirclePlayIcon
                                   style={{ color: "#059669" }}
                                 />
                               )}
@@ -613,7 +598,7 @@ export const CourseDetailPage: React.FC = () => {
               <Avatar
                 size={54}
                 src={course.users?.avatar_url || undefined}
-                icon={<UserOutlined />}
+                icon={<UserIcon />}
                 style={{
                   backgroundColor: token.colorPrimary,
                   color: "var(--c-ink-fixed)",
@@ -784,7 +769,7 @@ export const CourseDetailPage: React.FC = () => {
                   size="large"
                   block
                   loading={statusLoading}
-                  icon={<RightOutlined />}
+                  icon={<ChevronRightIcon />}
                   onClick={handleEnrollClick}
                   style={{
                     height: 48,
@@ -810,7 +795,7 @@ export const CourseDetailPage: React.FC = () => {
                   size="large"
                   block
                   loading={enrolling || statusLoading}
-                  icon={!isAuthenticated ? <LoginOutlined /> : <CreditCardOutlined />}
+                  icon={!isAuthenticated ? <LogInIcon /> : <CreditCardIcon />}
                   onClick={handleEnrollClick}
                   style={{
                     height: 48,
@@ -836,9 +821,9 @@ export const CourseDetailPage: React.FC = () => {
                   loading={enrolling || statusLoading}
                   icon={
                     !isAuthenticated ? (
-                      <LoginOutlined />
+                      <LogInIcon />
                     ) : (
-                      <PlayCircleOutlined />
+                      <CirclePlayIcon />
                     )
                   }
                   onClick={handleEnrollClick}
@@ -866,25 +851,25 @@ export const CourseDetailPage: React.FC = () => {
                 style={{ display: "flex", flexDirection: "column", gap: 12 }}
               >
                 <Space size="small">
-                  <CheckCircleOutlined style={{ color: "#059669" }} />
+                  <CircleCheckIcon style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.lifetimeAccess")}
                   </Text>
                 </Space>
                 <Space size="small">
-                  <CheckCircleOutlined style={{ color: "#059669" }} />
+                  <CircleCheckIcon style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.exercises")}
                   </Text>
                 </Space>
                 <Space size="small">
-                  <SafetyCertificateOutlined style={{ color: "#059669" }} />
+                  <ShieldCheckIcon style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.record")}
                   </Text>
                 </Space>
                 <Space size="small">
-                  <GlobalOutlined style={{ color: "#059669" }} />
+                  <GlobeIcon style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.selfPaced")}
                   </Text>

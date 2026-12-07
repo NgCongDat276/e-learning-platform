@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, Progress, Skeleton, Space, Typography, theme } from 'antd';
-import { PieChartOutlined } from '@ant-design/icons';
+import { ChartPieIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
 import { formatNumber } from './formatters';
@@ -90,7 +90,7 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
       styles={{ body: { padding: 20 } }}
     >
       <Space size={8} style={{ marginBottom: 4 }}>
-        <PieChartOutlined style={{ fontSize: 16 }} />
+        <ChartPieIcon style={{ fontSize: 16 }} />
         <Title level={5} style={{ margin: 0 }}>
           {t('breakdown.title')}
         </Title>

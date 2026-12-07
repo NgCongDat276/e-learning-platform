@@ -1,12 +1,6 @@
 import React from "react";
 import { Typography, Button, Progress, Tooltip, Divider, theme } from "antd";
-import {
-  HomeOutlined,
-  // ArrowLeftOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  TrophyOutlined,
-} from "@ant-design/icons";
+import { HomeIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, TrophyIcon } from "../../../components/icons";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "../../../hooks/useIsMobile";
@@ -73,7 +67,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
             <Button
               type="default"
               icon={
-                <HomeOutlined
+                <HomeIcon
                   style={{ color: token.colorText, fontSize: 15 }}
                 />
               }
@@ -183,7 +177,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
 
           {progressPercent === 100 && (
             <Tooltip title={t("header.allCompletedCongrats")}>
-              <TrophyOutlined style={{ color: "#059669", fontSize: 18 }} />
+              <TrophyIcon style={{ color: "#059669", fontSize: 18 }} />
             </Tooltip>
           )}
         </div>
@@ -209,11 +203,11 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
             type="default"
             icon={
               sidebarCollapsed ? (
-                <MenuUnfoldOutlined
+                <PanelLeftOpenIcon
                   style={{ color: token.colorText, fontSize: 15 }}
                 />
               ) : (
-                <MenuFoldOutlined
+                <PanelLeftCloseIcon
                   style={{ color: token.colorText, fontSize: 15 }}
                 />
               )

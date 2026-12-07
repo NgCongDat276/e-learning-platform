@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Tabs, Typography, Space, Badge, theme } from 'antd';
-import {
-  SafetyOutlined,
-  TeamOutlined,
-  SolutionOutlined,
-} from '@ant-design/icons';
+import { ClipboardListIcon, ShieldIcon, UsersIcon } from "../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { UsersDirectoryTab } from './components/UsersDirectoryTab';
 import { LecturerRequestsTab } from './components/LecturerRequestsTab';
@@ -51,7 +47,7 @@ export const UserManagementPage: React.FC = () => {
       key: 'users',
       label: (
         <Space size="small" align="center">
-          <TeamOutlined style={{ fontSize: 16 }} />
+          <UsersIcon style={{ fontSize: 16 }} />
           <span style={{ fontWeight: 600 }}>{t('page.tabs.users')}</span>
         </Space>
       ),
@@ -61,7 +57,7 @@ export const UserManagementPage: React.FC = () => {
       key: 'lecturer-requests',
       label: (
         <Space size="small" align="center">
-          <SolutionOutlined style={{ fontSize: 16 }} />
+          <ClipboardListIcon style={{ fontSize: 16 }} />
           <span style={{ fontWeight: 600 }}>{t('page.tabs.lecturerRequests')}</span>
           {pendingCount > 0 && (
             <Badge
@@ -86,7 +82,7 @@ export const UserManagementPage: React.FC = () => {
       {/* Editorial Header */}
       <div style={{ marginBottom: 24 }}>
         <Space direction="horizontal" size="small" style={{ marginBottom: 6 }}>
-          <SafetyOutlined style={{ color: token.colorPrimary, fontSize: 18 }} />
+          <ShieldIcon style={{ color: token.colorPrimary, fontSize: 18 }} />
           <Text
             strong
             style={{

@@ -1,11 +1,6 @@
 import React from 'react';
 import { Row, Col, Card, Typography, Skeleton, theme } from 'antd';
-import {
-  FireFilled,
-  ClockCircleOutlined,
-  CheckCircleFilled,
-  TrophyOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, ClockIcon, FlameFilledIcon, TrophyIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
 import type { StudentLearningMetrics } from '../../../types/enrollment.types';
@@ -83,7 +78,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <FireFilled />
+              <FlameFilledIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -144,7 +139,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <ClockCircleOutlined />
+              <ClockIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -202,7 +197,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <CheckCircleFilled />
+              <CircleCheckIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -263,7 +258,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <TrophyOutlined />
+              <TrophyIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text

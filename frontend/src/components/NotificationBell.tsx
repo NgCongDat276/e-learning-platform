@@ -11,17 +11,7 @@ import {
   Typography,
   theme,
 } from 'antd';
-import {
-  BellOutlined,
-  BookOutlined,
-  CheckOutlined,
-  DollarOutlined,
-  MessageOutlined,
-  SafetyCertificateOutlined,
-  ShoppingCartOutlined,
-  UserAddOutlined,
-  WalletOutlined,
-} from '@ant-design/icons';
+import { BellIcon, BookIcon, CheckIcon, DollarSignIcon, MessageSquareIcon, ShieldCheckIcon, ShoppingCartIcon, UserPlusIcon, WalletIcon } from "./icons";
 import {
   getNotificationsApi,
   markAllNotificationsReadApi,
@@ -54,22 +44,22 @@ function formatRelativeTime(isoDate: string): string {
 function getNotificationIcon(type: NotificationType): React.ReactNode {
   switch (type) {
     case 'order_paid':
-      return <ShoppingCartOutlined style={{ color: '#059669' }} />;
+      return <ShoppingCartIcon style={{ color: '#059669' }} />;
     case 'course_sale':
-      return <DollarOutlined style={{ color: '#059669' }} />;
+      return <DollarSignIcon style={{ color: '#059669' }} />;
     case 'course_enrolled':
-      return <BookOutlined style={{ color: '#059669' }} />;
+      return <BookIcon style={{ color: '#059669' }} />;
     case 'payout_requested':
     case 'payout_reviewed':
-      return <WalletOutlined style={{ color: '#2563eb' }} />;
+      return <WalletIcon style={{ color: '#2563eb' }} />;
     case 'lecturer_request_submitted':
-      return <UserAddOutlined style={{ color: '#f59e0b' }} />;
+      return <UserPlusIcon style={{ color: '#f59e0b' }} />;
     case 'lecturer_request_reviewed':
-      return <SafetyCertificateOutlined style={{ color: '#059669' }} />;
+      return <ShieldCheckIcon style={{ color: '#059669' }} />;
     case 'lesson_comment':
-      return <MessageOutlined style={{ color: '#2563eb' }} />;
+      return <MessageSquareIcon style={{ color: '#2563eb' }} />;
     default:
-      return <BellOutlined />;
+      return <BellIcon />;
   }
 }
 
@@ -181,7 +171,7 @@ export const NotificationBell: React.FC = () => {
         <Button
           type="text"
           size="small"
-          icon={<CheckOutlined />}
+          icon={<CheckIcon />}
           disabled={unreadCount === 0}
           onClick={handleMarkAllRead}
           style={{ fontSize: 12 }}
@@ -337,7 +327,7 @@ export const NotificationBell: React.FC = () => {
             backgroundColor: 'transparent',
           }}
         >
-          <BellOutlined style={{ fontSize: 18, color: token.colorText }} />
+          <BellIcon style={{ fontSize: 18, color: token.colorText }} />
         </div>
       </Badge>
     </Popover>

@@ -15,13 +15,7 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  QrcodeOutlined,
-  ReloadOutlined,
-  ThunderboltOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, CircleXIcon, QrCodeIcon, RotateCwIcon, ZapIcon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../../i18n';
@@ -277,7 +271,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Button
               size="small"
               type="primary"
-              icon={<QrcodeOutlined />}
+              icon={<QrCodeIcon />}
               onClick={() => {
                 setSelectedPayout(r);
                 setModalMode('complete');
@@ -295,7 +289,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Button
               size="small"
               danger
-              icon={<CloseCircleOutlined />}
+              icon={<CircleXIcon />}
               onClick={() => {
                 setSelectedPayout(r);
                 setModalMode('reject');
@@ -356,7 +350,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
           >
             <Button
               type="primary"
-              icon={<ThunderboltOutlined />}
+              icon={<ZapIcon />}
               loading={generatingCycle}
               style={{
                 backgroundColor: '#a3e635',
@@ -371,7 +365,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             </Button>
           </Popconfirm>
           <Button
-            icon={<ReloadOutlined />}
+            icon={<RotateCwIcon />}
             onClick={() => void fetchPayouts()}
             style={{ borderRadius: 4 }}
           >
@@ -404,7 +398,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         width={520}
         title={
           <Space>
-            <CheckCircleOutlined style={{ color: '#059669' }} />
+            <CircleCheckIcon style={{ color: '#059669' }} />
             <span>{t('payouts.completeModal.title')}</span>
           </Space>
         }
@@ -510,7 +504,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         footer={null}
         title={
           <Space>
-            <CloseCircleOutlined style={{ color: '#ef4444' }} />
+            <CircleXIcon style={{ color: '#ef4444' }} />
             <span>{t('payouts.rejectModal.title')}</span>
           </Space>
         }

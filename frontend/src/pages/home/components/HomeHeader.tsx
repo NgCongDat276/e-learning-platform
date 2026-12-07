@@ -12,18 +12,7 @@ import {
   theme,
 } from "antd";
 import type { MenuProps } from "antd";
-import {
-  BookOutlined,
-  UserAddOutlined,
-  UserOutlined,
-  LogoutOutlined,
-  DashboardOutlined,
-  TeamOutlined,
-  CreditCardOutlined,
-  WalletOutlined,
-  DollarOutlined,
-  MenuOutlined,
-} from "@ant-design/icons";
+import { BookIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LogOutIcon, MenuIcon, UserIcon, UserPlusIcon, UsersIcon, WalletIcon } from "../../../components/icons";
 import { useAuth } from "../../../context/useAuth";
 import { useIsMobile } from "../../../hooks/useIsMobile";
 import { NotificationBell } from "../../../components/NotificationBell";
@@ -128,29 +117,29 @@ export const HomeHeader: React.FC = () => {
     { type: "divider" },
     {
       key: "profile",
-      icon: <UserOutlined />,
+      icon: <UserIcon />,
       label: <Link to="/profile">{t("header.userMenu.accountSettings")}</Link>,
     },
     {
       key: "my-orders",
-      icon: <CreditCardOutlined />,
+      icon: <CreditCardIcon />,
       label: <Link to="/my-orders">{t("header.userMenu.myOrders")}</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
-            icon: <DashboardOutlined />,
+            icon: <LayoutDashboardIcon />,
             label: <Link to="/admin/dashboard">{t("header.userMenu.adminDashboard")}</Link>,
           },
           {
             key: "admin-users",
-            icon: <TeamOutlined />,
+            icon: <UsersIcon />,
             label: <Link to="/admin/users">{t("header.userMenu.userManagement")}</Link>,
           },
           {
             key: "admin-finance",
-            icon: <DollarOutlined />,
+            icon: <DollarSignIcon />,
             label: <Link to="/admin/finance">{t("header.userMenu.financePayouts")}</Link>,
           },
         ]
@@ -159,19 +148,19 @@ export const HomeHeader: React.FC = () => {
       ? [
           {
             key: "teacher-courses",
-            icon: <DashboardOutlined />,
+            icon: <LayoutDashboardIcon />,
             label: <Link to="/teacher/courses">{t("header.userMenu.teachingWorkspace")}</Link>,
           },
           {
             key: "teacher-revenue",
-            icon: <WalletOutlined />,
+            icon: <WalletIcon />,
             label: <Link to="/teacher/revenue">{t("header.userMenu.revenueWallet")}</Link>,
           },
         ]
       : [
           {
             key: "courses",
-            icon: <BookOutlined />,
+            icon: <BookIcon />,
             label: <Link to="/my-courses">{t("header.userMenu.myCourses")}</Link>,
           },
         ]),
@@ -179,7 +168,7 @@ export const HomeHeader: React.FC = () => {
     {
       key: "logout",
       danger: true,
-      icon: <LogoutOutlined />,
+      icon: <LogOutIcon />,
       label: t("header.userMenu.signOut"),
       onClick: handleLogout,
     },
@@ -229,7 +218,7 @@ export const HomeHeader: React.FC = () => {
               boxShadow: "var(--shadow-hard)",
             }}
           >
-            <BookOutlined style={{ color: token.colorPrimary, fontSize: 18 }} />
+            <BookIcon style={{ color: token.colorPrimary, fontSize: 18 }} />
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
             <Text
@@ -345,7 +334,7 @@ export const HomeHeader: React.FC = () => {
                 <Button
                   type="text"
                   aria-label={t("header.menu")}
-                  icon={<MenuOutlined />}
+                  icon={<MenuIcon />}
                   onClick={openMenu}
                 />
               )}
@@ -354,7 +343,7 @@ export const HomeHeader: React.FC = () => {
             <Button
               type="text"
               aria-label={t("header.menu")}
-              icon={<MenuOutlined />}
+              icon={<MenuIcon />}
               onClick={openMenu}
             />
           ) : (
@@ -376,7 +365,7 @@ export const HomeHeader: React.FC = () => {
                 <Button
                   type="primary"
                   size="middle"
-                  icon={<UserAddOutlined />}
+                  icon={<UserPlusIcon />}
                   style={{
                     fontWeight: 600,
                     borderRadius: token.borderRadius,
@@ -425,7 +414,7 @@ export const HomeHeader: React.FC = () => {
               <Button block>{t("header.signIn")}</Button>
             </Link>
             <Link to="/register" onClick={closeMenu}>
-              <Button type="primary" block icon={<UserAddOutlined />}>
+              <Button type="primary" block icon={<UserPlusIcon />}>
                 {t("header.getStartedFree")}
               </Button>
             </Link>

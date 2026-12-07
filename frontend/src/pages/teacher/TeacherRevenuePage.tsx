@@ -17,16 +17,7 @@ import {
 import { Trans, useTranslation } from 'react-i18next';
 import i18n, { getNumberLocale } from '../../i18n';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  DollarOutlined,
-  WalletOutlined,
-  BankOutlined,
-  HistoryOutlined,
-  ReloadOutlined,
-  RiseOutlined,
-  CheckCircleOutlined,
-  CalendarOutlined,
-} from '@ant-design/icons';
+import { CalendarIcon, CircleCheckIcon, DollarSignIcon, HistoryIcon, LandmarkIcon, RotateCwIcon, TrendingUpIcon, WalletIcon } from "../../components/icons";
 import {
   getLecturerPaidOrdersApi,
   getLecturerPayoutsApi,
@@ -343,7 +334,7 @@ export const TeacherRevenuePage: React.FC = () => {
         }}
       >
         <Space align="center">
-          <WalletOutlined style={{ fontSize: 26 }} />
+          <WalletIcon style={{ fontSize: 26 }} />
           <div>
             <Title level={3} style={{ margin: 0 }}>
               {t('page.title')}
@@ -355,7 +346,7 @@ export const TeacherRevenuePage: React.FC = () => {
         </Space>
 
         <Button
-          icon={<ReloadOutlined />}
+          icon={<RotateCwIcon />}
           onClick={() => void loadAll()}
           style={{ borderRadius: 4 }}
         >
@@ -368,7 +359,7 @@ export const TeacherRevenuePage: React.FC = () => {
           <Alert
             type="success"
             showIcon
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             message={
               <Text strong>
                 {t('overview.shareRate', {
@@ -387,7 +378,7 @@ export const TeacherRevenuePage: React.FC = () => {
           <Alert
             type="info"
             showIcon
-            icon={<CalendarOutlined />}
+            icon={<CalendarIcon />}
             message={
               <Text>
                 <Trans
@@ -437,7 +428,7 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <RiseOutlined /> {t('stats.gmv')}
+                <TrendingUpIcon /> {t('stats.gmv')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.totalGrossRevenue || 0)}
@@ -452,7 +443,7 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <DollarOutlined /> {t('stats.totalNet')}
+                <DollarSignIcon /> {t('stats.totalNet')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
                 {formatVnd(wallet?.totalNetEarned || 0)}
@@ -467,7 +458,7 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <WalletOutlined /> {t('stats.available')}
+                <WalletIcon /> {t('stats.available')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#059669' }}>
                 {formatVnd(wallet?.availableBalance || 0)}
@@ -482,7 +473,7 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> {t('stats.totalPaidOut')}
+                <LandmarkIcon /> {t('stats.totalPaidOut')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.withdrawnBalance || 0)}
@@ -504,7 +495,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'orders',
               label: (
                 <span>
-                  <DollarOutlined /> {t('tabs.orders', { total: ordersTotal })}
+                  <DollarSignIcon /> {t('tabs.orders', { total: ordersTotal })}
                 </span>
               ),
               children: (
@@ -529,7 +520,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'payouts',
               label: (
                 <span>
-                  <WalletOutlined /> {t('tabs.payouts', { total: payoutsTotal })}
+                  <WalletIcon /> {t('tabs.payouts', { total: payoutsTotal })}
                 </span>
               ),
               children: (
@@ -554,7 +545,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'ledger',
               label: (
                 <span>
-                  <HistoryOutlined /> {t('tabs.ledger')}
+                  <HistoryIcon /> {t('tabs.ledger')}
                 </span>
               ),
               children: (
@@ -579,7 +570,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'bank',
               label: (
                 <span>
-                  <BankOutlined /> {t('tabs.bank')}
+                  <LandmarkIcon /> {t('tabs.bank')}
                 </span>
               ),
               children: (

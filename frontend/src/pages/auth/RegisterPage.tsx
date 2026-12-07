@@ -17,17 +17,7 @@ import {
   Row,
   Col,
 } from 'antd';
-import {
-  UserOutlined,
-  MailOutlined,
-  LockOutlined,
-  SafetyCertificateOutlined,
-  LinkOutlined,
-  ArrowRightOutlined,
-  CheckCircleFilled,
-  ReadOutlined,
-  SolutionOutlined,
-} from '@ant-design/icons';
+import { ArrowRightIcon, BookOpenIcon, CircleCheckIcon, ClipboardListIcon, Link2Icon, LockIcon, MailIcon, ShieldCheckIcon, UserIcon } from "../../components/icons";
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/useAuth';
@@ -148,7 +138,7 @@ export const RegisterPage: React.FC = () => {
             {
               label: (
                 <div style={{ padding: '6px 0' }}>
-                  <ReadOutlined style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
+                  <BookOpenIcon style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
                   <span style={{ fontWeight: role === 'student' ? 600 : 400 }}>{t('common:role.student')}</span>
                 </div>
               ),
@@ -157,7 +147,7 @@ export const RegisterPage: React.FC = () => {
             {
               label: (
                 <div style={{ padding: '6px 0' }}>
-                  <SolutionOutlined style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
+                  <ClipboardListIcon style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
                   <span style={{ fontWeight: role === 'lecturer' ? 600 : 400 }}>{t('common:role.lecturer')}</span>
                 </div>
               ),
@@ -227,7 +217,7 @@ export const RegisterPage: React.FC = () => {
               >
                 <Input
                   size="large"
-                  prefix={<UserOutlined style={{ color: token.colorTextSecondary }} />}
+                  prefix={<UserIcon style={{ color: token.colorTextSecondary }} />}
                   placeholder={t('placeholders.fullName')}
                   style={{ borderRadius: token.borderRadius }}
                 />
@@ -245,7 +235,7 @@ export const RegisterPage: React.FC = () => {
               >
                 <Input
                   size="large"
-                  prefix={<MailOutlined style={{ color: token.colorTextSecondary }} />}
+                  prefix={<MailIcon style={{ color: token.colorTextSecondary }} />}
                   placeholder="name@example.com"
                   autoComplete="email"
                   style={{ borderRadius: token.borderRadius }}
@@ -266,7 +256,7 @@ export const RegisterPage: React.FC = () => {
               >
                 <Input.Password
                   size="large"
-                  prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
+                  prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
                   placeholder={t('placeholders.password')}
                   autoComplete="new-password"
                   style={{ borderRadius: token.borderRadius }}
@@ -293,7 +283,7 @@ export const RegisterPage: React.FC = () => {
               >
                 <Input.Password
                   size="large"
-                  prefix={<SafetyCertificateOutlined style={{ color: token.colorTextSecondary }} />}
+                  prefix={<ShieldCheckIcon style={{ color: token.colorTextSecondary }} />}
                   placeholder={t('placeholders.confirmPassword')}
                   autoComplete="new-password"
                   style={{ borderRadius: token.borderRadius }}
@@ -391,7 +381,7 @@ export const RegisterPage: React.FC = () => {
             >
               <Input
                 size="large"
-                prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
                 placeholder={t('placeholders.cvUrl')}
                 style={{ borderRadius: token.borderRadius }}
               />
@@ -440,7 +430,7 @@ export const RegisterPage: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                <CheckCircleFilled style={{ color: token.colorSuccess, marginTop: 2, fontSize: 16 }} />
+                <CircleCheckIcon style={{ color: token.colorSuccess, marginTop: 2, fontSize: 16 }} />
                 <div style={{ fontSize: 13, color: 'var(--c-text)', lineHeight: 1.5 }}>
                   <Trans i18nKey="register.reviewNotice" ns="auth" components={{ strong: <strong /> }} />
                 </div>
@@ -484,7 +474,7 @@ export const RegisterPage: React.FC = () => {
             size="large"
             block
             loading={loading}
-            icon={<ArrowRightOutlined />}
+            icon={<ArrowRightIcon />}
             iconPosition="end"
             style={{
               height: 46,

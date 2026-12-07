@@ -22,16 +22,7 @@ import {
 } from 'antd';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
-import {
-  DatabaseOutlined,
-  PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  ArrowLeftOutlined,
-  CheckCircleOutlined,
-  FolderOpenOutlined,
-  FileAddOutlined,
-} from '@ant-design/icons';
+import { ArrowLeftIcon, CircleCheckIcon, DatabaseIcon, FilePlusIcon, FolderOpenIcon, PencilIcon, PlusIcon, Trash2Icon } from "../../../components/icons";
 import {
   getCourseQuestionBanksApi,
   getQuestionBankByIdApi,
@@ -345,7 +336,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       <Drawer
         title={
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <DatabaseOutlined style={{ fontSize: 20, color: token.colorPrimary }} />
+            <DatabaseIcon style={{ fontSize: 20, color: token.colorPrimary }} />
             <div>
               <Title level={4} style={{ margin: 0, fontSize: 17 }}>
                 {t('title')}
@@ -364,7 +355,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
           !selectedBank ? (
             <Button
               type="primary"
-              icon={<PlusOutlined />}
+              icon={<PlusIcon />}
               onClick={handleOpenCreateBank}
               style={{
                 borderRadius: 4,
@@ -380,7 +371,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
           ) : (
             <Button
               type="primary"
-              icon={<PlusOutlined />}
+              icon={<PlusIcon />}
               onClick={handleOpenCreateQuestion}
               style={{
                 borderRadius: 4,
@@ -412,7 +403,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
               >
                 <Button
                   type="primary"
-                  icon={<PlusOutlined />}
+                  icon={<PlusIcon />}
                   onClick={handleOpenCreateBank}
                   style={{
                     borderRadius: 4,
@@ -457,7 +448,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                           justifyContent: 'center',
                         }}
                       >
-                        <FolderOpenOutlined style={{ fontSize: 22, color: 'var(--c-success-text)' }} />
+                        <FolderOpenIcon style={{ fontSize: 22, color: 'var(--c-success-text)' }} />
                       </div>
 
                       <div>
@@ -494,7 +485,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       <Tooltip title={t('editBankInfo')}>
                         <Button
                           size="small"
-                          icon={<EditOutlined />}
+                          icon={<PencilIcon />}
                           onClick={(e) => handleOpenEditBank(bank, e)}
                           style={{ borderRadius: 4 }}
                         />
@@ -512,7 +503,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                           <Button
                             size="small"
                             danger
-                            icon={<DeleteOutlined />}
+                            icon={<Trash2Icon />}
                             style={{ borderRadius: 4 }}
                           />
                         </Tooltip>
@@ -540,7 +531,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
               }}
             >
               <Button
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 onClick={() => setSelectedBank(null)}
                 style={{ borderRadius: 4, fontWeight: 600 }}
               >
@@ -566,7 +557,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
               >
                 <Button
                   type="primary"
-                  icon={<FileAddOutlined />}
+                  icon={<FilePlusIcon />}
                   onClick={handleOpenCreateQuestion}
                   style={{
                     borderRadius: 4,
@@ -637,7 +628,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                         <Space size="small">
                           <Button
                             size="small"
-                            icon={<EditOutlined />}
+                            icon={<PencilIcon />}
                             onClick={() => handleOpenEditQuestion(q)}
                             style={{ borderRadius: 4 }}
                           />
@@ -652,7 +643,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             <Button
                               size="small"
                               danger
-                              icon={<DeleteOutlined />}
+                              icon={<Trash2Icon />}
                               style={{ borderRadius: 4 }}
                             />
                           </Popconfirm>
@@ -684,7 +675,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                           </Text>
                           {opt.is_correct && (
                             <Tag
-                              icon={<CheckCircleOutlined />}
+                              icon={<CircleCheckIcon />}
                               color="success"
                               style={{ borderRadius: 4, fontSize: 11 }}
                             >
@@ -878,7 +869,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       <Button
                         type="text"
                         danger
-                        icon={<DeleteOutlined />}
+                        icon={<Trash2Icon />}
                         onClick={() => remove(name)}
                         size="small"
                       />
@@ -890,7 +881,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                   <Button
                     type="dashed"
                     onClick={() => add({ content: '', is_correct: false })}
-                    icon={<PlusOutlined />}
+                    icon={<PlusIcon />}
                     style={{ borderRadius: 4 }}
                   >
                     {t('addOption')}

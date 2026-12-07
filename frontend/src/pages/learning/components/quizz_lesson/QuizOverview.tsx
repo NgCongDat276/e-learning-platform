@@ -1,10 +1,6 @@
 import React from 'react';
 import { Typography, Button, Tag, Space, theme } from 'antd';
-import {
-  PlayCircleOutlined,
-  HistoryOutlined,
-  FileDoneOutlined,
-} from '@ant-design/icons';
+import { CirclePlayIcon, FileCheckIcon, HistoryIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../../i18n';
 import type { QuizOverviewProps } from './types';
@@ -94,7 +90,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               <Button
                 type="primary"
                 size="large"
-                icon={<PlayCircleOutlined />}
+                icon={<CirclePlayIcon />}
                 onClick={() => void onResumeAttempt(activeAttemptId)}
                 style={{
                   borderRadius: 4,
@@ -113,7 +109,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               <Button
                 type="primary"
                 size="large"
-                icon={<PlayCircleOutlined />}
+                icon={<CirclePlayIcon />}
                 onClick={() => void onStartAttempt()}
                 style={{
                   borderRadius: 4,
@@ -247,7 +243,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-            <HistoryOutlined style={{ fontSize: 18, color: token.colorPrimary }} />
+            <HistoryIcon style={{ fontSize: 18, color: token.colorPrimary }} />
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
               {t('quiz.overview.previousAttempts')}
             </Title>
@@ -318,7 +314,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   {attempt.status === 'submitted' ? (
                     <Button
                       size="small"
-                      icon={<FileDoneOutlined />}
+                      icon={<FileCheckIcon />}
                       loading={loadingReview}
                       onClick={() => void onViewReview(attempt.id)}
                       style={{

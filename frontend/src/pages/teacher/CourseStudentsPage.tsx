@@ -19,27 +19,7 @@ import {
   theme,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import {
-  TeamOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  UserOutlined,
-  TrophyOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  DownloadOutlined,
-  CalendarOutlined,
-  ArrowLeftOutlined,
-  BookOutlined,
-  UnorderedListOutlined,
-  BarChartOutlined,
-  PlayCircleOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  CommentOutlined,
-  EyeOutlined,
-  AimOutlined,
-} from "@ant-design/icons";
+import { ArrowLeftIcon, BookIcon, CalendarIcon, ChartColumnIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, DownloadIcon, EyeIcon, FileTextIcon, ListIcon, MessageCircleIcon, RotateCwIcon, SearchIcon, TargetIcon, TrophyIcon, UserIcon, UsersIcon } from "../../components/icons";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { Trans, useTranslation } from "react-i18next";
@@ -333,7 +313,7 @@ export const CourseStudentsPage: React.FC = () => {
         if (type === "video") {
           return (
             <Tag
-              icon={<PlayCircleOutlined />}
+              icon={<CirclePlayIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
@@ -351,7 +331,7 @@ export const CourseStudentsPage: React.FC = () => {
         if (type === "quiz") {
           return (
             <Tag
-              icon={<QuestionCircleOutlined />}
+              icon={<CircleHelpIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
@@ -368,7 +348,7 @@ export const CourseStudentsPage: React.FC = () => {
         }
         return (
           <Tag
-            icon={<FileTextOutlined />}
+            icon={<FileTextIcon />}
             style={{
               borderRadius: 9999,
               fontWeight: 700,
@@ -392,7 +372,7 @@ export const CourseStudentsPage: React.FC = () => {
       render: (_, record) => (
         <div>
           <Space size={6}>
-            <EyeOutlined style={{ color: token.colorTextSecondary }} />
+            <EyeIcon style={{ color: token.colorTextSecondary }} />
             <Text strong style={{ fontSize: 13.5 }}>
               {record.viewedStudentsCount} / {metrics.total}
             </Text>
@@ -512,7 +492,7 @@ export const CourseStudentsPage: React.FC = () => {
 
                 {record.commentsCount > 0 && (
                   <Tag
-                    icon={<CommentOutlined />}
+                    icon={<MessageCircleIcon />}
                     style={{
                       margin: 0,
                       borderRadius: 9999,
@@ -526,7 +506,7 @@ export const CourseStudentsPage: React.FC = () => {
               <Button
                 size="small"
                 type="primary"
-                icon={<BarChartOutlined />}
+                icon={<ChartColumnIcon />}
                 onClick={() =>
                   setSelectedQuizLesson({
                     id: record.id,
@@ -552,7 +532,7 @@ export const CourseStudentsPage: React.FC = () => {
           <Space size={10} wrap>
             {record.lesson_type === "video" && (
               <Tag
-                icon={<ClockCircleOutlined />}
+                icon={<ClockIcon />}
                 style={{
                   margin: 0,
                   borderRadius: 9999,
@@ -566,7 +546,7 @@ export const CourseStudentsPage: React.FC = () => {
             )}
 
             <Tag
-              icon={<CommentOutlined />}
+              icon={<MessageCircleIcon />}
               style={{
                 margin: 0,
                 borderRadius: 9999,
@@ -601,7 +581,7 @@ export const CourseStudentsPage: React.FC = () => {
           <Avatar
             size={40}
             src={record.student.avatar_url || undefined}
-            icon={!record.student.avatar_url ? <UserOutlined /> : undefined}
+            icon={!record.student.avatar_url ? <UserIcon /> : undefined}
             style={{
               backgroundColor: "var(--c-warning-bg)",
               color: token.colorText,
@@ -634,7 +614,7 @@ export const CourseStudentsPage: React.FC = () => {
       render: (enrolledAt: string, record) => (
         <div>
           <Space size={6}>
-            <CalendarOutlined
+            <CalendarIcon
               style={{ color: token.colorTextSecondary, fontSize: 12 }}
             />
             <Text style={{ fontSize: 13 }}>
@@ -737,7 +717,7 @@ export const CourseStudentsPage: React.FC = () => {
         if (record.progressPercent === 100) {
           return (
             <Tag
-              icon={<CheckCircleFilled />}
+              icon={<CircleCheckIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
@@ -754,7 +734,7 @@ export const CourseStudentsPage: React.FC = () => {
         if (record.completedLessons > 0) {
           return (
             <Tag
-              icon={<ClockCircleOutlined />}
+              icon={<ClockIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
@@ -792,7 +772,7 @@ export const CourseStudentsPage: React.FC = () => {
       render: (_, record) => (
         <Button
           size="small"
-          icon={<EyeOutlined />}
+          icon={<EyeIcon />}
           onClick={() => setSelectedStudent(record)}
           style={{
             borderRadius: 4,
@@ -824,7 +804,7 @@ export const CourseStudentsPage: React.FC = () => {
               title: (
                 <Link to="/teacher/courses">
                   <Space size={4}>
-                    <BookOutlined />
+                    <BookIcon />
                     <span>{t("breadcrumb.workspace")}</span>
                   </Space>
                 </Link>
@@ -858,7 +838,7 @@ export const CourseStudentsPage: React.FC = () => {
           <div style={{ minWidth: 0 }}>
             <Space size="middle" align="center" wrap style={{ marginBottom: 8 }}>
               <Button
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 onClick={() => navigate("/teacher/courses")}
                 style={{ borderRadius: 4 }}
               >
@@ -904,7 +884,7 @@ export const CourseStudentsPage: React.FC = () => {
             {course && (
               <Link to={`/teacher/courses/${course.id}/builder`}>
                 <Button
-                  icon={<UnorderedListOutlined />}
+                  icon={<ListIcon />}
                   style={{ borderRadius: 4, fontWeight: 600 }}
                 >
                   {t("header.builder")}
@@ -913,7 +893,7 @@ export const CourseStudentsPage: React.FC = () => {
             )}
 
             <Button
-              icon={<DownloadOutlined />}
+              icon={<DownloadIcon />}
               onClick={handleExportCSV}
               disabled={students.length === 0}
               style={{
@@ -925,7 +905,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Button>
 
             <Button
-              icon={<ReloadOutlined />}
+              icon={<RotateCwIcon />}
               onClick={() => void fetchCourseAnalytics()}
               loading={loading}
               style={{ borderRadius: 4 }}
@@ -958,7 +938,7 @@ export const CourseStudentsPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <TeamOutlined style={{ fontSize: 20, color: "var(--c-info-text)" }} />
+                  <UsersIcon style={{ fontSize: 20, color: "var(--c-info-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1012,7 +992,7 @@ export const CourseStudentsPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <TrophyOutlined style={{ fontSize: 20, color: "var(--c-success-text)" }} />
+                  <TrophyIcon style={{ fontSize: 20, color: "var(--c-success-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1066,7 +1046,7 @@ export const CourseStudentsPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <AimOutlined style={{ fontSize: 20, color: "var(--c-warning-text)" }} />
+                  <TargetIcon style={{ fontSize: 20, color: "var(--c-warning-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1128,7 +1108,7 @@ export const CourseStudentsPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <CommentOutlined style={{ fontSize: 20, color: "var(--c-purple-text)" }} />
+                  <MessageCircleIcon style={{ fontSize: 20, color: "var(--c-purple-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1170,7 +1150,7 @@ export const CourseStudentsPage: React.FC = () => {
         >
           <Button
             size="large"
-            icon={<BarChartOutlined />}
+            icon={<ChartColumnIcon />}
             onClick={() => setActiveTab("analytics")}
             style={{
               borderRadius: 4,
@@ -1192,7 +1172,7 @@ export const CourseStudentsPage: React.FC = () => {
 
           <Button
             size="large"
-            icon={<TeamOutlined />}
+            icon={<UsersIcon />}
             onClick={() => setActiveTab("students")}
             style={{
               borderRadius: 4,
@@ -1384,7 +1364,7 @@ export const CourseStudentsPage: React.FC = () => {
               <Space size="middle">
                 <Input
                   prefix={
-                    <SearchOutlined
+                    <SearchIcon
                       style={{ color: token.colorTextSecondary }}
                     />
                   }

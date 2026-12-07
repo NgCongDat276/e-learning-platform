@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Input, Select, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from "../../../../components/icons";
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { getAdminCourseStatsApi } from '../../../../api/admin-stats.api';
@@ -194,7 +194,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
               setSearch(val.trim());
               setPage(1);
             }}
-            prefix={<SearchOutlined />}
+            prefix={<SearchIcon />}
             style={{ width: 260 }}
           />
           <Select

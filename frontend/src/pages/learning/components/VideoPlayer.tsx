@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { Typography } from "antd";
-import { PlayCircleOutlined } from "@ant-design/icons";
+import { CirclePlayIcon } from "../../../components/icons";
 import { useTranslation } from "react-i18next";
 import type { ClassroomLesson } from "../../../types/enrollment.types";
 
@@ -73,7 +73,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           color: "#a3a3a3",
         }}
       >
-        <PlayCircleOutlined
+        <CirclePlayIcon
           style={{ fontSize: 52, color: "#525252", marginBottom: 16 }}
         />
         <Title level={4} style={{ color: "#d4d4d4", margin: "0 0 8px 0" }}>

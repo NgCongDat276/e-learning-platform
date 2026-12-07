@@ -20,19 +20,7 @@ import {
   Descriptions,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import {
-  UserOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  ClockCircleOutlined,
-  LinkOutlined,
-  EyeOutlined,
-  CheckOutlined,
-  StopOutlined,
-  FilePdfOutlined,
-} from '@ant-design/icons';
+import { BanIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ClockIcon, EyeIcon, FileTextIcon, Link2Icon, RotateCwIcon, SearchIcon, UserIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../i18n';
@@ -260,7 +248,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       case 'pending':
         return (
           <Tag
-            icon={<ClockCircleOutlined />}
+            icon={<ClockIcon />}
             style={{
               backgroundColor: 'var(--c-warning-bg)',
               color: 'var(--c-warning-text)',
@@ -276,7 +264,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       case 'approved':
         return (
           <Tag
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             style={{
               backgroundColor: 'var(--c-success-bg)',
               color: '#059669',
@@ -292,7 +280,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       case 'rejected':
         return (
           <Tag
-            icon={<CloseCircleOutlined />}
+            icon={<CircleXIcon />}
             style={{
               backgroundColor: 'var(--c-danger-bg)',
               color: '#ef4444',
@@ -318,7 +306,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Avatar
             size={42}
             src={record.candidate.avatar_url}
-            icon={<UserOutlined />}
+            icon={<UserIcon />}
             style={{
               backgroundColor: 'var(--c-info-bg)',
               color: 'var(--c-info-text)',
@@ -371,13 +359,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             <Button
               type="link"
               size="small"
-              icon={<FilePdfOutlined />}
+              icon={<FileTextIcon />}
               href={record.candidate.cv_url}
               target="_blank"
               rel="noopener noreferrer"
               style={{ padding: 0, height: 'auto', fontSize: 12, color: token.colorInfo }}
             >
-              {t('viewCv')} <LinkOutlined style={{ fontSize: 10 }} />
+              {t('viewCv')} <Link2Icon style={{ fontSize: 10 }} />
             </Button>
           )}
         </Space>
@@ -464,7 +452,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             <Tooltip title={t('actions.viewProfile')}>
               <Button
                 size="small"
-                icon={<EyeOutlined />}
+                icon={<EyeIcon />}
                 onClick={() => handleOpenDetail(record)}
                 style={{ borderRadius: 4 }}
               />
@@ -493,7 +481,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                     <Button
                       size="small"
                       loading={isActionLoading}
-                      icon={<CheckOutlined />}
+                      icon={<CheckIcon />}
                       style={{
                         borderRadius: 4,
                         borderColor: '#059669',
@@ -509,7 +497,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   <Button
                     size="small"
                     danger
-                    icon={<StopOutlined />}
+                    icon={<BanIcon />}
                     onClick={() => handleOpenRejectModal(record)}
                     style={{ borderRadius: 4 }}
                   />
@@ -630,7 +618,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             <Space wrap size="middle">
               <Input
                 placeholder={t('searchPlaceholder')}
-                prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onPressEnter={handleSearch}
@@ -663,7 +651,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               </Button>
               {(searchKeyword || statusFilter !== 'pending') && (
                 <Button
-                  icon={<ReloadOutlined />}
+                  icon={<RotateCwIcon />}
                   onClick={handleReset}
                   style={{ borderRadius: 4 }}
                 >
@@ -716,7 +704,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         open={rejectModalOpen}
         title={
           <Space align="center">
-            <StopOutlined style={{ color: token.colorError }} />
+            <BanIcon style={{ color: token.colorError }} />
             <Text strong>{t('rejectModal.title')}</Text>
           </Space>
         }
@@ -767,7 +755,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         open={detailDrawerOpen}
         title={
           <Space align="center">
-            <UserOutlined style={{ color: token.colorPrimary }} />
+            <UserIcon style={{ color: token.colorPrimary }} />
             <Text strong style={{ fontSize: 16 }}>
               {t('drawer.title')}
             </Text>
@@ -793,7 +781,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <Avatar
                 size={56}
                 src={selectedRequest.candidate.avatar_url}
-                icon={<UserOutlined />}
+                icon={<UserIcon />}
                 style={{
                   backgroundColor: 'var(--c-info-bg)',
                   color: 'var(--c-info-text)',
@@ -838,13 +826,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 {selectedRequest.candidate.cv_url ? (
                   <Button
                     type="link"
-                    icon={<FilePdfOutlined />}
+                    icon={<FileTextIcon />}
                     href={selectedRequest.candidate.cv_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ padding: 0 }}
                   >
-                    {t('drawer.openDocument')} <LinkOutlined />
+                    {t('drawer.openDocument')} <Link2Icon />
                   </Button>
                 ) : (
                   <Text type="secondary">{t('drawer.noLink')}</Text>
@@ -914,7 +902,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 >
                   <Button
                     type="primary"
-                    icon={<CheckOutlined />}
+                    icon={<CheckIcon />}
                     style={{
                       flex: 1,
                       backgroundColor: token.colorPrimary,
@@ -929,7 +917,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 </Popconfirm>
                 <Button
                   danger
-                  icon={<StopOutlined />}
+                  icon={<BanIcon />}
                   onClick={() => {
                     setDetailDrawerOpen(false);
                     handleOpenRejectModal(selectedRequest);

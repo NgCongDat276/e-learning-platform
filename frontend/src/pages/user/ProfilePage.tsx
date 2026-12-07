@@ -18,18 +18,7 @@ import {
   Divider,
   Popconfirm,
 } from 'antd';
-import {
-  UserOutlined,
-  LockOutlined,
-  SaveOutlined,
-  MailOutlined,
-  CheckCircleFilled,
-  IdcardOutlined,
-  SafetyCertificateOutlined,
-  LinkOutlined,
-  ClockCircleOutlined,
-  ReloadOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, ClockIcon, IdCardIcon, Link2Icon, LockIcon, MailIcon, RotateCwIcon, SaveIcon, ShieldCheckIcon, UserIcon } from "../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import { useAuth } from '../../context/useAuth';
@@ -244,7 +233,7 @@ export const ProfilePage: React.FC = () => {
                 </Tag>
                 {user?.lecturer_request?.status === 'pending' && (
                   <Tag
-                    icon={<ClockCircleOutlined />}
+                    icon={<ClockIcon />}
                     style={{
                       borderRadius: 9999,
                       backgroundColor: 'var(--c-warning-bg)',
@@ -271,14 +260,14 @@ export const ProfilePage: React.FC = () => {
                 )}
               </Space>
               <Text type="secondary" style={{ display: 'block', fontSize: 13, marginTop: 4 }}>
-                <MailOutlined style={{ marginRight: 6 }} />
+                <MailIcon style={{ marginRight: 6 }} />
                 {user?.email}
               </Text>
             </div>
           </Space>
 
           <Space size="small">
-            <Tag color="success" icon={<CheckCircleFilled />} style={{ borderRadius: 9999, padding: '2px 10px' }}>
+            <Tag color="success" icon={<CircleCheckIcon />} style={{ borderRadius: 9999, padding: '2px 10px' }}>
               {t('overview.accountActive')}
             </Tag>
           </Space>
@@ -302,7 +291,7 @@ export const ProfilePage: React.FC = () => {
               key: 'profile',
               label: (
                 <span>
-                  <IdcardOutlined style={{ marginRight: 8 }} />
+                  <IdCardIcon style={{ marginRight: 8 }} />
                   {t('tabs.profile')}
                 </span>
               ),
@@ -322,7 +311,7 @@ export const ProfilePage: React.FC = () => {
                   <Alert
                     type="warning"
                     showIcon
-                    icon={<ClockCircleOutlined />}
+                    icon={<ClockIcon />}
                     message={t('alerts.pendingTitle')}
                     description={t('alerts.pendingDescription')}
                     style={{
@@ -392,7 +381,7 @@ export const ProfilePage: React.FC = () => {
                             <Button
                               type="primary"
                               loading={reapplying}
-                              icon={<ReloadOutlined />}
+                              icon={<RotateCwIcon />}
                               style={{
                                 backgroundColor: 'var(--c-ink-fixed)',
                                 borderColor: 'var(--c-text)',
@@ -421,7 +410,7 @@ export const ProfilePage: React.FC = () => {
                   <Alert
                     type="info"
                     showIcon
-                    icon={<ClockCircleOutlined />}
+                    icon={<ClockIcon />}
                     message={t('alerts.pendingTitle')}
                     description={t('alerts.awaitingDescription')}
                     style={{ marginBottom: 20, borderRadius: 6 }}
@@ -444,7 +433,7 @@ export const ProfilePage: React.FC = () => {
                             { min: 2, message: t('form.fullNameMin') },
                           ]}
                         >
-                          <Input size="large" prefix={<UserOutlined style={{ color: token.colorTextSecondary }} />} />
+                          <Input size="large" prefix={<UserIcon style={{ color: token.colorTextSecondary }} />} />
                         </Form.Item>
                       </Col>
 
@@ -454,7 +443,7 @@ export const ProfilePage: React.FC = () => {
                             size="large"
                             value={user?.email}
                             disabled
-                            prefix={<MailOutlined style={{ color: token.colorTextSecondary }} />}
+                            prefix={<MailIcon style={{ color: token.colorTextSecondary }} />}
                           />
                         </Form.Item>
                       </Col>
@@ -472,7 +461,7 @@ export const ProfilePage: React.FC = () => {
                     >
                       <Input
                         size="large"
-                        prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
+                        prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
                         placeholder={t('form.avatarUrlPlaceholder')}
                       />
                     </Form.Item>
@@ -525,7 +514,7 @@ export const ProfilePage: React.FC = () => {
                         >
                           <Input
                             size="large"
-                            prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
+                            prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
                             placeholder="https://linkedin.com/in/..."
                           />
                         </Form.Item>
@@ -565,7 +554,7 @@ export const ProfilePage: React.FC = () => {
                         htmlType="submit"
                         size="large"
                         loading={profileLoading}
-                        icon={<SaveOutlined />}
+                        icon={<SaveIcon />}
                         style={{ height: 44, padding: '0 28px', fontWeight: 600 }}
                       >
                         {t('form.saveProfile')}
@@ -579,7 +568,7 @@ export const ProfilePage: React.FC = () => {
               key: 'security',
               label: (
                 <span>
-                  <SafetyCertificateOutlined style={{ marginRight: 8 }} />
+                  <ShieldCheckIcon style={{ marginRight: 8 }} />
                   {t('tabs.security')}
                 </span>
               ),
@@ -607,7 +596,7 @@ export const ProfilePage: React.FC = () => {
                     >
                       <Input.Password
                         size="large"
-                        prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
+                        prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
                         placeholder="••••••••"
                         autoComplete="current-password"
                       />
@@ -623,7 +612,7 @@ export const ProfilePage: React.FC = () => {
                     >
                       <Input.Password
                         size="large"
-                        prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
+                        prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
                         placeholder={t('password.newPlaceholder')}
                         autoComplete="new-password"
                       />
@@ -647,7 +636,7 @@ export const ProfilePage: React.FC = () => {
                     >
                       <Input.Password
                         size="large"
-                        prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
+                        prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
                         placeholder={t('password.confirmPlaceholder')}
                         autoComplete="new-password"
                       />
@@ -659,7 +648,7 @@ export const ProfilePage: React.FC = () => {
                         htmlType="submit"
                         size="large"
                         loading={passwordLoading}
-                        icon={<SaveOutlined />}
+                        icon={<SaveIcon />}
                         style={{ height: 44, padding: '0 28px', fontWeight: 600 }}
                       >
                         {t('password.update')}

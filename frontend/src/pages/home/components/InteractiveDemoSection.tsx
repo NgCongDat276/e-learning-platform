@@ -1,11 +1,6 @@
 import React, { useState } from 'react';
 import { Card, Typography, Tag, Progress, Button, Row, Col, Space, theme } from 'antd';
-import {
-  ThunderboltFilled,
-  CodeOutlined,
-  CheckCircleFilled,
-  ReloadOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, CodeIcon, RotateCwIcon, ZapFilledIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { QUIZ_DEMO_DATA } from '../data/home.data';
 
@@ -70,7 +65,7 @@ export const InteractiveDemoSection: React.FC = () => {
                     justifyContent: 'center',
                   }}
                 >
-                  <ThunderboltFilled style={{ fontSize: 22, color: token.colorPrimary }} />
+                  <ZapFilledIcon style={{ fontSize: 22, color: token.colorPrimary }} />
                 </div>
                 <div>
                   <Text strong style={{ fontSize: 16, display: 'block' }}>
@@ -186,7 +181,7 @@ export const InteractiveDemoSection: React.FC = () => {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <Space size={8}>
-                <CodeOutlined style={{ fontSize: 18, color: token.colorPrimary }} />
+                <CodeIcon style={{ fontSize: 18, color: token.colorPrimary }} />
                 <Text strong style={{ fontSize: 14, textTransform: 'uppercase', letterSpacing: 0.5 }}>
                   {t('demo.quiz.heading')}
                 </Text>
@@ -241,7 +236,7 @@ export const InteractiveDemoSection: React.FC = () => {
                       {t(option.text)}
                     </Text>
                     {quizSubmitted && option.isCorrect && (
-                      <CheckCircleFilled style={{ color: token.colorSuccess, fontSize: 16 }} />
+                      <CircleCheckIcon style={{ color: token.colorSuccess, fontSize: 16 }} />
                     )}
                   </div>
                 );
@@ -291,7 +286,7 @@ export const InteractiveDemoSection: React.FC = () => {
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Button
-                    icon={<ReloadOutlined />}
+                    icon={<RotateCwIcon />}
                     onClick={() => {
                       setSelectedQuizOption(null);
                       setQuizSubmitted(false);

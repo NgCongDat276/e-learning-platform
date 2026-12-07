@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Form, Input, Select, Button, Typography, Space, Alert, theme, App } from 'antd';
-import { BankOutlined, SaveOutlined } from '@ant-design/icons';
+import { LandmarkIcon, SaveIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { VIETNAM_BANKS } from '../../../constants/vietnam-banks';
@@ -80,7 +80,7 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
       }}
     >
       <Space align="center" style={{ marginBottom: 16 }}>
-        <BankOutlined style={{ fontSize: 22 }} />
+        <LandmarkIcon style={{ fontSize: 22 }} />
         <div>
           <Title level={4} style={{ margin: 0 }}>
             {t('bank.title')}
@@ -141,7 +141,7 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
           type="primary"
           htmlType="submit"
           loading={saving}
-          icon={<SaveOutlined />}
+          icon={<SaveIcon />}
           style={{
             backgroundColor: '#a3e635',
             borderColor: 'var(--c-ink-fixed)',

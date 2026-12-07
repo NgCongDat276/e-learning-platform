@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, Form, Input, Button, Space, Typography, App, theme } from 'antd';
-import { FolderOutlined, SaveOutlined } from '@ant-design/icons';
+import { FolderIcon, SaveIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { createChapterApi, updateChapterApi } from '../../../api/chapter.api';
@@ -90,7 +90,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
       open={open}
       title={
         <Space align="center" size="small">
-          <FolderOutlined style={{ color: token.colorText, fontSize: 18 }} />
+          <FolderIcon style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18 }}>
             {isEditing ? t('chapterModal.editTitle') : t('chapterModal.addTitle')}
           </Text>
@@ -105,7 +105,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
         <Button
           key="submit"
           type="primary"
-          icon={<SaveOutlined />}
+          icon={<SaveIcon />}
           loading={submitting}
           onClick={handleSubmit}
           style={{

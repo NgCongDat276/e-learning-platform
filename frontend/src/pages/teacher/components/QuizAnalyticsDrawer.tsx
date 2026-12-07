@@ -20,16 +20,7 @@ import {
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import i18n, { getNumberLocale } from '../../../i18n';
-import {
-  TrophyOutlined,
-  CheckCircleFilled,
-  CloseCircleFilled,
-  ClockCircleOutlined,
-  WarningOutlined,
-  UserOutlined,
-  EyeOutlined,
-  FileDoneOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, CircleXIcon, ClockIcon, EyeIcon, FileCheckIcon, TriangleAlertIcon, TrophyIcon, UserIcon } from "../../../components/icons";
 import {
   getTeacherQuizAnalyticsApi,
   getQuizAttemptResultApi,
@@ -147,7 +138,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
           <Avatar
             size={34}
             src={record.user.avatar_url || undefined}
-            icon={!record.user.avatar_url ? <UserOutlined /> : undefined}
+            icon={!record.user.avatar_url ? <UserIcon /> : undefined}
             style={{
               backgroundColor: 'var(--c-warning-bg)',
               color: token.colorText,
@@ -226,9 +217,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Tag
               icon={
                 record.is_passed ? (
-                  <CheckCircleFilled />
+                  <CircleCheckIcon />
                 ) : (
-                  <CloseCircleFilled />
+                  <CircleXIcon />
                 )
               }
               style={{
@@ -254,7 +245,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       render: (_, record) => (
         <div>
           <Text style={{ display: 'block', fontSize: 12.5 }}>
-            <ClockCircleOutlined style={{ marginRight: 5, color: 'var(--c-text-subtle)' }} />
+            <ClockIcon style={{ marginRight: 5, color: 'var(--c-text-subtle)' }} />
             {formatDurationSecs(record.duration_seconds)}
           </Text>
           <Text type="secondary" style={{ fontSize: 11.5 }}>
@@ -272,7 +263,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         record.status === 'submitted' ? (
           <Button
             size="small"
-            icon={<EyeOutlined />}
+            icon={<EyeIcon />}
             loading={loadingReviewId === record.id}
             onClick={() => void handleOpenAttemptReview(record)}
             style={{
@@ -470,7 +461,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Card
               title={
                 <Space size={8}>
-                  <WarningOutlined style={{ color: '#f59e0b' }} />
+                  <TriangleAlertIcon style={{ color: '#f59e0b' }} />
                   <Text strong style={{ fontSize: 15 }}>
                     {t('hardest.title')}
                   </Text>
@@ -591,7 +582,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Card
               title={
                 <Space size={8}>
-                  <FileDoneOutlined />
+                  <FileCheckIcon />
                   <Text strong style={{ fontSize: 15 }}>
                     {t('history.title', { total: attempts.length })}
                   </Text>
@@ -768,7 +759,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                           )}
                           {opt.is_correct && (
                             <Tag
-                              icon={<TrophyOutlined />}
+                              icon={<TrophyIcon />}
                               style={{
                                 margin: 0,
                                 fontSize: 11,

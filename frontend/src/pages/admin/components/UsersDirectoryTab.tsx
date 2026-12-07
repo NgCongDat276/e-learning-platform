@@ -17,15 +17,7 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import {
-  UserOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  CheckCircleOutlined,
-  StopOutlined,
-  ReadOutlined,
-  CrownOutlined,
-} from '@ant-design/icons';
+import { BanIcon, BookOpenIcon, CircleCheckIcon, CrownIcon, RotateCwIcon, SearchIcon, UserIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../i18n';
@@ -187,7 +179,7 @@ export const UsersDirectoryTab: React.FC = () => {
       case 'admin':
         return (
           <Tag
-            icon={<CrownOutlined />}
+            icon={<CrownIcon />}
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorText}`,
@@ -203,7 +195,7 @@ export const UsersDirectoryTab: React.FC = () => {
       case 'lecturer':
         return (
           <Tag
-            icon={<ReadOutlined />}
+            icon={<BookOpenIcon />}
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorText}`,
@@ -220,7 +212,7 @@ export const UsersDirectoryTab: React.FC = () => {
       default:
         return (
           <Tag
-            icon={<UserOutlined />}
+            icon={<UserIcon />}
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorBorder}`,
@@ -245,7 +237,7 @@ export const UsersDirectoryTab: React.FC = () => {
           <Avatar
             size={42}
             src={record.avatar_url}
-            icon={<UserOutlined />}
+            icon={<UserIcon />}
             style={{
               backgroundColor: token.colorPrimary,
               color: 'var(--c-ink-fixed)',
@@ -347,7 +339,7 @@ export const UsersDirectoryTab: React.FC = () => {
       render: (isActive: boolean) =>
         isActive ? (
           <Tag
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             style={{
               backgroundColor: 'var(--c-success-bg)',
               color: '#059669',
@@ -361,7 +353,7 @@ export const UsersDirectoryTab: React.FC = () => {
           </Tag>
         ) : (
           <Tag
-            icon={<StopOutlined />}
+            icon={<BanIcon />}
             style={{
               backgroundColor: 'var(--c-danger-bg)',
               color: '#ef4444',
@@ -548,7 +540,7 @@ export const UsersDirectoryTab: React.FC = () => {
             <Space wrap size="middle">
               <Input
                 placeholder={t('directory.searchPlaceholder')}
-                prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onPressEnter={handleSearch}
@@ -581,7 +573,7 @@ export const UsersDirectoryTab: React.FC = () => {
               </Button>
               {(searchKeyword || roleFilter !== 'all') && (
                 <Button
-                  icon={<ReloadOutlined />}
+                  icon={<RotateCwIcon />}
                   onClick={handleReset}
                   style={{ borderRadius: 4 }}
                 >

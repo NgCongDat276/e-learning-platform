@@ -1,10 +1,6 @@
 import React from 'react';
 import { Typography, Button, Tag, Space, theme } from 'antd';
-import {
-  TrophyOutlined,
-  CloseCircleFilled,
-  ReloadOutlined,
-} from '@ant-design/icons';
+import { CircleXIcon, RotateCwIcon, TrophyIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type { QuizReviewProps } from './types';
 
@@ -47,9 +43,9 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
           }}
         >
           {isPassed ? (
-            <TrophyOutlined style={{ fontSize: 32, color: '#16a34a' }} />
+            <TrophyIcon style={{ fontSize: 32, color: '#16a34a' }} />
           ) : (
-            <CloseCircleFilled style={{ fontSize: 32, color: '#dc2626' }} />
+            <CircleXIcon style={{ fontSize: 32, color: '#dc2626' }} />
           )}
         </div>
 
@@ -108,7 +104,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
               <Button
                 type="primary"
                 size="large"
-                icon={<ReloadOutlined />}
+                icon={<RotateCwIcon />}
                 onClick={() => void onStartAttempt()}
                 style={{
                   borderRadius: 4,

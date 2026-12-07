@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Row, Col, Typography, Space, theme } from 'antd';
-import { BookOutlined } from '@ant-design/icons';
+import { BookIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 
 const { Text, Paragraph } = Typography;
@@ -33,7 +33,7 @@ export const HomeFooter: React.FC = () => {
                   justifyContent: 'center',
                 }}
               >
-                <BookOutlined style={{ color: token.colorPrimary, fontSize: 15 }} />
+                <BookIcon style={{ color: token.colorPrimary, fontSize: 15 }} />
               </div>
               <Text strong style={{ fontSize: 18, letterSpacing: -0.5 }}>
                 EDUTECH LMS

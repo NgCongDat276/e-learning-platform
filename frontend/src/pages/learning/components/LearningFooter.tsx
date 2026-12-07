@@ -1,10 +1,6 @@
 import React from 'react';
 import { Button, theme } from 'antd';
-import {
-  LeftOutlined,
-  RightOutlined,
-  TrophyOutlined,
-} from '@ant-design/icons';
+import { ChevronLeftIcon, ChevronRightIcon, TrophyIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type { ClassroomLesson } from '../../../types/enrollment.types';
 
@@ -41,7 +37,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
       {/* Previous Lesson */}
       {prevLesson ? (
         <Button
-          icon={<LeftOutlined />}
+          icon={<ChevronLeftIcon />}
           onClick={() => onSelectLesson(prevLesson)}
           style={{
             borderRadius: 4,
@@ -62,7 +58,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
       {nextLesson ? (
         <Button
           type="primary"
-          icon={<RightOutlined />}
+          icon={<ChevronRightIcon />}
           onClick={() => onSelectLesson(nextLesson)}
           style={{
             borderRadius: 4,
@@ -80,7 +76,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
       ) : (
         <Button
           type="primary"
-          icon={<TrophyOutlined />}
+          icon={<TrophyIcon />}
           style={{
             borderRadius: 4,
             backgroundColor: token.colorPrimary,

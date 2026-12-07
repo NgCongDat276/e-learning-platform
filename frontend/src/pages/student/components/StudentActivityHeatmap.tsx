@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Card, Typography, Tooltip, Skeleton, Space, theme } from 'antd';
-import { CalendarOutlined, InfoCircleOutlined, FireOutlined } from '@ant-design/icons';
+import { CalendarIcon, FlameIcon, InfoIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../i18n';
 import type { StudentHeatmapData, HeatmapDayItem } from '../../../types/enrollment.types';
@@ -153,7 +153,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CalendarOutlined style={{ fontSize: 18, color: 'var(--c-success-text)' }} />
+          <CalendarIcon style={{ fontSize: 18, color: 'var(--c-success-text)' }} />
           <div>
             <Title level={5} style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
               {t('heatmap.title')}
@@ -176,7 +176,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               borderRadius: 9999,
             }}
           >
-            <FireOutlined style={{ color: '#16a34a' }} />
+            <FlameIcon style={{ color: '#16a34a' }} />
             <Text style={{ fontSize: 12, fontWeight: 600, color: 'var(--c-success-text)' }}>
               {t('heatmap.activeDays', { count: heatmap.totalActiveDays })}
             </Text>
@@ -341,7 +341,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         }}
       >
         <Space size={6}>
-          <InfoCircleOutlined style={{ fontSize: 12 }} />
+          <InfoIcon style={{ fontSize: 12 }} />
           <span>
             {t('heatmap.footnote')}
           </span>

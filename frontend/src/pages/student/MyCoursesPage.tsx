@@ -18,18 +18,7 @@ import {
   theme,
   App,
 } from 'antd';
-import {
-  PlayCircleOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  TrophyOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  UserOutlined,
-  ArrowRightOutlined,
-  InfoCircleOutlined,
-  CompassOutlined,
-} from '@ant-design/icons';
+import { ArrowRightIcon, CircleCheckIcon, CirclePlayIcon, ClockIcon, CompassIcon, InfoIcon, RotateCwIcon, SearchIcon, TrophyIcon, UserIcon } from "../../components/icons";
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
@@ -257,7 +246,7 @@ export const MyCoursesPage: React.FC = () => {
 
           <Space size="middle">
             <Button
-              icon={<CompassOutlined />}
+              icon={<CompassIcon />}
               onClick={() => navigate('/courses')}
               style={{
                 borderRadius: 4,
@@ -268,7 +257,7 @@ export const MyCoursesPage: React.FC = () => {
               {t('myCourses.browseCatalog')}
             </Button>
             <Button
-              icon={<ReloadOutlined />}
+              icon={<RotateCwIcon />}
               onClick={() => void fetchPageData()}
               loading={loading || statsLoading}
               style={{ borderRadius: 4 }}
@@ -325,7 +314,7 @@ export const MyCoursesPage: React.FC = () => {
           {/* Search & Sort inputs */}
           <Space size="middle" wrap>
             <Input
-              prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+              prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
               placeholder={t('myCourses.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -391,7 +380,7 @@ export const MyCoursesPage: React.FC = () => {
               >
                 <Button
                   type="primary"
-                  icon={<CompassOutlined />}
+                  icon={<CompassIcon />}
                   onClick={() => navigate('/courses')}
                   style={{
                     marginTop: 12,
@@ -510,7 +499,7 @@ export const MyCoursesPage: React.FC = () => {
                         >
                           {isCompleted ? (
                             <Tag
-                              icon={<CheckCircleFilled />}
+                              icon={<CircleCheckIcon />}
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 700,
@@ -525,7 +514,7 @@ export const MyCoursesPage: React.FC = () => {
                             </Tag>
                           ) : (
                             <Tag
-                              icon={<ClockCircleOutlined />}
+                              icon={<ClockIcon />}
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 700,
@@ -572,7 +561,7 @@ export const MyCoursesPage: React.FC = () => {
                         <Avatar
                           size={24}
                           src={course.instructor?.avatar_url || undefined}
-                          icon={<UserOutlined />}
+                          icon={<UserIcon />}
                           style={{ backgroundColor: 'var(--c-surface-sunken)', color: 'var(--c-text-muted)' }}
                         />
                         <Text type="secondary" style={{ fontSize: 13 }}>
@@ -627,7 +616,7 @@ export const MyCoursesPage: React.FC = () => {
                     >
                       <Button
                         type="primary"
-                        icon={isCompleted ? <TrophyOutlined /> : <PlayCircleOutlined />}
+                        icon={isCompleted ? <TrophyIcon /> : <CirclePlayIcon />}
                         onClick={() => navigate(classroomLink)}
                         style={{
                           flex: 1,
@@ -645,13 +634,13 @@ export const MyCoursesPage: React.FC = () => {
                         }}
                       >
                         {isCompleted ? t('myCourses.reviewCourse') : t('myCourses.continueLearning')}
-                        <ArrowRightOutlined style={{ fontSize: 12 }} />
+                        <ArrowRightIcon style={{ fontSize: 12 }} />
                       </Button>
 
                       <Tooltip title={t('myCourses.viewOverview')}>
                         <Link to={`/courses/${course.slug}`}>
                           <Button
-                            icon={<InfoCircleOutlined />}
+                            icon={<InfoIcon />}
                             style={{
                               borderRadius: 4,
                               height: 38,

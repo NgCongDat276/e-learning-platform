@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card, Col, Input, Progress, Row, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
-import { CheckCircleOutlined, FileTextOutlined, PlayCircleOutlined, QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import { CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, FileTextIcon, SearchIcon } from "../../../../components/icons";
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { getAdminLearningQualityStatsApi } from '../../../../api/admin-stats.api';
@@ -23,9 +23,9 @@ const LESSON_TYPE_META: Record<
   'video' | 'quiz' | 'text',
   { labelKey: string; icon: React.ReactNode; color: string }
 > = {
-  video: { labelKey: 'learningQuality.lessonType.video', icon: <PlayCircleOutlined />, color: '#2563eb' },
-  quiz: { labelKey: 'learningQuality.lessonType.quiz', icon: <QuestionCircleOutlined />, color: '#059669' },
-  text: { labelKey: 'learningQuality.lessonType.text', icon: <FileTextOutlined />, color: '#f59e0b' },
+  video: { labelKey: 'learningQuality.lessonType.video', icon: <CirclePlayIcon />, color: '#2563eb' },
+  quiz: { labelKey: 'learningQuality.lessonType.quiz', icon: <CircleHelpIcon />, color: '#059669' },
+  text: { labelKey: 'learningQuality.lessonType.text', icon: <FileTextIcon />, color: '#f59e0b' },
 };
 
 export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
@@ -178,7 +178,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
                     color: token.colorSuccess,
                   }}
                 >
-                  <CheckCircleOutlined style={{ marginRight: 4, fontSize: 16 }} />
+                  <CircleCheckIcon style={{ marginRight: 4, fontSize: 16 }} />
                   {summary?.quizPassRate ?? 0}%
                 </div>
               </Col>
@@ -254,7 +254,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             setSearch(val.trim());
             setPage(1);
           }}
-          prefix={<SearchOutlined />}
+          prefix={<SearchIcon />}
           style={{ width: 300 }}
         />
       </Space>
