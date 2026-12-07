@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Ban, Bell, Book, BookOpen, Calendar, ChartColumn, ChartLine, ChartPie, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleMinus, CirclePlay, CircleX, ClipboardList, Clock, CloudUpload, Code, Compass, Copy, CreditCard, Crown, Database, DollarSign, Download, ExternalLink, Eye, FileCheck, FilePlus, FileText, Filter, Flame, Folder, FolderOpen, Globe, History, Home, IdCard, Image, Info, Landmark, LayoutDashboard, LayoutGrid, Link2, List, Lock, LogIn, LogOut, Mail, Menu, MessageCircle, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Pencil, Percent, Plus, QrCode, RefreshCw, Rocket, RotateCw, Save, Search, Send, Settings, Shield, ShieldCheck, ShoppingCart, Sun, Target, Trash2, TrendingDown, TrendingUp, TriangleAlert, Trophy, Undo2, Upload, User, UserPlus, Users, Wallet, Zap } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BadgeCheck, Ban, Bell, Book, BookOpen, Calendar, ChartColumn, ChartLine, ChartPie, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleMinus, CirclePlay, CircleX, ClipboardCheck, ClipboardList, Clock, CloudUpload, Code, Compass, Copy, CreditCard, Crown, Database, DollarSign, Download, ExternalLink, Eye, FileCheck, FilePlus, FileText, Filter, Flame, Folder, FolderOpen, Globe, GraduationCap, History, Home, IdCard, Image, Info, Landmark, Layers, LayoutDashboard, LayoutGrid, Link2, List, Lock, LogIn, LogOut, Mail, Menu, MessageCircle, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Pencil, Percent, Plus, QrCode, RefreshCw, Rocket, RotateCw, Save, Search, Send, Settings, Shield, ShieldCheck, ShoppingCart, Sun, Target, Trash2, TrendingDown, TrendingUp, TriangleAlert, Trophy, Undo2, Upload, User, UserPlus, Users, Wallet, Zap } from 'lucide-react';
 import type { LucideIcon, LucideProps } from 'lucide-react';
 
 export interface IconProps extends LucideProps {
@@ -24,6 +24,7 @@ export const ArrowDownIcon = createIcon(ArrowDown);
 export const ArrowLeftIcon = createIcon(ArrowLeft);
 export const ArrowRightIcon = createIcon(ArrowRight);
 export const ArrowUpIcon = createIcon(ArrowUp);
+export const BadgeCheckIcon = createIcon(BadgeCheck);
 export const BanIcon = createIcon(Ban);
 export const BellIcon = createIcon(Bell);
 export const BookIcon = createIcon(Book);
@@ -42,6 +43,7 @@ export const CircleMinusIcon = createIcon(CircleMinus);
 export const CirclePlayFilledIcon = createIcon(CirclePlay, true);
 export const CirclePlayIcon = createIcon(CirclePlay);
 export const CircleXIcon = createIcon(CircleX);
+export const ClipboardCheckIcon = createIcon(ClipboardCheck);
 export const ClipboardListIcon = createIcon(ClipboardList);
 export const ClockIcon = createIcon(Clock);
 export const CloudUploadIcon = createIcon(CloudUpload);
@@ -64,12 +66,14 @@ export const FlameIcon = createIcon(Flame);
 export const FolderIcon = createIcon(Folder);
 export const FolderOpenIcon = createIcon(FolderOpen);
 export const GlobeIcon = createIcon(Globe);
+export const GraduationCapIcon = createIcon(GraduationCap);
 export const HistoryIcon = createIcon(History);
 export const HomeIcon = createIcon(Home);
 export const IdCardIcon = createIcon(IdCard);
 export const ImageIcon = createIcon(Image);
 export const InfoIcon = createIcon(Info);
 export const LandmarkIcon = createIcon(Landmark);
+export const LayersIcon = createIcon(Layers);
 export const LayoutDashboardIcon = createIcon(LayoutDashboard);
 export const LayoutGridIcon = createIcon(LayoutGrid);
 export const Link2Icon = createIcon(Link2);
