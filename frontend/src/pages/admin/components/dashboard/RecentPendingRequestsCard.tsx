@@ -3,6 +3,7 @@ import { Button, Card, Empty, List, Skeleton, Tag, Typography, theme } from 'ant
 import { ArrowRightOutlined, SolutionOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
 
 const { Text, Title } = Typography;
@@ -16,6 +17,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
   requests = [],
   loading,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const navigate = useNavigate();
 
@@ -38,7 +40,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
       >
         <Title level={5} style={{ margin: 0 }}>
           <SolutionOutlined style={{ marginRight: 8 }} />
-          Đơn đăng ký giảng viên đang chờ duyệt
+          {t('pendingRequests.title')}
         </Title>
         <Button
           type="primary"
@@ -52,7 +54,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
             boxShadow: '2px 2px 0px 0px #262626',
           }}
         >
-          Xét duyệt ngay
+          {t('pendingRequests.reviewNow')}
         </Button>
       </div>
 
@@ -61,7 +63,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
       ) : requests.length === 0 ? (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description="Không có đơn đăng ký giảng viên nào đang chờ duyệt"
+          description={t('pendingRequests.empty')}
         />
       ) : (
         <List
@@ -94,7 +96,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
                       color: '#92400e',
                     }}
                   >
-                    {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : 'Không có'}
+                    {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : t('common.notAvailable')}
                   </Tag>
                 </div>
                 <Text type="secondary" style={{ fontSize: 12, display: 'block' }}>

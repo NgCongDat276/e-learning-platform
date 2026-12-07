@@ -4,6 +4,7 @@ import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
 import { CheckCircleOutlined, FileTextOutlined, PlayCircleOutlined, QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getAdminLearningQualityStatsApi } from '../../../../api/admin-stats.api';
 import type {
   LearningQualityQuery,
@@ -20,16 +21,17 @@ interface LearningQualityTabProps {
 
 const LESSON_TYPE_META: Record<
   'video' | 'quiz' | 'text',
-  { label: string; icon: React.ReactNode; color: string }
+  { labelKey: string; icon: React.ReactNode; color: string }
 > = {
-  video: { label: 'Bài học video', icon: <PlayCircleOutlined />, color: '#2563eb' },
-  quiz: { label: 'Bài học kiểm tra', icon: <QuestionCircleOutlined />, color: '#059669' },
-  text: { label: 'Bài học văn bản', icon: <FileTextOutlined />, color: '#f59e0b' },
+  video: { labelKey: 'learningQuality.lessonType.video', icon: <PlayCircleOutlined />, color: '#2563eb' },
+  quiz: { labelKey: 'learningQuality.lessonType.quiz', icon: <QuestionCircleOutlined />, color: '#059669' },
+  text: { labelKey: 'learningQuality.lessonType.text', icon: <FileTextOutlined />, color: '#f59e0b' },
 };
 
 export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
   timeRange,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -77,7 +79,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
 
   const columns: ColumnsType<QuizQualityItem> = [
     {
-      title: 'Bài kiểm tra / Bài học',
+      title: t('learningQuality.columns.quizLesson'),
       dataIndex: 'quizTitle',
       key: 'quizTitle',
       render: (_, record) => (
@@ -86,21 +88,21 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             {record.quizTitle}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Khóa học: {record.courseTitle}
+            {t('learningQuality.course')}: {record.courseTitle}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Điểm đạt',
+      title: t('learningQuality.columns.passingScore'),
       dataIndex: 'passingScore',
       key: 'passingScore',
       align: 'right',
       width: 120,
-      render: (val: number) => `${val} điểm`,
+      render: (val: number) => t('learningQuality.points', { count: val }),
     },
     {
-      title: 'Lượt làm bài (trong kỳ)',
+      title: t('learningQuality.columns.attemptsInPeriod'),
       dataIndex: 'attemptsInPeriod',
       key: 'attemptsInPeriod',
       sorter: true,
@@ -110,7 +112,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Tỷ lệ đạt',
+      title: t('learningQuality.passRate'),
       dataIndex: 'passRate',
       key: 'passRate',
       sorter: true,
@@ -131,7 +133,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       ),
     },
     {
-      title: 'Điểm trung bình',
+      title: t('learningQuality.avgScore'),
       dataIndex: 'averageScore',
       key: 'averageScore',
       sorter: true,
@@ -158,7 +160,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             <Row gutter={12}>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Lượt nộp bài kiểm tra
+                  {t('learningQuality.quizSubmissions')}
                 </Text>
                 <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
                   {formatNumber(summary?.quizAttemptsInPeriod ?? 0)}
@@ -166,7 +168,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
               </Col>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Tỷ lệ đạt
+                  {t('learningQuality.passRate')}
                 </Text>
                 <div
                   style={{
@@ -182,7 +184,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
               </Col>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Điểm trung bình
+                  {t('learningQuality.avgScore')}
                 </Text>
                 <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
                   {summary?.averageQuizScore ?? 0}
@@ -217,7 +219,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
                     >
                       <Space size={4}>
                         <span style={{ color: meta.color }}>{meta.icon}</span>
-                        <Text>{meta.label}</Text>
+                        <Text>{t(meta.labelKey)}</Text>
                       </Space>
                       <Text strong>{item.completionRate}%</Text>
                     </div>
@@ -238,7 +240,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       {/* Search + Quiz Table */}
       <Space wrap>
         <Input.Search
-          placeholder="Tìm theo bài kiểm tra, bài học hoặc khóa học..."
+          placeholder={t('learningQuality.searchPlaceholder')}
           allowClear
           value={searchInput}
           onChange={(e) => {
@@ -270,7 +272,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Tổng ${total} bài kiểm tra`,
+          showTotal: (total) => t('learningQuality.total', { count: total }),
         }}
       />
     </div>

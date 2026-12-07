@@ -9,6 +9,7 @@ import {
   UserAddOutlined,
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
 import { formatGrowthLabel, formatNumber, formatVnd } from './formatters';
 
@@ -20,6 +21,7 @@ interface StatsKpiGridProps {
 }
 
 export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const navigate = useNavigate();
 
@@ -72,7 +74,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <TeamOutlined style={{ marginRight: 6 }} />
-              Người dùng
+              {t('kpi.users.title')}
             </Text>
             {renderGrowthTag(kpis.users.growthPercent)}
           </div>
@@ -80,8 +82,11 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatNumber(kpis.users.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            +{formatNumber(kpis.users.newInPeriod)} mới trong kỳ · {kpis.users.byRole.student} học viên /{' '}
-            {kpis.users.byRole.lecturer} giảng viên
+            {t('kpi.users.detail', {
+              newInPeriod: formatNumber(kpis.users.newInPeriod),
+              students: kpis.users.byRole.student,
+              lecturers: kpis.users.byRole.lecturer,
+            })}
           </Text>
         </Card>
       </Col>
@@ -92,7 +97,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <BookOutlined style={{ marginRight: 6 }} />
-              Khóa học
+              {t('kpi.courses.title')}
             </Text>
             <Tag
               style={{
@@ -104,15 +109,18 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 color: token.colorSuccess,
               }}
             >
-              +{kpis.courses.newInPeriod} mới
+              {t('kpi.courses.newBadge', { newInPeriod: kpis.courses.newInPeriod })}
             </Tag>
           </div>
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 8, color: token.colorText }}>
             {formatNumber(kpis.courses.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {kpis.courses.byStatus.published} đã xuất bản · {kpis.courses.byStatus.draft} bản nháp ·{' '}
-            {kpis.courses.byStatus.hidden} đã ẩn
+            {t('kpi.courses.detail', {
+              published: kpis.courses.byStatus.published,
+              draft: kpis.courses.byStatus.draft,
+              hidden: kpis.courses.byStatus.hidden,
+            })}
           </Text>
         </Card>
       </Col>
@@ -123,7 +131,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <UserAddOutlined style={{ marginRight: 6 }} />
-              Lượt đăng ký học
+              {t('kpi.enrollments.title')}
             </Text>
             {renderGrowthTag(kpis.enrollments.growthPercent)}
           </div>
@@ -131,7 +139,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatNumber(kpis.enrollments.totalInPeriod)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Tổng {formatNumber(kpis.enrollments.totalAllTime)} · Hoàn thành:{' '}
+            {t('kpi.enrollments.detail', { total: formatNumber(kpis.enrollments.totalAllTime) })}{' '}
             <strong>{kpis.enrollments.completionRate}%</strong>
           </Text>
         </Card>
@@ -143,7 +151,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <DollarOutlined style={{ marginRight: 6 }} />
-              Doanh thu ước tính
+              {t('kpi.revenue.title')}
             </Text>
             {renderGrowthTag(kpis.estimatedRevenue.growthPercent)}
           </div>
@@ -151,7 +159,10 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatVnd(kpis.estimatedRevenue.inPeriod)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Từ {formatNumber(kpis.estimatedRevenue.paidEnrollmentsInPeriod)} lượt đăng ký học có phí
+            {t('kpi.revenue.detail', {
+              count: kpis.estimatedRevenue.paidEnrollmentsInPeriod,
+              formatted: formatNumber(kpis.estimatedRevenue.paidEnrollmentsInPeriod),
+            })}
           </Text>
         </Card>
       </Col>
@@ -171,7 +182,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <ClockCircleOutlined style={{ marginRight: 6 }} />
-              Việc cần xử lý
+              {t('kpi.pending.title')}
             </Text>
             <Tag
               style={{
@@ -183,14 +194,17 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 color: kpis.pendingActions.total > 0 ? '#ffffff' : '#262626',
               }}
             >
-              Chờ xử lý
+              {t('kpi.pending.badge')}
             </Tag>
           </div>
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 8, color: token.colorText }}>
             {formatNumber(kpis.pendingActions.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {kpis.pendingActions.lecturerRequests} đơn đăng ký giảng viên · {kpis.pendingActions.comments} bình luận
+            {t('kpi.pending.detail', {
+              requests: kpis.pendingActions.lecturerRequests,
+              comments: kpis.pendingActions.comments,
+            })}
           </Text>
         </Card>
       </Col>

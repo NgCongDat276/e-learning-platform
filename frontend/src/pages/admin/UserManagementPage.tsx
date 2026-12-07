@@ -5,6 +5,7 @@ import {
   TeamOutlined,
   SolutionOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { UsersDirectoryTab } from './components/UsersDirectoryTab';
 import { LecturerRequestsTab } from './components/LecturerRequestsTab';
 import { getLecturerRequestsStatsApi } from '../../api/lecturer-request.api';
@@ -13,6 +14,7 @@ import { useIsMobile } from '../../hooks/useIsMobile';
 const { Title, Paragraph, Text } = Typography;
 
 export const UserManagementPage: React.FC = () => {
+  const { t } = useTranslation('adminUsers');
   const isMobile = useIsMobile();
   const { token } = theme.useToken();
   const [activeTab, setActiveTab] = useState<string>('users');
@@ -50,7 +52,7 @@ export const UserManagementPage: React.FC = () => {
       label: (
         <Space size="small" align="center">
           <TeamOutlined style={{ fontSize: 16 }} />
-          <span style={{ fontWeight: 600 }}>Tất cả người dùng</span>
+          <span style={{ fontWeight: 600 }}>{t('page.tabs.users')}</span>
         </Space>
       ),
       children: <UsersDirectoryTab />,
@@ -60,7 +62,7 @@ export const UserManagementPage: React.FC = () => {
       label: (
         <Space size="small" align="center">
           <SolutionOutlined style={{ fontSize: 16 }} />
-          <span style={{ fontWeight: 600 }}>Đơn đăng ký giảng viên</span>
+          <span style={{ fontWeight: 600 }}>{t('page.tabs.lecturerRequests')}</span>
           {pendingCount > 0 && (
             <Badge
               count={pendingCount}
@@ -94,7 +96,7 @@ export const UserManagementPage: React.FC = () => {
               color: token.colorTextSecondary,
             }}
           >
-            Bảng quản trị • Quản lý người dùng
+            {t('page.eyebrow')}
           </Text>
         </Space>
         <Title
@@ -106,7 +108,7 @@ export const UserManagementPage: React.FC = () => {
             color: token.colorText,
           }}
         >
-          Quản lý người dùng & đơn đăng ký
+          {t('page.title')}
         </Title>
         <Paragraph
           type="secondary"
@@ -117,8 +119,7 @@ export const UserManagementPage: React.FC = () => {
             maxWidth: 720,
           }}
         >
-          Quản lý tài khoản người dùng trên nền tảng, kiểm soát trạng thái hoạt động và xét duyệt đơn
-          đăng ký của những người muốn trở thành giảng viên.
+          {t('page.subtitle')}
         </Paragraph>
       </div>
 
