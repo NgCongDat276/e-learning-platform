@@ -1,9 +1,11 @@
 {
   "backToHome": "Về trang chủ",
   "menu": "Menu",
-  "authLayout": { "backToHome": "Về trang chủ" },
+  "authLayout": {
+    "backToHome": "Về trang chủ"
+  },
   "footer": {
-    "copyright": "EDUTECH LMS © 2026. Hệ thống thiết kế Editorial Broadsheet & Ant Design Tokens."
+    "copyright": "© 2026 Edutech LMS"
   },
   "nav": {
     "home": "Trang chủ",
@@ -18,7 +20,7 @@
   "userMenu": {
     "profile": "Hồ sơ của tôi",
     "myOrders": "Đơn hàng của tôi",
-    "adminDashboard": "Bảng điều khiển quản trị",
+    "adminDashboard": "Quản trị",
     "signOut": "Đăng xuất"
   },
   "auth": {
@@ -27,15 +29,19 @@
     "loginFailed": "Đăng nhập thất bại",
     "registerFailed": "Đăng ký thất bại"
   },
-  "forbidden": { "message": "Xin lỗi, bạn không có quyền truy cập trang này." },
-  "notFound": { "message": "Xin lỗi, trang bạn truy cập không tồn tại hoặc đã được di chuyển." },
+  "forbidden": {
+    "message": "Bạn không có quyền truy cập trang này."
+  },
+  "notFound": {
+    "message": "Không tìm thấy trang này."
+  },
   "realtime": {
-    "newSaleTitle": "Có đơn mua khóa học mới!",
-    "newSaleDescription": "Bạn nhận được {{amount}} từ khóa học \"{{courseTitle}}\" (Đơn hàng #{{orderCode}})."
+    "newSaleTitle": "Có đơn mua mới!",
+    "newSaleDescription": "Bạn nhận được {{amount}} từ khóa học \"{{courseTitle}}\" (đơn #{{orderCode}})."
   },
   "notifications": {
     "title": "Thông báo",
-    "markAllRead": "Đánh dấu đã đọc tất cả",
+    "markAllRead": "Đọc tất cả",
     "empty": "Chưa có thông báo nào"
   },
   "degree": {

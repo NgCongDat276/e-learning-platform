@@ -1,9 +1,11 @@
 {
   "backToHome": "Back to Home",
   "menu": "Menu",
-  "authLayout": { "backToHome": "Back to Home" },
+  "authLayout": {
+    "backToHome": "Back to Home"
+  },
   "footer": {
-    "copyright": "EDUTECH LMS © 2026. Editorial Broadsheet Design System & Ant Design Tokens."
+    "copyright": "© 2026 Edutech LMS"
   },
   "nav": {
     "home": "Home",
@@ -27,15 +29,19 @@
     "loginFailed": "Sign in failed",
     "registerFailed": "Registration failed"
   },
-  "forbidden": { "message": "Sorry, you do not have permission to access this page." },
-  "notFound": { "message": "Sorry, the page you visited does not exist or has been moved." },
+  "forbidden": {
+    "message": "You don't have permission to view this page."
+  },
+  "notFound": {
+    "message": "We couldn't find this page."
+  },
   "realtime": {
-    "newSaleTitle": "New Course Sale!",
+    "newSaleTitle": "New Sale!",
     "newSaleDescription": "You earned {{amount}} from \"{{courseTitle}}\" (Order #{{orderCode}})."
   },
   "notifications": {
     "title": "Notifications",
-    "markAllRead": "Mark all as read",
+    "markAllRead": "Mark all read",
     "empty": "No notifications yet"
   },
   "degree": {
