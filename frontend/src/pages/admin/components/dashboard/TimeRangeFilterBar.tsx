@@ -2,6 +2,7 @@ import React from 'react';
 import { Button, DatePicker, Space, Typography, theme } from 'antd';
 import { CalendarOutlined, ReloadOutlined } from '@ant-design/icons';
 import dayjs, { Dayjs } from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
@@ -17,10 +18,10 @@ interface TimeRangeFilterBarProps {
   onRefresh: () => void;
 }
 
-const PRESETS: Array<{ key: Exclude<PresetKey, 'custom'>; label: string }> = [
-  { key: '1d', label: '1 ngày' },
-  { key: '7d', label: '7 ngày' },
-  { key: '30d', label: '30 ngày' },
+const PRESETS: Array<{ key: Exclude<PresetKey, 'custom'>; labelKey: string }> = [
+  { key: '1d', labelKey: 'timeRange.presets.1d' },
+  { key: '7d', labelKey: 'timeRange.presets.7d' },
+  { key: '30d', labelKey: 'timeRange.presets.30d' },
 ];
 
 export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
@@ -31,6 +32,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
   onChangeRange,
   onRefresh,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
 
   return (
@@ -59,7 +61,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
                 boxShadow: isActive ? '2px 2px 0px 0px #262626' : 'none',
               }}
             >
-              {preset.label}
+              {t(preset.labelKey)}
             </Button>
           );
         })}
@@ -91,7 +93,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
           color: token.colorText,
         }}
       >
-        <Text style={{ fontSize: 13 }}>Làm mới</Text>
+        <Text style={{ fontSize: 13 }}>{t('timeRange.refresh')}</Text>
       </Button>
     </div>
   );

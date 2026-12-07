@@ -1,0 +1,133 @@
+{
+  "page": {
+    "title": "Phân tích & Tổng quan nền tảng",
+    "subtitle": "Theo dõi tăng trưởng người dùng, hiệu quả khóa học, lượt đăng ký học và chất lượng học tập",
+    "tabs": {
+      "courses": "Thống kê khóa học",
+      "lecturers": "Thống kê giảng viên"
+    }
+  },
+  "growth": {
+    "new": "Mới"
+  },
+  "common": {
+    "notAvailable": "Không có"
+  },
+  "timeRange": {
+    "presets": {
+      "1d": "1 ngày",
+      "7d": "7 ngày",
+      "30d": "30 ngày"
+    },
+    "refresh": "Làm mới"
+  },
+  "kpi": {
+    "users": {
+      "title": "Người dùng",
+      "detail": "+{{newInPeriod}} mới trong kỳ · {{students}} học viên / {{lecturers}} giảng viên"
+    },
+    "courses": {
+      "title": "Khóa học",
+      "newBadge": "+{{newInPeriod}} mới",
+      "detail": "{{published}} đã xuất bản · {{draft}} bản nháp · {{hidden}} đã ẩn"
+    },
+    "enrollments": {
+      "title": "Lượt đăng ký học",
+      "detail": "Tổng {{total}} · Hoàn thành:"
+    },
+    "revenue": {
+      "title": "Doanh thu ước tính",
+      "detail_other": "Từ {{formatted}} lượt đăng ký học có phí"
+    },
+    "pending": {
+      "title": "Việc cần xử lý",
+      "badge": "Chờ xử lý",
+      "detail": "{{requests}} đơn đăng ký giảng viên · {{comments}} bình luận"
+    }
+  },
+  "breakdown": {
+    "title": "Phân bổ hệ thống",
+    "subtitle": "Phân bổ vai trò người dùng & trình độ khóa học",
+    "coursesByLevel": "Khóa học theo trình độ",
+    "courseCount_other": "{{count}} khóa học ({{pct}}%)"
+  },
+  "pendingRequests": {
+    "title": "Đơn đăng ký giảng viên đang chờ duyệt",
+    "reviewNow": "Xét duyệt ngay",
+    "empty": "Không có đơn đăng ký giảng viên nào đang chờ duyệt"
+  },
+  "trend": {
+    "granularity": {
+      "hour": "Theo giờ",
+      "day": "Theo ngày",
+      "week": "Theo tuần",
+      "month": "Theo tháng"
+    },
+    "title": "Xu hướng tăng trưởng",
+    "subtitle": "Lượt đăng ký học mới so với người dùng mới theo thời gian",
+    "newEnrollments": "Lượt đăng ký học mới",
+    "newUsers": "Người dùng mới",
+    "empty": "Không có dữ liệu trong khoảng thời gian đã chọn",
+    "enrollments": "Lượt đăng ký học",
+    "estimatedRevenue": "Doanh thu ước tính"
+  },
+  "rankings": {
+    "empty": "Chưa có khóa học đã xuất bản nào có ít nhất {{min}} lượt đăng ký học",
+    "completed": "đã hoàn thành",
+    "highest": {
+      "title": "Tỷ lệ hoàn thành cao nhất",
+      "subtitle": "Top {{limit}} khóa học đã xuất bản (≥ {{min}} lượt đăng ký học)"
+    },
+    "lowest": {
+      "title": "Cần cải thiện",
+      "subtitle": "{{limit}} khóa học có tỷ lệ hoàn thành thấp nhất (≥ {{min}} lượt đăng ký học)"
+    }
+  },
+  "courseStats": {
+    "columns": {
+      "course": "Khóa học",
+      "status": "Trạng thái",
+      "price": "Giá",
+      "enrollmentsInPeriod": "Lượt đăng ký học (trong kỳ)",
+      "totalStudents": "Tổng học viên",
+      "estimatedRevenue": "Doanh thu ước tính",
+      "completion": "Hoàn thành",
+      "comments": "Bình luận"
+    },
+    "instructor": "Giảng viên",
+    "free": "Miễn phí",
+    "searchPlaceholder": "Tìm khóa học hoặc giảng viên...",
+    "levelPlaceholder": "Trình độ",
+    "total_other": "Tổng {{count}} khóa học"
+  },
+  "lecturerStats": {
+    "columns": {
+      "lecturer": "Giảng viên",
+      "expertise": "Chuyên môn",
+      "publishedCourses": "Khóa học đã xuất bản",
+      "avgCompletion": "Tỷ lệ hoàn thành trung bình"
+    },
+    "notUpdated": "Chưa cập nhật",
+    "searchPlaceholder": "Tìm theo tên, email hoặc chuyên môn...",
+    "total_other": "Tổng {{count}} giảng viên"
+  },
+  "learningQuality": {
+    "lessonType": {
+      "video": "Bài học video",
+      "quiz": "Bài học kiểm tra",
+      "text": "Bài học văn bản"
+    },
+    "columns": {
+      "quizLesson": "Bài kiểm tra / Bài học",
+      "passingScore": "Điểm đạt",
+      "attemptsInPeriod": "Lượt làm bài (trong kỳ)"
+    },
+    "course": "Khóa học",
+    "points_other": "{{count}} điểm",
+    "passRate": "Tỷ lệ đạt",
+    "avgScore": "Điểm trung bình",
+    "quizSubmissions": "Lượt nộp bài kiểm tra",
+    "searchPlaceholder": "Tìm theo bài kiểm tra, bài học hoặc khóa học...",
+    "total_other": "Tổng {{count}} bài kiểm tra"
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
 import { LineChartOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import type {
   AdminOverviewData,
   StatsGranularity,
@@ -15,11 +16,11 @@ interface GrowthTrendChartProps {
   loading?: boolean;
 }
 
-const GRANULARITY_LABEL: Record<StatsGranularity, string> = {
-  hour: 'Theo giờ',
-  day: 'Theo ngày',
-  week: 'Theo tuần',
-  month: 'Theo tháng',
+const GRANULARITY_LABEL_KEY: Record<StatsGranularity, string> = {
+  hour: 'trend.granularity.hour',
+  day: 'trend.granularity.day',
+  week: 'trend.granularity.week',
+  month: 'trend.granularity.month',
 };
 
 export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
@@ -27,6 +28,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
   granularity = 'day',
   loading,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
@@ -84,7 +86,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
           <Space size={8}>
             <LineChartOutlined style={{ fontSize: 16, color: token.colorText }} />
             <Title level={5} style={{ margin: 0 }}>
-              Xu hướng tăng trưởng
+              {t('trend.title')}
             </Title>
             <Tag
               style={{
@@ -95,12 +97,12 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 fontWeight: 500,
               }}
             >
-              {GRANULARITY_LABEL[granularity]}
+              {t(GRANULARITY_LABEL_KEY[granularity])}
             </Tag>
           </Space>
           <div>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Lượt đăng ký học mới so với người dùng mới theo thời gian
+              {t('trend.subtitle')}
             </Text>
           </div>
         </div>
@@ -116,7 +118,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 backgroundColor: token.colorInfo,
               }}
             />
-            <Text style={{ fontSize: 12 }}>Lượt đăng ký học mới</Text>
+            <Text style={{ fontSize: 12 }}>{t('trend.newEnrollments')}</Text>
           </Space>
           <Space size={6}>
             <span
@@ -128,7 +130,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 backgroundColor: token.colorSuccess,
               }}
             />
-            <Text style={{ fontSize: 12 }}>Người dùng mới</Text>
+            <Text style={{ fontSize: 12 }}>{t('trend.newUsers')}</Text>
           </Space>
         </Space>
       </div>
@@ -136,7 +138,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : trend.length === 0 ? (
-        <Empty description="Không có dữ liệu trong khoảng thời gian đã chọn" />
+        <Empty description={t('trend.empty')} />
       ) : (
         <div style={{ position: 'relative' }}>
           <svg
@@ -259,13 +261,13 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
             >
               <Text strong>{hovered.label}</Text>
               <Text style={{ color: token.colorInfo }}>
-                Lượt đăng ký học: <strong>{formatNumber(hovered.newEnrollments)}</strong>
+                {t('trend.enrollments')}: <strong>{formatNumber(hovered.newEnrollments)}</strong>
               </Text>
               <Text style={{ color: token.colorSuccess }}>
-                Người dùng mới: <strong>{formatNumber(hovered.newUsers)}</strong>
+                {t('trend.newUsers')}: <strong>{formatNumber(hovered.newUsers)}</strong>
               </Text>
               <Text>
-                Doanh thu ước tính: <strong>{formatVnd(hovered.estimatedRevenue)}</strong>
+                {t('trend.estimatedRevenue')}: <strong>{formatVnd(hovered.estimatedRevenue)}</strong>
               </Text>
             </div>
           )}

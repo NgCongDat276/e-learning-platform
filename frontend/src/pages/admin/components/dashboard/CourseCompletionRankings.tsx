@@ -3,6 +3,7 @@ import { Card, Col, Empty, Row, Skeleton, Space, Typography, theme } from 'antd'
 import { FallOutlined, RiseOutlined } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { getAdminCourseRankingsApi } from '../../../../api/admin-stats.api';
 import type { CourseCompletionRankItem } from '../../../../types/admin-stats.types';
 import { formatNumber } from './formatters';
@@ -26,6 +27,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
   loading,
   minEnrollments,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const isHighest = variant === 'highest';
 
@@ -72,7 +74,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
       ) : items.length === 0 ? (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description={`Chưa có khóa học đã xuất bản nào có ít nhất ${minEnrollments} lượt đăng ký học`}
+          description={t('rankings.empty', { min: minEnrollments })}
         />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -135,7 +137,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
                       {item.title}
                     </Link>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      {formatNumber(item.completedEnrollments)}/{formatNumber(item.totalEnrollments)} đã hoàn thành ·{' '}
+                      {formatNumber(item.completedEnrollments)}/{formatNumber(item.totalEnrollments)} {t('rankings.completed')} ·{' '}
                       {item.lecturerName}
                     </Text>
                   </div>
@@ -169,6 +171,7 @@ interface CourseCompletionRankingsProps {
 export const CourseCompletionRankings: React.FC<
   CourseCompletionRankingsProps
 > = ({ minEnrollments = 10, limit = 5 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { data, isLoading } = useQuery({
     queryKey: ['admin-stats-course-rankings', minEnrollments, limit],
     queryFn: () => getAdminCourseRankingsApi({ minEnrollments, limit }),
@@ -180,8 +183,8 @@ export const CourseCompletionRankings: React.FC<
     <Row gutter={[16, 16]}>
       <Col xs={24} lg={12}>
         <RankListCard
-          title="Tỷ lệ hoàn thành cao nhất"
-          subtitle={`Top ${limit} khóa học đã xuất bản (≥ ${minEnrollments} lượt đăng ký học)`}
+          title={t('rankings.highest.title')}
+          subtitle={t('rankings.highest.subtitle', { limit, min: minEnrollments })}
           variant="highest"
           items={rankings?.highest ?? []}
           loading={isLoading}
@@ -190,8 +193,8 @@ export const CourseCompletionRankings: React.FC<
       </Col>
       <Col xs={24} lg={12}>
         <RankListCard
-          title="Cần cải thiện"
-          subtitle={`${limit} khóa học có tỷ lệ hoàn thành thấp nhất (≥ ${minEnrollments} lượt đăng ký học)`}
+          title={t('rankings.lowest.title')}
+          subtitle={t('rankings.lowest.subtitle', { limit, min: minEnrollments })}
           variant="lowest"
           items={rankings?.lowest ?? []}
           loading={isLoading}

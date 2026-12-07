@@ -34,6 +34,8 @@ import {
   FilePdfOutlined,
 } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import {
   getLecturerRequestsApi,
   getLecturerRequestsStatsApi,
@@ -55,6 +57,7 @@ interface LecturerRequestsTabProps {
 }
 
 export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStatsChange }) => {
+  const { t } = useTranslation('adminLecturerRequests');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -146,13 +149,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Không thể tải danh sách đơn đăng ký giảng viên');
+          message.error(t('loadError'));
         }
       } finally {
         setLoading(false);
       }
     },
-    [pagination.page, pagination.limit, searchKeyword, statusFilter, message]
+    [pagination.page, pagination.limit, searchKeyword, statusFilter, message, t]
   );
 
   useEffect(() => {
@@ -193,10 +196,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
     try {
       const res = await reviewLecturerRequestApi(record.id, {
         status: 'approved',
-        note: 'Đã được quản trị viên duyệt',
+        note: t('approveDefaultNote'),
       });
       if (res.success) {
-        message.success(`Đã duyệt! ${record.candidate.full_name} hiện là giảng viên.`);
+        message.success(t('approveSuccess', { name: record.candidate.full_name }));
         fetchRequests(pagination.page, pagination.limit, searchKeyword, statusFilter);
         fetchStats();
         if (onStatsChange) onStatsChange();
@@ -205,7 +208,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể duyệt đơn đăng ký');
+        message.error(t('approveError'));
       }
     } finally {
       setReviewingId(null);
@@ -226,10 +229,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
     try {
       const res = await reviewLecturerRequestApi(rejectTargetRequest.id, {
         status: 'rejected',
-        note: rejectNote.trim() || 'Đơn đăng ký chưa được chấp thuận vào thời điểm này.',
+        note: rejectNote.trim() || t('rejectDefaultNote'),
       });
       if (res.success) {
-        message.info(`Đã từ chối đơn đăng ký của ${rejectTargetRequest.candidate.full_name}.`);
+        message.info(t('rejectInfo', { name: rejectTargetRequest.candidate.full_name }));
         setRejectModalOpen(false);
         fetchRequests(pagination.page, pagination.limit, searchKeyword, statusFilter);
         fetchStats();
@@ -239,7 +242,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể từ chối đơn đăng ký');
+        message.error(t('rejectError'));
       }
     } finally {
       setSubmittingReject(false);
@@ -267,7 +270,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               padding: '2px 8px',
             }}
           >
-            Chờ duyệt
+            {t('status.pending')}
           </Tag>
         );
       case 'approved':
@@ -283,7 +286,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               padding: '2px 8px',
             }}
           >
-            Đã duyệt
+            {t('status.approved')}
           </Tag>
         );
       case 'rejected':
@@ -299,7 +302,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               padding: '2px 8px',
             }}
           >
-            Từ chối
+            {t('status.rejected')}
           </Tag>
         );
     }
@@ -307,7 +310,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
 
   const columns: ColumnsType<LecturerRequest> = [
     {
-      title: 'Ứng viên',
+      title: t('columns.applicant'),
       key: 'applicant',
       minWidth: 250,
       render: (_, record) => (
@@ -338,7 +341,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       ),
     },
     {
-      title: 'Học vấn & Chuyên môn',
+      title: t('columns.credentials'),
       key: 'credentials',
       width: 250,
       render: (_, record) => (
@@ -358,11 +361,11 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             </Tag>
           ) : (
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Chưa cung cấp học vị
+              {t('noDegree')}
             </Text>
           )}
           <Text type="secondary" style={{ fontSize: 12 }} ellipsis={{ tooltip: record.candidate.expertise || '' }}>
-            {record.candidate.expertise || 'Chưa cung cấp chuyên môn'}
+            {record.candidate.expertise || t('noExpertise')}
           </Text>
           {record.candidate.cv_url && (
             <Button
@@ -374,14 +377,14 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               rel="noopener noreferrer"
               style={{ padding: 0, height: 'auto', fontSize: 12, color: token.colorInfo }}
             >
-              Xem tài liệu CV <LinkOutlined style={{ fontSize: 10 }} />
+              {t('viewCv')} <LinkOutlined style={{ fontSize: 10 }} />
             </Button>
           )}
         </Space>
       ),
     },
     {
-      title: 'Ngày đăng ký',
+      title: t('columns.appliedDate'),
       dataIndex: 'created_at',
       key: 'created_at',
       width: 130,
@@ -390,7 +393,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         const d = new Date(dateStr);
         return (
           <Text style={{ fontSize: 13 }}>
-            {d.toLocaleDateString('vi-VN', {
+            {d.toLocaleDateString(getNumberLocale(), {
               day: '2-digit',
               month: '2-digit',
               year: 'numeric',
@@ -400,32 +403,32 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       },
     },
     {
-      title: 'Trạng thái',
+      title: t('columns.status'),
       dataIndex: 'status',
       key: 'status',
       width: 140,
       render: (status: LecturerRequestStatus) => renderStatusTag(status),
     },
     {
-      title: 'Lịch sử xét duyệt',
+      title: t('columns.reviewAudit'),
       key: 'review_audit',
       width: 180,
       render: (_, record) => {
         if (record.status === 'pending') {
           return (
             <Text type="secondary" style={{ fontSize: 12, fontStyle: 'italic' }}>
-              Đang chờ quyết định
+              {t('awaitingDecision')}
             </Text>
           );
         }
         return (
           <Space direction="vertical" size={2}>
             <Text style={{ fontSize: 12 }}>
-              bởi <Text strong>{record.reviewer?.full_name || 'Quản trị viên'}</Text>
+              {t('reviewedBy')} <Text strong>{record.reviewer?.full_name || t('common:role.admin')}</Text>
             </Text>
             {record.reviewed_at && (
               <Text type="secondary" style={{ fontSize: 11 }}>
-                {new Date(record.reviewed_at).toLocaleDateString('vi-VN', {
+                {new Date(record.reviewed_at).toLocaleDateString(getNumberLocale(), {
                   day: '2-digit',
                   month: '2-digit',
                   year: 'numeric',
@@ -448,7 +451,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       },
     },
     {
-      title: 'Thao tác',
+      title: t('columns.actions'),
       key: 'actions',
       width: 180,
       render: (_, record) => {
@@ -458,7 +461,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         return (
           <Space size="small">
             {/* View Full Profile */}
-            <Tooltip title="Xem hồ sơ & lý lịch ứng viên">
+            <Tooltip title={t('actions.viewProfile')}>
               <Button
                 size="small"
                 icon={<EyeOutlined />}
@@ -471,10 +474,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <>
                 {/* Approve */}
                 <Popconfirm
-                  title="Duyệt đơn đăng ký này?"
-                  description="Người dùng sẽ được nâng lên vai trò giảng viên và có đầy đủ quyền giảng dạy."
-                  okText="Duyệt"
-                  cancelText="Hủy"
+                  title={t('approveConfirm.title')}
+                  description={t('approveConfirm.listDescription')}
+                  okText={t('approveConfirm.ok')}
+                  cancelText={t('common:actions.cancel')}
                   okButtonProps={{
                     style: {
                       backgroundColor: token.colorPrimary,
@@ -486,7 +489,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   }}
                   onConfirm={() => handleApprove(record)}
                 >
-                  <Tooltip title="Duyệt & cấp vai trò giảng viên">
+                  <Tooltip title={t('actions.approveAndGrant')}>
                     <Button
                       size="small"
                       loading={isActionLoading}
@@ -502,7 +505,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 </Popconfirm>
 
                 {/* Reject */}
-                <Tooltip title="Từ chối đơn đăng ký">
+                <Tooltip title={t('actions.reject')}>
                   <Button
                     size="small"
                     danger
@@ -535,7 +538,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Chờ duyệt
+                {t('status.pending')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#f59e0b' }}>
                 {stats.pending}
@@ -555,7 +558,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Đã duyệt
+                {t('status.approved')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
                 {stats.approved}
@@ -575,7 +578,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Từ chối
+                {t('status.rejected')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#ef4444' }}>
                 {stats.rejected}
@@ -595,7 +598,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Tổng số đơn
+                {t('metrics.total')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.total}
@@ -626,7 +629,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Col xs={24} md={16}>
             <Space wrap size="middle">
               <Input
-                placeholder="Tìm theo tên hoặc email ứng viên..."
+                placeholder={t('searchPlaceholder')}
                 prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
@@ -639,10 +642,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 onChange={(val) => setStatusFilter(val)}
                 style={{ width: 170, borderRadius: 4 }}
               >
-                <Option value="pending">Chỉ chờ duyệt</Option>
-                <Option value="approved">Đã duyệt</Option>
-                <Option value="rejected">Từ chối</Option>
-                <Option value="all">Tất cả đơn</Option>
+                <Option value="pending">{t('filter.pendingOnly')}</Option>
+                <Option value="approved">{t('status.approved')}</Option>
+                <Option value="rejected">{t('status.rejected')}</Option>
+                <Option value="all">{t('filter.all')}</Option>
               </Select>
               <Button
                 type="primary"
@@ -656,7 +659,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   fontWeight: 600,
                 }}
               >
-                Lọc
+                {t('filter.apply')}
               </Button>
               {(searchKeyword || statusFilter !== 'pending') && (
                 <Button
@@ -664,15 +667,19 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   onClick={handleReset}
                   style={{ borderRadius: 4 }}
                 >
-                  Đặt lại
+                  {t('filter.reset')}
                 </Button>
               )}
             </Space>
           </Col>
           <Col xs={24} md={8} style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Hiển thị <Text strong>{requests.length}</Text> / <Text strong>{pagination.total}</Text>{' '}
-              đơn đăng ký
+              <Trans
+                i18nKey="displaying"
+                ns="adminLecturerRequests"
+                values={{ shown: requests.length, total: pagination.total }}
+                components={{ bold: <Text strong /> }}
+              />
             </Text>
           </Col>
         </Row>
@@ -689,7 +696,11 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             total: pagination.total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '20', '50'],
-            showTotal: (total, range) => `${range[0]}-${range[1]} / ${total} đơn đăng ký`,
+            showTotal: (total, range) => t('paginationTotal', {
+              from: range[0],
+              to: range[1],
+              count: total,
+            }),
           }}
           onChange={handleTableChange}
           scroll={{ x: 900 }}
@@ -706,13 +717,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         title={
           <Space align="center">
             <StopOutlined style={{ color: token.colorError }} />
-            <Text strong>Từ chối đơn đăng ký giảng viên</Text>
+            <Text strong>{t('rejectModal.title')}</Text>
           </Space>
         }
         onCancel={() => setRejectModalOpen(false)}
         footer={[
           <Button key="cancel" onClick={() => setRejectModalOpen(false)} style={{ borderRadius: 4 }}>
-            Hủy
+            {t('common:actions.cancel')}
           </Button>,
           <Button
             key="confirm"
@@ -722,25 +733,26 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             onClick={handleConfirmReject}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Xác nhận từ chối
+            {t('rejectModal.confirm')}
           </Button>,
         ]}
         destroyOnClose
       >
         <Paragraph type="secondary" style={{ fontSize: 14, marginTop: 8 }}>
-          Bạn có chắc muốn từ chối đơn đăng ký giảng viên của{' '}
-          <Text strong style={{ color: token.colorText }}>
-            {rejectTargetRequest?.candidate.full_name}
-          </Text>
-          ? Ứng viên sẽ vẫn là học viên.
+          <Trans
+            i18nKey="rejectModal.confirmText"
+            ns="adminLecturerRequests"
+            values={{ name: rejectTargetRequest?.candidate.full_name }}
+            components={{ candidate: <Text strong style={{ color: token.colorText }} /> }}
+          />
         </Paragraph>
         <div style={{ marginTop: 16 }}>
           <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 6 }}>
-            Ghi chú phản hồi khi từ chối (không bắt buộc):
+            {t('rejectModal.noteLabel')}
           </Text>
           <TextArea
             rows={3}
-            placeholder="Ví dụ: Không truy cập được tài liệu CV, hoặc bằng cấp chưa đáp ứng tiêu chuẩn chuyên môn hiện tại."
+            placeholder={t('rejectModal.notePlaceholder')}
             value={rejectNote}
             onChange={(e) => setRejectNote(e.target.value)}
             style={{ borderRadius: 4 }}
@@ -757,7 +769,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Space align="center">
             <UserOutlined style={{ color: token.colorPrimary }} />
             <Text strong style={{ fontSize: 16 }}>
-              Chi tiết đơn đăng ký giảng viên
+              {t('drawer.title')}
             </Text>
           </Space>
         }
@@ -807,22 +819,22 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
 
             {/* Academic Information */}
             <Descriptions
-              title={<Text strong style={{ fontSize: 14 }}>Học vấn & Chứng chỉ</Text>}
+              title={<Text strong style={{ fontSize: 14 }}>{t('drawer.academic')}</Text>}
               bordered
               column={1}
               size="small"
               styles={{ label: { width: 140, fontWeight: 600 } }}
             >
-              <Descriptions.Item label="Học vị cao nhất">
+              <Descriptions.Item label={t('drawer.highestDegree')}>
                 {selectedRequest.candidate.degree || '—'}
               </Descriptions.Item>
-              <Descriptions.Item label="Chuyên môn chính">
+              <Descriptions.Item label={t('drawer.primaryExpertise')}>
                 {selectedRequest.candidate.expertise || '—'}
               </Descriptions.Item>
-              <Descriptions.Item label="Chứng chỉ">
+              <Descriptions.Item label={t('drawer.certifications')}>
                 {selectedRequest.candidate.certificates || '—'}
               </Descriptions.Item>
-              <Descriptions.Item label="Tài liệu CV">
+              <Descriptions.Item label={t('drawer.cvDocument')}>
                 {selectedRequest.candidate.cv_url ? (
                   <Button
                     type="link"
@@ -832,10 +844,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                     rel="noopener noreferrer"
                     style={{ padding: 0 }}
                   >
-                    Mở liên kết tài liệu <LinkOutlined />
+                    {t('drawer.openDocument')} <LinkOutlined />
                   </Button>
                 ) : (
-                  <Text type="secondary">Chưa cung cấp liên kết</Text>
+                  <Text type="secondary">{t('drawer.noLink')}</Text>
                 )}
               </Descriptions.Item>
             </Descriptions>
@@ -843,7 +855,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             {/* Biography */}
             <div>
               <Text strong style={{ fontSize: 14, display: 'block', marginBottom: 8 }}>
-                Tiểu sử nghề nghiệp
+                {t('drawer.biography')}
               </Text>
               <Paragraph
                 style={{
@@ -855,33 +867,33 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   lineHeight: 1.6,
                 }}
               >
-                {selectedRequest.candidate.bio || 'Ứng viên chưa cung cấp tiểu sử.'}
+                {selectedRequest.candidate.bio || t('drawer.noBiography')}
               </Paragraph>
             </div>
 
             {/* Application Audit */}
             <Descriptions
-              title={<Text strong style={{ fontSize: 14 }}>Tiến trình xử lý đơn</Text>}
+              title={<Text strong style={{ fontSize: 14 }}>{t('drawer.timeline')}</Text>}
               bordered
               column={1}
               size="small"
               styles={{ label: { width: 140, fontWeight: 600 } }}
             >
-              <Descriptions.Item label="Ngày nộp">
-                {new Date(selectedRequest.created_at).toLocaleString('vi-VN')}
+              <Descriptions.Item label={t('drawer.submittedOn')}>
+                {new Date(selectedRequest.created_at).toLocaleString(getNumberLocale())}
               </Descriptions.Item>
               {selectedRequest.reviewed_at && (
-                <Descriptions.Item label="Ngày xét duyệt">
-                  {new Date(selectedRequest.reviewed_at).toLocaleString('vi-VN')}
+                <Descriptions.Item label={t('drawer.reviewedOn')}>
+                  {new Date(selectedRequest.reviewed_at).toLocaleString(getNumberLocale())}
                 </Descriptions.Item>
               )}
               {selectedRequest.reviewer && (
-                <Descriptions.Item label="Người xét duyệt">
+                <Descriptions.Item label={t('drawer.reviewedBy')}>
                   {selectedRequest.reviewer.full_name} ({selectedRequest.reviewer.email})
                 </Descriptions.Item>
               )}
               {selectedRequest.note && (
-                <Descriptions.Item label="Ghi chú xét duyệt">
+                <Descriptions.Item label={t('drawer.reviewNote')}>
                   {selectedRequest.note}
                 </Descriptions.Item>
               )}
@@ -891,10 +903,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             {selectedRequest.status === 'pending' && (
               <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
                 <Popconfirm
-                  title="Duyệt đơn đăng ký này?"
-                  description="Ứng viên sẽ được cấp quyền giảng viên ngay lập tức."
-                  okText="Duyệt"
-                  cancelText="Hủy"
+                  title={t('approveConfirm.title')}
+                  description={t('approveConfirm.drawerDescription')}
+                  okText={t('approveConfirm.ok')}
+                  cancelText={t('common:actions.cancel')}
                   onConfirm={() => {
                     handleApprove(selectedRequest);
                     setDetailDrawerOpen(false);
@@ -912,7 +924,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                       fontWeight: 600,
                     }}
                   >
-                    Duyệt đơn đăng ký
+                    {t('drawer.approve')}
                   </Button>
                 </Popconfirm>
                 <Button
@@ -924,7 +936,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   }}
                   style={{ flex: 1, borderRadius: 4, fontWeight: 600 }}
                 >
-                  Từ chối đơn đăng ký
+                  {t('drawer.reject')}
                 </Button>
               </div>
             )}

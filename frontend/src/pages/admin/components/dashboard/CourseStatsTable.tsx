@@ -4,6 +4,7 @@ import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
 import { SearchOutlined } from '@ant-design/icons';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getAdminCourseStatsApi } from '../../../../api/admin-stats.api';
 import type {
   CourseStatsItem,
@@ -18,15 +19,16 @@ interface CourseStatsTableProps {
   timeRange: TimeRangeQuery;
 }
 
-const STATUS_COLOR: Record<string, { bg: string; text: string; label: string }> = {
-  published: { bg: '#ecfdf5', text: '#059669', label: 'Đã xuất bản' },
-  draft: { bg: '#fef3c7', text: '#b45309', label: 'Bản nháp' },
-  hidden: { bg: '#f5f5f5', text: '#525252', label: 'Đã ẩn' },
+const STATUS_COLOR: Record<string, { bg: string; text: string; labelKey: string }> = {
+  published: { bg: '#ecfdf5', text: '#059669', labelKey: 'common:courseStatus.published' },
+  draft: { bg: '#fef3c7', text: '#b45309', labelKey: 'common:courseStatus.draft' },
+  hidden: { bg: '#f5f5f5', text: '#525252', labelKey: 'common:courseStatus.hidden' },
 };
 
 export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
   timeRange,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -76,7 +78,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
 
   const columns: ColumnsType<CourseStatsItem> = [
     {
-      title: 'Khóa học',
+      title: t('courseStats.columns.course'),
       dataIndex: 'title',
       key: 'title',
       render: (_, record) => (
@@ -85,13 +87,13 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             {record.title}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Giảng viên: {record.lecturerName}
+            {t('courseStats.instructor')}: {record.lecturerName}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Trạng thái',
+      title: t('courseStats.columns.status'),
       dataIndex: 'status',
       key: 'status',
       width: 115,
@@ -107,22 +109,22 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
               fontWeight: 600,
             }}
           >
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Giá',
+      title: t('courseStats.columns.price'),
       dataIndex: 'price',
       key: 'price',
       sorter: true,
       align: 'right',
       width: 120,
-      render: (val: number) => (val > 0 ? formatVnd(val) : 'Miễn phí'),
+      render: (val: number) => (val > 0 ? formatVnd(val) : t('courseStats.free')),
     },
     {
-      title: 'Lượt đăng ký học (trong kỳ)',
+      title: t('courseStats.columns.enrollmentsInPeriod'),
       dataIndex: 'enrollmentsInPeriod',
       key: 'enrollmentsInPeriod',
       sorter: true,
@@ -132,7 +134,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Tổng học viên',
+      title: t('courseStats.columns.totalStudents'),
       dataIndex: 'totalEnrollments',
       key: 'totalEnrollments',
       sorter: true,
@@ -141,7 +143,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => formatNumber(val),
     },
     {
-      title: 'Doanh thu ước tính',
+      title: t('courseStats.columns.estimatedRevenue'),
       dataIndex: 'estimatedRevenue',
       key: 'estimatedRevenue',
       sorter: true,
@@ -150,7 +152,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => formatVnd(val),
     },
     {
-      title: 'Hoàn thành',
+      title: t('courseStats.columns.completion'),
       dataIndex: 'completionRate',
       key: 'completionRate',
       sorter: true,
@@ -163,7 +165,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       ),
     },
     {
-      title: 'Bình luận',
+      title: t('courseStats.columns.comments'),
       dataIndex: 'commentsCount',
       key: 'commentsCount',
       sorter: true,
@@ -178,7 +180,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
         <Space wrap>
           <Input.Search
-            placeholder="Tìm khóa học hoặc giảng viên..."
+            placeholder={t('courseStats.searchPlaceholder')}
             allowClear
             value={searchInput}
             onChange={(e) => {
@@ -196,7 +198,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             style={{ width: 260 }}
           />
           <Select
-            placeholder="Trạng thái"
+            placeholder={t('courseStats.columns.status')}
             allowClear
             value={status}
             onChange={(val) => {
@@ -205,13 +207,13 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             }}
             style={{ width: 140 }}
             options={[
-              { label: 'Đã xuất bản', value: 'published' },
-              { label: 'Bản nháp', value: 'draft' },
-              { label: 'Đã ẩn', value: 'hidden' },
+              { label: t('common:courseStatus.published'), value: 'published' },
+              { label: t('common:courseStatus.draft'), value: 'draft' },
+              { label: t('common:courseStatus.hidden'), value: 'hidden' },
             ]}
           />
           <Select
-            placeholder="Trình độ"
+            placeholder={t('courseStats.levelPlaceholder')}
             allowClear
             value={level}
             onChange={(val) => {
@@ -220,9 +222,9 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             }}
             style={{ width: 145 }}
             options={[
-              { label: 'Cơ bản', value: 'beginner' },
-              { label: 'Trung cấp', value: 'intermediate' },
-              { label: 'Nâng cao', value: 'advanced' },
+              { label: t('common:level.beginner'), value: 'beginner' },
+              { label: t('common:level.intermediate'), value: 'intermediate' },
+              { label: t('common:level.advanced'), value: 'advanced' },
             ]}
           />
         </Space>
@@ -241,7 +243,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Tổng ${total} khóa học`,
+          showTotal: (total) => t('courseStats.total', { count: total }),
         }}
       />
     </div>

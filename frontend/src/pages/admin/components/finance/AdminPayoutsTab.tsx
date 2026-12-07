@@ -23,6 +23,8 @@ import {
   ThunderboltOutlined,
 } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import {
   completeAdminPayoutApi,
   generateAdminPayoutCycleApi,
@@ -36,11 +38,11 @@ import type {
 
 const { Text, Title } = Typography;
 
-const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; label: string }> = {
-  pending: { color: 'warning', label: 'Chờ xử lý' },
-  completed: { color: 'success', label: 'Hoàn tất' },
-  rejected: { color: 'error', label: 'Từ chối' },
-  cancelled: { color: 'default', label: 'Đã hủy' },
+const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; labelKey: string }> = {
+  pending: { color: 'warning', labelKey: 'payouts.status.pending' },
+  completed: { color: 'success', labelKey: 'payouts.status.completed' },
+  rejected: { color: 'error', labelKey: 'payouts.status.rejected' },
+  cancelled: { color: 'default', labelKey: 'payouts.status.cancelled' },
 };
 
 interface AdminPayoutsTabProps {
@@ -50,6 +52,7 @@ interface AdminPayoutsTabProps {
 export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
   onPayoutUpdated,
 }) => {
+  const { t } = useTranslation('adminFinance');
   const { message } = App.useApp();
 
   const [payouts, setPayouts] = useState<PayoutRequestItem[]>([]);
@@ -77,11 +80,11 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         setTotal(res.pagination?.total || res.data.length);
       }
     } catch {
-      message.error('Không thể tải danh sách yêu cầu chi trả');
+      message.error(t('payouts.loadError'));
     } finally {
       setLoading(false);
     }
-  }, [page, status, message]);
+  }, [page, status, message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -93,7 +96,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
           setTotal(res.pagination?.total || res.data.length);
         }
       } catch {
-        if (!ignore) message.error('Không thể tải danh sách yêu cầu chi trả');
+        if (!ignore) message.error(t('payouts.loadError'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -102,7 +105,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
     return () => {
       ignore = true;
     };
-  }, [page, status, message]);
+  }, [page, status, message, t]);
 
   const handleCompleteSubmit = async (values: {
     transactionReference: string;
@@ -116,7 +119,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         adminNote: values.adminNote?.trim() || undefined,
       });
       if (res.success) {
-        message.success('Đã đánh dấu chi trả hoàn tất');
+        message.success(t('payouts.completeSuccess'));
         setSelectedPayout(null);
         setModalMode(null);
         completeForm.resetFields();
@@ -127,7 +130,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể hoàn tất yêu cầu chi trả');
+        message.error(t('payouts.completeError'));
       }
     } finally {
       setSubmitting(false);
@@ -142,7 +145,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         adminNote: values.adminNote.trim(),
       });
       if (res.success) {
-        message.success('Đã từ chối yêu cầu chi trả và hoàn lại số dư cho giảng viên');
+        message.success(t('payouts.rejectSuccess'));
         setSelectedPayout(null);
         setModalMode(null);
         rejectForm.resetFields();
@@ -153,7 +156,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể từ chối yêu cầu chi trả');
+        message.error(t('payouts.rejectError'));
       }
     } finally {
       setSubmitting(false);
@@ -168,15 +171,21 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         const d = res.data;
         if (d.createdCount > 0) {
           message.success(
-            `Đã tạo ${d.createdCount} khoản chi trả cho kỳ ${d.cycleMonth}, tổng cộng ${d.totalAmount.toLocaleString('vi-VN')} ₫.`
+            t('payouts.generateSuccess', {
+              count: d.createdCount,
+              cycleMonth: d.cycleMonth,
+              amount: `${d.totalAmount.toLocaleString(getNumberLocale())} ₫`,
+            })
           );
         } else {
           message.info(
-            `Không có số dư đủ điều kiện mới cho kỳ ${d.cycleMonth}${
-              d.skippedMissingBankCount > 0
-                ? ` (${d.skippedMissingBankCount} giảng viên chưa có tài khoản ngân hàng)`
-                : ''
-            }.`
+            t('payouts.generateNone', {
+              cycleMonth: d.cycleMonth,
+              missingBank:
+                d.skippedMissingBankCount > 0
+                  ? t('payouts.generateMissingBank', { count: d.skippedMissingBankCount })
+                  : '',
+            })
           );
         }
         await fetchPayouts();
@@ -186,18 +195,18 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể chạy kỳ chi trả hằng tháng');
+        message.error(t('payouts.generateError'));
       }
     } finally {
       setGeneratingCycle(false);
     }
   };
 
-  const formatVnd = (v: number) => `${v.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (v: number) => `${v.toLocaleString(getNumberLocale())} ₫`;
 
   const columns: ColumnsType<PayoutRequestItem> = [
     {
-      title: 'Kỳ chi trả',
+      title: t('payouts.columns.cycle'),
       dataIndex: 'cycleMonth',
       render: (cycle: string | null | undefined) =>
         cycle ? (
@@ -205,14 +214,14 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             {cycle}
           </Tag>
         ) : (
-          <Text type="secondary">Thủ công</Text>
+          <Text type="secondary">{t('payouts.manual')}</Text>
         ),
     },
     {
-      title: 'Giảng viên',
+      title: t('payouts.columns.lecturer'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
-          <Text strong>{r.lecturer?.fullName || 'Giảng viên'}</Text>
+          <Text strong>{r.lecturer?.fullName || t('payouts.columns.lecturer')}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
             {r.lecturer?.email}
           </Text>
@@ -220,7 +229,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       ),
     },
     {
-      title: 'Số tiền',
+      title: t('payouts.columns.amount'),
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => (
@@ -230,37 +239,37 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       ),
     },
     {
-      title: 'Ngân hàng nhận',
+      title: t('payouts.columns.destinationBank'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>
             {r.bankName} · {r.bankAccountNumber}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {r.bankAccountName} · Nội dung CK: <Text code>{r.transferContent}</Text>
+            {r.bankAccountName} · {t('payouts.memo')}: <Text code>{r.transferContent}</Text>
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Trạng thái',
+      title: t('payouts.columns.status'),
       dataIndex: 'status',
       render: (st: PayoutStatus) => {
         const cfg = PAYOUT_STATUS_TAG[st];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Ngày tạo',
+      title: t('payouts.columns.createdAt'),
       dataIndex: 'createdAt',
-      render: (d: string) => new Date(d).toLocaleString('vi-VN'),
+      render: (d: string) => new Date(d).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Thao tác',
+      title: t('payouts.columns.actions'),
       align: 'right',
       render: (_, r) =>
         r.status === 'pending' ? (
@@ -281,7 +290,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                 borderRadius: 4,
               }}
             >
-              Thanh toán & Duyệt
+              {t('payouts.payAndApprove')}
             </Button>
             <Button
               size="small"
@@ -293,7 +302,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
               }}
               style={{ borderRadius: 4 }}
             >
-              Từ chối
+              {t('payouts.reject')}
             </Button>
           </Space>
         ) : (
@@ -322,7 +331,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       >
         <Select
           allowClear
-          placeholder="Lọc theo trạng thái"
+          placeholder={t('payouts.statusFilterPlaceholder')}
           style={{ width: 200 }}
           value={status}
           onChange={(val) => {
@@ -330,20 +339,20 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             setPage(1);
           }}
           options={[
-            { value: 'pending', label: 'Chờ xử lý' },
-            { value: 'completed', label: 'Hoàn tất' },
-            { value: 'rejected', label: 'Từ chối' },
-            { value: 'cancelled', label: 'Đã hủy' },
+            { value: 'pending', label: t('payouts.status.pending') },
+            { value: 'completed', label: t('payouts.status.completed') },
+            { value: 'rejected', label: t('payouts.status.rejected') },
+            { value: 'cancelled', label: t('payouts.status.cancelled') },
           ]}
         />
 
         <Space>
           <Popconfirm
-            title="Chạy kỳ chi trả hằng tháng ngay bây giờ?"
-            description="Tất cả giảng viên có số dư khả dụng từ mức tối thiểu trở lên và có tài khoản ngân hàng hợp lệ sẽ được đưa vào danh sách chi trả."
+            title={t('payouts.runCycle.confirmTitle')}
+            description={t('payouts.runCycle.confirmDescription')}
             onConfirm={() => void handleGenerateCycle()}
-            okText="Chạy kỳ chi trả"
-            cancelText="Hủy"
+            okText={t('payouts.runCycle.ok')}
+            cancelText={t('common:actions.cancel')}
           >
             <Button
               type="primary"
@@ -358,7 +367,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                 boxShadow: '2px 2px 0 0 #262626',
               }}
             >
-              Chạy kỳ chi trả (ngày 10)
+              {t('payouts.runCycle.button')}
             </Button>
           </Popconfirm>
           <Button
@@ -366,7 +375,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             onClick={() => void fetchPayouts()}
             style={{ borderRadius: 4 }}
           >
-            Làm mới
+            {t('common:actions.refresh')}
           </Button>
         </Space>
       </div>
@@ -396,7 +405,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         title={
           <Space>
             <CheckCircleOutlined style={{ color: '#059669' }} />
-            <span>Quét VietQR để chi trả cho giảng viên</span>
+            <span>{t('payouts.completeModal.title')}</span>
           </Space>
         }
       >
@@ -405,7 +414,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Alert
               type="info"
               showIcon
-              message="Quét mã VietQR bên dưới bằng ứng dụng ngân hàng để chuyển đúng số tiền, sau đó nhập mã giao dịch ngân hàng để hoàn tất."
+              message={t('payouts.completeModal.instructions')}
               style={{ marginBottom: 16, borderRadius: 6 }}
             />
 
@@ -421,7 +430,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             >
               <img
                 src={selectedPayout.vietqrUrl}
-                alt="VietQR chi trả"
+                alt={t('payouts.completeModal.qrAlt')}
                 style={{
                   maxWidth: 260,
                   width: '100%',
@@ -438,7 +447,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
               </Text>
               <br />
               <Text type="secondary">
-                {selectedPayout.bankAccountName} · Nội dung CK:{' '}
+                {selectedPayout.bankAccountName} · {t('payouts.memo')}:{' '}
                 <Text code>{selectedPayout.transferContent}</Text>
               </Text>
             </div>
@@ -452,15 +461,15 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             >
               <Form.Item
                 name="transactionReference"
-                label="Mã giao dịch ngân hàng"
+                label={t('payouts.completeModal.transactionReference')}
                 rules={[
-                  { required: true, message: 'Vui lòng nhập mã giao dịch ngân hàng' },
+                  { required: true, message: t('payouts.completeModal.transactionReferenceRequired') },
                 ]}
               >
-                <Input placeholder="Ví dụ: FT261123998811" style={{ borderRadius: 4 }} />
+                <Input placeholder={t('payouts.completeModal.transactionReferencePlaceholder')} style={{ borderRadius: 4 }} />
               </Form.Item>
-              <Form.Item name="adminNote" label="Ghi chú đối soát (không bắt buộc)">
-                <Input.TextArea rows={2} placeholder="Ví dụ: Chuyển khoản qua VCB" />
+              <Form.Item name="adminNote" label={t('payouts.completeModal.note')}>
+                <Input.TextArea rows={2} placeholder={t('payouts.completeModal.notePlaceholder')} />
               </Form.Item>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                 <Button
@@ -470,7 +479,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                   }}
                   style={{ borderRadius: 4 }}
                 >
-                  Đóng
+                  {t('common:actions.close')}
                 </Button>
                 <Button
                   type="primary"
@@ -484,7 +493,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                     borderRadius: 4,
                   }}
                 >
-                  Xác nhận đã chuyển khoản
+                  {t('payouts.completeModal.confirm')}
                 </Button>
               </div>
             </Form>
@@ -502,7 +511,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         title={
           <Space>
             <CloseCircleOutlined style={{ color: '#ef4444' }} />
-            <span>Từ chối yêu cầu chi trả</span>
+            <span>{t('payouts.rejectModal.title')}</span>
           </Space>
         }
       >
@@ -511,20 +520,23 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Alert
               type="warning"
               showIcon
-              message={`${formatVnd(selectedPayout.amount)} sẽ được hoàn lại vào số dư khả dụng của ${selectedPayout.lecturer?.fullName || 'giảng viên'}.`}
+              message={t('payouts.rejectModal.refundNotice', {
+                amount: formatVnd(selectedPayout.amount),
+                name: selectedPayout.lecturer?.fullName || t('payouts.rejectModal.lecturerFallback'),
+              })}
               style={{ marginBottom: 16, borderRadius: 6 }}
             />
             <Form.Item
               name="adminNote"
-              label="Lý do từ chối"
+              label={t('payouts.rejectModal.reason')}
               rules={[
-                { required: true, message: 'Vui lòng nhập lý do từ chối' },
-                { min: 3, message: 'Lý do phải có ít nhất 3 ký tự' },
+                { required: true, message: t('payouts.rejectModal.reasonRequired') },
+                { min: 3, message: t('payouts.rejectModal.reasonMin') },
               ]}
             >
               <Input.TextArea
                 rows={3}
-                placeholder="Ví dụ: Tên chủ tài khoản ngân hàng không khớp..."
+                placeholder={t('payouts.rejectModal.reasonPlaceholder')}
               />
             </Form.Item>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
@@ -535,7 +547,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                 }}
                 style={{ borderRadius: 4 }}
               >
-                Đóng
+                {t('common:actions.close')}
               </Button>
               <Button
                 danger
@@ -544,7 +556,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                 loading={submitting}
                 style={{ borderRadius: 4 }}
               >
-                Xác nhận từ chối
+                {t('payouts.rejectModal.confirm')}
               </Button>
             </div>
           </Form>

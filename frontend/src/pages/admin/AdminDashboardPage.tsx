@@ -7,6 +7,7 @@ import {
   TeamOutlined,
 } from '@ant-design/icons';
 import dayjs, { Dayjs } from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAdminOverviewStatsApi } from '../../api/admin-stats.api';
 import {
@@ -37,6 +38,7 @@ function getPresetRange(preset: Exclude<PresetKey, 'custom'>): [Dayjs, Dayjs] {
 }
 
 export const AdminDashboardPage: React.FC = () => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const queryClient = useQueryClient();
   const isMobile = useIsMobile();
@@ -105,11 +107,11 @@ export const AdminDashboardPage: React.FC = () => {
           <Space size={10} align="center">
             <BarChartOutlined style={{ fontSize: 24, color: token.colorText }} />
             <Title level={2} style={{ margin: 0 }}>
-              Phân tích &amp; Tổng quan nền tảng
+              {t('page.title')}
             </Title>
           </Space>
           <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>
-            Theo dõi tăng trưởng người dùng, hiệu quả khóa học, lượt đăng ký học và chất lượng học tập
+            {t('page.subtitle')}
           </Paragraph>
         </div>
 
@@ -172,7 +174,7 @@ export const AdminDashboardPage: React.FC = () => {
               label: (
                 <Space size={6}>
                   <BookOutlined />
-                  <span>Thống kê khóa học</span>
+                  <span>{t('page.tabs.courses')}</span>
                 </Space>
               ),
               children: <CourseStatsTable timeRange={timeRangeQuery} />,
@@ -182,7 +184,7 @@ export const AdminDashboardPage: React.FC = () => {
               label: (
                 <Space size={6}>
                   <TeamOutlined />
-                  <span>Thống kê giảng viên</span>
+                  <span>{t('page.tabs.lecturers')}</span>
                 </Space>
               ),
               children: <LecturerStatsTable timeRange={timeRangeQuery} />,

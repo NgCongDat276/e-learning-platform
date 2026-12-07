@@ -1,0 +1,157 @@
+{
+  "page": {
+    "loadError": "Không thể tải tổng quan tài chính",
+    "title": "Quản lý tài chính & đối soát",
+    "subtitle": "Doanh thu PayOS, cấu hình chia sẻ lợi nhuận giữa Quản trị viên / Giảng viên và duyệt chi trả",
+    "refresh": "Làm mới dữ liệu"
+  },
+  "cards": {
+    "gmv": "Tổng doanh số nền tảng (GMV)",
+    "gmvPeriod_other": "30 ngày qua: {{amount}} ({{count}} đơn hàng)",
+    "adminProfit": "Lợi nhuận ròng của Quản trị viên",
+    "last30Days": "30 ngày qua: {{amount}}",
+    "lecturerEarnings": "Thu nhập của giảng viên",
+    "pendingPayouts": "Yêu cầu chi trả đang chờ xử lý",
+    "pendingPayoutsCount_other": "{{count}} yêu cầu đang chờ chuyển khoản"
+  },
+  "tabs": {
+    "orders": "Tất cả đơn hàng",
+    "payouts": "Duyệt chi trả (VietQR)",
+    "commission": "Cấu hình hoa hồng"
+  },
+  "orders": {
+    "status": {
+      "pending": "Chờ xử lý",
+      "paid": "Đã thanh toán",
+      "cancelled": "Đã hủy",
+      "expired": "Hết hạn",
+      "refunded": "Đã hoàn tiền"
+    },
+    "source": {
+      "global": "Mặc định",
+      "lecturer": "Giảng viên",
+      "course": "Khóa học"
+    },
+    "loadError": "Không thể tải danh sách đơn hàng",
+    "syncSuccess": "Đã đồng bộ đơn hàng #{{orderCode}}: {{status}}",
+    "syncError": "Không thể đồng bộ với PayOS",
+    "columns": {
+      "orderId": "Mã đơn hàng",
+      "courseAndLecturer": "Khóa học & Giảng viên",
+      "student": "Học viên",
+      "amount": "Số tiền (GMV)",
+      "revenueSplit": "Chia doanh thu (Quản trị viên / Giảng viên)",
+      "status": "Trạng thái",
+      "timestamp": "Thời gian",
+      "reconciliation": "Đối soát"
+    },
+    "lecturer": "Giảng viên",
+    "admin": "Quản trị viên ({{rate}}%)",
+    "syncPayos": "Đồng bộ PayOS",
+    "searchPlaceholder": "Tìm mã đơn hàng, email, khóa học...",
+    "statusFilterPlaceholder": "Lọc theo trạng thái"
+  },
+  "payouts": {
+    "status": {
+      "pending": "Chờ xử lý",
+      "completed": "Hoàn tất",
+      "rejected": "Từ chối",
+      "cancelled": "Đã hủy"
+    },
+    "loadError": "Không thể tải danh sách yêu cầu chi trả",
+    "completeSuccess": "Đã đánh dấu chi trả hoàn tất",
+    "completeError": "Không thể hoàn tất yêu cầu chi trả",
+    "rejectSuccess": "Đã từ chối yêu cầu chi trả và hoàn lại số dư cho giảng viên",
+    "rejectError": "Không thể từ chối yêu cầu chi trả",
+    "generateSuccess_other": "Đã tạo {{count}} khoản chi trả cho kỳ {{cycleMonth}}, tổng cộng {{amount}}.",
+    "generateNone": "Không có số dư đủ điều kiện mới cho kỳ {{cycleMonth}}{{missingBank}}.",
+    "generateMissingBank_other": " ({{count}} giảng viên chưa có tài khoản ngân hàng)",
+    "generateError": "Không thể chạy kỳ chi trả hằng tháng",
+    "columns": {
+      "cycle": "Kỳ chi trả",
+      "lecturer": "Giảng viên",
+      "amount": "Số tiền",
+      "destinationBank": "Ngân hàng nhận",
+      "status": "Trạng thái",
+      "createdAt": "Ngày tạo",
+      "actions": "Thao tác"
+    },
+    "manual": "Thủ công",
+    "memo": "Nội dung CK",
+    "payAndApprove": "Thanh toán & Duyệt",
+    "reject": "Từ chối",
+    "statusFilterPlaceholder": "Lọc theo trạng thái",
+    "runCycle": {
+      "confirmTitle": "Chạy kỳ chi trả hằng tháng ngay bây giờ?",
+      "confirmDescription": "Tất cả giảng viên có số dư khả dụng từ mức tối thiểu trở lên và có tài khoản ngân hàng hợp lệ sẽ được đưa vào danh sách chi trả.",
+      "ok": "Chạy kỳ chi trả",
+      "button": "Chạy kỳ chi trả (ngày 10)"
+    },
+    "completeModal": {
+      "title": "Quét VietQR để chi trả cho giảng viên",
+      "instructions": "Quét mã VietQR bên dưới bằng ứng dụng ngân hàng để chuyển đúng số tiền, sau đó nhập mã giao dịch ngân hàng để hoàn tất.",
+      "qrAlt": "VietQR chi trả",
+      "transactionReference": "Mã giao dịch ngân hàng",
+      "transactionReferenceRequired": "Vui lòng nhập mã giao dịch ngân hàng",
+      "transactionReferencePlaceholder": "Ví dụ: FT261123998811",
+      "note": "Ghi chú đối soát (không bắt buộc)",
+      "notePlaceholder": "Ví dụ: Chuyển khoản qua VCB",
+      "confirm": "Xác nhận đã chuyển khoản"
+    },
+    "rejectModal": {
+      "title": "Từ chối yêu cầu chi trả",
+      "refundNotice": "{{amount}} sẽ được hoàn lại vào số dư khả dụng của {{name}}.",
+      "lecturerFallback": "giảng viên",
+      "reason": "Lý do từ chối",
+      "reasonRequired": "Vui lòng nhập lý do từ chối",
+      "reasonMin": "Lý do phải có ít nhất 3 ký tự",
+      "reasonPlaceholder": "Ví dụ: Tên chủ tài khoản ngân hàng không khớp...",
+      "confirm": "Xác nhận từ chối"
+    }
+  },
+  "commission": {
+    "loadError": "Không thể tải cấu hình hoa hồng",
+    "global": {
+      "saveSuccess": "Đã cập nhật cấu hình tài chính nền tảng",
+      "saveError": "Không thể cập nhật cấu hình nền tảng",
+      "title": "Hoa hồng chung & Giới hạn hệ thống",
+      "defaultFee": "Phí nền tảng mặc định (Quản trị viên): {{admin}}% · Phần của giảng viên: {{lecturer}}%",
+      "minPayout": "Số tiền chi trả tối thiểu (VND)",
+      "orderExpiry": "Thời gian hết hạn đơn VietQR (phút)",
+      "minutesUnit": "phút",
+      "save": "Lưu cấu hình chung"
+    },
+    "lecturer": {
+      "resetSuccess": "Đã đặt lại giảng viên về tỷ lệ mặc định chung",
+      "setSuccess": "Đã đặt phí nền tảng {{rate}}% cho giảng viên",
+      "updateError": "Không thể cập nhật tỷ lệ hoa hồng của giảng viên",
+      "column": "Giảng viên",
+      "customRule": "Tùy chỉnh: Quản trị viên {{admin}}% / Giảng viên {{lecturer}}%",
+      "inheritsGlobal": "Kế thừa mặc định chung ({{rate}}%)",
+      "defaultPlaceholder": "Mặc định ({{rate}}%)",
+      "cardTitle": "Tỷ lệ hoa hồng tùy chỉnh theo giảng viên"
+    },
+    "course": {
+      "resetSuccess": "Đã đặt lại khóa học về tỷ lệ kế thừa từ Giảng viên / Mặc định chung",
+      "setSuccess": "Đã đặt phí nền tảng {{rate}}% cho khóa học",
+      "updateError": "Không thể cập nhật tỷ lệ hoa hồng của khóa học",
+      "column": "Khóa học có phí",
+      "lecturerAndPrice": "Giảng viên: {{lecturer}} · Giá: {{price}} ₫",
+      "overrideRule": "Ghi đè theo khóa học: Quản trị viên {{admin}}% / Giảng viên {{lecturer}}%",
+      "inheritsLecturerGlobal": "Kế thừa Giảng viên / Mặc định chung",
+      "inheritPlaceholder": "Kế thừa",
+      "cardTitle": "Tỷ lệ hoa hồng tùy chỉnh theo khóa học"
+    },
+    "reset": "Đặt lại",
+    "priorityNotice": "Thứ tự ưu tiên hoa hồng: Ghi đè theo khóa học > Ghi đè theo giảng viên > Mặc định chung. Thay đổi chỉ áp dụng cho đơn hàng mới tạo (các đơn đã thanh toán giữ nguyên tỷ lệ tại thời điểm đó).",
+    "appliedRule": "Quy tắc áp dụng",
+    "customAdminFee": "Phí tùy chỉnh của Quản trị viên (%)",
+    "actions": "Thao tác",
+    "simulator": {
+      "title": "Mô phỏng chia doanh thu (khóa học {{price}} ₫)",
+      "studentPays": "Học viên thanh toán:",
+      "adminProfit": "Lợi nhuận Quản trị viên ({{rate}}%):",
+      "lecturerEarnings": "Thu nhập giảng viên ({{rate}}%):"
+    }
+  }
+}

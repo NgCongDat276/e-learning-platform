@@ -22,6 +22,8 @@ import {
   UndoOutlined,
 } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import {
   getAdminCommissionSettingsApi,
   updateAdminPlatformSettingsApi,
@@ -33,6 +35,7 @@ import type { AdminCommissionSettingsResponse } from '../../../../types/revenue.
 const { Title, Text } = Typography;
 
 export const CommissionSettingsTab: React.FC = () => {
+  const { t } = useTranslation('adminFinance');
   const { message } = App.useApp();
 
   const [data, setData] = useState<AdminCommissionSettingsResponse | null>(null);
@@ -71,7 +74,7 @@ export const CommissionSettingsTab: React.FC = () => {
           setCourseDrafts(cMap);
         }
       } catch {
-        if (!ignore) message.error('Không thể tải cấu hình hoa hồng');
+        if (!ignore) message.error(t('commission.loadError'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -80,7 +83,7 @@ export const CommissionSettingsTab: React.FC = () => {
     return () => {
       ignore = true;
     };
-  }, [message]);
+  }, [message, t]);
 
   const handleSaveGlobal = async () => {
     setSavingGlobal(true);
@@ -91,14 +94,14 @@ export const CommissionSettingsTab: React.FC = () => {
         orderExpiryMinutes: expiryMinutes,
       });
       if (res.success && res.data) {
-        message.success('Đã cập nhật cấu hình tài chính nền tảng');
+        message.success(t('commission.global.saveSuccess'));
         setData((prev) => (prev ? { ...prev, settings: res.data! } : prev));
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể cập nhật cấu hình nền tảng');
+        message.error(t('commission.global.saveError'));
       }
     } finally {
       setSavingGlobal(false);
@@ -115,8 +118,8 @@ export const CommissionSettingsTab: React.FC = () => {
       if (res.success) {
         message.success(
           rate === null
-            ? 'Đã đặt lại giảng viên về tỷ lệ mặc định chung'
-            : `Đã đặt phí nền tảng ${rate}% cho giảng viên`
+            ? t('commission.lecturer.resetSuccess')
+            : t('commission.lecturer.setSuccess', { rate })
         );
         setLecturerDrafts((prev) => ({ ...prev, [lecturerId]: rate }));
         setData((prev) =>
@@ -131,7 +134,7 @@ export const CommissionSettingsTab: React.FC = () => {
         );
       }
     } catch {
-      message.error('Không thể cập nhật tỷ lệ hoa hồng của giảng viên');
+      message.error(t('commission.lecturer.updateError'));
     } finally {
       setSavingRowId(null);
     }
@@ -147,8 +150,8 @@ export const CommissionSettingsTab: React.FC = () => {
       if (res.success) {
         message.success(
           rate === null
-            ? 'Đã đặt lại khóa học về tỷ lệ kế thừa từ Giảng viên / Mặc định chung'
-            : `Đã đặt phí nền tảng ${rate}% cho khóa học`
+            ? t('commission.course.resetSuccess')
+            : t('commission.course.setSuccess', { rate })
         );
         setCourseDrafts((prev) => ({ ...prev, [courseId]: rate }));
         setData((prev) =>
@@ -163,7 +166,7 @@ export const CommissionSettingsTab: React.FC = () => {
         );
       }
     } catch {
-      message.error('Không thể cập nhật tỷ lệ hoa hồng của khóa học');
+      message.error(t('commission.course.updateError'));
     } finally {
       setSavingRowId(null);
     }
@@ -176,10 +179,11 @@ export const CommissionSettingsTab: React.FC = () => {
   const simPrice = 1_000_000;
   const simAdmin = Math.round((simPrice * defaultRate) / 100);
   const simLecturer = simPrice - simAdmin;
+  const groupSeparator = getNumberLocale() === 'en-US' ? ',' : '.';
 
   const lecturerColumns: ColumnsType<AdminCommissionSettingsResponse['lecturers'][0]> = [
     {
-      title: 'Giảng viên',
+      title: t('commission.lecturer.column'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.fullName}</Text>
@@ -190,26 +194,33 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Quy tắc áp dụng',
+      title: t('commission.appliedRule'),
       render: (_, r) =>
         r.platformFeeRate !== null ? (
           <Tag color="blue" style={{ borderRadius: 9999 }}>
-            Tùy chỉnh: Quản trị viên {r.platformFeeRate}% / Giảng viên {100 - r.platformFeeRate}%
+            {t('commission.lecturer.customRule', {
+              admin: r.platformFeeRate,
+              lecturer: 100 - r.platformFeeRate,
+            })}
           </Tag>
         ) : (
           <Tag style={{ borderRadius: 9999 }}>
-            Kế thừa mặc định chung ({data?.settings.defaultPlatformFeeRate}%)
+            {t('commission.lecturer.inheritsGlobal', {
+              rate: data?.settings.defaultPlatformFeeRate,
+            })}
           </Tag>
         ),
     },
     {
-      title: 'Phí tùy chỉnh của Quản trị viên (%)',
+      title: t('commission.customAdminFee'),
       render: (_, r) => (
         <InputNumber
           min={0}
           max={100}
           value={lecturerDrafts[r.id] ?? undefined}
-          placeholder={`Mặc định (${data?.settings.defaultPlatformFeeRate}%)`}
+          placeholder={t('commission.lecturer.defaultPlaceholder', {
+            rate: data?.settings.defaultPlatformFeeRate,
+          })}
           onChange={(val) =>
             setLecturerDrafts((prev) => ({
               ...prev,
@@ -222,7 +233,7 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Thao tác',
+      title: t('commission.actions'),
       align: 'right',
       render: (_, r) => (
         <Space>
@@ -242,7 +253,7 @@ export const CommissionSettingsTab: React.FC = () => {
               borderRadius: 4,
             }}
           >
-            Lưu
+            {t('common:actions.save')}
           </Button>
           {r.platformFeeRate !== null && (
             <Button
@@ -252,7 +263,7 @@ export const CommissionSettingsTab: React.FC = () => {
               onClick={() => void handleSaveLecturerRate(r.id, null)}
               style={{ borderRadius: 4 }}
             >
-              Đặt lại
+              {t('commission.reset')}
             </Button>
           )}
         </Space>
@@ -262,35 +273,41 @@ export const CommissionSettingsTab: React.FC = () => {
 
   const courseColumns: ColumnsType<AdminCommissionSettingsResponse['courses'][0]> = [
     {
-      title: 'Khóa học có phí',
+      title: t('commission.course.column'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.title}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Giảng viên: {r.lecturer.fullName} · Giá: {r.price.toLocaleString('vi-VN')} ₫
+            {t('commission.course.lecturerAndPrice', {
+              lecturer: r.lecturer.fullName,
+              price: r.price.toLocaleString(getNumberLocale()),
+            })}
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Quy tắc áp dụng',
+      title: t('commission.appliedRule'),
       render: (_, r) =>
         r.platformFeeRate !== null ? (
           <Tag color="purple" style={{ borderRadius: 9999 }}>
-            Ghi đè theo khóa học: Quản trị viên {r.platformFeeRate}% / Giảng viên {100 - r.platformFeeRate}%
+            {t('commission.course.overrideRule', {
+              admin: r.platformFeeRate,
+              lecturer: 100 - r.platformFeeRate,
+            })}
           </Tag>
         ) : (
-          <Tag style={{ borderRadius: 9999 }}>Kế thừa Giảng viên / Mặc định chung</Tag>
+          <Tag style={{ borderRadius: 9999 }}>{t('commission.course.inheritsLecturerGlobal')}</Tag>
         ),
     },
     {
-      title: 'Phí tùy chỉnh của Quản trị viên (%)',
+      title: t('commission.customAdminFee'),
       render: (_, r) => (
         <InputNumber
           min={0}
           max={100}
           value={courseDrafts[r.id] ?? undefined}
-          placeholder="Kế thừa"
+          placeholder={t('commission.course.inheritPlaceholder')}
           onChange={(val) =>
             setCourseDrafts((prev) => ({
               ...prev,
@@ -303,7 +320,7 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Thao tác',
+      title: t('commission.actions'),
       align: 'right',
       render: (_, r) => (
         <Space>
@@ -323,7 +340,7 @@ export const CommissionSettingsTab: React.FC = () => {
               borderRadius: 4,
             }}
           >
-            Lưu
+            {t('common:actions.save')}
           </Button>
           {r.platformFeeRate !== null && (
             <Button
@@ -333,7 +350,7 @@ export const CommissionSettingsTab: React.FC = () => {
               onClick={() => void handleSaveCourseRate(r.id, null)}
               style={{ borderRadius: 4 }}
             >
-              Đặt lại
+              {t('commission.reset')}
             </Button>
           )}
         </Space>
@@ -346,7 +363,7 @@ export const CommissionSettingsTab: React.FC = () => {
       <Alert
         type="info"
         showIcon
-        message="Thứ tự ưu tiên hoa hồng: Ghi đè theo khóa học > Ghi đè theo giảng viên > Mặc định chung. Thay đổi chỉ áp dụng cho đơn hàng mới tạo (các đơn đã thanh toán giữ nguyên tỷ lệ tại thời điểm đó)."
+        message={t('commission.priorityNotice')}
         style={{ borderRadius: 6 }}
       />
 
@@ -354,7 +371,7 @@ export const CommissionSettingsTab: React.FC = () => {
         title={
           <Space>
             <PercentageOutlined />
-            <span>Hoa hồng chung & Giới hạn hệ thống</span>
+            <span>{t('commission.global.title')}</span>
           </Space>
         }
         style={{ borderRadius: 8, border: '1.5px solid #262626' }}
@@ -364,8 +381,10 @@ export const CommissionSettingsTab: React.FC = () => {
             <Space direction="vertical" size="middle" style={{ width: '100%' }}>
               <div>
                 <Text strong>
-                  Phí nền tảng mặc định (Quản trị viên): {defaultRate}% · Phần của giảng viên:{' '}
-                  {100 - defaultRate}%
+                  {t('commission.global.defaultFee', {
+                    admin: defaultRate,
+                    lecturer: 100 - defaultRate,
+                  })}
                 </Text>
                 <Row gutter={16} align="middle" style={{ marginTop: 8 }}>
                   <Col flex="auto">
@@ -391,7 +410,7 @@ export const CommissionSettingsTab: React.FC = () => {
               <Row gutter={16}>
                 <Col xs={24} sm={12}>
                   <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                    Số tiền chi trả tối thiểu (VND)
+                    {t('commission.global.minPayout')}
                   </Text>
                   <InputNumber
                     style={{ width: '100%' }}
@@ -400,15 +419,15 @@ export const CommissionSettingsTab: React.FC = () => {
                     value={minPayout}
                     onChange={(val) => setMinPayout(Number(val ?? 0))}
                     formatter={(value) =>
-                      `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+                      `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator)
                     }
-                    parser={(value) => Number((value || '').replace(/\./g, ''))}
+                    parser={(value) => Number((value || '').split(groupSeparator).join(''))}
                     addonAfter="₫"
                   />
                 </Col>
                 <Col xs={24} sm={12}>
                   <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                    Thời gian hết hạn đơn VietQR (phút)
+                    {t('commission.global.orderExpiry')}
                   </Text>
                   <InputNumber
                     style={{ width: '100%' }}
@@ -416,7 +435,7 @@ export const CommissionSettingsTab: React.FC = () => {
                     max={1440}
                     value={expiryMinutes}
                     onChange={(val) => setExpiryMinutes(Number(val ?? 15))}
-                    addonAfter="phút"
+                    addonAfter={t('commission.global.minutesUnit')}
                   />
                 </Col>
               </Row>
@@ -435,7 +454,7 @@ export const CommissionSettingsTab: React.FC = () => {
                   boxShadow: '2px 2px 0 0 #262626',
                 }}
               >
-                Lưu cấu hình chung
+                {t('commission.global.save')}
               </Button>
             </Space>
           </Col>
@@ -450,24 +469,26 @@ export const CommissionSettingsTab: React.FC = () => {
               }}
             >
               <Title level={5} style={{ marginTop: 0 }}>
-                Mô phỏng chia doanh thu (khóa học 1.000.000 ₫)
+                {t('commission.simulator.title', {
+                  price: simPrice.toLocaleString(getNumberLocale()),
+                })}
               </Title>
               <Space direction="vertical" size="small" style={{ width: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text type="secondary">Học viên thanh toán:</Text>
-                  <Text strong>1.000.000 ₫</Text>
+                  <Text type="secondary">{t('commission.simulator.studentPays')}</Text>
+                  <Text strong>{simPrice.toLocaleString(getNumberLocale())} ₫</Text>
                 </div>
                 <Divider style={{ margin: '6px 0' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text>Lợi nhuận Quản trị viên ({defaultRate}%):</Text>
+                  <Text>{t('commission.simulator.adminProfit', { rate: defaultRate })}</Text>
                   <Text strong style={{ color: '#2563eb' }}>
-                    {simAdmin.toLocaleString('vi-VN')} ₫
+                    {simAdmin.toLocaleString(getNumberLocale())} ₫
                   </Text>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text>Thu nhập giảng viên ({100 - defaultRate}%):</Text>
+                  <Text>{t('commission.simulator.lecturerEarnings', { rate: 100 - defaultRate })}</Text>
                   <Text strong style={{ color: '#059669' }}>
-                    {simLecturer.toLocaleString('vi-VN')} ₫
+                    {simLecturer.toLocaleString(getNumberLocale())} ₫
                   </Text>
                 </div>
               </Space>
@@ -477,7 +498,7 @@ export const CommissionSettingsTab: React.FC = () => {
       </Card>
 
       <Card
-        title="Tỷ lệ hoa hồng tùy chỉnh theo giảng viên"
+        title={t('commission.lecturer.cardTitle')}
         style={{ borderRadius: 8 }}
       >
         <Table
@@ -490,7 +511,7 @@ export const CommissionSettingsTab: React.FC = () => {
       </Card>
 
       <Card
-        title="Tỷ lệ hoa hồng tùy chỉnh theo khóa học"
+        title={t('commission.course.cardTitle')}
         style={{ borderRadius: 8 }}
       >
         <Table

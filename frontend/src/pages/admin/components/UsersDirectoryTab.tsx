@@ -27,6 +27,8 @@ import {
   CrownOutlined,
 } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import { useAuth } from '../../../context/useAuth';
 import { getUsersListApi, updateUserStatusApi } from '../../../api/user.api';
 import type { User, UserRole } from '../../../types/auth.types';
@@ -36,6 +38,7 @@ const { Title, Text } = Typography;
 const { Option } = Select;
 
 export const UsersDirectoryTab: React.FC = () => {
+  const { t } = useTranslation('adminUsers');
   const { token } = theme.useToken();
   const { user: currentUser } = useAuth();
   const { message } = App.useApp();
@@ -98,13 +101,13 @@ export const UsersDirectoryTab: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Không thể tải danh sách người dùng');
+          message.error(t('directory.loadError'));
         }
       } finally {
         setLoading(false);
       }
     },
-    [pagination.page, pagination.limit, searchKeyword, roleFilter, message]
+    [pagination.page, pagination.limit, searchKeyword, roleFilter, message, t]
   );
 
   useEffect(() => {
@@ -140,7 +143,7 @@ export const UsersDirectoryTab: React.FC = () => {
 
   const handleToggleStatus = async (userRecord: User) => {
     if (userRecord.id === currentUser?.id) {
-      message.warning('Bạn không thể khóa tài khoản của chính mình');
+      message.warning(t('directory.cannotDeactivateSelf'));
       return;
     }
 
@@ -152,8 +155,8 @@ export const UsersDirectoryTab: React.FC = () => {
       if (res.success) {
         message.success(
           nextStatus
-            ? `Đã mở khóa người dùng "${userRecord.full_name}".`
-            : `Đã khóa người dùng "${userRecord.full_name}".`
+            ? t('directory.activated', { name: userRecord.full_name })
+            : t('directory.deactivated', { name: userRecord.full_name })
         );
         // Cập nhật lại UI tại chỗ
         setUsers((prev) =>
@@ -164,7 +167,7 @@ export const UsersDirectoryTab: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể cập nhật trạng thái người dùng');
+        message.error(t('directory.updateStatusError'));
       }
     } finally {
       setUpdatingUserId(null);
@@ -194,7 +197,7 @@ export const UsersDirectoryTab: React.FC = () => {
               padding: '2px 10px',
             }}
           >
-            Quản trị viên
+            {t('common:role.admin')}
           </Tag>
         );
       case 'lecturer':
@@ -210,7 +213,7 @@ export const UsersDirectoryTab: React.FC = () => {
               padding: '2px 10px',
             }}
           >
-            Giảng viên
+            {t('common:role.lecturer')}
           </Tag>
         );
       case 'student':
@@ -227,7 +230,7 @@ export const UsersDirectoryTab: React.FC = () => {
               padding: '2px 10px',
             }}
           >
-            Học viên
+            {t('common:role.student')}
           </Tag>
         );
     }
@@ -235,7 +238,7 @@ export const UsersDirectoryTab: React.FC = () => {
 
   const columns: ColumnsType<User> = [
     {
-      title: 'Hồ sơ người dùng',
+      title: t('directory.columns.profile'),
       key: 'user',
       render: (_, record) => (
         <Space size="middle" align="center">
@@ -266,7 +269,7 @@ export const UsersDirectoryTab: React.FC = () => {
                     border: `1px solid ${token.colorText}`,
                   }}
                 >
-                  Bạn
+                  {t('directory.you')}
                 </Tag>
               )}
             </Text>
@@ -278,14 +281,14 @@ export const UsersDirectoryTab: React.FC = () => {
       ),
     },
     {
-      title: 'Vai trò',
+      title: t('directory.columns.role'),
       dataIndex: 'role',
       key: 'role',
       width: 140,
       render: (role: UserRole) => renderRoleTag(role),
     },
     {
-      title: 'Thông tin chuyên môn',
+      title: t('directory.columns.professionalInfo'),
       key: 'teacher_profile',
       width: 220,
       render: (_, record) => {
@@ -304,7 +307,7 @@ export const UsersDirectoryTab: React.FC = () => {
                 </Text>
               ) : (
                 <Text type="secondary" style={{ fontSize: 12, fontStyle: 'italic' }}>
-                  Chưa cung cấp chuyên môn
+                  {t('directory.noExpertise')}
                 </Text>
               )}
             </div>
@@ -318,7 +321,7 @@ export const UsersDirectoryTab: React.FC = () => {
       },
     },
     {
-      title: 'Ngày tham gia',
+      title: t('directory.columns.joinedDate'),
       dataIndex: 'created_at',
       key: 'created_at',
       width: 130,
@@ -327,7 +330,7 @@ export const UsersDirectoryTab: React.FC = () => {
         const d = new Date(dateStr);
         return (
           <Text style={{ fontSize: 13 }}>
-            {d.toLocaleDateString('vi-VN', {
+            {d.toLocaleDateString(getNumberLocale(), {
               day: '2-digit',
               month: '2-digit',
               year: 'numeric',
@@ -337,7 +340,7 @@ export const UsersDirectoryTab: React.FC = () => {
       },
     },
     {
-      title: 'Trạng thái',
+      title: t('directory.columns.status'),
       dataIndex: 'is_active',
       key: 'is_active',
       width: 130,
@@ -354,7 +357,7 @@ export const UsersDirectoryTab: React.FC = () => {
               padding: '2px 8px',
             }}
           >
-            Hoạt động
+            {t('directory.active')}
           </Tag>
         ) : (
           <Tag
@@ -368,12 +371,12 @@ export const UsersDirectoryTab: React.FC = () => {
               padding: '2px 8px',
             }}
           >
-            Bị khóa
+            {t('directory.suspended')}
           </Tag>
         ),
     },
     {
-      title: 'Thao tác',
+      title: t('directory.columns.action'),
       key: 'action',
       width: 140,
       render: (_, record) => {
@@ -383,9 +386,9 @@ export const UsersDirectoryTab: React.FC = () => {
 
         if (isSelf) {
           return (
-            <Tooltip title="Bạn không thể thay đổi trạng thái tài khoản của chính mình">
+            <Tooltip title={t('directory.cannotChangeOwnStatus')}>
               <Button size="small" disabled style={{ borderRadius: 4 }}>
-                Người dùng hiện tại
+                {t('directory.currentUser')}
               </Button>
             </Tooltip>
           );
@@ -393,14 +396,14 @@ export const UsersDirectoryTab: React.FC = () => {
 
         return (
           <Popconfirm
-            title={willActivate ? 'Mở khóa tài khoản này?' : 'Khóa tài khoản này?'}
+            title={willActivate ? t('directory.confirm.activateTitle') : t('directory.confirm.deactivateTitle')}
             description={
               willActivate
-                ? 'Người dùng sẽ có thể đăng nhập và sử dụng nền tảng.'
-                : 'Người dùng sẽ tạm thời bị chặn đăng nhập.'
+                ? t('directory.confirm.activateDescription')
+                : t('directory.confirm.deactivateDescription')
             }
-            okText={willActivate ? 'Mở khóa' : 'Khóa'}
-            cancelText="Hủy"
+            okText={willActivate ? t('directory.activate') : t('directory.deactivate')}
+            cancelText={t('common:actions.cancel')}
             okButtonProps={{
               danger: !willActivate,
               style: willActivate
@@ -429,7 +432,7 @@ export const UsersDirectoryTab: React.FC = () => {
                   : {}),
               }}
             >
-              {willActivate ? 'Mở khóa' : 'Khóa'}
+              {willActivate ? t('directory.activate') : t('directory.deactivate')}
             </Button>
           </Popconfirm>
         );
@@ -453,7 +456,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Tổng số tài khoản
+                {t('directory.metrics.total')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.total}
@@ -473,7 +476,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Đang hoạt động (trong danh sách)
+                {t('directory.metrics.activeInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
                 {stats.active}
@@ -493,7 +496,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Giảng viên (trong danh sách)
+                {t('directory.metrics.lecturersInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
                 {stats.lecturers}
@@ -513,7 +516,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Học viên (trong danh sách)
+                {t('directory.metrics.studentsInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.students}
@@ -544,7 +547,7 @@ export const UsersDirectoryTab: React.FC = () => {
           <Col xs={24} md={16}>
             <Space wrap size="middle">
               <Input
-                placeholder="Tìm theo tên hoặc email..."
+                placeholder={t('directory.searchPlaceholder')}
                 prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
@@ -557,10 +560,10 @@ export const UsersDirectoryTab: React.FC = () => {
                 onChange={(val) => setRoleFilter(val)}
                 style={{ width: 160, borderRadius: 4 }}
               >
-                <Option value="all">Tất cả vai trò</Option>
-                <Option value="student">Học viên</Option>
-                <Option value="lecturer">Giảng viên</Option>
-                <Option value="admin">Quản trị viên</Option>
+                <Option value="all">{t('directory.roleFilter.all')}</Option>
+                <Option value="student">{t('directory.roleFilter.student')}</Option>
+                <Option value="lecturer">{t('directory.roleFilter.lecturer')}</Option>
+                <Option value="admin">{t('directory.roleFilter.admin')}</Option>
               </Select>
               <Button
                 type="primary"
@@ -574,7 +577,7 @@ export const UsersDirectoryTab: React.FC = () => {
                   fontWeight: 600,
                 }}
               >
-                Lọc
+                {t('directory.filter')}
               </Button>
               {(searchKeyword || roleFilter !== 'all') && (
                 <Button
@@ -582,15 +585,19 @@ export const UsersDirectoryTab: React.FC = () => {
                   onClick={handleReset}
                   style={{ borderRadius: 4 }}
                 >
-                  Đặt lại
+                  {t('directory.reset')}
                 </Button>
               )}
             </Space>
           </Col>
           <Col xs={24} md={8} style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Hiển thị <Text strong>{users.length}</Text> / <Text strong>{pagination.total}</Text>{' '}
-              tài khoản
+              <Trans
+                i18nKey="directory.displaying"
+                ns="adminUsers"
+                values={{ shown: users.length, total: pagination.total }}
+                components={{ bold: <Text strong /> }}
+              />
             </Text>
           </Col>
         </Row>
@@ -607,7 +614,11 @@ export const UsersDirectoryTab: React.FC = () => {
             total: pagination.total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '20', '50'],
-            showTotal: (total, range) => `${range[0]}-${range[1]} / ${total} người dùng`,
+            showTotal: (total, range) => t('directory.paginationTotal', {
+              from: range[0],
+              to: range[1],
+              count: total,
+            }),
           }}
           onChange={handleTableChange}
           scroll={{ x: 800 }}

@@ -4,6 +4,7 @@ import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
 import { SearchOutlined } from '@ant-design/icons';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getAdminLecturerStatsApi } from '../../../../api/admin-stats.api';
 import type {
   LecturerStatsItem,
@@ -21,6 +22,7 @@ interface LecturerStatsTableProps {
 export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
   timeRange,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -66,7 +68,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
 
   const columns: ColumnsType<LecturerStatsItem> = [
     {
-      title: 'Giảng viên',
+      title: t('lecturerStats.columns.lecturer'),
       dataIndex: 'fullName',
       key: 'fullName',
       render: (_, record) => (
@@ -81,18 +83,18 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       ),
     },
     {
-      title: 'Chuyên môn',
+      title: t('lecturerStats.columns.expertise'),
       dataIndex: 'expertise',
       key: 'expertise',
       render: (val: string | null) =>
         val ? (
           <Tag style={{ borderRadius: 9999 }}>{val}</Tag>
         ) : (
-          <Text type="secondary">Chưa cập nhật</Text>
+          <Text type="secondary">{t('lecturerStats.notUpdated')}</Text>
         ),
     },
     {
-      title: 'Khóa học đã xuất bản',
+      title: t('lecturerStats.columns.publishedCourses'),
       dataIndex: 'publishedCourses',
       key: 'publishedCourses',
       sorter: true,
@@ -105,7 +107,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       ),
     },
     {
-      title: 'Lượt đăng ký học (trong kỳ)',
+      title: t('courseStats.columns.enrollmentsInPeriod'),
       dataIndex: 'enrollmentsInPeriod',
       key: 'enrollmentsInPeriod',
       sorter: true,
@@ -115,7 +117,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Tổng học viên',
+      title: t('courseStats.columns.totalStudents'),
       dataIndex: 'totalStudents',
       key: 'totalStudents',
       sorter: true,
@@ -124,7 +126,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => formatNumber(val),
     },
     {
-      title: 'Doanh thu ước tính',
+      title: t('courseStats.columns.estimatedRevenue'),
       dataIndex: 'estimatedRevenue',
       key: 'estimatedRevenue',
       sorter: true,
@@ -133,7 +135,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => formatVnd(val),
     },
     {
-      title: 'Tỷ lệ hoàn thành trung bình',
+      title: t('lecturerStats.columns.avgCompletion'),
       dataIndex: 'completionRate',
       key: 'completionRate',
       sorter: true,
@@ -151,7 +153,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Space wrap>
         <Input.Search
-          placeholder="Tìm theo tên, email hoặc chuyên môn..."
+          placeholder={t('lecturerStats.searchPlaceholder')}
           allowClear
           value={searchInput}
           onChange={(e) => {
@@ -183,7 +185,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Tổng ${total} giảng viên`,
+          showTotal: (total) => t('lecturerStats.total', { count: total }),
         }}
       />
     </div>
