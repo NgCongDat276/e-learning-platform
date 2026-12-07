@@ -1,5 +1,6 @@
 import React from 'react';
 import { Typography, theme } from 'antd';
+import { useTranslation } from 'react-i18next';
 import type { QuizQuestionGridProps } from './types';
 
 const { Text } = Typography;
@@ -11,6 +12,7 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
   selectedAnswers,
   onSelectQuestion,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   return (
@@ -33,7 +35,7 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
           marginBottom: 12,
         }}
       >
-        Danh sách câu hỏi ({totalQuestions} câu)
+        {t('quiz.grid.title', { count: totalQuestions })}
       </Text>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

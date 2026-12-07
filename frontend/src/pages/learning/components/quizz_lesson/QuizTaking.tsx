@@ -13,6 +13,7 @@ import {
   ArrowLeftOutlined,
   ArrowRightOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import type { QuizTakingProps } from './types';
 import { QuizTimer } from './QuizTimer';
 import { QuizQuestionGrid } from './QuizQuestionGrid';
@@ -31,6 +32,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
   onQuestionIndexChange,
   onSubmitQuiz,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   const questions = activeAttempt.questions;
@@ -62,7 +64,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
         {/* Left: Progress info */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <Text strong style={{ fontSize: 16 }}>
-            Câu hỏi {currentQuestionIndex + 1}/{questions.length}
+            {t('quiz.taking.questionProgress', { current: currentQuestionIndex + 1, total: questions.length })}
           </Text>
           <Tag
             style={{
@@ -73,7 +75,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
               border: 'none',
             }}
           >
-            Đã trả lời {answeredCount}/{questions.length}
+            {t('quiz.taking.answered', { answered: answeredCount, total: questions.length })}
           </Tag>
         </div>
 
@@ -102,10 +104,10 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
               border: `1px solid ${isSingle ? '#bfdbfe' : '#e9d5ff'}`,
             }}
           >
-            {isSingle ? 'Một đáp án' : 'Nhiều đáp án (chọn tất cả đáp án đúng)'}
+            {isSingle ? t('quiz.taking.singleChoice') : t('quiz.taking.multipleChoice')}
           </Tag>
           <Tag style={{ borderRadius: 9999, fontWeight: 700 }}>
-            {currentQ.points} điểm
+            {t('quiz.taking.points', { count: currentQ.points })}
           </Tag>
         </Space>
 
@@ -181,7 +183,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
             onClick={() => onQuestionIndexChange((prev) => prev - 1)}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Trước
+            {t('common:actions.previous')}
           </Button>
 
           <Space size="middle">
@@ -194,21 +196,21 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   fontWeight: 700,
                 }}
               >
-                Tiếp theo <ArrowRightOutlined />
+                {t('common:actions.next')} <ArrowRightOutlined />
               </Button>
             ) : null}
 
             {/* Submit Quiz with Confirmation */}
             <Popconfirm
-              title="Nộp bài kiểm tra"
+              title={t('quiz.taking.submitTitle')}
               description={
                 answeredCount < questions.length
-                  ? `Bạn mới trả lời ${answeredCount}/${questions.length} câu hỏi. Nộp bài ngay?`
-                  : 'Bạn có chắc chắn muốn nộp bài kiểm tra không?'
+                  ? t('quiz.taking.submitUnanswered', { answered: answeredCount, total: questions.length })
+                  : t('quiz.taking.submitConfirm')
               }
               onConfirm={() => void onSubmitQuiz()}
-              okText="Nộp bài"
-              cancelText="Tiếp tục làm bài"
+              okText={t('quiz.taking.submitOk')}
+              cancelText={t('quiz.taking.submitCancel')}
               okButtonProps={{
                 style: {
                   backgroundColor: token.colorPrimary,
@@ -230,7 +232,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   boxShadow: 'var(--shadow-hard)',
                 }}
               >
-                Nộp bài
+                {t('quiz.taking.submit')}
               </Button>
             </Popconfirm>
           </Space>

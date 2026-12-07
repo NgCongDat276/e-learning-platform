@@ -8,6 +8,7 @@ import {
   TrophyOutlined,
 } from "@ant-design/icons";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useIsMobile } from "../../../hooks/useIsMobile";
 
 const { Text } = Typography;
@@ -33,6 +34,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
   sidebarCollapsed,
   onToggleSidebar,
 }) => {
+  const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const isMobile = useIsMobile();
 
@@ -61,7 +63,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           minWidth: 0,
         }}
       >
-        <Tooltip title="Về trang chủ">
+        <Tooltip title={t("header.backToHome")}>
           <Link to={`/`}>
             <Button
               type="default"
@@ -157,10 +159,10 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
                   fontWeight: 700,
                 }}
               >
-                {completedLessons}/{totalLessons} bài học ({progressPercent}%)
+                {t("header.lessonsProgress", { completed: completedLessons, total: totalLessons, percent: progressPercent })}
               </Text>
               <Text type="secondary" style={{ fontSize: 11 }}>
-                {progressPercent === 100 ? "Hoàn thành" : "Đang học"}
+                {progressPercent === 100 ? t("header.completed") : t("header.inProgress")}
               </Text>
             </div>
           )}
@@ -175,7 +177,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           />
 
           {progressPercent === 100 && (
-            <Tooltip title="Chúc mừng! Bạn đã hoàn thành tất cả bài học.">
+            <Tooltip title={t("header.allCompletedCongrats")}>
               <TrophyOutlined style={{ color: "#059669", fontSize: 18 }} />
             </Tooltip>
           )}
@@ -191,7 +193,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
         {/* Sidebar Toggle Button */}
         <Tooltip
           title={
-            sidebarCollapsed ? "Mở danh sách nội dung" : "Thu gọn thanh bên"
+            sidebarCollapsed ? t("header.expandSidebar") : t("header.collapseSidebar")
           }
         >
           <Button

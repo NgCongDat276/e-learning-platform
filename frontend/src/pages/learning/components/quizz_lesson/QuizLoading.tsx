@@ -1,9 +1,11 @@
 import React from 'react';
 import { Spin, Typography, theme } from 'antd';
+import { useTranslation } from 'react-i18next';
 
 const { Paragraph } = Typography;
 
 export const QuizLoading: React.FC = () => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   return (
@@ -18,7 +20,7 @@ export const QuizLoading: React.FC = () => {
     >
       <Spin size="large" />
       <Paragraph type="secondary" style={{ marginTop: 16 }}>
-        Đang tải bài kiểm tra...
+        {t('quiz.loading.text')}
       </Paragraph>
     </div>
   );

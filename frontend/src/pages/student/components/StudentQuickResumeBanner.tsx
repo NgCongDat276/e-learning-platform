@@ -9,6 +9,7 @@ import {
   ClockCircleOutlined,
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { QuickResumeLastLesson } from '../../../types/enrollment.types';
 
 const { Title, Text } = Typography;
@@ -29,6 +30,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
   lastLesson,
   loading = false,
 }) => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
   const navigate = useNavigate();
 
@@ -154,10 +156,10 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 }}
               >
                 {lastLesson.isCompleted
-                  ? 'ĐÃ HOÀN THÀNH KHÓA HỌC'
+                  ? t('quickResume.courseCompleted')
                   : lastLesson.isNextLesson
-                  ? 'BÀI TIẾP THEO'
-                  : 'ĐANG HỌC'}
+                  ? t('quickResume.upNext')
+                  : t('quickResume.inProgress')}
               </Tag>
               <Text type="secondary" style={{ fontSize: 12 }} ellipsis>
                 {lastLesson.courseTitle}
@@ -186,7 +188,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 <Space size={4}>
                   <ClockCircleOutlined style={{ fontSize: 11, color: token.colorTextSecondary }} />
                   <Text type="secondary" style={{ fontSize: 11 }}>
-                    Tạm dừng tại: {formatSeconds(lastLesson.lastWatchedPosition)}
+                    {t('quickResume.pausedAt', { time: formatSeconds(lastLesson.lastWatchedPosition) })}
                   </Text>
                 </Space>
               )}
@@ -213,7 +215,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 marginBottom: 2,
               }}
             >
-              <Text type="secondary">Tiến độ khóa học</Text>
+              <Text type="secondary">{t('quickResume.courseProgress')}</Text>
               <Text strong>{lastLesson.progressPercent}%</Text>
             </div>
             <Progress
@@ -246,7 +248,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               gap: 8,
             }}
           >
-            {lastLesson.isCompleted ? 'Ôn lại bài học' : 'Tiếp tục học'}
+            {lastLesson.isCompleted ? t('quickResume.reviewLesson') : t('quickResume.resumeLearning')}
             <RightOutlined style={{ fontSize: 12 }} />
           </Button>
         </div>

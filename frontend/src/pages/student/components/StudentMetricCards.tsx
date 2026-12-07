@@ -6,6 +6,8 @@ import {
   CheckCircleFilled,
   TrophyOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../i18n';
 import type { StudentLearningMetrics } from '../../../types/enrollment.types';
 
 const { Text, Title } = Typography;
@@ -16,23 +18,24 @@ interface StudentMetricCardsProps {
 }
 
 const formatWatchTime = (totalSeconds: number): string => {
-  if (!totalSeconds || totalSeconds <= 0) return '0 giờ';
+  if (!totalSeconds || totalSeconds <= 0) return i18n.t('student:metricCards.watchTimeZero');
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
 
   if (hours === 0) {
-    return `${minutes} phút`;
+    return i18n.t('student:metricCards.watchTimeMinutes', { minutes });
   }
   if (minutes === 0) {
-    return `${hours} giờ`;
+    return i18n.t('student:metricCards.watchTimeHours', { hours });
   }
-  return `${hours} giờ ${minutes} phút`;
+  return i18n.t('student:metricCards.watchTimeHoursMinutes', { hours, minutes });
 };
 
 export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
   metrics,
   loading = false,
 }) => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
 
   const cardStyle: React.CSSProperties = {
@@ -93,7 +96,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Chuỗi ngày học
+                {t('metricCards.streak')}
               </Text>
               <Title
                 level={3}
@@ -107,7 +110,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               >
                 {streakDays}{' '}
                 <span style={{ fontSize: 13, fontWeight: 500 }}>
-                  ngày 🔥
+                  {t('metricCards.streakUnit', { count: streakDays })}
                 </span>
               </Title>
               <Text
@@ -115,7 +118,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                {streakDays > 0 ? 'Hãy giữ vững phong độ!' : 'Bắt đầu học ngay hôm nay!'}
+                {streakDays > 0 ? t('metricCards.streakKeepGoing') : t('metricCards.streakStartToday')}
               </Text>
             </div>
           </div>
@@ -154,7 +157,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Thời gian học
+                {t('metricCards.studyTime')}
               </Text>
               <Title
                 level={3}
@@ -173,7 +176,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Bài giảng và bài kiểm tra
+                {t('metricCards.studyTimeHint')}
               </Text>
             </div>
           </div>
@@ -212,7 +215,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Bài học đã hoàn thành
+                {t('metricCards.lessonsMastered')}
               </Text>
               <Title
                 level={3}
@@ -234,7 +237,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Hoàn thành {metrics.completionRate}% tổng thể
+                {t('metricCards.overallCompletion', { rate: metrics.completionRate })}
               </Text>
             </div>
           </div>
@@ -273,7 +276,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Điểm kiểm tra trung bình
+                {t('metricCards.averageQuizScore')}
               </Text>
               <Title
                 level={3}
@@ -293,7 +296,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Đạt {metrics.quizzesPassed}/{metrics.totalQuizzesAttempted} bài kiểm tra
+                {t('metricCards.quizzesPassed', { passed: metrics.quizzesPassed, total: metrics.totalQuizzesAttempted })}
               </Text>
             </div>
           </div>

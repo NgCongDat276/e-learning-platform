@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Skeleton, Result, Button, App, theme } from 'antd';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import {
   getClassroomDataApi,
@@ -22,6 +23,7 @@ import { LearningFooter } from './components/LearningFooter';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 export const LearningPage: React.FC = () => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { slug, lessonId } = useParams<{ slug: string; lessonId?: string }>();
@@ -75,12 +77,12 @@ export const LearningPage: React.FC = () => {
       if (isAxiosError(err) && err.response?.status) {
         setErrorStatus(err.response.status);
       } else {
-        message.error('Không thể tải nội dung khóa học');
+        message.error(t('page.loadError'));
       }
     } finally {
       setLoading(false);
     }
-  }, [slug, message]);
+  }, [slug, message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -149,7 +151,7 @@ export const LearningPage: React.FC = () => {
     if (!activeLesson) return;
     if (!activeLesson.is_completed) {
       await handleToggleComplete(true);
-      message.success('Đã hoàn thành bài học! Bạn đang tiến bộ rất tốt.');
+      message.success(t('page.lessonCompleted'));
     }
   };
 
@@ -226,7 +228,7 @@ export const LearningPage: React.FC = () => {
         }
       }
     } catch {
-      message.error('Không thể cập nhật trạng thái hoàn thành bài học');
+      message.error(t('page.updateCompletionError'));
     } finally {
       setTogglingCompletion(false);
     }
@@ -247,9 +249,9 @@ export const LearningPage: React.FC = () => {
 
   // Helper format duration
   const formatDuration = (totalSeconds: number | null | undefined) => {
-    if (!totalSeconds || totalSeconds <= 0) return 'Tự học theo tốc độ riêng';
+    if (!totalSeconds || totalSeconds <= 0) return t('page.selfPaced');
     const minutes = Math.ceil(totalSeconds / 60);
-    return `${minutes} phút`;
+    return t('page.minutes', { count: minutes });
   };
 
   // 1. Loading State (Light Theme)
@@ -305,8 +307,8 @@ export const LearningPage: React.FC = () => {
       >
         <Result
           status="403"
-          title="Truy cập bị hạn chế"
-          subTitle="Bạn cần đăng ký khóa học này trước khi vào lớp học."
+          title={t('page.accessRestrictedTitle')}
+          subTitle={t('page.accessRestrictedSubtitle')}
           extra={
             <Link to={`/courses/${slug}`}>
               <Button
@@ -322,7 +324,7 @@ export const LearningPage: React.FC = () => {
                   borderRadius: 4,
                 }}
               >
-                Đến trang khóa học và đăng ký học
+                {t('page.goToCourseEnroll')}
               </Button>
             </Link>
           }
@@ -346,8 +348,8 @@ export const LearningPage: React.FC = () => {
       >
         <Result
           status="404"
-          title="Không tìm thấy nội dung khóa học"
-          subTitle="Nội dung khóa học bạn đang tìm không tồn tại hoặc chưa được xuất bản."
+          title={t('page.notFoundTitle')}
+          subTitle={t('page.notFoundSubtitle')}
           extra={
             <Link to="/courses">
               <Button
@@ -363,7 +365,7 @@ export const LearningPage: React.FC = () => {
                   borderRadius: 4,
                 }}
               >
-                Xem các khóa học khác
+                {t('page.browseOtherCourses')}
               </Button>
             </Link>
           }
@@ -390,7 +392,7 @@ export const LearningPage: React.FC = () => {
       {/* 1. TOP HEADER */}
       <LearningHeader
         courseTitle={classroomData.course.title}
-        lessonTitle={activeLesson ? activeLesson.title : 'Đang tải bài học...'}
+        lessonTitle={activeLesson ? activeLesson.title : t('page.loadingLesson')}
         courseSlug={classroomData.course.slug}
         progressPercent={progressPercent}
         completedLessons={completedLessons}

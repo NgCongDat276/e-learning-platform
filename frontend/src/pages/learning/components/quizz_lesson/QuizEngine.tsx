@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { message } from 'antd';
+import { useTranslation } from 'react-i18next';
 import {
   getLessonQuizApi,
   startQuizAttemptApi,
@@ -28,6 +29,8 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
   onLessonPassed,
   onTakingStateChange,
 }) => {
+  const { t } = useTranslation('learning');
+
   // Primary states
   const [loading, setLoading] = useState<boolean>(true);
   const [viewMode, setViewMode] = useState<QuizViewMode>('overview');
@@ -69,11 +72,11 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         setMyAttempts(attemptsRes.data);
       }
     } catch {
-      message.error('Không thể tải thông tin bài kiểm tra');
+      message.error(t('quiz.engine.loadError'));
     } finally {
       setLoading(false);
     }
-  }, [lessonId]);
+  }, [lessonId, t]);
 
   useEffect(() => {
     let isMounted = true;
@@ -92,7 +95,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         }
       })
       .catch(() => {
-        if (isMounted) message.error('Không thể tải thông tin bài kiểm tra');
+        if (isMounted) message.error(t('quiz.engine.loadError'));
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -101,7 +104,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [lessonId]);
+  }, [lessonId, t]);
 
   // 2. Countdown Timer logic
   useEffect(() => {
@@ -112,7 +115,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
     if (remainingSeconds <= 0) {
       if (timerRef.current) clearInterval(timerRef.current);
-      message.warning('Đã hết giờ! Bài làm của bạn sẽ được nộp tự động...');
+      message.warning(t('quiz.engine.timeExpired'));
       autoSubmitRef.current();
       return;
     }
@@ -124,7 +127,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [viewMode, activeAttempt, remainingSeconds]);
+  }, [viewMode, activeAttempt, remainingSeconds, t]);
 
   // Format seconds into MM:SS
   const formatTime = (seconds: number) => {
@@ -157,10 +160,10 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
         setViewMode('taking');
       } else {
-        message.error(res.message || 'Không thể bắt đầu lượt làm bài');
+        message.error(res.message || t('quiz.engine.startAttemptFailed'));
       }
     } catch (err: unknown) {
-      const errMessage = err instanceof Error ? err.message : 'Lỗi khi bắt đầu bài kiểm tra';
+      const errMessage = err instanceof Error ? err.message : t('quiz.engine.startError');
       message.error(errMessage);
     } finally {
       setLoading(false);
@@ -191,7 +194,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         setViewMode('taking');
       }
     } catch {
-      message.error('Không thể tiếp tục bài kiểm tra đang làm dở');
+      message.error(t('quiz.engine.resumeError'));
     } finally {
       setLoading(false);
     }
@@ -220,10 +223,10 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         setReviewData(res.data);
         setViewMode('review');
       } else {
-        message.error('Không thể tải phần xem lại bài kiểm tra');
+        message.error(t('quiz.engine.reviewLoadError'));
       }
     } catch {
-      message.error('Không thể tải kết quả lượt làm bài');
+      message.error(t('quiz.engine.attemptResultError'));
     } finally {
       setLoadingReview(false);
     }
@@ -247,8 +250,8 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       if (res.success && res.data) {
         message.success(
           res.data.is_passed
-            ? 'Chúc mừng! Bạn đã đạt bài kiểm tra!'
-            : 'Đã nộp bài. Xem điểm của bạn bên dưới.'
+            ? t('quiz.engine.passedMessage')
+            : t('quiz.engine.submittedMessage')
         );
 
         if (res.data.is_passed && onLessonPassed) {
@@ -258,10 +261,10 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         // Fetch detailed review
         await handleViewReview(activeAttempt.attempt_id);
       } else {
-        message.error(res.message || 'Không thể nộp bài kiểm tra');
+        message.error(res.message || t('quiz.engine.submitFailed'));
       }
     } catch {
-      message.error('Lỗi khi nộp bài kiểm tra');
+      message.error(t('quiz.engine.submitError'));
     } finally {
       setSubmitting(false);
     }
