@@ -1,0 +1,49 @@
+{
+  "backToHome": "Về trang chủ",
+  "menu": "Menu",
+  "authLayout": { "backToHome": "Về trang chủ" },
+  "footer": {
+    "copyright": "EDUTECH LMS © 2026. Hệ thống thiết kế Editorial Broadsheet & Ant Design Tokens."
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "courses": "Khóa học",
+    "myCourses": "Khóa học của tôi",
+    "teachingWorkspace": "Không gian giảng dạy",
+    "revenueWallet": "Doanh thu & Ví",
+    "dashboard": "Bảng điều khiển",
+    "userManagement": "Quản lý người dùng",
+    "financePayouts": "Tài chính & Chi trả"
+  },
+  "userMenu": {
+    "profile": "Hồ sơ của tôi",
+    "myOrders": "Đơn hàng của tôi",
+    "adminDashboard": "Bảng điều khiển quản trị",
+    "signOut": "Đăng xuất"
+  },
+  "auth": {
+    "signIn": "Đăng nhập",
+    "getStarted": "Bắt đầu ngay",
+    "loginFailed": "Đăng nhập thất bại",
+    "registerFailed": "Đăng ký thất bại"
+  },
+  "forbidden": { "message": "Xin lỗi, bạn không có quyền truy cập trang này." },
+  "notFound": { "message": "Xin lỗi, trang bạn truy cập không tồn tại hoặc đã được di chuyển." },
+  "realtime": {
+    "newSaleTitle": "Có đơn mua khóa học mới!",
+    "newSaleDescription": "Bạn nhận được {{amount}} từ khóa học \"{{courseTitle}}\" (Đơn hàng #{{orderCode}})."
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "markAllRead": "Đánh dấu đã đọc tất cả",
+    "empty": "Chưa có thông báo nào"
+  },
+  "degree": {
+    "bachelor": "Cử nhân",
+    "engineer": "Kỹ sư",
+    "master": "Thạc sĩ",
+    "doctorate": "Tiến sĩ",
+    "professor": "Giáo sư / Phó giáo sư",
+    "industryExpert": "Chuyên gia trong ngành"
+  }
+}

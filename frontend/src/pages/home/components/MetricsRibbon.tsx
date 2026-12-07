@@ -1,5 +1,7 @@
 import React from 'react';
 import { Row, Col, Typography, theme } from 'antd';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import type { PublicMetrics } from '../../../types/course.types';
 
 const { Title, Text } = Typography;
@@ -10,15 +12,16 @@ interface MetricsRibbonProps {
 
 export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({ metrics }) => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
 
   const format = (value: number | undefined) =>
-    value === undefined ? '–' : value.toLocaleString('vi-VN');
+    value === undefined ? '–' : value.toLocaleString(getNumberLocale());
 
   const items = [
-    { value: metrics?.publishedCourses, label: 'Khóa học đã xuất bản' },
-    { value: metrics?.totalLessons, label: 'Bài học' },
-    { value: metrics?.totalUsers, label: 'Người dùng đã đăng ký' },
-    { value: metrics?.approvedLecturers, label: 'Giảng viên đã duyệt' },
+    { value: metrics?.publishedCourses, label: t('metrics.publishedCourses') },
+    { value: metrics?.totalLessons, label: t('metrics.lessons') },
+    { value: metrics?.totalUsers, label: t('metrics.registeredUsers') },
+    { value: metrics?.approvedLecturers, label: t('metrics.approvedInstructors') },
   ];
 
   return (

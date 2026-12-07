@@ -35,6 +35,7 @@ import {
 } from "@ant-design/icons";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
+import { useTranslation } from "react-i18next";
 import { getCourseBySlugApi } from "../../api/course.api";
 import {
   getEnrollmentStatusApi,
@@ -44,24 +45,14 @@ import { createPaymentOrderApi } from "../../api/payment.api";
 import type { CourseDetail } from "../../types/course.types";
 import type { EnrollmentStatusResult } from "../../types/enrollment.types";
 import { useAuth } from "../../context/useAuth";
-import { DEGREE_LABELS } from "../../constants/degree-labels";
+import { getDegreeLabel } from "../../constants/degree-labels";
+import { getNumberLocale } from "../../i18n";
 
 const { Title, Paragraph, Text } = Typography;
 
-const LEVEL_LABELS: Record<string, string> = {
-  beginner: "Cơ bản",
-  intermediate: "Trung cấp",
-  advanced: "Nâng cao",
-};
-
-const LESSON_TYPE_LABELS: Record<string, string> = {
-  video: "Video",
-  text: "Văn bản",
-  quiz: "Bài kiểm tra",
-};
-
 export const CourseDetailPage: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation("course");
   const { message } = App.useApp();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
@@ -103,7 +94,7 @@ export const CourseDetailPage: React.FC = () => {
         if (isAxiosError(error) && error.response?.status === 404) {
           setNotFound(true);
         } else {
-          message.error("Không thể tải thông tin khóa học");
+          message.error(t("detail.loadFailed"));
         }
       } finally {
         if (!ignore) {
@@ -117,7 +108,7 @@ export const CourseDetailPage: React.FC = () => {
     return () => {
       ignore = true;
     };
-  }, [slug, message]);
+  }, [slug, message, t]);
 
   // Kiểm tra trạng thái ghi danh của người dùng
   useEffect(() => {
@@ -156,26 +147,28 @@ export const CourseDetailPage: React.FC = () => {
 
   const formatPrice = (price: number | string | undefined) => {
     if (price === undefined || price === null || price === 0 || price === "0") {
-      return "Miễn phí";
+      return t("free");
     }
     const num = Number(price);
     if (isNaN(num)) return String(price);
-    return `${num.toLocaleString("vi-VN")} ₫`;
+    return `${num.toLocaleString(getNumberLocale())} ₫`;
   };
 
   const formatDuration = (totalSeconds: number | undefined) => {
-    if (!totalSeconds || totalSeconds <= 0) return "Tự học theo tốc độ riêng";
+    if (!totalSeconds || totalSeconds <= 0) return t("detail.selfPaced");
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     if (hours > 0) {
-      return `${hours} giờ ${minutes > 0 ? `${minutes} phút` : ""}`;
+      return minutes > 0
+        ? t("detail.duration.hoursMinutes", { hours, minutes })
+        : t("detail.duration.hours", { hours });
     }
-    return `${minutes} phút`;
+    return t("detail.duration.minutes", { minutes });
   };
 
   const handleEnrollClick = async () => {
     if (!isAuthenticated) {
-      message.info("Vui lòng đăng nhập để đăng ký khóa học này");
+      message.info(t("detail.signInToEnroll"));
       navigate("/login", { state: { from: `/courses/${slug}` } });
       return;
     }
@@ -205,7 +198,7 @@ export const CourseDetailPage: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error("Không thể tạo đơn thanh toán. Vui lòng thử lại.");
+          message.error(t("detail.paymentOrderFailed"));
         }
       } finally {
         setEnrolling(false);
@@ -219,7 +212,7 @@ export const CourseDetailPage: React.FC = () => {
     try {
       const res = await enrollCourseApi(slug);
       if (res.success && res.data) {
-        message.success("Đăng ký khóa học thành công! Chào mừng bạn.");
+        message.success(t("detail.enrollSuccess"));
         setEnrollmentStatus({
           isEnrolled: true,
           isAuthor: false,
@@ -245,7 +238,7 @@ export const CourseDetailPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error("Không thể đăng ký khóa học. Vui lòng thử lại.");
+        message.error(t("detail.enrollFailed"));
       }
     } finally {
       setEnrolling(false);
@@ -285,11 +278,10 @@ export const CourseDetailPage: React.FC = () => {
           description={
             <Space direction="vertical" size="small">
               <Text strong style={{ fontSize: 18 }}>
-                Không tìm thấy khóa học
+                {t("detail.notFound.title")}
               </Text>
               <Text type="secondary">
-                Đường dẫn khóa học được yêu cầu có thể đã bị đổi tên, bị gỡ bỏ
-                hoặc vẫn đang ở trạng thái bản nháp.
+                {t("detail.notFound.description")}
               </Text>
             </Space>
           }
@@ -306,7 +298,7 @@ export const CourseDetailPage: React.FC = () => {
                 fontWeight: 600,
               }}
             >
-              Quay lại danh mục
+              {t("detail.backToCatalog")}
             </Button>
           </Link>
         </Empty>
@@ -314,7 +306,7 @@ export const CourseDetailPage: React.FC = () => {
     );
   }
 
-  const instructorName = course.users?.full_name || "Giảng viên đã xác minh";
+  const instructorName = course.users?.full_name || t("detail.verifiedLecturer");
   const totalChapters = course.chapters?.length || 0;
   const totalLessons = course.summary?.totalLessons || 0;
   const totalDuration = formatDuration(course.summary?.totalDurationSeconds);
@@ -326,8 +318,8 @@ export const CourseDetailPage: React.FC = () => {
       <Breadcrumb
         style={{ marginBottom: 20 }}
         items={[
-          { title: <Link to="/">Trang chủ</Link> },
-          { title: <Link to="/courses">Khóa học</Link> },
+          { title: <Link to="/">{t("detail.breadcrumbHome")}</Link> },
+          { title: <Link to="/courses">{t("detail.breadcrumbCourses")}</Link> },
           { title: course.title },
         ]}
       />
@@ -355,7 +347,7 @@ export const CourseDetailPage: React.FC = () => {
               border: "1px solid #7ee2b8",
             }}
           >
-            {LEVEL_LABELS[course.level] ?? course.level}
+            {t(`common:level.${course.level}`, { defaultValue: course.level })}
           </Tag>
           {course.status !== "published" && (
             <Tag
@@ -369,11 +361,11 @@ export const CourseDetailPage: React.FC = () => {
                 border: "1px solid #fde68a",
               }}
             >
-              Xem trước bản nháp
+              {t("detail.draftPreview")}
             </Tag>
           )}
           <Text type="secondary" style={{ fontSize: 13 }}>
-            Đường dẫn: <Text code>{course.slug}</Text>
+            {t("detail.slugLabel")} <Text code>{course.slug}</Text>
           </Text>
         </Space>
 
@@ -393,8 +385,7 @@ export const CourseDetailPage: React.FC = () => {
             marginBottom: 20,
           }}
         >
-          {course.description ||
-            "Khóa học toàn diện theo lát cắt dọc với công nghệ thực tế và phân tích kiến trúc chuyên sâu."}
+          {course.description || t("detail.defaultDescription")}
         </Paragraph>
 
         {/* Instructor and Stats Row */}
@@ -428,9 +419,8 @@ export const CourseDetailPage: React.FC = () => {
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
                 {(course.users?.teacher_profile?.degree &&
-                  (DEGREE_LABELS[course.users.teacher_profile.degree] ??
-                    course.users.teacher_profile.degree)) ||
-                  "Giảng viên khóa học"}
+                  getDegreeLabel(course.users.teacher_profile.degree)) ||
+                  t("detail.courseInstructor")}
               </Text>
             </div>
           </div>
@@ -441,14 +431,14 @@ export const CourseDetailPage: React.FC = () => {
             <Space size="small">
               <BookOutlined style={{ color: token.colorTextSecondary }} />
               <Text style={{ fontSize: 13 }}>
-                <Text strong>{totalChapters}</Text> chương
+                <Text strong>{totalChapters}</Text> {t("detail.stats.chapter", { count: totalChapters })}
               </Text>
             </Space>
 
             <Space size="small">
               <PlayCircleOutlined style={{ color: token.colorTextSecondary }} />
               <Text style={{ fontSize: 13 }}>
-                <Text strong>{totalLessons}</Text> bài học
+                <Text strong>{totalLessons}</Text> {t("detail.stats.lesson", { count: totalLessons })}
               </Text>
             </Space>
 
@@ -464,7 +454,7 @@ export const CourseDetailPage: React.FC = () => {
             <Space size="small">
               <TeamOutlined style={{ color: token.colorTextSecondary }} />
               <Text style={{ fontSize: 13 }}>
-                <Text strong>{enrolledCount}</Text> đã đăng ký
+                <Text strong>{enrolledCount}</Text> {t("detail.stats.enrolled")}
               </Text>
             </Space>
           </Space>
@@ -497,16 +487,16 @@ export const CourseDetailPage: React.FC = () => {
                 level={3}
                 style={{ margin: 0, fontSize: 22, letterSpacing: -0.4 }}
               >
-                Cấu trúc khóa học
+                {t("detail.syllabus.title")}
               </Title>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                {totalChapters} chương · {totalLessons} bài học
+                {t("chapters", { count: totalChapters })} · {t("lessons", { count: totalLessons })}
               </Text>
             </div>
 
             {totalChapters === 0 ? (
               <Empty
-                description="Giảng viên đang soạn nội dung khóa học."
+                description={t("detail.syllabus.drafting")}
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
               />
             ) : (
@@ -526,10 +516,10 @@ export const CourseDetailPage: React.FC = () => {
                       }}
                     >
                       <Text strong style={{ fontSize: 15 }}>
-                        Chương {chIdx + 1}: {chapter.title}
+                        {t("detail.syllabus.chapterLabel", { number: chIdx + 1, title: chapter.title })}
                       </Text>
                       <Text type="secondary" style={{ fontSize: 13 }}>
-                        {chapter.lessons?.length || 0} bài học
+                        {t("lessons", { count: chapter.lessons?.length || 0 })}
                       </Text>
                     </div>
                   ),
@@ -576,11 +566,11 @@ export const CourseDetailPage: React.FC = () => {
 
                             {lesson.duration_seconds ? (
                               <Text type="secondary" style={{ fontSize: 12 }}>
-                                {Math.ceil(lesson.duration_seconds / 60)} phút
+                                {t("detail.syllabus.minutes", { count: Math.ceil(lesson.duration_seconds / 60) })}
                               </Text>
                             ) : (
                               <Text type="secondary" style={{ fontSize: 12 }}>
-                                {LESSON_TYPE_LABELS[lesson.lesson_type] ?? lesson.lesson_type}
+                                {t(`common:lessonType.${lesson.lesson_type}`, { defaultValue: lesson.lesson_type })}
                               </Text>
                             )}
                           </div>
@@ -590,7 +580,7 @@ export const CourseDetailPage: React.FC = () => {
                           type="secondary"
                           style={{ fontSize: 13, fontStyle: "italic" }}
                         >
-                          Chương này chưa có bài học nào.
+                          {t("detail.syllabus.noLessons")}
                         </Text>
                       )}
                     </div>
@@ -617,7 +607,7 @@ export const CourseDetailPage: React.FC = () => {
                 letterSpacing: -0.4,
               }}
             >
-              Hồ sơ giảng viên
+              {t("detail.instructorProfile")}
             </Title>
             <div style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
               <Avatar
@@ -643,19 +633,17 @@ export const CourseDetailPage: React.FC = () => {
                   style={{ fontSize: 13, display: "block", marginBottom: 8 }}
                 >
                   {(course.users?.teacher_profile?.degree &&
-                    (DEGREE_LABELS[course.users.teacher_profile.degree] ??
-                      course.users.teacher_profile.degree)) ||
-                    "Giảng viên chính"}
+                    getDegreeLabel(course.users.teacher_profile.degree)) ||
+                    t("detail.leadInstructor")}
                   {course.users?.teacher_profile?.expertise
-                    ? ` · Chuyên gia về ${course.users.teacher_profile.expertise}`
+                    ? ` · ${t("detail.specialist", { expertise: course.users.teacher_profile.expertise })}`
                     : ""}
                 </Text>
                 <Paragraph
                   type="secondary"
                   style={{ fontSize: 14, margin: 0, lineHeight: 1.6 }}
                 >
-                  {course.users?.teacher_profile?.bio ||
-                    "Giảng viên tận tâm, cam kết xây dựng nội dung khóa học chuẩn thực tế theo các tiêu chuẩn thực tiễn của ngành."}
+                  {course.users?.teacher_profile?.bio || t("detail.defaultBio")}
                 </Paragraph>
               </div>
             </div>
@@ -723,14 +711,14 @@ export const CourseDetailPage: React.FC = () => {
                       }}
                     >
                       {enrollmentStatus.isAuthor
-                        ? "Chế độ giảng viên"
-                        : "Đã đăng ký"}
+                        ? t("detail.enrollment.instructorView")
+                        : t("detail.enrollment.enrolled")}
                     </Tag>
                     <Text
                       type="secondary"
                       style={{ fontSize: 13, fontWeight: 600 }}
                     >
-                      Hoàn thành {enrollmentStatus.progressPercent}%
+                      {t("detail.enrollment.percentCompleted", { percent: enrollmentStatus.progressPercent })}
                     </Text>
                   </div>
 
@@ -746,8 +734,10 @@ export const CourseDetailPage: React.FC = () => {
                         type="secondary"
                         style={{ fontSize: 12, display: "block", marginTop: 4 }}
                       >
-                        Đã hoàn thành {enrollmentStatus.completedLessons}/
-                        {enrollmentStatus.totalLessons} bài học
+                        {t("detail.enrollment.lessonsCompleted", {
+                          completed: enrollmentStatus.completedLessons,
+                          total: enrollmentStatus.totalLessons,
+                        })}
                       </Text>
                     </div>
                   )}
@@ -766,7 +756,7 @@ export const CourseDetailPage: React.FC = () => {
                     {formatPrice(course.price)}
                   </Text>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    Thanh toán một lần · Truy cập trọn đời
+                    {t("detail.pricing.oneTime")}
                   </Text>
                   {Number(course.price || 0) > 0 && (
                     <div style={{ marginTop: 8 }}>
@@ -780,7 +770,7 @@ export const CourseDetailPage: React.FC = () => {
                           border: "1px solid #a7f3d0",
                         }}
                       >
-                        PayOS · Thanh toán nhanh qua VietQR
+                        {t("detail.pricing.payos")}
                       </Tag>
                     </div>
                   )}
@@ -809,10 +799,10 @@ export const CourseDetailPage: React.FC = () => {
                   }}
                 >
                   {enrollmentStatus.isAuthor
-                    ? "Vào lớp học (Giảng viên)"
+                    ? t("detail.cta.enterClassroom")
                     : enrollmentStatus.progressPercent === 100
-                      ? "Ôn lại tài liệu khóa học"
-                      : "Tiếp tục học"}
+                      ? t("detail.cta.review")
+                      : t("detail.cta.continue")}
                 </Button>
               ) : Number(course.price || 0) > 0 ? (
                 <Button
@@ -835,8 +825,8 @@ export const CourseDetailPage: React.FC = () => {
                   }}
                 >
                   {!isAuthenticated
-                    ? `Đăng nhập để mua · ${formatPrice(course.price)}`
-                    : `Mua khóa học · ${formatPrice(course.price)}`}
+                    ? t("detail.cta.signInToBuy", { price: formatPrice(course.price) })
+                    : t("detail.cta.buy", { price: formatPrice(course.price) })}
                 </Button>
               ) : (
                 <Button
@@ -865,8 +855,8 @@ export const CourseDetailPage: React.FC = () => {
                   }}
                 >
                   {!isAuthenticated
-                    ? "Đăng nhập để đăng ký miễn phí"
-                    : "Đăng ký học miễn phí"}
+                    ? t("detail.cta.signInToEnrollFree")
+                    : t("detail.cta.enrollFree")}
                 </Button>
               )}
 
@@ -878,25 +868,25 @@ export const CourseDetailPage: React.FC = () => {
                 <Space size="small">
                   <CheckCircleOutlined style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
-                    Truy cập trọn đời tất cả bài học
+                    {t("detail.checklist.lifetimeAccess")}
                   </Text>
                 </Space>
                 <Space size="small">
                   <CheckCircleOutlined style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
-                    Bài tập thực hành & mã mẫu
+                    {t("detail.checklist.exercises")}
                   </Text>
                 </Space>
                 <Space size="small">
                   <SafetyCertificateOutlined style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
-                    Ghi nhận hoàn thành khóa học chính thức
+                    {t("detail.checklist.record")}
                   </Text>
                 </Space>
                 <Space size="small">
                   <GlobalOutlined style={{ color: "#059669" }} />
                   <Text style={{ fontSize: 13 }}>
-                    Tự học theo tốc độ riêng trên mọi thiết bị
+                    {t("detail.checklist.selfPaced")}
                   </Text>
                 </Space>
               </div>

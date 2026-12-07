@@ -2,12 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Row, Col, Typography, Tag, Button, theme } from 'antd';
 import { SolutionOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../context/useAuth';
 
 const { Title, Paragraph, Text } = Typography;
 
 export const TeachWithUsSection: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
   const { isAuthenticated } = useAuth();
 
   return (
@@ -36,7 +38,7 @@ export const TeachWithUsSection: React.FC = () => {
                 textTransform: 'uppercase',
               }}
             >
-              Chương trình đối tác giảng viên
+              {t('teach.kicker')}
             </Tag>
             <Title
               level={2}
@@ -47,14 +49,13 @@ export const TeachWithUsSection: React.FC = () => {
                 margin: '0 0 16px 0',
               }}
             >
-              Bạn là kỹ sư cao cấp hay nhà giáo dục?{' '}
+              {t('teach.title')}{' '}
               <span className="font-editorial" style={{ fontStyle: 'italic', color: token.colorPrimary }}>
-                Hãy chia sẻ nghề của bạn.
+                {t('teach.titleAccent')}
               </span>
             </Title>
             <Paragraph style={{ color: '#d4d4d4', fontSize: 16, lineHeight: 1.6, marginBottom: 28 }}>
-              Chúng tôi duy trì tiêu chuẩn sư phạm cao nhất trong giáo dục kỹ thuật. Đăng ký trở thành giảng viên,
-              để đội ngũ của chúng tôi xem xét hồ sơ năng lực và sử dụng không gian soạn khóa học cùng quy trình xử lý video thống nhất.
+              {t('teach.description')}
             </Paragraph>
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
@@ -73,7 +74,7 @@ export const TeachWithUsSection: React.FC = () => {
                     boxShadow: '2px 2px 0 0 #ffffff',
                   }}
                 >
-                  Đăng ký giảng dạy trên Edutech
+                  {t('teach.apply')}
                 </Button>
               </Link>
               <a href="#faq">
@@ -88,7 +89,7 @@ export const TeachWithUsSection: React.FC = () => {
                     fontWeight: 500,
                   }}
                 >
-                  Xem hướng dẫn
+                  {t('teach.guidelines')}
                 </Button>
               </a>
             </div>
@@ -104,7 +105,7 @@ export const TeachWithUsSection: React.FC = () => {
               }}
             >
               <Title level={4} style={{ color: '#ffffff', fontSize: 16, marginBottom: 20 }}>
-                Quy trình trở thành giảng viên gồm ba bước
+                {t('teach.steps.heading')}
               </Title>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -128,10 +129,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Đăng ký & nộp hồ sơ năng lực
+                      {t('teach.steps.1.title')}
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Chọn Giảng viên khi đăng ký và cung cấp bằng cấp, CV chuyên môn cùng lĩnh vực chuyên sâu của bạn.
+                      {t('teach.steps.1.description')}
                     </Text>
                   </div>
                 </div>
@@ -156,10 +157,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Quản trị viên xác minh & xét duyệt
+                      {t('teach.steps.2.title')}
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Đội ngũ quản trị kiểm tra hồ sơ ứng viên để đảm bảo chiều sâu thực tiễn trong ngành.
+                      {t('teach.steps.2.description')}
                     </Text>
                   </div>
                 </div>
@@ -184,10 +185,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Xuất bản & tạo doanh thu
+                      {t('teach.steps.3.title')}
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Truy cập không gian giảng dạy, soạn khóa học, sắp xếp các chương video và hướng dẫn học viên.
+                      {t('teach.steps.3.description')}
                     </Text>
                   </div>
                 </div>

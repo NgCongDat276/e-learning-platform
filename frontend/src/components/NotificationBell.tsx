@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Badge,
@@ -32,6 +33,7 @@ import type {
   NotificationsListData,
   NotificationType,
 } from '../types/notification.types';
+import i18n, { getNumberLocale } from '../i18n';
 
 const { Text } = Typography;
 
@@ -39,14 +41,14 @@ const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
 
 function formatRelativeTime(isoDate: string): string {
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
-  if (diffSec < 60) return 'Vừa xong';
+  if (diffSec < 60) return i18n.t('common:time.justNow');
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin} phút trước`;
+  if (diffMin < 60) return i18n.t('common:time.minutesAgo', { count: diffMin });
   const diffHours = Math.floor(diffMin / 60);
-  if (diffHours < 24) return `${diffHours} giờ trước`;
+  if (diffHours < 24) return i18n.t('common:time.hoursAgo', { count: diffHours });
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 7) return `${diffDays} ngày trước`;
-  return new Date(isoDate).toLocaleDateString('vi-VN');
+  if (diffDays < 7) return i18n.t('common:time.daysAgo', { count: diffDays });
+  return new Date(isoDate).toLocaleDateString(getNumberLocale());
 }
 
 function getNotificationIcon(type: NotificationType): React.ReactNode {
@@ -72,6 +74,7 @@ function getNotificationIcon(type: NotificationType): React.ReactNode {
 }
 
 export const NotificationBell: React.FC = () => {
+  const { t } = useTranslation('layout');
   const { token } = theme.useToken();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -173,7 +176,7 @@ export const NotificationBell: React.FC = () => {
         }}
       >
         <Text strong style={{ fontSize: 14 }}>
-          Thông báo {unreadCount > 0 ? `(${unreadCount})` : ''}
+          {t('notifications.title')} {unreadCount > 0 ? `(${unreadCount})` : ''}
         </Text>
         <Button
           type="text"
@@ -183,7 +186,7 @@ export const NotificationBell: React.FC = () => {
           onClick={handleMarkAllRead}
           style={{ fontSize: 12 }}
         >
-          Đánh dấu đã đọc tất cả
+          {t('notifications.markAllRead')}
         </Button>
       </div>
 
@@ -196,7 +199,7 @@ export const NotificationBell: React.FC = () => {
           <div style={{ padding: '28px 16px' }}>
             <Empty
               image={Empty.PRESENTED_IMAGE_SIMPLE}
-              description="Chưa có thông báo nào"
+              description={t('notifications.empty')}
             />
           </div>
         ) : (
@@ -316,7 +319,7 @@ export const NotificationBell: React.FC = () => {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Thông báo"
+          aria-label={t('notifications.title')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();

@@ -2,22 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton, Empty, theme } from 'antd';
 import { PlayCircleOutlined, BookOutlined, UserOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import type { Course } from '../../../types/course.types';
-import { DEGREE_LABELS } from '../../../constants/degree-labels';
+import { getDegreeLabel } from '../../../constants/degree-labels';
+import { getNumberLocale } from '../../../i18n';
 
 const { Title, Paragraph, Text } = Typography;
-
-const LEVEL_LABELS: Record<string, string> = {
-  beginner: 'Cơ bản',
-  intermediate: 'Trung cấp',
-  advanced: 'Nâng cao',
-};
-
-const STATUS_LABELS: Record<string, string> = {
-  draft: 'Bản nháp',
-  published: 'Đã xuất bản',
-  hidden: 'Đã ẩn',
-};
 
 interface FeaturedCurriculaProps {
   backendCourses?: Course[];
@@ -29,6 +19,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
   loading = false,
 }) => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
 
   const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
@@ -42,13 +33,16 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
     return course.level?.toLowerCase() === selectedLevel.toLowerCase();
   });
 
+  const getLevelLabel = (level: string) =>
+    t(`common:level.${level}`, { defaultValue: level });
+
   const formatPrice = (price: number | string | undefined) => {
     if (price === undefined || price === null || price === 0 || price === '0') {
-      return 'Miễn phí';
+      return t('featured.free');
     }
     const num = Number(price);
     if (isNaN(num)) return String(price);
-    return `${num.toLocaleString('vi-VN')} ₫`;
+    return `${num.toLocaleString(getNumberLocale())} ₫`;
   };
 
   const getFallbackThumbnail = (index: number) => {
@@ -87,7 +81,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                 borderColor: token.colorBorder,
               }}
             >
-              Danh mục chọn lọc
+              {t('featured.kicker')}
             </Tag>
             {hasRealCourses && (
               <Tag
@@ -100,15 +94,15 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   borderColor: '#7ee2b8',
                 }}
               >
-                ● Dữ liệu trực tiếp: {backendCourses.length} khóa học
+                {t('featured.liveData', { count: backendCourses.length })}
               </Tag>
             )}
           </div>
           <Title level={2} style={{ margin: 0, fontSize: 32, letterSpacing: -0.8 }}>
-            Khóa học chuẩn thực tế & phân tích chuyên sâu
+            {t('featured.title')}
           </Title>
           <Text type="secondary" style={{ fontSize: 15, marginTop: 4, display: 'block' }}>
-            Các lát cắt dọc chặt chẽ xây dựng trên công nghệ thực tế. Không có ví dụ đồ chơi.
+            {t('featured.subtitle')}
           </Text>
         </div>
 
@@ -133,7 +127,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   transition: 'all 0.15s ease',
                 }}
               >
-                {lvl === 'All' ? 'Mọi cấp độ' : LEVEL_LABELS[lvl.toLowerCase()]}
+                {lvl === 'All' ? t('featured.allLevels') : getLevelLabel(lvl.toLowerCase())}
               </button>
             );
           })}
@@ -154,14 +148,14 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
       ) : hasRealCourses ? (
         /* Real Courses from PostgreSQL Database */
         filteredRealCourses.length === 0 ? (
-          <Empty description={`Không tìm thấy khóa học nào ở cấp độ ${LEVEL_LABELS[selectedLevel.toLowerCase()]}`} style={{ padding: '48px 0' }} />
+          <Empty description={t('featured.noCoursesForLevel', { level: getLevelLabel(selectedLevel.toLowerCase()) })} style={{ padding: '48px 0' }} />
         ) : (
           <Row gutter={[24, 24]}>
             {filteredRealCourses.map((course, idx) => {
-              const levelStr = (LEVEL_LABELS[course.level] ?? course.level ?? LEVEL_LABELS.beginner).toUpperCase();
+              const levelStr = getLevelLabel(course.level ?? 'beginner').toUpperCase();
               const isAdvanced = course.level === 'advanced';
               const isIntermediate = course.level === 'intermediate';
-              const instructorName = course.users?.full_name || 'Giảng viên Edutech';
+              const instructorName = course.users?.full_name || t('featured.defaultInstructor');
               const chaptersCount = course._count?.chapters ?? 0;
               const enrollmentsCount = course._count?.enrollments ?? 0;
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
@@ -246,7 +240,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                                 border: '1px solid #262626',
                               }}
                             >
-                              {(STATUS_LABELS[course.status] ?? course.status).toUpperCase()}
+                              {t(`common:courseStatus.${course.status}`, { defaultValue: course.status }).toUpperCase()}
                             </Tag>
                           )}
                         </div>
@@ -264,7 +258,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         ellipsis={{ rows: 2 }}
                         style={{ fontSize: 13, lineHeight: 1.55, marginBottom: 14 }}
                       >
-                        {course.description || 'Khóa học toàn diện với bài tập thực hành và kiến trúc hệ thống.'}
+                        {course.description || t('featured.defaultDescription')}
                       </Paragraph>
 
                       {/* Instructor Info */}
@@ -287,9 +281,8 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                           </Text>
                           <Text type="secondary" style={{ fontSize: 11 }}>
                             {(course.users?.teacher_profile?.degree &&
-                              (DEGREE_LABELS[course.users.teacher_profile.degree] ??
-                                course.users.teacher_profile.degree)) ||
-                              'Giảng viên đã xác minh'}
+                              getDegreeLabel(course.users.teacher_profile.degree)) ||
+                              t('featured.verifiedInstructor')}
                           </Text>
                         </div>
                       </div>
@@ -312,7 +305,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         </Text>
                         <Text type="secondary" style={{ fontSize: 11 }}>
                           <BookOutlined style={{ marginRight: 4 }} />
-                          {chaptersCount} chương {enrollmentsCount > 0 ? `· ${enrollmentsCount} đã đăng ký` : ''}
+                          {t('featured.chapters', { count: chaptersCount })} {enrollmentsCount > 0 ? `· ${t('featured.enrolled', { count: enrollmentsCount })}` : ''}
                         </Text>
                       </div>
 
@@ -327,7 +320,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             boxShadow: 'var(--shadow-hard)',
                           }}
                         >
-                          Xem nội dung
+                          {t('featured.viewSyllabus')}
                         </Button>
                       </Link>
                     </div>
@@ -338,7 +331,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
           </Row>
         )
       ) : (
-        <Empty description="Chưa có khóa học nào được xuất bản" style={{ padding: '48px 0' }} />
+        <Empty description={t('featured.empty')} style={{ padding: '48px 0' }} />
       )}
 
       {/* Bottom CTA to Full Catalog */}
@@ -356,7 +349,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               boxShadow: '1px 1px 0px 0px #262626',
             }}
           >
-            Xem tất cả khóa học trong danh mục →
+            {t('featured.browseAll')}
           </Button>
         </Link>
       </div>

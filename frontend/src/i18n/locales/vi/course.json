@@ -1,0 +1,101 @@
+{
+  "free": "Miễn phí",
+  "chapters_other": "{{count}} chương",
+  "lessons_other": "{{count}} bài học",
+  "enrolled_other": "{{count}} đã đăng ký",
+  "catalog": {
+    "loadFailed": "Không thể tải danh mục khóa học",
+    "kicker": "Danh mục khóa học",
+    "title": "Khám phá các khóa học kỹ thuật đã được kiểm duyệt",
+    "subtitle": "Làm chủ các công nghệ chuẩn thực tế với nội dung khóa học bài bản, phân tích kiến trúc chuyên sâu và bài tập thực hành do các chuyên gia được chứng nhận xây dựng.",
+    "searchPlaceholder": "Tìm theo tiêu đề hoặc chủ đề...",
+    "allLevels": "Mọi cấp độ",
+    "allPricing": "Mọi mức giá",
+    "freeOnly": "Chỉ miễn phí",
+    "paidOnly": "Chỉ có phí",
+    "sort": {
+      "latest": "Sắp xếp: Mới nhất",
+      "oldest": "Sắp xếp: Cũ nhất",
+      "priceAsc": "Giá: Thấp đến cao",
+      "priceDesc": "Giá: Cao đến thấp"
+    },
+    "resetFilters": "Đặt lại bộ lọc",
+    "showing": "Hiển thị <strong>{{shown}}</strong> khóa học (Tổng số: <strong>{{total}}</strong>)",
+    "activeFilters": "Đang áp dụng bộ lọc",
+    "noResults": {
+      "title": "Không tìm thấy khóa học phù hợp với tiêu chí của bạn",
+      "hint": "Hãy thử đổi từ khóa, chọn cấp độ khác hoặc xóa bộ lọc giá."
+    },
+    "clearAllFilters": "Xóa tất cả bộ lọc",
+    "verifiedLecturer": "Giảng viên đã xác minh",
+    "defaultDescription": "Khóa học toàn diện theo lát cắt dọc với công nghệ thực tế và phân tích kiến trúc chuyên sâu.",
+    "courseAuthor": "Tác giả khóa học",
+    "details": "Chi tiết"
+  },
+  "detail": {
+    "loadFailed": "Không thể tải thông tin khóa học",
+    "selfPaced": "Tự học theo tốc độ riêng",
+    "duration": {
+      "hours": "{{hours}} giờ",
+      "hoursMinutes": "{{hours}} giờ {{minutes}} phút",
+      "minutes": "{{minutes}} phút"
+    },
+    "signInToEnroll": "Vui lòng đăng nhập để đăng ký khóa học này",
+    "paymentOrderFailed": "Không thể tạo đơn thanh toán. Vui lòng thử lại.",
+    "enrollSuccess": "Đăng ký khóa học thành công! Chào mừng bạn.",
+    "enrollFailed": "Không thể đăng ký khóa học. Vui lòng thử lại.",
+    "notFound": {
+      "title": "Không tìm thấy khóa học",
+      "description": "Đường dẫn khóa học được yêu cầu có thể đã bị đổi tên, bị gỡ bỏ hoặc vẫn đang ở trạng thái bản nháp."
+    },
+    "backToCatalog": "Quay lại danh mục",
+    "verifiedLecturer": "Giảng viên đã xác minh",
+    "breadcrumbHome": "Trang chủ",
+    "breadcrumbCourses": "Khóa học",
+    "draftPreview": "Xem trước bản nháp",
+    "slugLabel": "Đường dẫn:",
+    "defaultDescription": "Khóa học toàn diện theo lát cắt dọc với công nghệ thực tế và phân tích kiến trúc chuyên sâu.",
+    "courseInstructor": "Giảng viên khóa học",
+    "stats": {
+      "chapter_other": "chương",
+      "lesson_other": "bài học",
+      "enrolled": "đã đăng ký"
+    },
+    "syllabus": {
+      "title": "Cấu trúc khóa học",
+      "drafting": "Giảng viên đang soạn nội dung khóa học.",
+      "chapterLabel": "Chương {{number}}: {{title}}",
+      "minutes_other": "{{count}} phút",
+      "noLessons": "Chương này chưa có bài học nào."
+    },
+    "instructorProfile": "Hồ sơ giảng viên",
+    "leadInstructor": "Giảng viên chính",
+    "specialist": "Chuyên gia về {{expertise}}",
+    "defaultBio": "Giảng viên tận tâm, cam kết xây dựng nội dung khóa học chuẩn thực tế theo các tiêu chuẩn thực tiễn của ngành.",
+    "enrollment": {
+      "instructorView": "Chế độ giảng viên",
+      "enrolled": "Đã đăng ký",
+      "percentCompleted": "Hoàn thành {{percent}}%",
+      "lessonsCompleted": "Đã hoàn thành {{completed}}/{{total}} bài học"
+    },
+    "pricing": {
+      "oneTime": "Thanh toán một lần · Truy cập trọn đời",
+      "payos": "PayOS · Thanh toán nhanh qua VietQR"
+    },
+    "cta": {
+      "enterClassroom": "Vào lớp học (Giảng viên)",
+      "review": "Ôn lại tài liệu khóa học",
+      "continue": "Tiếp tục học",
+      "signInToBuy": "Đăng nhập để mua · {{price}}",
+      "buy": "Mua khóa học · {{price}}",
+      "signInToEnrollFree": "Đăng nhập để đăng ký miễn phí",
+      "enrollFree": "Đăng ký học miễn phí"
+    },
+    "checklist": {
+      "lifetimeAccess": "Truy cập trọn đời tất cả bài học",
+      "exercises": "Bài tập thực hành & mã mẫu",
+      "record": "Ghi nhận hoàn thành khóa học chính thức",
+      "selfPaced": "Tự học theo tốc độ riêng trên mọi thiết bị"
+    }
+  }
+}

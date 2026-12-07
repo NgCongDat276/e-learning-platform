@@ -2,11 +2,14 @@ import React from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { Typography, Space, theme, Row, Col } from 'antd';
 import { BookOutlined, ArrowLeftOutlined } from '@ant-design/icons';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { useTranslation } from 'react-i18next';
 
 const { Text } = Typography;
 
 export const AuthLayout: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('layout');
 
   return (
     <div
@@ -52,19 +55,22 @@ export const AuthLayout: React.FC = () => {
           </Space>
         </Link>
 
-        <Link
-          to="/"
-          style={{
-            color: token.colorTextSecondary,
-            fontSize: 14,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            textDecoration: 'none',
-          }}
-        >
-          <ArrowLeftOutlined /> Về trang chủ
-        </Link>
+        <Space size="middle" align="center">
+          <LanguageSwitcher />
+          <Link
+            to="/"
+            style={{
+              color: token.colorTextSecondary,
+              fontSize: 14,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              textDecoration: 'none',
+            }}
+          >
+            <ArrowLeftOutlined /> {t('authLayout.backToHome')}
+          </Link>
+        </Space>
       </header>
 
       {/* Main Body: Editorial Split-Screen Layout */}
@@ -108,7 +114,7 @@ export const AuthLayout: React.FC = () => {
         }}
       >
         <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>
-          EDUTECH LMS © 2026. Hệ thống thiết kế Editorial Broadsheet & Ant Design Tokens.
+          {t('footer.copyright')}
         </Text>
       </footer>
     </div>

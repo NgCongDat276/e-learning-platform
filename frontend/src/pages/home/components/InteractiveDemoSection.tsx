@@ -6,12 +6,16 @@ import {
   CheckCircleFilled,
   ReloadOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { QUIZ_DEMO_DATA } from '../data/home.data';
+
+const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
 const { Title, Paragraph, Text } = Typography;
 
 export const InteractiveDemoSection: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
 
   const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
@@ -30,13 +34,13 @@ export const InteractiveDemoSection: React.FC = () => {
             marginBottom: 8,
           }}
         >
-          Trình mô phỏng tương tác trực tiếp
+          {t('demo.kicker')}
         </Tag>
         <Title level={2} style={{ margin: 0, fontSize: 32, letterSpacing: -0.8 }}>
-          Trải nghiệm giao diện học viên
+          {t('demo.title')}
         </Title>
         <Text type="secondary" style={{ fontSize: 15, marginTop: 4, display: 'block' }}>
-          Thử ngay một bài đánh giá tương tác và xem bộ theo dõi đà học tập của chúng tôi.
+          {t('demo.subtitle')}
         </Text>
       </div>
 
@@ -70,26 +74,26 @@ export const InteractiveDemoSection: React.FC = () => {
                 </div>
                 <div>
                   <Text strong style={{ fontSize: 16, display: 'block' }}>
-                    Chuỗi ngày học liên tiếp
+                    {t('demo.streak.title')}
                   </Text>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    Đều đặn quan trọng hơn học dồn
+                    {t('demo.streak.tagline')}
                   </Text>
                 </div>
               </Space>
               <Tag color="success" style={{ borderRadius: 9999, fontWeight: 600 }}>
-                Đang hoạt động
+                {t('demo.streak.active')}
               </Tag>
             </div>
 
             <Title level={1} style={{ fontSize: 44, margin: '8px 0 4px', letterSpacing: -1 }}>
               12{' '}
               <span style={{ fontSize: 18, fontWeight: 500, color: token.colorTextSecondary }}>
-                ngày liên tiếp
+                {t('demo.streak.daysInARow')}
               </span>
             </Title>
             <Paragraph type="secondary" style={{ fontSize: 14, marginBottom: 24 }}>
-              Bạn nằm trong top 5% học viên kỹ thuật chăm chỉ nhất tuần này. Hoàn thành học phần hôm nay để giữ chuỗi ngày học.
+              {t('demo.streak.message')}
             </Paragraph>
 
             {/* 7 Days tracker dots */}
@@ -104,16 +108,16 @@ export const InteractiveDemoSection: React.FC = () => {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                 <Text strong style={{ fontSize: 13 }}>
-                  Mục tiêu tuần: 6 / 7 bài học
+                  {t('demo.streak.weeklyTarget')}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Đạt 85% tiến độ
+                  {t('demo.streak.onTrack')}
                 </Text>
               </div>
               <Progress percent={85} strokeColor={token.colorPrimary} size="small" showInfo={false} />
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 16 }}>
-                {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((day, idx) => (
+                {WEEKDAY_KEYS.map((day, idx) => (
                   <div key={day} style={{ textAlign: 'center' }}>
                     <div
                       style={{
@@ -134,7 +138,7 @@ export const InteractiveDemoSection: React.FC = () => {
                       {idx < 6 ? '✓' : '·'}
                     </div>
                     <Text type="secondary" style={{ fontSize: 11 }}>
-                      {day}
+                      {t(`demo.weekdays.${day}`)}
                     </Text>
                   </div>
                 ))}
@@ -155,14 +159,14 @@ export const InteractiveDemoSection: React.FC = () => {
             >
               <div>
                 <Text strong style={{ fontSize: 13, display: 'block' }}>
-                  Tiếp theo: Chương 4 · Đánh chỉ mục cơ sở dữ liệu
+                  {t('demo.nextUp.title')}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Thời gian ước tính: 18 phút
+                  {t('demo.nextUp.estimate')}
                 </Text>
               </div>
               <Button size="small" type="primary" style={{ fontWeight: 600 }}>
-                Tiếp tục học
+                {t('demo.nextUp.resume')}
               </Button>
             </div>
           </Card>
@@ -184,14 +188,14 @@ export const InteractiveDemoSection: React.FC = () => {
               <Space size={8}>
                 <CodeOutlined style={{ fontSize: 18, color: token.colorPrimary }} />
                 <Text strong style={{ fontSize: 14, textTransform: 'uppercase', letterSpacing: 0.5 }}>
-                  Kiểm tra chẩn đoán học phần · Chương 3
+                  {t('demo.quiz.heading')}
                 </Text>
               </Space>
-              <Tag style={{ borderRadius: 9999, fontWeight: 600 }}>Demo tương tác 1 câu hỏi</Tag>
+              <Tag style={{ borderRadius: 9999, fontWeight: 600 }}>{t('demo.quiz.badge')}</Tag>
             </div>
 
             <Title level={4} style={{ fontSize: 17, lineHeight: 1.45, marginBottom: 20 }}>
-              {QUIZ_DEMO_DATA.prompt}
+              {t(QUIZ_DEMO_DATA.prompt)}
             </Title>
 
             {/* Options List */}
@@ -234,7 +238,7 @@ export const InteractiveDemoSection: React.FC = () => {
                     }}
                   >
                     <Text style={{ fontSize: 14, fontWeight: isSelected ? 600 : 400 }}>
-                      {option.text}
+                      {t(option.text)}
                     </Text>
                     {quizSubmitted && option.isCorrect && (
                       <CheckCircleFilled style={{ color: token.colorSuccess, fontSize: 16 }} />
@@ -256,7 +260,7 @@ export const InteractiveDemoSection: React.FC = () => {
                     boxShadow: selectedQuizOption !== null ? 'var(--shadow-hard)' : 'none',
                   }}
                 >
-                  Gửi đáp án
+                  {t('demo.quiz.submit')}
                 </Button>
               </div>
             ) : (
@@ -278,10 +282,10 @@ export const InteractiveDemoSection: React.FC = () => {
                       color: selectedQuizOption === 0 ? '#166534' : '#991b1b',
                     }}
                   >
-                    {selectedQuizOption === 0 ? '✓ Phân tích xuất sắc' : '✕ Hãy xem lại khái niệm'}
+                    {selectedQuizOption === 0 ? t('demo.quiz.correct') : t('demo.quiz.incorrect')}
                   </Text>
                   <Text style={{ fontSize: 13, color: '#374151' }}>
-                    {QUIZ_DEMO_DATA.explanation}
+                    {t(QUIZ_DEMO_DATA.explanation)}
                   </Text>
                 </div>
 
@@ -293,7 +297,7 @@ export const InteractiveDemoSection: React.FC = () => {
                       setQuizSubmitted(false);
                     }}
                   >
-                    Làm lại bài đánh giá
+                    {t('demo.quiz.reset')}
                   </Button>
                 </div>
               </div>

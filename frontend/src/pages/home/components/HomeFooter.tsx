@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Row, Col, Typography, Space, theme } from 'antd';
 import { BookOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 
 const { Text, Paragraph } = Typography;
 
 export const HomeFooter: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
 
   return (
     <footer
@@ -38,8 +40,7 @@ export const HomeFooter: React.FC = () => {
               </Text>
             </div>
             <Paragraph type="secondary" style={{ fontSize: 13, lineHeight: 1.6, maxWidth: 320 }}>
-              Nền tảng học tập theo phong cách editorial broadsheet dành cho những người làm kỹ thuật nghiêm túc.
-              Xây dựng với kiểu chữ chính xác, design token chặt chẽ và chiều sâu thực tiễn.
+              {t('footer.tagline')}
             </Paragraph>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span
@@ -52,7 +53,7 @@ export const HomeFooter: React.FC = () => {
                 }}
               />
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Mọi hệ thống nền tảng đang hoạt động bình thường (Xuân 2026)
+                {t('footer.status')}
               </Text>
             </div>
           </Col>
@@ -68,20 +69,20 @@ export const HomeFooter: React.FC = () => {
                 letterSpacing: 0.5,
               }}
             >
-              Chương trình học
+              {t('footer.curricula.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
               <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Kiến trúc Web
+                {t('footer.curricula.webArchitecture')}
               </a>
               <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Đám mây & Hạ tầng
+                {t('footer.curricula.cloud')}
               </a>
               <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Thuật toán & Khoa học máy tính
+                {t('footer.curricula.algorithms')}
               </a>
               <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Bảo mật & Kiểm toán
+                {t('footer.curricula.security')}
               </a>
             </div>
           </Col>
@@ -97,20 +98,20 @@ export const HomeFooter: React.FC = () => {
                 letterSpacing: 0.5,
               }}
             >
-              Nền tảng
+              {t('footer.platform.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
               <a href="#methodology" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Phương pháp
+                {t('footer.platform.methodology')}
               </a>
               <a href="#interactive-demo" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Trình mô phỏng tương tác
+                {t('footer.platform.simulator')}
               </a>
               <a href="#faq" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Câu hỏi thường gặp
+                {t('footer.platform.faq')}
               </a>
               <Link to="/profile" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Cài đặt tài khoản
+                {t('footer.platform.accountSettings')}
               </Link>
             </div>
           </Col>
@@ -126,20 +127,20 @@ export const HomeFooter: React.FC = () => {
                 letterSpacing: 0.5,
               }}
             >
-              Giảng viên
+              {t('footer.instructors.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
               <a href="#teach-with-us" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Đăng ký giảng dạy
+                {t('footer.instructors.apply')}
               </a>
               <a href="#teach-with-us" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Tiêu chuẩn sư phạm
+                {t('footer.instructors.standards')}
               </a>
               <Link to="/teacher/courses" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Không gian giảng dạy
+                {t('footer.instructors.studio')}
               </Link>
               <Link to="/admin/users" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
-                Cổng quản trị
+                {t('footer.instructors.governance')}
               </Link>
             </div>
           </Col>
@@ -158,12 +159,12 @@ export const HomeFooter: React.FC = () => {
           }}
         >
           <Text type="secondary" style={{ fontSize: 13 }}>
-            EDUTECH LMS © 2026. Xây dựng với hệ thống thiết kế Lime-Marker Editorial Broadsheet & Ant Design Tokens.
+            {t('footer.copyright')}
           </Text>
           <Space size="middle" style={{ fontSize: 12 }}>
-            <span style={{ color: token.colorTextSecondary }}>Tiếng Việt</span>
-            <span style={{ color: token.colorTextSecondary }}>Chính sách bảo mật</span>
-            <span style={{ color: token.colorTextSecondary }}>Điều khoản dịch vụ</span>
+            <span style={{ color: token.colorTextSecondary }}>{t('footer.language')}</span>
+            <span style={{ color: token.colorTextSecondary }}>{t('footer.privacy')}</span>
+            <span style={{ color: token.colorTextSecondary }}>{t('footer.terms')}</span>
           </Space>
         </div>
       </div>

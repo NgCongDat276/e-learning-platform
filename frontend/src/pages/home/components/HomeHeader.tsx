@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Button,
   Typography,
@@ -26,22 +27,17 @@ import {
 import { useAuth } from "../../../context/useAuth";
 import { useIsMobile } from "../../../hooks/useIsMobile";
 import { NotificationBell } from "../../../components/NotificationBell";
+import { LanguageSwitcher } from "../../../components/LanguageSwitcher";
 
 const { Text } = Typography;
 
 const NAV_LINKS = [
-  { label: "Khóa học", to: "/courses" },
-  { label: "Phương pháp", href: "#methodology" },
-  { label: "Trải nghiệm tương tác", href: "#interactive-demo" },
-  { label: "Trở thành giảng viên", href: "#teach-with-us" },
-  { label: "Câu hỏi thường gặp", href: "#faq" },
+  { labelKey: "header.nav.courses", to: "/courses" },
+  { labelKey: "header.nav.methodology", href: "#methodology" },
+  { labelKey: "header.nav.interactive", href: "#interactive-demo" },
+  { labelKey: "header.nav.teach", href: "#teach-with-us" },
+  { labelKey: "header.nav.faq", href: "#faq" },
 ];
-
-const ROLE_LABELS: Record<string, string> = {
-  admin: "Quản trị viên",
-  lecturer: "Giảng viên",
-  student: "Học viên",
-};
 
 interface NavLinkProps {
   item: (typeof NAV_LINKS)[number];
@@ -50,6 +46,7 @@ interface NavLinkProps {
 }
 
 const NavLink: React.FC<NavLinkProps> = ({ item, color, onClick }) => {
+  const { t } = useTranslation("home");
   const style = {
     color,
     textDecoration: "none",
@@ -59,17 +56,18 @@ const NavLink: React.FC<NavLinkProps> = ({ item, color, onClick }) => {
 
   return item.to ? (
     <Link to={item.to} style={style} onClick={onClick}>
-      {item.label}
+      {t(item.labelKey)}
     </Link>
   ) : (
     <a href={item.href} style={style} onClick={onClick}>
-      {item.label}
+      {t(item.labelKey)}
     </a>
   );
 };
 
 export const HomeHeader: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation("home");
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -85,6 +83,9 @@ export const HomeHeader: React.FC = () => {
 
   const isAdmin = user?.role?.toLowerCase() === "admin";
   const isLecturer = user?.role?.toLowerCase() === "lecturer";
+  const roleLabel = user?.role
+    ? t(`common:role.${user.role.toLowerCase()}`, { defaultValue: user.role })
+    : "";
 
   const userMenuItems: MenuProps["items"] = [
     {
@@ -112,7 +113,7 @@ export const HomeHeader: React.FC = () => {
                   borderRadius: 9999,
                 }}
               >
-                Đơn đang chờ duyệt
+                {t("header.applicantPending")}
               </Tag>
             </div>
           )}
@@ -123,29 +124,29 @@ export const HomeHeader: React.FC = () => {
     {
       key: "profile",
       icon: <UserOutlined />,
-      label: <Link to="/profile">Cài đặt tài khoản</Link>,
+      label: <Link to="/profile">{t("header.userMenu.accountSettings")}</Link>,
     },
     {
       key: "my-orders",
       icon: <CreditCardOutlined />,
-      label: <Link to="/my-orders">Đơn hàng của tôi</Link>,
+      label: <Link to="/my-orders">{t("header.userMenu.myOrders")}</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
             icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Bảng điều khiển quản trị</Link>,
+            label: <Link to="/admin/dashboard">{t("header.userMenu.adminDashboard")}</Link>,
           },
           {
             key: "admin-users",
             icon: <TeamOutlined />,
-            label: <Link to="/admin/users">Quản lý người dùng</Link>,
+            label: <Link to="/admin/users">{t("header.userMenu.userManagement")}</Link>,
           },
           {
             key: "admin-finance",
             icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Tài chính & Chi trả</Link>,
+            label: <Link to="/admin/finance">{t("header.userMenu.financePayouts")}</Link>,
           },
         ]
       : []),
@@ -154,19 +155,19 @@ export const HomeHeader: React.FC = () => {
           {
             key: "teacher-courses",
             icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Không gian giảng dạy</Link>,
+            label: <Link to="/teacher/courses">{t("header.userMenu.teachingWorkspace")}</Link>,
           },
           {
             key: "teacher-revenue",
             icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Doanh thu & Ví</Link>,
+            label: <Link to="/teacher/revenue">{t("header.userMenu.revenueWallet")}</Link>,
           },
         ]
       : [
           {
             key: "courses",
             icon: <BookOutlined />,
-            label: <Link to="/my-courses">Khóa học của tôi</Link>,
+            label: <Link to="/my-courses">{t("header.userMenu.myCourses")}</Link>,
           },
         ]),
     { type: "divider" },
@@ -174,7 +175,7 @@ export const HomeHeader: React.FC = () => {
       key: "logout",
       danger: true,
       icon: <LogoutOutlined />,
-      label: "Đăng xuất",
+      label: t("header.userMenu.signOut"),
       onClick: handleLogout,
     },
   ];
@@ -256,7 +257,7 @@ export const HomeHeader: React.FC = () => {
         {!isMobile && (
           <nav style={{ display: "flex", alignItems: "center", gap: 28 }}>
             {NAV_LINKS.map((item) => (
-              <NavLink key={item.label} item={item} color={token.colorText} />
+              <NavLink key={item.labelKey} item={item} color={token.colorText} />
             ))}
           </nav>
         )}
@@ -290,9 +291,11 @@ export const HomeHeader: React.FC = () => {
                     padding: "2px 10px",
                   }}
                 >
-                  {ROLE_LABELS[user.role.toLowerCase()] ?? user.role}
+                  {roleLabel}
                 </Tag>
               )}
+
+              {!isMobile && <LanguageSwitcher />}
 
               <NotificationBell />
 
@@ -335,7 +338,7 @@ export const HomeHeader: React.FC = () => {
               {isMobile && (
                 <Button
                   type="text"
-                  aria-label="Menu"
+                  aria-label={t("header.menu")}
                   icon={<MenuOutlined />}
                   onClick={openMenu}
                 />
@@ -344,12 +347,13 @@ export const HomeHeader: React.FC = () => {
           ) : isMobile ? (
             <Button
               type="text"
-              aria-label="Menu"
+              aria-label={t("header.menu")}
               icon={<MenuOutlined />}
               onClick={openMenu}
             />
           ) : (
             <Space size="small">
+              <LanguageSwitcher />
               <Link to="/login">
                 <Button
                   size="middle"
@@ -358,7 +362,7 @@ export const HomeHeader: React.FC = () => {
                     borderRadius: token.borderRadius,
                   }}
                 >
-                  Đăng nhập
+                  {t("header.signIn")}
                 </Button>
               </Link>
               <Link to="/register">
@@ -372,7 +376,7 @@ export const HomeHeader: React.FC = () => {
                     boxShadow: "var(--shadow-hard)",
                   }}
                 >
-                  Bắt đầu miễn phí
+                  {t("header.getStartedFree")}
                 </Button>
               </Link>
             </Space>
@@ -390,13 +394,16 @@ export const HomeHeader: React.FC = () => {
         <nav style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {NAV_LINKS.map((item) => (
             <NavLink
-              key={item.label}
+              key={item.labelKey}
               item={item}
               color={token.colorText}
               onClick={closeMenu}
             />
           ))}
         </nav>
+        <div style={{ marginTop: 24 }}>
+          <LanguageSwitcher />
+        </div>
         {!isAuthenticated && (
           <div
             style={{
@@ -407,11 +414,11 @@ export const HomeHeader: React.FC = () => {
             }}
           >
             <Link to="/login" onClick={closeMenu}>
-              <Button block>Đăng nhập</Button>
+              <Button block>{t("header.signIn")}</Button>
             </Link>
             <Link to="/register" onClick={closeMenu}>
               <Button type="primary" block icon={<UserAddOutlined />}>
-                Bắt đầu miễn phí
+                {t("header.getStartedFree")}
               </Button>
             </Link>
           </div>
