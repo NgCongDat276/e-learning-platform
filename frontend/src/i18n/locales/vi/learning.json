@@ -1,6 +1,6 @@
 {
   "comments": {
-    "composerPlaceholder": "Đặt câu hỏi hoặc chia sẻ suy nghĩ của bạn về bài học này...",
+    "composerPlaceholder": "Đặt câu hỏi hoặc chia sẻ suy nghĩ của bạn...",
     "postComment": "Đăng bình luận",
     "submitHint": "Nhấn <key1>Ctrl</key1> + <key2>Enter</key2> để gửi",
     "edited": "đã chỉnh sửa",
@@ -10,7 +10,7 @@
     "deleteDescription": "Hành động này không thể hoàn tác.",
     "replyPlaceholder": "Trả lời {{name}}...",
     "postReply": "Đăng trả lời",
-    "loadError": "Không thể tải thảo luận của bài học",
+    "loadError": "Không thể tải phần thảo luận",
     "posted": "Đã đăng bình luận",
     "postError": "Không thể đăng bình luận",
     "replyPosted": "Đã đăng trả lời",
@@ -19,46 +19,46 @@
     "updateError": "Không thể cập nhật bình luận",
     "deleted": "Đã xóa bình luận",
     "deleteError": "Không thể xóa bình luận",
-    "title": "Thảo luận & Hỏi đáp",
-    "subtitle": "Có thắc mắc về bài học này? Hãy trao đổi với giảng viên và các bạn học.",
-    "rootPlaceholder": "Đặt câu hỏi, chia sẻ mẹo hoặc thảo luận những điểm chính của bài học...",
-    "empty": "Bài học này chưa có câu hỏi hoặc bình luận nào. Hãy là người đầu tiên bắt đầu thảo luận!",
+    "title": "Thảo luận và hỏi đáp",
+    "subtitle": "Có thắc mắc? Hỏi giảng viên và các bạn học.",
+    "rootPlaceholder": "Đặt câu hỏi hoặc chia sẻ mẹo về bài học...",
+    "empty": "Chưa có bình luận nào. Hãy là người đầu tiên!",
     "loadMore": "Tải thêm thảo luận"
   },
   "page": {
     "loadError": "Không thể tải nội dung khóa học",
-    "lessonCompleted": "Đã hoàn thành bài học! Bạn đang tiến bộ rất tốt.",
+    "lessonCompleted": "Đã hoàn thành bài học! Bạn làm tốt lắm.",
     "updateCompletionError": "Không thể cập nhật trạng thái hoàn thành bài học",
     "selfPaced": "Tự học theo tốc độ riêng",
     "minutes_other": "{{count}} phút",
-    "accessRestrictedTitle": "Truy cập bị hạn chế",
-    "accessRestrictedSubtitle": "Bạn cần đăng ký khóa học này trước khi vào lớp học.",
-    "goToCourseEnroll": "Đến trang khóa học và đăng ký học",
+    "accessRestrictedTitle": "Bạn chưa đăng ký khóa học",
+    "accessRestrictedSubtitle": "Hãy đăng ký khóa học này để vào học.",
+    "goToCourseEnroll": "Đến trang khóa học để đăng ký",
     "notFoundTitle": "Không tìm thấy nội dung khóa học",
-    "notFoundSubtitle": "Nội dung khóa học bạn đang tìm không tồn tại hoặc chưa được xuất bản.",
+    "notFoundSubtitle": "Khóa học này không tồn tại hoặc chưa được xuất bản.",
     "browseOtherCourses": "Xem các khóa học khác",
     "loadingLesson": "Đang tải bài học..."
   },
   "quiz": {
     "engine": {
       "loadError": "Không thể tải thông tin bài kiểm tra",
-      "timeExpired": "Đã hết giờ! Bài làm của bạn sẽ được nộp tự động...",
+      "timeExpired": "Đã hết giờ! Bài làm đang được nộp tự động...",
       "startAttemptFailed": "Không thể bắt đầu lượt làm bài",
-      "startError": "Lỗi khi bắt đầu bài kiểm tra",
-      "resumeError": "Không thể tiếp tục bài kiểm tra đang làm dở",
+      "startError": "Không thể bắt đầu bài kiểm tra",
+      "resumeError": "Không thể tiếp tục bài đang làm dở",
       "reviewLoadError": "Không thể tải phần xem lại bài kiểm tra",
       "attemptResultError": "Không thể tải kết quả lượt làm bài",
-      "passedMessage": "Chúc mừng! Bạn đã đạt bài kiểm tra!",
+      "passedMessage": "Chúc mừng! Bạn đã đạt bài kiểm tra",
       "submittedMessage": "Đã nộp bài. Xem điểm của bạn bên dưới.",
       "submitFailed": "Không thể nộp bài kiểm tra",
-      "submitError": "Lỗi khi nộp bài kiểm tra"
+      "submitError": "Không thể nộp bài kiểm tra"
     },
     "loading": {
       "text": "Đang tải bài kiểm tra..."
     },
     "notConfigured": {
       "title": "Bài kiểm tra đang chờ thiết lập",
-      "description": "Giảng viên chưa thiết lập quy tắc hoặc thêm ngân hàng câu hỏi cho bài kiểm tra này. Vui lòng quay lại sau hoặc tiếp tục với các bài học khác."
+      "description": "Giảng viên chưa thiết lập câu hỏi cho bài kiểm tra này. Hãy quay lại sau hoặc học bài khác."
     },
     "overview": {
       "tag": "Bài kiểm tra",
@@ -92,12 +92,12 @@
     "review": {
       "passedTitle": "Bạn đã đạt bài kiểm tra!",
       "failedTitle": "Chưa đạt điểm yêu cầu",
-      "passedDescription": "Làm rất tốt! Trạng thái hoàn thành của bạn đã được cập nhật trong khóa học.",
-      "failedDescription": "Hãy xem lại các câu sai bên dưới, ôn lại ghi chú bài học và làm lại bài khi bạn đã sẵn sàng.",
+      "passedDescription": "Làm tốt lắm! Trạng thái hoàn thành của bạn đã được cập nhật.",
+      "failedDescription": "Xem lại các câu sai bên dưới, ôn bài rồi làm lại khi sẵn sàng.",
       "passingBenchmark": "(Điểm đạt: {{score}}%)",
       "backToHub": "Quay lại trang bài kiểm tra",
       "retake": "Làm lại",
-      "breakdownTitle": "Chi tiết từng câu hỏi",
+      "breakdownTitle": "Chi tiết từng câu",
       "question": "Câu hỏi {{number}}",
       "correct": "ĐÚNG",
       "incorrect": "SAI",
@@ -110,11 +110,11 @@
       "questionProgress": "Câu hỏi {{current}}/{{total}}",
       "answered": "Đã trả lời {{answered}}/{{total}}",
       "singleChoice": "Một đáp án",
-      "multipleChoice": "Nhiều đáp án (chọn tất cả đáp án đúng)",
+      "multipleChoice": "Nhiều đáp án đúng",
       "points_other": "{{count}} điểm",
       "submitTitle": "Nộp bài kiểm tra",
       "submitUnanswered": "Bạn mới trả lời {{answered}}/{{total}} câu hỏi. Nộp bài ngay?",
-      "submitConfirm": "Bạn có chắc chắn muốn nộp bài kiểm tra không?",
+      "submitConfirm": "Bạn chắc chắn muốn nộp bài?",
       "submitOk": "Nộp bài",
       "submitCancel": "Tiếp tục làm bài",
       "submit": "Nộp bài"
@@ -151,9 +151,9 @@
     "assessmentPassed": "Đã đạt bài kiểm tra",
     "completed": "Hoàn thành",
     "markCompleted": "Đánh dấu hoàn thành",
-    "walkthroughTitle": "Hướng dẫn bài học và ghi chú bài giảng",
+    "walkthroughTitle": "Ghi chú bài giảng",
     "documentTitle": "Tài liệu và slide bài học (PDF)",
-    "documentHosting": "Lưu trữ trên Cloudflare R2, tốc độ truy cập cao",
+    "documentHosting": "Lưu trên Cloudflare R2",
     "openPdf": "Mở tài liệu PDF"
   },
   "video": {
