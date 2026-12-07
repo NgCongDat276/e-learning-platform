@@ -1,0 +1,59 @@
+{
+  "duration": {
+    "seconds": "{{secs}} giây",
+    "minutesSeconds": "{{mins}} phút {{secs}} giây"
+  },
+  "loadFailed": "Không thể tải phân tích bài kiểm tra",
+  "loadAttemptFailed": "Không thể tải đáp án bài làm của học viên",
+  "columns": {
+    "learner": "Học viên",
+    "attempt": "Lượt làm",
+    "scoreOutcome": "Điểm & Kết quả",
+    "durationSubmitted": "Thời lượng & Thời điểm nộp",
+    "action": "Thao tác"
+  },
+  "inProgress": "Đang làm",
+  "passed": "Đạt",
+  "failed": "Không đạt",
+  "answers": "Đáp án",
+  "title": "Phân tích bài kiểm tra",
+  "notConfigured": "Bài kiểm tra này chưa được cấu hình.",
+  "kpi": {
+    "avgScore": "Điểm trung bình",
+    "range": "Khoảng điểm: {{value}}",
+    "noData": "Chưa có dữ liệu",
+    "passRate": "Tỷ lệ đạt",
+    "passedStudents": "{{passed}} / {{total}} học viên đạt",
+    "totalAttempts": "Tổng số lượt làm",
+    "passThreshold": "Điểm đạt: {{score}}%",
+    "avgDuration": "Thời lượng trung bình",
+    "limit": "Giới hạn: {{value}}",
+    "limitMinutes": "{{minutes}} phút",
+    "noLimit": "Không giới hạn"
+  },
+  "hardest": {
+    "title": "Câu hỏi sai nhiều nhất (phân tích độ khó câu hỏi)",
+    "empty": "Chưa có bài nộp nào để phân tích độ khó câu hỏi.",
+    "incorrect": "{{rate}}% trả lời sai",
+    "topic": "Chủ đề: {{topic}}",
+    "correct": "Đúng: {{correct}}/{{total}} lượt trả lời",
+    "correctPercent": "{{percent}}% đúng"
+  },
+  "difficulty": {
+    "easy": "Dễ",
+    "medium": "Trung bình",
+    "hard": "Khó"
+  },
+  "history": {
+    "title": "Lịch sử làm bài của học viên ({{total}})",
+    "empty": "Chưa có học viên nào làm bài kiểm tra này."
+  },
+  "review": {
+    "title": "Xem lại bài nộp của học viên",
+    "heading": "{{name}} — Lượt làm #{{number}} ({{score}}%)",
+    "question": "Câu {{number}}: {{content}}",
+    "points": "{{earned}} / {{total}} điểm",
+    "selected": "Đã chọn",
+    "correctAnswer": "Đáp án đúng"
+  }
+}

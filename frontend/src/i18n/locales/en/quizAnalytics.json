@@ -1,0 +1,59 @@
+{
+  "duration": {
+    "seconds": "{{secs}}s",
+    "minutesSeconds": "{{mins}}m {{secs}}s"
+  },
+  "loadFailed": "Failed to load quiz analytics",
+  "loadAttemptFailed": "Could not load student attempt answers",
+  "columns": {
+    "learner": "Learner",
+    "attempt": "Attempt",
+    "scoreOutcome": "Score & Outcome",
+    "durationSubmitted": "Duration & Submitted",
+    "action": "Action"
+  },
+  "inProgress": "In Progress",
+  "passed": "Passed",
+  "failed": "Failed",
+  "answers": "Answers",
+  "title": "Quiz Assessment Analytics",
+  "notConfigured": "This quiz has not been configured yet.",
+  "kpi": {
+    "avgScore": "Avg. Score",
+    "range": "Range: {{value}}",
+    "noData": "No data",
+    "passRate": "Pass Rate",
+    "passedStudents": "{{passed}} / {{total}} students passed",
+    "totalAttempts": "Total Attempts",
+    "passThreshold": "Pass threshold: {{score}}%",
+    "avgDuration": "Avg. Duration",
+    "limit": "Limit: {{value}}",
+    "limitMinutes": "{{minutes}} mins",
+    "noLimit": "No limit"
+  },
+  "hardest": {
+    "title": "Most Missed Questions (Item Difficulty Analysis)",
+    "empty": "No submitted answers yet to analyze question difficulty.",
+    "incorrect": "{{rate}}% Incorrect",
+    "topic": "Topic: {{topic}}",
+    "correct": "Correct: {{correct}}/{{total}} responses",
+    "correctPercent": "{{percent}}% Correct"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "history": {
+    "title": "Student Attempts History ({{total}})",
+    "empty": "No students have taken this quiz yet."
+  },
+  "review": {
+    "title": "Student Submission Review",
+    "heading": "{{name}} — Attempt #{{number}} ({{score}}%)",
+    "question": "Question {{number}}: {{content}}",
+    "points": "{{earned}} / {{total}} pt",
+    "selected": "Selected",
+    "correctAnswer": "Correct Answer"
+  }
+}
