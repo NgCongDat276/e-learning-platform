@@ -6,6 +6,7 @@ import {
   ClockCircleOutlined,
   FileTextOutlined,
 } from "@ant-design/icons";
+import { useTranslation } from "react-i18next";
 import type {
   ClassroomLesson,
   ClassroomChapter,
@@ -15,10 +16,10 @@ import { LessonCommentsSection } from "./comments";
 
 const { Title, Text, Paragraph } = Typography;
 
-const LESSON_TYPE_LABELS: Record<string, string> = {
-  video: "Bài học video",
-  text: "Bài học văn bản",
-  quiz: "Bài kiểm tra",
+const LESSON_TYPE_LABEL_KEYS: Record<string, string> = {
+  video: "lessonContent.typeVideo",
+  text: "lessonContent.typeText",
+  quiz: "lessonContent.typeQuiz",
 };
 
 interface LessonContentProps {
@@ -36,6 +37,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
   onToggleComplete,
   formatDuration,
 }) => {
+  const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const [takingQuizLessonId, setTakingQuizLessonId] = useState<string | null>(
     null
@@ -88,12 +90,14 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 }`,
               }}
             >
-              {LESSON_TYPE_LABELS[lesson.lesson_type] ?? lesson.lesson_type}
+              {LESSON_TYPE_LABEL_KEYS[lesson.lesson_type]
+                ? t(LESSON_TYPE_LABEL_KEYS[lesson.lesson_type])
+                : lesson.lesson_type}
             </Tag>
 
             {chapter && (
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Chương:{" "}
+                {t("lessonContent.chapter")}:{" "}
                 <Text strong style={{ color: token.colorText }}>
                   {chapter.title}
                 </Text>
@@ -138,7 +142,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               }}
             >
               <CheckCircleFilled style={{ color: "#059669" }} />
-              Đã đạt bài kiểm tra
+              {t("lessonContent.assessmentPassed")}
             </Tag>
           ) : null
         ) : (
@@ -164,7 +168,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               boxShadow: "1px 1px 0px 0px #262626",
             }}
           >
-            {lesson.is_completed ? "Hoàn thành" : "Đánh dấu hoàn thành"}
+            {lesson.is_completed ? t("lessonContent.completed") : t("lessonContent.markCompleted")}
           </Button>
         )}
       </div>
@@ -190,7 +194,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               letterSpacing: -0.3,
             }}
           >
-            Hướng dẫn bài học và ghi chú bài giảng
+            {t("lessonContent.walkthroughTitle")}
           </Title>
           <Paragraph
             style={{
@@ -245,10 +249,10 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                   color: token.colorText,
                 }}
               >
-                Tài liệu và slide bài học (PDF)
+                {t("lessonContent.documentTitle")}
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Lưu trữ trên Cloudflare R2, tốc độ truy cập cao
+                {t("lessonContent.documentHosting")}
               </Text>
             </div>
           </div>
@@ -269,7 +273,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 boxShadow: "var(--shadow-hard)",
               }}
             >
-              Mở tài liệu PDF
+              {t("lessonContent.openPdf")}
             </Button>
           </a>
         </div>

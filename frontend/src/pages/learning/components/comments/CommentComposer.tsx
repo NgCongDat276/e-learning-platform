@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Avatar, Button, Input, Space, Typography, theme } from 'antd';
 import { SendOutlined, UserOutlined } from '@ant-design/icons';
+import { Trans, useTranslation } from 'react-i18next';
 
 const { TextArea } = Input;
 const { Text } = Typography;
@@ -22,9 +23,9 @@ export interface CommentComposerProps {
 export const CommentComposer: React.FC<CommentComposerProps> = ({
   userAvatar,
   userName,
-  placeholder = 'Đặt câu hỏi hoặc chia sẻ suy nghĩ của bạn về bài học này...',
+  placeholder,
   initialValue = '',
-  submitLabel = 'Đăng bình luận',
+  submitLabel,
   submitting = false,
   autoFocus = false,
   showCancel = false,
@@ -32,6 +33,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
   onSubmit,
   onCancel,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const [content, setContent] = useState<string>(initialValue);
 
@@ -86,7 +88,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
           value={content}
           onChange={(e) => setContent(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t('comments.composerPlaceholder')}
           autoFocus={autoFocus}
           maxLength={2000}
           autoSize={{ minRows: compact ? 2 : 3, maxRows: 8 }}
@@ -113,7 +115,11 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
           }}
         >
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Nhấn <Text keyboard>Ctrl</Text> + <Text keyboard>Enter</Text> để gửi
+            <Trans
+              i18nKey="comments.submitHint"
+              ns="learning"
+              components={{ key1: <Text keyboard />, key2: <Text keyboard /> }}
+            />
           </Text>
 
           <Space size={8}>
@@ -129,7 +135,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
                   color: token.colorTextSecondary,
                 }}
               >
-                Hủy
+                {t('common:actions.cancel')}
               </Button>
             )}
 
@@ -149,7 +155,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
                 boxShadow: trimmed ? '2px 2px 0px 0px #262626' : 'none',
               }}
             >
-              {submitLabel}
+              {submitLabel ?? t('comments.postComment')}
             </Button>
           </Space>
         </div>

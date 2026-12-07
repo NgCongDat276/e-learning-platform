@@ -7,6 +7,8 @@ import {
   SafetyCertificateOutlined,
   UserOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import i18n, { getNumberLocale } from '../../../../i18n';
 import type { LessonCommentItem } from '../../../../types/comment.types';
 import { CommentComposer } from './CommentComposer';
 
@@ -32,15 +34,15 @@ const formatRelativeTime = (isoString: string): string => {
   const date = new Date(isoString);
   const diffSeconds = Math.floor((Date.now() - date.getTime()) / 1000);
 
-  if (diffSeconds < 45) return 'Vừa xong';
+  if (diffSeconds < 45) return i18n.t('common:time.justNow');
   const diffMinutes = Math.floor(diffSeconds / 60);
-  if (diffMinutes < 60) return `${diffMinutes} phút trước`;
+  if (diffMinutes < 60) return i18n.t('common:time.minutesAgo', { count: diffMinutes });
   const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `${diffHours} giờ trước`;
+  if (diffHours < 24) return i18n.t('common:time.hoursAgo', { count: diffHours });
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 7) return `${diffDays} ngày trước`;
+  if (diffDays < 7) return i18n.t('common:time.daysAgo', { count: diffDays });
 
-  return date.toLocaleDateString('vi-VN', {
+  return date.toLocaleDateString(getNumberLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -59,6 +61,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
   onEditSubmit,
   onDelete,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   const [isReplying, setIsReplying] = useState<boolean>(false);
@@ -183,7 +186,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   color: '#065f46',
                 }}
               >
-                Giảng viên
+                {t('common:role.lecturer')}
               </Tag>
             )}
 
@@ -201,13 +204,13 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   color: '#1d4ed8',
                 }}
               >
-                Quản trị viên
+                {t('common:role.admin')}
               </Tag>
             )}
 
             <Text type="secondary" style={{ fontSize: 12 }}>
               • {formatRelativeTime(comment.created_at)}
-              {isEdited ? ' (đã chỉnh sửa)' : ''}
+              {isEdited ? ` (${t('comments.edited')})` : ''}
             </Text>
           </Space>
 
@@ -216,7 +219,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
             <div style={{ marginTop: 8, marginBottom: 4 }}>
               <CommentComposer
                 initialValue={comment.content}
-                submitLabel="Lưu thay đổi"
+                submitLabel={t('comments.saveChanges')}
                 submitting={submittingEdit}
                 autoFocus
                 showCancel
@@ -256,7 +259,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   height: 24,
                 }}
               >
-                Trả lời
+                {t('comments.reply')}
               </Button>
 
               {canEdit && (
@@ -275,16 +278,16 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                     height: 24,
                   }}
                 >
-                  Chỉnh sửa
+                  {t('common:actions.edit')}
                 </Button>
               )}
 
               {canDelete && (
                 <Popconfirm
-                  title="Xóa bình luận này?"
-                  description="Hành động này không thể hoàn tác."
-                  okText="Xóa"
-                  cancelText="Hủy"
+                  title={t('comments.deleteTitle')}
+                  description={t('comments.deleteDescription')}
+                  okText={t('common:actions.delete')}
+                  cancelText={t('common:actions.cancel')}
                   okButtonProps={{
                     danger: true,
                     loading: deleting,
@@ -306,7 +309,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                       height: 24,
                     }}
                   >
-                    Xóa
+                    {t('common:actions.delete')}
                   </Button>
                 </Popconfirm>
               )}
@@ -327,11 +330,11 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               <CommentComposer
                 userAvatar={currentUserAvatar}
                 userName={currentUserName}
-                placeholder={`Trả lời ${comment.user.full_name}...`}
+                placeholder={t('comments.replyPlaceholder', { name: comment.user.full_name })}
                 initialValue={
                   isReply ? `@${comment.user.full_name} ` : ''
                 }
-                submitLabel="Đăng trả lời"
+                submitLabel={t('comments.postReply')}
                 submitting={submittingReply}
                 autoFocus
                 showCancel

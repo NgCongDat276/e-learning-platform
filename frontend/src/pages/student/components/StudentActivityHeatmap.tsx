@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { Card, Typography, Tooltip, Skeleton, Space, theme } from 'antd';
 import { CalendarOutlined, InfoCircleOutlined, FireOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import type { StudentHeatmapData, HeatmapDayItem } from '../../../types/enrollment.types';
 
 const { Text, Title } = Typography;
@@ -18,25 +20,26 @@ const LEVEL_COLORS: Record<number, string> = {
   4: '#216e39', // Very high
 };
 
-const MONTH_NAMES = [
-  'Th1',
-  'Th2',
-  'Th3',
-  'Th4',
-  'Th5',
-  'Th6',
-  'Th7',
-  'Th8',
-  'Th9',
-  'Th10',
-  'Th11',
-  'Th12',
+const MONTH_KEYS = [
+  'jan',
+  'feb',
+  'mar',
+  'apr',
+  'may',
+  'jun',
+  'jul',
+  'aug',
+  'sep',
+  'oct',
+  'nov',
+  'dec',
 ];
 
 export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
   heatmap,
   loading = false,
 }) => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
 
   // Nhóm các ngày thành các tuần (mỗi tuần 7 ngày: Sun -> Sat)
@@ -74,7 +77,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         if (m !== lastMonth && (labels.length === 0 || wIndex - labels[labels.length - 1].weekIndex >= 3)) {
           labels.push({
             weekIndex: wIndex,
-            monthName: MONTH_NAMES[m],
+            monthName: t(`heatmap.months.${MONTH_KEYS[m]}`),
           });
           lastMonth = m;
         }
@@ -82,11 +85,11 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
     });
 
     return { weeks: weeksList, monthLabels: labels };
-  }, [heatmap]);
+  }, [heatmap, t]);
 
   const formatDateTooltip = (item: HeatmapDayItem) => {
     const d = new Date(item.date);
-    const dateFormatted = d.toLocaleDateString('vi-VN', {
+    const dateFormatted = d.toLocaleDateString(getNumberLocale(), {
       weekday: 'short',
       month: 'short',
       day: 'numeric',
@@ -94,18 +97,18 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
     });
 
     if (item.count === 0) {
-      return `${dateFormatted}: Không có hoạt động học tập`;
+      return `${dateFormatted}: ${t('heatmap.noActivity')}`;
     }
 
     const parts: string[] = [];
     if (item.lessonCount > 0) {
-      parts.push(`${item.lessonCount} bài học`);
+      parts.push(t('heatmap.lessonCount', { count: item.lessonCount }));
     }
     if (item.quizCount > 0) {
-      parts.push(`${item.quizCount} bài kiểm tra`);
+      parts.push(t('heatmap.quizCount', { count: item.quizCount }));
     }
 
-    return `${dateFormatted}: ${item.count} hoạt động (${parts.join(', ')})`;
+    return `${dateFormatted}: ${t('heatmap.activityCount', { count: item.count })} (${parts.join(', ')})`;
   };
 
   if (loading || !heatmap) {
@@ -153,10 +156,10 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
           <CalendarOutlined style={{ fontSize: 18, color: '#15803d' }} />
           <div>
             <Title level={5} style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
-              Biểu đồ hoạt động học tập
+              {t('heatmap.title')}
             </Title>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Theo dõi mức độ học tập đều đặn mỗi ngày trong 4 tháng qua
+              {t('heatmap.subtitle')}
             </Text>
           </div>
         </div>
@@ -175,7 +178,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
           >
             <FireOutlined style={{ color: '#16a34a' }} />
             <Text style={{ fontSize: 12, fontWeight: 600, color: '#166534' }}>
-              {heatmap.totalActiveDays} ngày học
+              {t('heatmap.activeDays', { count: heatmap.totalActiveDays })}
             </Text>
           </div>
           <div
@@ -190,7 +193,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
             }}
           >
             <Text style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>
-              {heatmap.totalActivities} hoạt động
+              {t('heatmap.activityCount', { count: heatmap.totalActivities })}
             </Text>
           </div>
         </Space>
@@ -255,11 +258,11 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               }}
             >
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>T2</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>{t('heatmap.weekdayMon')}</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>T4</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>{t('heatmap.weekdayWed')}</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>T6</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>{t('heatmap.weekdayFri')}</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
             </div>
 
@@ -340,12 +343,12 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         <Space size={6}>
           <InfoCircleOutlined style={{ fontSize: 12 }} />
           <span>
-            Hoạt động được tính khi hoàn thành bài giảng video, bài đọc và nộp bài kiểm tra
+            {t('heatmap.footnote')}
           </span>
         </Space>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span>Ít</span>
+          <span>{t('heatmap.less')}</span>
           {[0, 1, 2, 3, 4].map((lvl) => (
             <div
               key={lvl}
@@ -358,7 +361,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               }}
             />
           ))}
-          <span>Nhiều</span>
+          <span>{t('heatmap.more')}</span>
         </div>
       </div>
     </Card>

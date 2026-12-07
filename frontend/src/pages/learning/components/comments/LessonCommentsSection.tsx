@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { App, Button, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
 import { CommentOutlined, DownOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../context/useAuth';
 import { useSocket } from '../../../../context/useSocket';
 import {
@@ -24,6 +25,7 @@ const PAGE_LIMIT = 15;
 export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
   lessonId,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { user } = useAuth();
@@ -60,13 +62,13 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
           setTotalPages(res.pagination?.totalPages ?? 1);
         }
       } catch {
-        message.error('Không thể tải thảo luận của bài học');
+        message.error(t('comments.loadError'));
       } finally {
         setLoading(false);
         setLoadingMore(false);
       }
     },
-    [lessonId, message]
+    [lessonId, message, t]
   );
 
   // Reset & reload whenever lessonId changes
@@ -220,12 +222,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await createLessonCommentApi(lessonId, { content });
       if (res.success && res.data) {
         applyCreatedComment(res.data);
-        message.success('Đã đăng bình luận');
+        message.success(t('comments.posted'));
         return true;
       }
       return false;
     } catch {
-      message.error('Không thể đăng bình luận');
+      message.error(t('comments.postError'));
       return false;
     } finally {
       setPostingRoot(false);
@@ -245,12 +247,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
 
       if (res.success && res.data) {
         applyCreatedComment(res.data);
-        message.success('Đã đăng trả lời');
+        message.success(t('comments.replyPosted'));
         return true;
       }
       return false;
     } catch {
-      message.error('Không thể đăng trả lời');
+      message.error(t('comments.replyError'));
       return false;
     }
   };
@@ -264,12 +266,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await updateCommentApi(commentId, { content });
       if (res.success && res.data) {
         applyUpdatedComment(res.data);
-        message.success('Đã cập nhật bình luận');
+        message.success(t('comments.updated'));
         return true;
       }
       return false;
     } catch {
-      message.error('Không thể cập nhật bình luận');
+      message.error(t('comments.updateError'));
       return false;
     }
   };
@@ -280,10 +282,10 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await deleteCommentApi(commentId);
       if (res.success) {
         applyDeletedComment(commentId);
-        message.success('Đã xóa bình luận');
+        message.success(t('comments.deleted'));
       }
     } catch {
-      message.error('Không thể xóa bình luận');
+      message.error(t('comments.deleteError'));
     }
   };
 
@@ -327,7 +329,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
               color: token.colorText,
             }}
           >
-            Thảo luận & Hỏi đáp
+            {t('comments.title')}
           </Title>
           <Tag
             style={{
@@ -346,7 +348,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         </Space>
 
         <Text type="secondary" style={{ fontSize: 13 }}>
-          Có thắc mắc về bài học này? Hãy trao đổi với giảng viên và các bạn học.
+          {t('comments.subtitle')}
         </Text>
       </div>
 
@@ -360,8 +362,8 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         <CommentComposer
           userAvatar={user?.avatar_url}
           userName={user?.full_name}
-          placeholder="Đặt câu hỏi, chia sẻ mẹo hoặc thảo luận những điểm chính của bài học..."
-          submitLabel="Đăng bình luận"
+          placeholder={t('comments.rootPlaceholder')}
+          submitLabel={t('comments.postComment')}
           submitting={postingRoot}
           onSubmit={handleCreateRootComment}
         />
@@ -379,7 +381,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={
               <Text type="secondary" style={{ fontSize: 14 }}>
-                Bài học này chưa có câu hỏi hoặc bình luận nào. Hãy là người đầu tiên bắt đầu thảo luận!
+                {t('comments.empty')}
               </Text>
             }
           />
@@ -416,7 +418,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
                   boxShadow: '1px 1px 0px 0px #262626',
                 }}
               >
-                Tải thêm thảo luận
+                {t('comments.loadMore')}
               </Button>
             </div>
           )}

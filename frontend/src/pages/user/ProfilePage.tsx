@@ -30,6 +30,7 @@ import {
   ClockCircleOutlined,
   ReloadOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import { useAuth } from '../../context/useAuth';
 import { updateProfileApi, changePasswordApi, reapplyLecturerApi } from '../../api/user.api';
@@ -39,10 +40,10 @@ import type { UpdateProfileRequest, ChangePasswordRequest } from '../../types/us
 const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
 
-const ROLE_LABELS: Record<string, string> = {
-  student: 'Học viên',
-  lecturer: 'Giảng viên',
-  admin: 'Quản trị viên',
+const ROLE_LABEL_KEYS: Record<string, string> = {
+  student: 'common:role.student',
+  lecturer: 'common:role.lecturer',
+  admin: 'common:role.admin',
 };
 
 interface ProfileFormValues {
@@ -62,6 +63,7 @@ interface ChangePasswordFormValues {
 }
 
 export const ProfilePage: React.FC = () => {
+  const { t } = useTranslation('profile');
   const { token } = theme.useToken();
   const { user, setUser, refreshUser } = useAuth();
   const { message } = App.useApp();
@@ -118,10 +120,10 @@ export const ProfilePage: React.FC = () => {
       const response = await updateProfileApi(payload);
       if (response.success && response.data) {
         setUser(response.data);
-        message.success('Cập nhật hồ sơ thành công!');
+        message.success(t('messages.profileUpdated'));
       }
     } catch (error: unknown) {
-      let msg = 'Không thể cập nhật hồ sơ. Vui lòng thử lại.';
+      let msg = t('messages.profileUpdateError');
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -146,11 +148,11 @@ export const ProfilePage: React.FC = () => {
     try {
       const response = await changePasswordApi(payload);
       if (response.success) {
-        message.success('Đổi mật khẩu thành công! Vui lòng dùng mật khẩu mới cho lần đăng nhập sau.');
+        message.success(t('messages.passwordChanged'));
         passwordForm.resetFields();
       }
     } catch (error: unknown) {
-      let msg = 'Không thể đổi mật khẩu. Vui lòng kiểm tra lại mật khẩu hiện tại.';
+      let msg = t('messages.passwordChangeError');
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -168,11 +170,11 @@ export const ProfilePage: React.FC = () => {
     try {
       const response = await reapplyLecturerApi();
       if (response.success) {
-        message.success('Đơn đăng ký của bạn đã được gửi lại để xét duyệt!');
+        message.success(t('messages.reapplied'));
         await refreshUser();
       }
     } catch (error: unknown) {
-      let msg = 'Không thể gửi lại đơn đăng ký. Vui lòng thử lại.';
+      let msg = t('messages.reapplyError');
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -191,10 +193,10 @@ export const ProfilePage: React.FC = () => {
       {/* Header Banner */}
       <div style={{ marginBottom: 28 }}>
         <Title level={2} style={{ margin: '0 0 6px 0', letterSpacing: -0.5 }}>
-          Cài đặt tài khoản
+          {t('header.title')}
         </Title>
         <Paragraph type="secondary" style={{ margin: 0, fontSize: 15 }}>
-          Quản lý hồ sơ cá nhân, thông tin chuyên môn và cài đặt bảo mật.
+          {t('header.subtitle')}
         </Paragraph>
       </div>
 
@@ -238,7 +240,7 @@ export const ProfilePage: React.FC = () => {
                     borderColor: token.colorBorder,
                   }}
                 >
-                  {user?.role && (ROLE_LABELS[user.role] ?? user.role)}
+                  {user?.role && (ROLE_LABEL_KEYS[user.role] ? t(ROLE_LABEL_KEYS[user.role]) : user.role)}
                 </Tag>
                 {user?.lecturer_request?.status === 'pending' && (
                   <Tag
@@ -251,7 +253,7 @@ export const ProfilePage: React.FC = () => {
                       fontWeight: 600,
                     }}
                   >
-                    Ứng viên giảng viên (Chờ duyệt)
+                    {t('overview.applicantPending')}
                   </Tag>
                 )}
                 {user?.lecturer_request?.status === 'rejected' && (
@@ -264,7 +266,7 @@ export const ProfilePage: React.FC = () => {
                       fontWeight: 600,
                     }}
                   >
-                    Đơn đăng ký bị từ chối
+                    {t('overview.applicationDeclined')}
                   </Tag>
                 )}
               </Space>
@@ -277,7 +279,7 @@ export const ProfilePage: React.FC = () => {
 
           <Space size="small">
             <Tag color="success" icon={<CheckCircleFilled />} style={{ borderRadius: 9999, padding: '2px 10px' }}>
-              Tài khoản đang hoạt động
+              {t('overview.accountActive')}
             </Tag>
           </Space>
         </div>
@@ -301,7 +303,7 @@ export const ProfilePage: React.FC = () => {
               label: (
                 <span>
                   <IdcardOutlined style={{ marginRight: 8 }} />
-                  Hồ sơ cá nhân
+                  {t('tabs.profile')}
                 </span>
               ),
               children: (
@@ -321,8 +323,8 @@ export const ProfilePage: React.FC = () => {
                     type="warning"
                     showIcon
                     icon={<ClockCircleOutlined />}
-                    message="Đơn đăng ký giảng viên đang chờ xét duyệt"
-                    description="Đơn đăng ký trở thành giảng viên của bạn đang được quản trị viên xem xét. Trong lúc chờ, bạn có thể xem lại và cập nhật thông tin chuyên môn bên dưới."
+                    message={t('alerts.pendingTitle')}
+                    description={t('alerts.pendingDescription')}
                     style={{
                       marginBottom: 20,
                       borderRadius: 6,
@@ -336,11 +338,11 @@ export const ProfilePage: React.FC = () => {
                   <Alert
                     type="error"
                     showIcon
-                    message="Đơn đăng ký giảng viên bị từ chối"
+                    message={t('alerts.declinedTitle')}
                     description={
                       <div style={{ marginTop: 4 }}>
                         <div>
-                          Đơn đăng ký trở thành giảng viên của bạn đã được xem xét nhưng chưa được chấp thuận ở thời điểm này.
+                          {t('alerts.declinedDescription')}
                         </div>
                         {user.lecturer_request.note && (
                           <div
@@ -355,7 +357,7 @@ export const ProfilePage: React.FC = () => {
                               fontWeight: 500,
                             }}
                           >
-                            <strong>Phản hồi từ quản trị viên:</strong> {user.lecturer_request.note}
+                            <strong>{t('alerts.adminFeedback')}:</strong> {user.lecturer_request.note}
                           </div>
                         )}
                         <div
@@ -371,14 +373,14 @@ export const ProfilePage: React.FC = () => {
                           }}
                         >
                           <Text type="secondary" style={{ fontSize: 13 }}>
-                            Vui lòng cập nhật thông tin chuyên môn và CV bên dưới, sau đó gửi lại đơn đăng ký.
+                            {t('alerts.reapplyHint')}
                           </Text>
                           <Popconfirm
-                            title="Gửi lại đơn đăng ký giảng viên"
-                            description="Bạn đã cập nhật thông tin chuyên môn và CV bên dưới chưa? Nhấn xác nhận để gửi đơn đăng ký xét duyệt."
+                            title={t('alerts.reapplyConfirmTitle')}
+                            description={t('alerts.reapplyConfirmDescription')}
                             onConfirm={handleReapply}
-                            okText="Đăng ký lại"
-                            cancelText="Hủy"
+                            okText={t('alerts.reapplyOk')}
+                            cancelText={t('common:actions.cancel')}
                             okButtonProps={{
                               style: {
                                 backgroundColor: '#262626',
@@ -399,7 +401,7 @@ export const ProfilePage: React.FC = () => {
                                 boxShadow: '2px 2px 0 0 #262626',
                               }}
                             >
-                              Đăng ký lại làm giảng viên
+                              {t('alerts.reapplyButton')}
                             </Button>
                           </Popconfirm>
                         </div>
@@ -420,8 +422,8 @@ export const ProfilePage: React.FC = () => {
                     type="info"
                     showIcon
                     icon={<ClockCircleOutlined />}
-                    message="Đơn đăng ký giảng viên đang chờ xét duyệt"
-                    description="Đơn đăng ký trở thành giảng viên của bạn đang chờ quản trị viên xem xét. Bạn có thể xem lại và cập nhật thông tin chuyên môn bên dưới."
+                    message={t('alerts.pendingTitle')}
+                    description={t('alerts.awaitingDescription')}
                     style={{ marginBottom: 20, borderRadius: 6 }}
                   />
                 )}
@@ -435,11 +437,11 @@ export const ProfilePage: React.FC = () => {
                     <Row gutter={[16, 0]}>
                       <Col xs={24} md={12}>
                         <Form.Item
-                          label={<Text strong>Họ và tên</Text>}
+                          label={<Text strong>{t('form.fullName')}</Text>}
                           name="full_name"
                           rules={[
-                            { required: true, message: 'Vui lòng nhập họ và tên' },
-                            { min: 2, message: 'Họ và tên phải có ít nhất 2 ký tự' },
+                            { required: true, message: t('form.fullNameRequired') },
+                            { min: 2, message: t('form.fullNameMin') },
                           ]}
                         >
                           <Input size="large" prefix={<UserOutlined style={{ color: token.colorTextSecondary }} />} />
@@ -447,7 +449,7 @@ export const ProfilePage: React.FC = () => {
                       </Col>
 
                       <Col xs={24} md={12}>
-                        <Form.Item label={<Text strong>Địa chỉ email</Text>}>
+                        <Form.Item label={<Text strong>{t('form.email')}</Text>}>
                           <Input
                             size="large"
                             value={user?.email}
@@ -461,17 +463,17 @@ export const ProfilePage: React.FC = () => {
                     <Form.Item
                       label={
                         <Space size={4}>
-                          <Text strong>Đường dẫn ảnh đại diện</Text>
-                          <Text type="secondary" style={{ fontSize: 12 }}>(Liên kết trực tiếp đến ảnh)</Text>
+                          <Text strong>{t('form.avatarUrl')}</Text>
+                          <Text type="secondary" style={{ fontSize: 12 }}>({t('form.avatarUrlHint')})</Text>
                         </Space>
                       }
                       name="avatar_url"
-                      rules={[{ type: 'url', message: 'Vui lòng nhập đường dẫn ảnh hợp lệ (http:// hoặc https://)' }]}
+                      rules={[{ type: 'url', message: t('form.avatarUrlInvalid') }]}
                     >
                       <Input
                         size="large"
                         prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
-                        placeholder="https://images.unsplash.com/... hoặc đường dẫn ảnh đại diện trên đám mây"
+                        placeholder={t('form.avatarUrlPlaceholder')}
                       />
                     </Form.Item>
 
@@ -480,33 +482,33 @@ export const ProfilePage: React.FC = () => {
                       <>
                         <Divider titlePlacement="left" style={{ margin: '24px 0 20px 0' }}>
                           <Text strong style={{ fontSize: 14 }}>
-                            Thông tin giảng dạy và học thuật
+                            {t('form.credentialsTitle')}
                           </Text>
                         </Divider>
 
                         <Row gutter={[16, 0]}>
                           <Col xs={24} md={12}>
                             <Form.Item
-                              label={<Text strong>Học vị / Trình độ cao nhất</Text>}
+                              label={<Text strong>{t('form.degree')}</Text>}
                               name="degree"
                             >
-                              <Select size="large" placeholder="Chọn học vị">
-                                <Option value="Bachelor's Degree">Cử nhân</Option>
-                                <Option value="Engineer's Degree">Kỹ sư</Option>
-                                <Option value="Master's Degree">Thạc sĩ</Option>
-                                <Option value="Ph.D. / Doctorate">Tiến sĩ</Option>
-                                <Option value="Professor / Associate Professor">Giáo sư / Phó giáo sư</Option>
-                                <Option value="Industry Expert">Chuyên gia trong ngành</Option>
+                              <Select size="large" placeholder={t('form.degreePlaceholder')}>
+                                <Option value="Bachelor's Degree">{t('form.degreeBachelor')}</Option>
+                                <Option value="Engineer's Degree">{t('form.degreeEngineer')}</Option>
+                                <Option value="Master's Degree">{t('form.degreeMaster')}</Option>
+                                <Option value="Ph.D. / Doctorate">{t('form.degreeDoctorate')}</Option>
+                                <Option value="Professor / Associate Professor">{t('form.degreeProfessor')}</Option>
+                                <Option value="Industry Expert">{t('form.degreeIndustryExpert')}</Option>
                               </Select>
                             </Form.Item>
                           </Col>
 
                           <Col xs={24} md={12}>
                             <Form.Item
-                              label={<Text strong>Chuyên môn chính</Text>}
+                              label={<Text strong>{t('form.expertise')}</Text>}
                               name="expertise"
                             >
-                              <Input size="large" placeholder="VD: AI, Fullstack, Cloud..." />
+                              <Input size="large" placeholder={t('form.expertisePlaceholder')} />
                             </Form.Item>
                           </Col>
                         </Row>
@@ -514,12 +516,12 @@ export const ProfilePage: React.FC = () => {
                         <Form.Item
                           label={
                             <Space size={4}>
-                              <Text strong>Đường dẫn CV / Portfolio / LinkedIn</Text>
-                              <Text type="secondary" style={{ fontSize: 12 }}>(Không bắt buộc)</Text>
+                              <Text strong>{t('form.cvUrl')}</Text>
+                              <Text type="secondary" style={{ fontSize: 12 }}>({t('form.optional')})</Text>
                             </Space>
                           }
                           name="cv_url"
-                          rules={[{ type: 'url', message: 'Định dạng đường dẫn không hợp lệ' }]}
+                          rules={[{ type: 'url', message: t('form.cvUrlInvalid') }]}
                         >
                           <Input
                             size="large"
@@ -531,27 +533,27 @@ export const ProfilePage: React.FC = () => {
                         <Form.Item
                           label={
                             <Space size={4}>
-                              <Text strong>Chứng chỉ chuyên môn</Text>
-                              <Text type="secondary" style={{ fontSize: 12 }}>(Không bắt buộc)</Text>
+                              <Text strong>{t('form.certificates')}</Text>
+                              <Text type="secondary" style={{ fontSize: 12 }}>({t('form.optional')})</Text>
                             </Space>
                           }
                           name="certificates"
                         >
-                          <Input size="large" placeholder="VD: AWS Solutions Architect, PMP..." />
+                          <Input size="large" placeholder={t('form.certificatesPlaceholder')} />
                         </Form.Item>
 
                         <Form.Item
                           label={
                             <Space size={4}>
-                              <Text strong>Giới thiệu bản thân và kinh nghiệm giảng dạy</Text>
-                              <Text type="secondary" style={{ fontSize: 12 }}>(Không bắt buộc)</Text>
+                              <Text strong>{t('form.bio')}</Text>
+                              <Text type="secondary" style={{ fontSize: 12 }}>({t('form.optional')})</Text>
                             </Space>
                           }
                           name="bio"
                         >
                           <Input.TextArea
                             rows={4}
-                            placeholder="Mô tả ngắn gọn về nền tảng, phương pháp giảng dạy và thành tích của bạn..."
+                            placeholder={t('form.bioPlaceholder')}
                           />
                         </Form.Item>
                       </>
@@ -566,7 +568,7 @@ export const ProfilePage: React.FC = () => {
                         icon={<SaveOutlined />}
                         style={{ height: 44, padding: '0 28px', fontWeight: 600 }}
                       >
-                        Lưu thay đổi hồ sơ
+                        {t('form.saveProfile')}
                       </Button>
                     </Form.Item>
                   </Form>
@@ -578,7 +580,7 @@ export const ProfilePage: React.FC = () => {
               label: (
                 <span>
                   <SafetyCertificateOutlined style={{ marginRight: 8 }} />
-                  Bảo mật và mật khẩu
+                  {t('tabs.security')}
                 </span>
               ),
               children: (
@@ -599,9 +601,9 @@ export const ProfilePage: React.FC = () => {
                     requiredMark={false}
                   >
                     <Form.Item
-                      label={<Text strong>Mật khẩu hiện tại</Text>}
+                      label={<Text strong>{t('password.current')}</Text>}
                       name="current_password"
-                      rules={[{ required: true, message: 'Vui lòng nhập mật khẩu hiện tại' }]}
+                      rules={[{ required: true, message: t('password.currentRequired') }]}
                     >
                       <Input.Password
                         size="large"
@@ -612,33 +614,33 @@ export const ProfilePage: React.FC = () => {
                     </Form.Item>
 
                     <Form.Item
-                      label={<Text strong>Mật khẩu mới</Text>}
+                      label={<Text strong>{t('password.new')}</Text>}
                       name="new_password"
                       rules={[
-                        { required: true, message: 'Vui lòng nhập mật khẩu mới' },
-                        { min: 8, message: 'Mật khẩu mới phải có ít nhất 8 ký tự' },
+                        { required: true, message: t('password.newRequired') },
+                        { min: 8, message: t('password.newMin') },
                       ]}
                     >
                       <Input.Password
                         size="large"
                         prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
-                        placeholder="Ít nhất 8 ký tự"
+                        placeholder={t('password.newPlaceholder')}
                         autoComplete="new-password"
                       />
                     </Form.Item>
 
                     <Form.Item
-                      label={<Text strong>Xác nhận mật khẩu mới</Text>}
+                      label={<Text strong>{t('password.confirm')}</Text>}
                       name="confirm_password"
                       dependencies={['new_password']}
                       rules={[
-                        { required: true, message: 'Vui lòng xác nhận mật khẩu mới' },
+                        { required: true, message: t('password.confirmRequired') },
                         ({ getFieldValue }) => ({
                           validator(_, value) {
                             if (!value || getFieldValue('new_password') === value) {
                               return Promise.resolve();
                             }
-                            return Promise.reject(new Error('Mật khẩu xác nhận không khớp!'));
+                            return Promise.reject(new Error(t('password.mismatch')));
                           },
                         }),
                       ]}
@@ -646,7 +648,7 @@ export const ProfilePage: React.FC = () => {
                       <Input.Password
                         size="large"
                         prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
-                        placeholder="Nhập lại mật khẩu mới"
+                        placeholder={t('password.confirmPlaceholder')}
                         autoComplete="new-password"
                       />
                     </Form.Item>
@@ -660,7 +662,7 @@ export const ProfilePage: React.FC = () => {
                         icon={<SaveOutlined />}
                         style={{ height: 44, padding: '0 28px', fontWeight: 600 }}
                       >
-                        Cập nhật mật khẩu
+                        {t('password.update')}
                       </Button>
                     </Form.Item>
                   </Form>

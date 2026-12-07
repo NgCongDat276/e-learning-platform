@@ -5,6 +5,8 @@ import {
   HistoryOutlined,
   FileDoneOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import type { QuizOverviewProps } from './types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -20,6 +22,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
   onResumeAttempt,
   onViewReview,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   const isPassed = studentSummary?.is_passed || isLessonCompleted;
@@ -61,14 +64,14 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   fontSize: 11,
                 }}
               >
-                Bài kiểm tra
+                {t('quiz.overview.tag')}
               </Tag>
               {isPassed && (
                 <Tag
                   color="success"
                   style={{ borderRadius: 9999, fontWeight: 700, fontSize: 11 }}
                 >
-                  Đã đạt ✓
+                  {t('quiz.overview.passedBadge')}
                 </Tag>
               )}
             </Space>
@@ -104,7 +107,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   padding: '0 24px',
                 }}
               >
-                Tiếp tục bài đang làm
+                {t('quiz.overview.resumeInProgress')}
               </Button>
             ) : canAttempt ? (
               <Button
@@ -123,7 +126,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   padding: '0 28px',
                 }}
               >
-                {myAttempts.length > 0 ? 'Làm lại' : 'Bắt đầu làm bài'}
+                {myAttempts.length > 0 ? t('quiz.overview.retake') : t('quiz.overview.start')}
               </Button>
             ) : (
               <Button
@@ -131,7 +134,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                 size="large"
                 style={{ borderRadius: 4, fontWeight: 600, height: 44 }}
               >
-                Đã hết số lượt làm bài
+                {t('quiz.overview.attemptsLimitReached')}
               </Button>
             )}
           </div>
@@ -157,10 +160,10 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Điểm đạt
+              {t('quiz.overview.passingBenchmark')}
             </Text>
             <Text strong style={{ fontSize: 18, color: '#059669' }}>
-              {quiz.passing_score}% điểm
+              {t('quiz.overview.passingScore', { score: quiz.passing_score })}
             </Text>
           </div>
 
@@ -173,12 +176,12 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Thời gian làm bài
+              {t('quiz.overview.allocatedDuration')}
             </Text>
             <Text strong style={{ fontSize: 18, color: token.colorText }}>
               {quiz.time_limit_minutes && quiz.time_limit_minutes > 0
-                ? `${quiz.time_limit_minutes} phút`
-                : 'Không giới hạn'}
+                ? t('quiz.overview.minutes', { count: quiz.time_limit_minutes })
+                : t('quiz.overview.unlimited')}
             </Text>
           </div>
 
@@ -191,14 +194,14 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Số lượt làm bài
+              {t('quiz.overview.attemptsAllowance')}
             </Text>
             <Text strong style={{ fontSize: 18, color: token.colorText }}>
-              {quiz.max_attempts > 0 ? `${quiz.max_attempts} lượt` : 'Không giới hạn'}
+              {quiz.max_attempts > 0 ? t('quiz.overview.attemptsTimes', { count: quiz.max_attempts }) : t('quiz.overview.unlimited')}
             </Text>
             {quiz.max_attempts > 0 && (
               <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 2 }}>
-                (còn {Math.max(0, quiz.max_attempts - myAttempts.length)} lượt)
+                {t('quiz.overview.attemptsRemaining', { count: Math.max(0, quiz.max_attempts - myAttempts.length) })}
               </Text>
             )}
           </div>
@@ -212,7 +215,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Điểm cao nhất
+              {t('quiz.overview.bestRecord')}
             </Text>
             <Text
               strong
@@ -226,7 +229,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             >
               {studentSummary?.best_score !== undefined
                 ? `${studentSummary.best_score}%`
-                : 'Chưa có'}
+                : t('quiz.overview.noBestScore')}
             </Text>
           </div>
         </div>
@@ -246,7 +249,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
             <HistoryOutlined style={{ fontSize: 18, color: token.colorPrimary }} />
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
-              Các lượt làm bài trước
+              {t('quiz.overview.previousAttempts')}
             </Title>
           </div>
 
@@ -268,7 +271,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               >
                 <Space size="middle" wrap>
                   <Text strong style={{ fontSize: 15 }}>
-                    Lượt làm #{attempt.attempt_number}
+                    {t('quiz.overview.attemptNumber', { number: attempt.attempt_number })}
                   </Text>
                   <Tag
                     color={
@@ -281,17 +284,19 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                     style={{ borderRadius: 9999, fontWeight: 700 }}
                   >
                     {attempt.status === 'in_progress'
-                      ? 'ĐANG LÀM'
+                      ? t('quiz.overview.statusInProgress')
                       : attempt.is_passed
-                        ? 'ĐẠT'
-                        : 'CHƯA ĐẠT'}
+                        ? t('quiz.overview.statusPassed')
+                        : t('quiz.overview.statusFailed')}
                   </Tag>
                   {attempt.submitted_at && (
                     <Text type="secondary" style={{ fontSize: 13 }}>
-                      {new Date(attempt.submitted_at).toLocaleDateString('vi-VN')} lúc{' '}
-                      {new Date(attempt.submitted_at).toLocaleTimeString('vi-VN', {
-                        hour: '2-digit',
-                        minute: '2-digit',
+                      {t('quiz.overview.submittedAt', {
+                        date: new Date(attempt.submitted_at).toLocaleDateString(getNumberLocale()),
+                        time: new Date(attempt.submitted_at).toLocaleTimeString(getNumberLocale(), {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        }),
                       })}
                     </Text>
                   )}
@@ -322,7 +327,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         borderColor: token.colorBorder,
                       }}
                     >
-                      Xem lại
+                      {t('quiz.overview.review')}
                     </Button>
                   ) : (
                     <Button
@@ -337,7 +342,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         borderColor: '#262626',
                       }}
                     >
-                      Tiếp tục
+                      {t('quiz.overview.resume')}
                     </Button>
                   )}
                 </div>

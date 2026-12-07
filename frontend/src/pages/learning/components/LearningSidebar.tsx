@@ -1,6 +1,7 @@
 import React from "react";
 import { Typography, Collapse, Tag, Drawer, theme } from "antd";
 import { CheckCircleFilled } from "@ant-design/icons";
+import { useTranslation } from "react-i18next";
 import type {
   ClassroomLesson,
   ClassroomChapter,
@@ -28,6 +29,7 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
   onClose,
   formatDuration,
 }) => {
+  const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const isMobile = useIsMobile();
 
@@ -45,13 +47,13 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
           level={4}
           style={{ margin: 0, fontSize: 16, letterSpacing: -0.3 }}
         >
-          Nội dung khóa học
+          {t("sidebar.title")}
         </Title>
         <Text
           type="secondary"
           style={{ fontSize: 12, marginTop: 4, display: "block" }}
         >
-          {chapters.length} chương · {totalLessons} bài học
+          {t("sidebar.chapterCount", { count: chapters.length })} · {t("sidebar.lessonCount", { count: totalLessons })}
         </Text>
       </div>
 
@@ -71,10 +73,10 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
               label: (
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <Text strong style={{ color: token.colorText, fontSize: 14 }}>
-                    Chương {chIdx + 1}: {chapter.title}
+                    {t("sidebar.chapterLabel", { number: chIdx + 1, title: chapter.title })}
                   </Text>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {chapterCompletedCount}/{chapter.lessons.length} đã hoàn thành
+                    {t("sidebar.chapterCompleted", { completed: chapterCompletedCount, total: chapter.lessons.length })}
                   </Text>
                 </div>
               ),
@@ -177,11 +179,11 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                                 fontWeight: 600,
                               }}
                             >
-                              Bài kiểm tra
+                              {t("sidebar.quiz")}
                             </Tag>
                           ) : (
                             <Text type="secondary" style={{ fontSize: 11 }}>
-                              Đọc
+                              {t("sidebar.read")}
                             </Text>
                           )}
                         </div>

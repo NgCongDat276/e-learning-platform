@@ -31,6 +31,7 @@ import {
 } from '@ant-design/icons';
 import { QRCodeSVG } from 'qrcode.react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import {
   cancelPaymentOrderApi,
@@ -41,6 +42,7 @@ import {
 } from '../../api/payment.api';
 import { findBankByBin } from '../../constants/vietnam-banks';
 import { useSocket } from '../../context/useSocket';
+import { getNumberLocale } from '../../i18n';
 import type { OrderItem } from '../../types/payment.types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -51,21 +53,22 @@ const cardStyle = (borderColor: string): React.CSSProperties => ({
   boxShadow: `2px 2px 0 0 ${borderColor}`,
 });
 
-const LEVEL_LABELS: Record<string, string> = {
-  beginner: 'Cơ bản',
-  intermediate: 'Trung cấp',
-  advanced: 'Nâng cao',
+const LEVEL_LABEL_KEYS: Record<string, string> = {
+  beginner: 'common:level.beginner',
+  intermediate: 'common:level.intermediate',
+  advanced: 'common:level.advanced',
 };
 
-const ORDER_STATUS_LABELS: Record<string, string> = {
-  pending: 'Chờ thanh toán',
-  paid: 'Đã thanh toán',
-  cancelled: 'Đã hủy',
-  expired: 'Đã hết hạn',
-  refunded: 'Đã hoàn tiền',
+const ORDER_STATUS_LABEL_KEYS: Record<string, string> = {
+  pending: 'orderStatus.pending',
+  paid: 'orderStatus.paid',
+  cancelled: 'orderStatus.cancelled',
+  expired: 'orderStatus.expired',
+  refunded: 'orderStatus.refunded',
 };
 
 export const CheckoutPage: React.FC = () => {
+  const { t } = useTranslation('payment');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { socket, isConnected } = useSocket();
@@ -93,12 +96,12 @@ export const CheckoutPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể tải thông tin đơn hàng');
+        message.error(t('checkout.loadError'));
       }
     } finally {
       setLoading(false);
     }
-  }, [orderCode, message]);
+  }, [orderCode, message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -114,7 +117,7 @@ export const CheckoutPage: React.FC = () => {
           if (isAxiosError(error) && error.response?.data?.message) {
             message.error(error.response.data.message);
           } else {
-            message.error('Không thể tải thông tin đơn hàng');
+            message.error(t('checkout.loadError'));
           }
         }
       } finally {
@@ -127,7 +130,7 @@ export const CheckoutPage: React.FC = () => {
     return () => {
       ignore = true;
     };
-  }, [orderCode, message]);
+  }, [orderCode, message, t]);
 
   const secondsLeft =
     order && order.status === 'pending'
@@ -165,11 +168,11 @@ export const CheckoutPage: React.FC = () => {
       if (Number(payload.orderCode) !== Number(orderCode)) return;
 
       if (payload.status === 'paid') {
-        message.success('Thanh toán thành công! Khóa học của bạn đã được mở.');
+        message.success(t('checkout.paymentSuccess'));
       } else if (payload.status === 'cancelled') {
-        message.info('Đơn hàng đã bị hủy.');
+        message.info(t('checkout.orderCancelledNotice'));
       } else if (payload.status === 'expired') {
-        message.warning('Đơn hàng đã hết hạn.');
+        message.warning(t('checkout.orderExpiredNotice'));
       }
       void fetchOrder();
     };
@@ -178,7 +181,7 @@ export const CheckoutPage: React.FC = () => {
     return () => {
       socket.off('order:status_updated', handleOrderStatusUpdated);
     };
-  }, [socket, orderCode, order, fetchOrder, message]);
+  }, [socket, orderCode, order, fetchOrder, message, t]);
 
   // Fallback polling (30s when WebSocket is connected, 3s when disconnected)
   useEffect(() => {
@@ -192,7 +195,7 @@ export const CheckoutPage: React.FC = () => {
           if (res.data.status !== 'pending') {
             window.clearInterval(poller);
             if (res.data.status === 'paid') {
-              message.success('Thanh toán thành công! Khóa học của bạn đã được mở.');
+              message.success(t('checkout.paymentSuccess'));
             }
             await fetchOrder();
           }
@@ -203,15 +206,15 @@ export const CheckoutPage: React.FC = () => {
     }, pollIntervalMs);
 
     return () => window.clearInterval(poller);
-  }, [order, orderCode, isConnected, fetchOrder, message]);
+  }, [order, orderCode, isConnected, fetchOrder, message, t]);
 
   const handleCopy = async (value: string | null | undefined, label: string) => {
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      message.success(`Đã sao chép ${label} vào bộ nhớ tạm`);
+      message.success(t('checkout.copied', { label }));
     } catch {
-      message.error('Không thể sao chép vào bộ nhớ tạm');
+      message.error(t('checkout.copyError'));
     }
   };
 
@@ -223,18 +226,19 @@ export const CheckoutPage: React.FC = () => {
       if (res.success && res.data) {
         setOrder(res.data);
         if (res.data.status === 'paid') {
-          message.success('Đã xác nhận thanh toán! Khóa học đã được mở.');
+          message.success(t('checkout.paymentVerified'));
         } else if (res.data.status === 'pending') {
-          message.info('Chưa nhận được giao dịch. Vui lòng đợi vài giây rồi thử lại.');
+          message.info(t('checkout.transactionNotDetected'));
         } else {
-          message.warning(`Trạng thái đơn hàng hiện tại: ${ORDER_STATUS_LABELS[res.data.status] ?? res.data.status}`);
+          const statusKey = ORDER_STATUS_LABEL_KEYS[res.data.status];
+          message.warning(t('checkout.currentStatus', { status: statusKey ? t(statusKey) : res.data.status }));
         }
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể xác minh thanh toán với PayOS');
+        message.error(t('checkout.verifyError'));
       }
     } finally {
       setSyncing(false);
@@ -248,13 +252,13 @@ export const CheckoutPage: React.FC = () => {
       const res = await cancelPaymentOrderApi(orderCode);
       if (res.success && res.data) {
         setOrder(res.data);
-        message.success('Đã hủy đơn hàng');
+        message.success(t('checkout.orderCancelled'));
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể hủy đơn hàng');
+        message.error(t('checkout.cancelError'));
       }
     } finally {
       setCancelling(false);
@@ -275,14 +279,14 @@ export const CheckoutPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Không thể tạo đơn thanh toán mới');
+        message.error(t('checkout.recreateError'));
       }
     } finally {
       setRecreating(false);
     }
   };
 
-  const formatVnd = (amount: number) => `${amount.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (amount: number) => `${amount.toLocaleString(getNumberLocale())} ₫`;
 
   const formatCountdown = (sec: number) => {
     const m = Math.floor(sec / 60);
@@ -311,14 +315,14 @@ export const CheckoutPage: React.FC = () => {
       <Card style={cardStyle(token.colorBorder)}>
         <Space direction="vertical" size="middle">
           <Title level={4} style={{ margin: 0 }}>
-            Không tìm thấy đơn hàng
+            {t('checkout.orderNotFound')}
           </Title>
           <Button
             icon={<ArrowLeftOutlined />}
             onClick={() => navigate('/courses')}
             style={{ borderRadius: 4 }}
           >
-            Quay lại danh sách khóa học
+            {t('checkout.backToCourses')}
           </Button>
         </Space>
       </Card>
@@ -345,14 +349,14 @@ export const CheckoutPage: React.FC = () => {
             }
             style={{ borderRadius: 4 }}
           >
-            Quay lại khóa học
+            {t('checkout.backToCourse')}
           </Button>
           <div>
             <Title level={3} style={{ margin: 0 }}>
-              Thanh toán khóa học
+              {t('checkout.title')}
             </Title>
             <Text type="secondary">
-              Mã đơn hàng: <Text strong>#{order.orderCode}</Text>
+              {t('checkout.orderId')}: <Text strong>#{order.orderCode}</Text>
             </Text>
           </div>
         </Space>
@@ -404,15 +408,17 @@ export const CheckoutPage: React.FC = () => {
                     }}
                   >
                     {order.course?.level
-                      ? LEVEL_LABELS[order.course.level] ?? order.course.level
-                      : 'Khóa học'}
+                      ? LEVEL_LABEL_KEYS[order.course.level]
+                        ? t(LEVEL_LABEL_KEYS[order.course.level])
+                        : order.course.level
+                      : t('checkout.courseTag')}
                   </Tag>
                   <Title level={4} style={{ margin: '0 0 4px 0' }}>
-                    {order.course?.title || 'Khóa học trực tuyến'}
+                    {order.course?.title || t('checkout.onlineCourse')}
                   </Title>
                   {order.course?.instructor && (
                     <Text type="secondary">
-                      Giảng viên: {order.course.instructor.fullName}
+                      {t('checkout.instructor', { name: order.course.instructor.fullName })}
                     </Text>
                   )}
                 </div>
@@ -422,17 +428,17 @@ export const CheckoutPage: React.FC = () => {
 
               <Space direction="vertical" size="small" style={{ width: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text type="secondary">Phương thức thanh toán</Text>
-                  <Text strong>PayOS · VietQR tức thì 24/7</Text>
+                  <Text type="secondary">{t('checkout.paymentMethod')}</Text>
+                  <Text strong>{t('checkout.paymentMethodValue')}</Text>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text type="secondary">Giá khóa học</Text>
+                  <Text type="secondary">{t('checkout.coursePrice')}</Text>
                   <Text>{formatVnd(order.grossAmount)}</Text>
                 </div>
                 <Divider style={{ margin: '8px 0' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Text strong style={{ fontSize: 16 }}>
-                    Tổng tiền
+                    {t('checkout.totalAmount')}
                   </Text>
                   <Title level={3} style={{ margin: 0, color: '#059669' }}>
                     {formatVnd(order.grossAmount)}
@@ -445,7 +451,7 @@ export const CheckoutPage: React.FC = () => {
               title={
                 <Space>
                   <QrcodeOutlined />
-                  <span>Hướng dẫn thanh toán nhanh</span>
+                  <span>{t('checkout.quickInstructions')}</span>
                 </Space>
               }
               style={cardStyle(token.colorBorder)}
@@ -456,19 +462,16 @@ export const CheckoutPage: React.FC = () => {
                 current={order.status === 'paid' ? 3 : 0}
                 items={[
                   {
-                    title: 'Mở ứng dụng ngân hàng hoặc ví điện tử bất kỳ',
-                    description:
-                      'Hỗ trợ Vietcombank, MBBank, Techcombank, BIDV, ACB, TPBank, Momo, ZaloPay và tất cả ngân hàng thuộc Napas 24/7.',
+                    title: t('checkout.step1Title'),
+                    description: t('checkout.step1Description'),
                   },
                   {
-                    title: 'Quét mã VietQR bên phải',
-                    description:
-                      'Số tiền và nội dung chuyển khoản được điền sẵn tự động. Vui lòng không chỉnh sửa.',
+                    title: t('checkout.step2Title'),
+                    description: t('checkout.step2Description'),
                   },
                   {
-                    title: 'Xác nhận thanh toán và bắt đầu học',
-                    description:
-                      'Khóa học sẽ được mở tự động trong vòng 2–5 giây sau khi chuyển khoản.',
+                    title: t('checkout.step3Title'),
+                    description: t('checkout.step3Description'),
                   },
                 ]}
               />
@@ -484,10 +487,15 @@ export const CheckoutPage: React.FC = () => {
                   style={{ fontSize: 56, color: '#059669', marginBottom: 12 }}
                 />
                 <Title level={3} style={{ margin: '0 0 8px 0' }}>
-                  Thanh toán thành công!
+                  {t('checkout.paidTitle')}
                 </Title>
                 <Paragraph type="secondary">
-                  Khóa học <Text strong>{order.course?.title}</Text> đã được mở trong tài khoản của bạn.
+                  <Trans
+                    i18nKey="checkout.courseUnlocked"
+                    ns="payment"
+                    values={{ title: order.course?.title ?? '' }}
+                    components={{ bold: <Text strong /> }}
+                  />
                 </Paragraph>
 
                 <div
@@ -502,23 +510,23 @@ export const CheckoutPage: React.FC = () => {
                 >
                   <Space direction="vertical" size="small" style={{ width: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <Text type="secondary">Mã đơn hàng</Text>
+                      <Text type="secondary">{t('checkout.orderId')}</Text>
                       <Text strong>#{order.orderCode}</Text>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <Text type="secondary">Số tiền đã thanh toán</Text>
+                      <Text type="secondary">{t('checkout.amountPaid')}</Text>
                       <Text strong>{formatVnd(order.grossAmount)}</Text>
                     </div>
                     {order.payos.reference && (
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <Text type="secondary">Mã tham chiếu ngân hàng</Text>
+                        <Text type="secondary">{t('checkout.bankReference')}</Text>
                         <Text code>{order.payos.reference}</Text>
                       </div>
                     )}
                     {order.paidAt && (
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <Text type="secondary">Thanh toán lúc</Text>
-                        <Text>{new Date(order.paidAt).toLocaleString('vi-VN')}</Text>
+                        <Text type="secondary">{t('checkout.paidAt')}</Text>
+                        <Text>{new Date(order.paidAt).toLocaleString(getNumberLocale())}</Text>
                       </div>
                     )}
                   </Space>
@@ -540,11 +548,11 @@ export const CheckoutPage: React.FC = () => {
                       boxShadow: '2px 2px 0 0 #262626',
                     }}
                   >
-                    Bắt đầu học ngay
+                    {t('checkout.startLearning')}
                   </Button>
                   <Link to="/my-orders" style={{ display: 'block' }}>
                     <Button block style={{ borderRadius: 4 }}>
-                      Xem lịch sử đơn hàng
+                      {t('checkout.viewOrderHistory')}
                     </Button>
                   </Link>
                 </Space>
@@ -560,11 +568,11 @@ export const CheckoutPage: React.FC = () => {
                 />
                 <Title level={3} style={{ margin: '0 0 8px 0' }}>
                   {order.status === 'expired'
-                    ? 'Đơn thanh toán đã hết hạn'
-                    : 'Đơn thanh toán đã bị hủy'}
+                    ? t('checkout.expiredTitle')
+                    : t('checkout.cancelledTitle')}
                 </Title>
                 <Paragraph type="secondary">
-                  Mã VietQR của đơn hàng #{order.orderCode} không còn hiệu lực. Bạn có thể tạo đơn thanh toán mới bất cứ lúc nào.
+                  {t('checkout.qrInvalid', { code: order.orderCode })}
                 </Paragraph>
 
                 <Space direction="vertical" size="middle" style={{ width: '100%', marginTop: 12 }}>
@@ -584,14 +592,14 @@ export const CheckoutPage: React.FC = () => {
                       boxShadow: '2px 2px 0 0 #262626',
                     }}
                   >
-                    Tạo đơn thanh toán mới
+                    {t('checkout.createNewOrder')}
                   </Button>
                   <Button
                     block
                     style={{ borderRadius: 4 }}
                     onClick={() => navigate('/my-orders')}
                   >
-                    Xem lịch sử đơn hàng
+                    {t('checkout.viewOrderHistory')}
                   </Button>
                 </Space>
               </div>
@@ -615,10 +623,10 @@ export const CheckoutPage: React.FC = () => {
                   icon={<ClockCircleOutlined />}
                   style={{ borderRadius: 9999, padding: '2px 10px', fontWeight: 600 }}
                 >
-                  Chờ thanh toán
+                  {t('checkout.awaitingPayment')}
                 </Tag>
                 <Text strong style={{ color: secondsLeft <= 60 ? '#ef4444' : '#262626' }}>
-                  Hết hạn sau: {formatCountdown(secondsLeft)}
+                  {t('checkout.expiresIn', { time: formatCountdown(secondsLeft) })}
                 </Text>
               </div>
 
@@ -655,7 +663,7 @@ export const CheckoutPage: React.FC = () => {
                   <Alert
                     type="warning"
                     showIcon
-                    message="Không có mã QR. Vui lòng dùng nút Mở trang PayOS bên dưới."
+                    message={t('checkout.qrUnavailable')}
                   />
                 )}
                 <Space style={{ marginTop: 12 }}>
@@ -675,17 +683,17 @@ export const CheckoutPage: React.FC = () => {
               >
                 <Space direction="vertical" size="small" style={{ width: '100%' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Text type="secondary">Ngân hàng</Text>
+                    <Text type="secondary">{t('checkout.bank')}</Text>
                     <Text strong>
-                      {bankInfo ? `${bankInfo.shortName}` : `BIN ${order.payos.bin || 'Chưa có'}`}
+                      {bankInfo ? `${bankInfo.shortName}` : `BIN ${order.payos.bin || t('checkout.binNotAvailable')}`}
                     </Text>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Text type="secondary">Tên tài khoản</Text>
+                    <Text type="secondary">{t('checkout.accountName')}</Text>
                     <Text strong>{order.payos.accountName || '-'}</Text>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Text type="secondary">Số tài khoản</Text>
+                    <Text type="secondary">{t('checkout.accountNumber')}</Text>
                     <Space size="small">
                       <Text strong copyable={false}>
                         {order.payos.accountNumber || '-'}
@@ -693,13 +701,13 @@ export const CheckoutPage: React.FC = () => {
                       <Button
                         size="small"
                         icon={<CopyOutlined />}
-                        onClick={() => handleCopy(order.payos.accountNumber, 'số tài khoản')}
+                        onClick={() => handleCopy(order.payos.accountNumber, t('checkout.copyAccountNumber'))}
                         style={{ borderRadius: 4 }}
                       />
                     </Space>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Text type="secondary">Số tiền</Text>
+                    <Text type="secondary">{t('checkout.amount')}</Text>
                     <Space size="small">
                       <Text strong style={{ color: '#059669' }}>
                         {formatVnd(order.grossAmount)}
@@ -707,13 +715,13 @@ export const CheckoutPage: React.FC = () => {
                       <Button
                         size="small"
                         icon={<CopyOutlined />}
-                        onClick={() => handleCopy(String(order.grossAmount), 'số tiền')}
+                        onClick={() => handleCopy(String(order.grossAmount), t('checkout.copyAmount'))}
                         style={{ borderRadius: 4 }}
                       />
                     </Space>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Text type="secondary">Nội dung chuyển khoản</Text>
+                    <Text type="secondary">{t('checkout.transferContent')}</Text>
                     <Space size="small">
                       <Text code strong>
                         {order.payos.description || `KH ${order.orderCode}`}
@@ -724,7 +732,7 @@ export const CheckoutPage: React.FC = () => {
                         onClick={() =>
                           handleCopy(
                             order.payos.description || `KH ${order.orderCode}`,
-                            'nội dung chuyển khoản'
+                            t('checkout.copyTransferContent')
                           )
                         }
                         style={{ borderRadius: 4 }}
@@ -738,8 +746,8 @@ export const CheckoutPage: React.FC = () => {
                 type="info"
                 showIcon
                 icon={<SyncOutlined spin />}
-                message="Đang chờ xác nhận thanh toán tự động..."
-                description="Trang sẽ tự cập nhật trong vòng 2–5 giây sau khi chuyển khoản thành công."
+                message={t('checkout.waitingTitle')}
+                description={t('checkout.waitingDescription')}
                 style={{ marginBottom: 16, borderRadius: 6 }}
               />
 
@@ -760,7 +768,7 @@ export const CheckoutPage: React.FC = () => {
                     boxShadow: '2px 2px 0 0 #262626',
                   }}
                 >
-                  Tôi đã chuyển khoản · Xác minh ngay
+                  {t('checkout.verifyNow')}
                 </Button>
 
                 <Row gutter={12}>
@@ -774,17 +782,17 @@ export const CheckoutPage: React.FC = () => {
                         rel="noopener noreferrer"
                         style={{ borderRadius: 4 }}
                       >
-                        Mở trang PayOS
+                        {t('checkout.openPayos')}
                       </Button>
                     </Col>
                   )}
                   <Col span={order.payos.checkoutUrl ? 12 : 24}>
                     <Popconfirm
-                      title="Hủy đơn hàng này?"
-                      description="Mã VietQR hiện tại sẽ không còn hiệu lực."
+                      title={t('checkout.cancelConfirmTitle')}
+                      description={t('checkout.cancelConfirmDescription')}
                       onConfirm={handleCancelOrder}
-                      okText="Hủy đơn hàng"
-                      cancelText="Giữ lại"
+                      okText={t('checkout.cancelOrder')}
+                      cancelText={t('checkout.keepOrder')}
                     >
                       <Button
                         danger
@@ -792,7 +800,7 @@ export const CheckoutPage: React.FC = () => {
                         loading={cancelling}
                         style={{ borderRadius: 4 }}
                       >
-                        Hủy đơn hàng
+                        {t('checkout.cancelOrder')}
                       </Button>
                     </Popconfirm>
                   </Col>

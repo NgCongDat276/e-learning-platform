@@ -5,6 +5,7 @@ import {
   CloseCircleFilled,
   ReloadOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import type { QuizReviewProps } from './types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -15,6 +16,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
   onBackToOverview,
   onStartAttempt,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const isPassed = reviewData.is_passed;
 
@@ -52,7 +54,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
         </div>
 
         <Title level={2} style={{ margin: '0 0 6px 0', fontSize: 26 }}>
-          {isPassed ? 'Bạn đã đạt bài kiểm tra!' : 'Chưa đạt điểm yêu cầu'}
+          {isPassed ? t('quiz.review.passedTitle') : t('quiz.review.failedTitle')}
         </Title>
 
         <Paragraph
@@ -60,8 +62,8 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
           style={{ maxWidth: 520, margin: '0 auto 24px auto', fontSize: 15 }}
         >
           {isPassed
-            ? 'Làm rất tốt! Trạng thái hoàn thành của bạn đã được cập nhật trong khóa học.'
-            : 'Hãy xem lại các câu sai bên dưới, ôn lại ghi chú bài học và làm lại bài khi bạn đã sẵn sàng.'}
+            ? t('quiz.review.passedDescription')
+            : t('quiz.review.failedDescription')}
         </Paragraph>
 
         {/* Large Score Metric */}
@@ -88,7 +90,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
             {reviewData.score}%
           </Text>
           <Text type="secondary" style={{ fontSize: 15 }}>
-            (Điểm đạt: {reviewData.passing_score}%)
+            {t('quiz.review.passingBenchmark', { score: reviewData.passing_score })}
           </Text>
         </div>
 
@@ -99,7 +101,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
               onClick={() => void onBackToOverview()}
               style={{ borderRadius: 4, fontWeight: 600 }}
             >
-              Quay lại trang bài kiểm tra
+              {t('quiz.review.backToHub')}
             </Button>
 
             {studentSummary?.can_attempt && (
@@ -117,7 +119,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                   boxShadow: 'var(--shadow-hard)',
                 }}
               >
-                Làm lại
+                {t('quiz.review.retake')}
               </Button>
             )}
           </Space>
@@ -127,7 +129,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
       {/* Question-by-Question Review Breakdown */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Title level={4} style={{ margin: '8px 0', fontSize: 18 }}>
-          Chi tiết từng câu hỏi
+          {t('quiz.review.breakdownTitle')}
         </Title>
 
         {reviewData.questions.map((q, qIndex) => {
@@ -155,18 +157,18 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
               >
                 <Space size="small">
                   <Text strong style={{ fontSize: 15 }}>
-                    Câu hỏi {qIndex + 1}
+                    {t('quiz.review.question', { number: qIndex + 1 })}
                   </Text>
                   <Tag
                     color={isCorrect ? 'success' : 'error'}
                     style={{ borderRadius: 9999, fontWeight: 700 }}
                   >
-                    {isCorrect ? 'ĐÚNG' : 'SAI'}
+                    {isCorrect ? t('quiz.review.correct') : t('quiz.review.incorrect')}
                   </Tag>
                 </Space>
 
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 600 }}>
-                  Đạt được: {q.points_earned} / {q.points} điểm
+                  {t('quiz.review.earned', { earned: q.points_earned, count: q.points })}
                 </Text>
               </div>
 
@@ -189,7 +191,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                     borderColor = '#86efac';
                     indicator = (
                       <Tag color="success" style={{ borderRadius: 4, fontWeight: 700 }}>
-                        Bạn chọn đúng ✓
+                        {t('quiz.review.yourCorrectAnswer')}
                       </Tag>
                     );
                   } else if (isSelected && !isCorrect) {
@@ -197,7 +199,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                     borderColor = '#fca5a5';
                     indicator = (
                       <Tag color="error" style={{ borderRadius: 4, fontWeight: 700 }}>
-                        Bạn đã chọn ✕
+                        {t('quiz.review.yourSelection')}
                       </Tag>
                     );
                   } else if (isKeyAnswer && reviewData.show_correct_answers) {
@@ -205,7 +207,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                     borderColor = '#bbf7d0';
                     indicator = (
                       <Tag color="cyan" style={{ borderRadius: 4, fontWeight: 700 }}>
-                        Đáp án đúng
+                        {t('quiz.review.correctAnswer')}
                       </Tag>
                     );
                   }

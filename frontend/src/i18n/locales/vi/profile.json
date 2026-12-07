@@ -1,0 +1,78 @@
+{
+  "messages": {
+    "profileUpdated": "Cập nhật hồ sơ thành công!",
+    "profileUpdateError": "Không thể cập nhật hồ sơ. Vui lòng thử lại.",
+    "passwordChanged": "Đổi mật khẩu thành công! Vui lòng dùng mật khẩu mới cho lần đăng nhập sau.",
+    "passwordChangeError": "Không thể đổi mật khẩu. Vui lòng kiểm tra lại mật khẩu hiện tại.",
+    "reapplied": "Đơn đăng ký của bạn đã được gửi lại để xét duyệt!",
+    "reapplyError": "Không thể gửi lại đơn đăng ký. Vui lòng thử lại."
+  },
+  "header": {
+    "title": "Cài đặt tài khoản",
+    "subtitle": "Quản lý hồ sơ cá nhân, thông tin chuyên môn và cài đặt bảo mật."
+  },
+  "overview": {
+    "applicantPending": "Ứng viên giảng viên (Chờ duyệt)",
+    "applicationDeclined": "Đơn đăng ký bị từ chối",
+    "accountActive": "Tài khoản đang hoạt động"
+  },
+  "tabs": {
+    "profile": "Hồ sơ cá nhân",
+    "security": "Bảo mật và mật khẩu"
+  },
+  "alerts": {
+    "pendingTitle": "Đơn đăng ký giảng viên đang chờ xét duyệt",
+    "pendingDescription": "Đơn đăng ký trở thành giảng viên của bạn đang được quản trị viên xem xét. Trong lúc chờ, bạn có thể xem lại và cập nhật thông tin chuyên môn bên dưới.",
+    "declinedTitle": "Đơn đăng ký giảng viên bị từ chối",
+    "declinedDescription": "Đơn đăng ký trở thành giảng viên của bạn đã được xem xét nhưng chưa được chấp thuận ở thời điểm này.",
+    "adminFeedback": "Phản hồi từ quản trị viên",
+    "reapplyHint": "Vui lòng cập nhật thông tin chuyên môn và CV bên dưới, sau đó gửi lại đơn đăng ký.",
+    "reapplyConfirmTitle": "Gửi lại đơn đăng ký giảng viên",
+    "reapplyConfirmDescription": "Bạn đã cập nhật thông tin chuyên môn và CV bên dưới chưa? Nhấn xác nhận để gửi đơn đăng ký xét duyệt.",
+    "reapplyOk": "Đăng ký lại",
+    "reapplyButton": "Đăng ký lại làm giảng viên",
+    "awaitingDescription": "Đơn đăng ký trở thành giảng viên của bạn đang chờ quản trị viên xem xét. Bạn có thể xem lại và cập nhật thông tin chuyên môn bên dưới."
+  },
+  "form": {
+    "fullName": "Họ và tên",
+    "fullNameRequired": "Vui lòng nhập họ và tên",
+    "fullNameMin": "Họ và tên phải có ít nhất 2 ký tự",
+    "email": "Địa chỉ email",
+    "avatarUrl": "Đường dẫn ảnh đại diện",
+    "avatarUrlHint": "Liên kết trực tiếp đến ảnh",
+    "avatarUrlInvalid": "Vui lòng nhập đường dẫn ảnh hợp lệ (http:// hoặc https://)",
+    "avatarUrlPlaceholder": "https://images.unsplash.com/... hoặc đường dẫn ảnh đại diện trên đám mây",
+    "credentialsTitle": "Thông tin giảng dạy và học thuật",
+    "degree": "Học vị / Trình độ cao nhất",
+    "degreePlaceholder": "Chọn học vị",
+    "degreeBachelor": "Cử nhân",
+    "degreeEngineer": "Kỹ sư",
+    "degreeMaster": "Thạc sĩ",
+    "degreeDoctorate": "Tiến sĩ",
+    "degreeProfessor": "Giáo sư / Phó giáo sư",
+    "degreeIndustryExpert": "Chuyên gia trong ngành",
+    "expertise": "Chuyên môn chính",
+    "expertisePlaceholder": "VD: AI, Fullstack, Cloud...",
+    "cvUrl": "Đường dẫn CV / Portfolio / LinkedIn",
+    "optional": "Không bắt buộc",
+    "cvUrlInvalid": "Định dạng đường dẫn không hợp lệ",
+    "certificates": "Chứng chỉ chuyên môn",
+    "certificatesPlaceholder": "VD: AWS Solutions Architect, PMP...",
+    "bio": "Giới thiệu bản thân và kinh nghiệm giảng dạy",
+    "bioPlaceholder": "Mô tả ngắn gọn về nền tảng, phương pháp giảng dạy và thành tích của bạn...",
+    "saveProfile": "Lưu thay đổi hồ sơ"
+  },
+  "password": {
+    "current": "Mật khẩu hiện tại",
+    "currentRequired": "Vui lòng nhập mật khẩu hiện tại",
+    "new": "Mật khẩu mới",
+    "newRequired": "Vui lòng nhập mật khẩu mới",
+    "newMin": "Mật khẩu mới phải có ít nhất 8 ký tự",
+    "newPlaceholder": "Ít nhất 8 ký tự",
+    "confirm": "Xác nhận mật khẩu mới",
+    "confirmRequired": "Vui lòng xác nhận mật khẩu mới",
+    "mismatch": "Mật khẩu xác nhận không khớp!",
+    "confirmPlaceholder": "Nhập lại mật khẩu mới",
+    "update": "Cập nhật mật khẩu"
+  }
+}

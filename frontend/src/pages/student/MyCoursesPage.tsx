@@ -31,6 +31,7 @@ import {
   CompassOutlined,
 } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import {
   getMyEnrolledCoursesApi,
@@ -58,6 +59,7 @@ const fallbackThumbnails = [
 ];
 
 export const MyCoursesPage: React.FC = () => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const navigate = useNavigate();
@@ -88,9 +90,9 @@ export const MyCoursesPage: React.FC = () => {
       })
       .catch((err: unknown) => {
         if (isAxiosError(err)) {
-          message.error(err.response?.data?.message || 'Không thể tải danh sách khóa học đã đăng ký');
+          message.error(err.response?.data?.message || t('myCourses.loadError'));
         } else {
-          message.error('Đã xảy ra lỗi không mong muốn khi tải khóa học của bạn');
+          message.error(t('myCourses.unexpectedError'));
         }
       })
       .finally(() => setLoading(false));
@@ -107,7 +109,7 @@ export const MyCoursesPage: React.FC = () => {
       .finally(() => setStatsLoading(false));
 
     await Promise.allSettled([coursesPromise, statsPromise]);
-  }, [message]);
+  }, [message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -172,9 +174,9 @@ export const MyCoursesPage: React.FC = () => {
   // Render course level badge
   const renderLevelBadge = (level?: string | null) => {
     const config: Record<string, { label: string; bg: string; color: string; border: string }> = {
-      beginner: { label: 'Cơ bản', bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' },
-      intermediate: { label: 'Trung cấp', bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
-      advanced: { label: 'Nâng cao', bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' },
+      beginner: { label: t('common:level.beginner'), bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' },
+      intermediate: { label: t('common:level.intermediate'), bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
+      advanced: { label: t('common:level.advanced'), bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' },
     };
 
     const cur = config[level || 'beginner'] || config.beginner;
@@ -236,21 +238,20 @@ export const MyCoursesPage: React.FC = () => {
                   border: '1px solid #7ee2b8',
                 }}
               >
-                KHÔNG GIAN HỌC VIÊN
+                {t('myCourses.workspaceTag')}
               </Tag>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Cổng học tập liên tục
+                {t('myCourses.portalSubtitle')}
               </Text>
             </div>
             <Title level={2} style={{ margin: 0, fontSize: 28, letterSpacing: -0.6 }}>
-              Khóa học của tôi
+              {t('myCourses.title')}
             </Title>
             <Paragraph
               type="secondary"
               style={{ margin: '6px 0 0 0', fontSize: 14, maxWidth: 640 }}
             >
-              Tiếp tục các khóa học đang học, theo dõi tiến độ hoàn thành và ôn lại các bài đã học
-              theo tốc độ của riêng bạn.
+              {t('myCourses.description')}
             </Paragraph>
           </div>
 
@@ -264,7 +265,7 @@ export const MyCoursesPage: React.FC = () => {
                 borderColor: token.colorBorder,
               }}
             >
-              Khám phá khóa học
+              {t('myCourses.browseCatalog')}
             </Button>
             <Button
               icon={<ReloadOutlined />}
@@ -314,9 +315,9 @@ export const MyCoursesPage: React.FC = () => {
             value={statusFilter}
             onChange={(val) => setStatusFilter(val as 'all' | 'in_progress' | 'completed')}
             options={[
-              { label: `Tất cả khóa học (${stats.total})`, value: 'all' },
-              { label: `Đang học (${stats.inProgress})`, value: 'in_progress' },
-              { label: `Hoàn thành (${stats.completed})`, value: 'completed' },
+              { label: t('myCourses.filterAll', { count: stats.total }), value: 'all' },
+              { label: t('myCourses.filterInProgress', { count: stats.inProgress }), value: 'in_progress' },
+              { label: t('myCourses.filterCompleted', { count: stats.completed }), value: 'completed' },
             ]}
             style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
           />
@@ -325,7 +326,7 @@ export const MyCoursesPage: React.FC = () => {
           <Space size="middle" wrap>
             <Input
               prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
-              placeholder="Tìm khóa học đã đăng ký..."
+              placeholder={t('myCourses.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               allowClear
@@ -337,9 +338,9 @@ export const MyCoursesPage: React.FC = () => {
               onChange={(val) => setSortBy(val)}
               style={{ width: 180 }}
               options={[
-                { label: 'Đăng ký gần đây', value: 'recent' },
-                { label: 'Tiến độ cao nhất', value: 'progress_desc' },
-                { label: 'Theo bảng chữ cái', value: 'alphabetical' },
+                { label: t('myCourses.sortRecent'), value: 'recent' },
+                { label: t('myCourses.sortProgress'), value: 'progress_desc' },
+                { label: t('myCourses.sortAlphabetical'), value: 'alphabetical' },
               ]}
             />
           </Space>
@@ -380,11 +381,10 @@ export const MyCoursesPage: React.FC = () => {
                 description={
                   <Space direction="vertical" size={6} style={{ maxWidth: 440 }}>
                     <Text strong style={{ fontSize: 17 }}>
-                      Bạn chưa đăng ký khóa học nào
+                      {t('myCourses.emptyTitle')}
                     </Text>
                     <Text type="secondary" style={{ fontSize: 14 }}>
-                      Hãy bắt đầu lộ trình học tập bằng cách khám phá thư viện khóa học về lập trình
-                      web, AI và kiến trúc phần mềm.
+                      {t('myCourses.emptyDescription')}
                     </Text>
                   </Space>
                 }
@@ -403,7 +403,7 @@ export const MyCoursesPage: React.FC = () => {
                     boxShadow: 'var(--shadow-hard)',
                   }}
                 >
-                  Xem danh mục khóa học
+                  {t('myCourses.viewCatalog')}
                 </Button>
               </Empty>
             ) : (
@@ -411,10 +411,10 @@ export const MyCoursesPage: React.FC = () => {
                 description={
                   <Space direction="vertical" size={6}>
                     <Text strong style={{ fontSize: 16 }}>
-                      Không có khóa học nào khớp với tìm kiếm hoặc bộ lọc
+                      {t('myCourses.noMatchTitle')}
                     </Text>
                     <Text type="secondary">
-                      Hãy thử từ khóa khác hoặc chuyển sang tab lọc khác.
+                      {t('myCourses.noMatchDescription')}
                     </Text>
                   </Space>
                 }
@@ -426,7 +426,7 @@ export const MyCoursesPage: React.FC = () => {
                   }}
                   style={{ borderRadius: 4, marginTop: 8 }}
                 >
-                  Đặt lại bộ lọc
+                  {t('myCourses.resetFilters')}
                 </Button>
               </Empty>
             )}
@@ -521,7 +521,7 @@ export const MyCoursesPage: React.FC = () => {
                                 margin: 0,
                               }}
                             >
-                              Hoàn thành
+                              {t('myCourses.statusCompleted')}
                             </Tag>
                           ) : (
                             <Tag
@@ -536,7 +536,7 @@ export const MyCoursesPage: React.FC = () => {
                                 margin: 0,
                               }}
                             >
-                              Đang học
+                              {t('myCourses.statusInProgress')}
                             </Tag>
                           )}
                         </div>
@@ -576,7 +576,7 @@ export const MyCoursesPage: React.FC = () => {
                           style={{ backgroundColor: '#e5e7eb', color: '#4b5563' }}
                         />
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          {course.instructor?.full_name || 'Giảng viên đã xác minh'}
+                          {course.instructor?.full_name || t('myCourses.verifiedLecturer')}
                         </Text>
                       </div>
 
@@ -600,7 +600,7 @@ export const MyCoursesPage: React.FC = () => {
                           }}
                         >
                           <Text type="secondary">
-                            Đã hoàn thành {completedLessons}/{totalLessons} bài học
+                            {t('myCourses.lessonsDone', { completed: completedLessons, total: totalLessons })}
                           </Text>
                           <Text strong style={{ color: isCompleted ? '#059669' : token.colorText }}>
                             {progressPercent}%
@@ -644,11 +644,11 @@ export const MyCoursesPage: React.FC = () => {
                           gap: 6,
                         }}
                       >
-                        {isCompleted ? 'Ôn lại khóa học' : 'Tiếp tục học'}
+                        {isCompleted ? t('myCourses.reviewCourse') : t('myCourses.continueLearning')}
                         <ArrowRightOutlined style={{ fontSize: 12 }} />
                       </Button>
 
-                      <Tooltip title="Xem tổng quan khóa học">
+                      <Tooltip title={t('myCourses.viewOverview')}>
                         <Link to={`/courses/${course.slug}`}>
                           <Button
                             icon={<InfoCircleOutlined />}

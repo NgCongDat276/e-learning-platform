@@ -5,6 +5,7 @@ import {
   RightOutlined,
   TrophyOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import type { ClassroomLesson } from '../../../types/enrollment.types';
 
 interface LearningFooterProps {
@@ -18,6 +19,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
   nextLesson,
   onSelectLesson,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   return (
@@ -50,7 +52,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             boxShadow: '1px 1px 0px 0px #262626',
           }}
         >
-          Bài học trước
+          {t('footer.previousLesson')}
         </Button>
       ) : (
         <div />
@@ -73,7 +75,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             padding: '0 20px',
           }}
         >
-          Tiếp theo: {nextLesson.title}
+          {t('footer.next', { title: nextLesson.title })}
         </Button>
       ) : (
         <Button
@@ -90,7 +92,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             padding: '0 20px',
           }}
         >
-          Đã hoàn thành khóa học!
+          {t('footer.curriculumComplete')}
         </Button>
       )}
     </footer>
