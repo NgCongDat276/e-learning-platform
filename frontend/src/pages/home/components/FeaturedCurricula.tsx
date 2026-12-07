@@ -89,9 +89,9 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   borderRadius: 9999,
                   fontWeight: 600,
                   fontSize: 11,
-                  backgroundColor: '#dcfff1',
-                  color: '#065f46',
-                  borderColor: '#7ee2b8',
+                  backgroundColor: 'var(--c-success-bg)',
+                  color: 'var(--c-success-text)',
+                  borderColor: 'var(--c-success-border)',
                 }}
               >
                 {t('featured.liveData', { count: backendCourses.length })}
@@ -119,11 +119,11 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   borderRadius: 9999,
                   border: active ? `1px solid ${token.colorText}` : `1px solid ${token.colorBorder}`,
                   backgroundColor: active ? token.colorPrimary : token.colorBgContainer,
-                  color: token.colorText,
+                  color: active ? 'var(--c-ink-fixed)' : token.colorText,
                   fontWeight: active ? 700 : 500,
                   fontSize: 13,
                   cursor: 'pointer',
-                  boxShadow: active ? '2px 2px 0 0 #262626' : 'none',
+                  boxShadow: active ? 'var(--shadow-hard)' : 'none',
                   transition: 'all 0.15s ease',
                 }}
               >
@@ -221,9 +221,9 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                               fontWeight: 700,
                               fontSize: 11,
                               backgroundColor:
-                                isAdvanced ? '#fee2e2' : isIntermediate ? '#fef3c7' : '#dcfff1',
+                                isAdvanced ? 'var(--c-danger-bg)' : isIntermediate ? 'var(--c-warning-bg)' : 'var(--c-success-bg)',
                               color:
-                                isAdvanced ? '#991b1b' : isIntermediate ? '#92400e' : '#065f46',
+                                isAdvanced ? 'var(--c-danger-text)' : isIntermediate ? 'var(--c-warning-text)' : 'var(--c-success-text)',
                               border: '1px solid rgba(0,0,0,0.1)',
                             }}
                           >
@@ -235,9 +235,9 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                                 borderRadius: 9999,
                                 fontWeight: 600,
                                 fontSize: 11,
-                                backgroundColor: '#ffffff',
-                                color: '#262626',
-                                border: '1px solid #262626',
+                                backgroundColor: 'var(--c-surface)',
+                                color: 'var(--c-text)',
+                                border: '1px solid var(--c-text)',
                               }}
                             >
                               {t(`common:courseStatus.${course.status}`, { defaultValue: course.status }).toUpperCase()}
@@ -269,7 +269,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                           icon={<UserOutlined />}
                           style={{
                             backgroundColor: token.colorPrimary,
-                            color: token.colorText,
+                            color: 'var(--c-ink-fixed)',
                             fontWeight: 700,
                           }}
                         >
@@ -336,17 +336,20 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
 
       {/* Bottom CTA to Full Catalog */}
       <div style={{ marginTop: 40, textAlign: 'center' }}>
-        <Link to="/courses">
+        <Link to="/courses" style={{ display: 'inline-block', maxWidth: '100%' }}>
           <Button
             size="large"
             icon={<BookOutlined />}
             style={{
-              height: 48,
-              padding: '0 32px',
+              height: 'auto',
+              minHeight: 48,
+              maxWidth: '100%',
+              whiteSpace: 'normal',
+              padding: '8px 32px',
               fontWeight: 600,
               fontSize: 15,
               borderRadius: token.borderRadius,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             }}
           >
             {t('featured.browseAll')}

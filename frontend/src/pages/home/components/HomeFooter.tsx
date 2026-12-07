@@ -26,7 +26,7 @@ export const HomeFooter: React.FC = () => {
                 style={{
                   width: 28,
                   height: 28,
-                  backgroundColor: token.colorText,
+                  backgroundColor: 'var(--c-ink-fixed)',
                   borderRadius: token.borderRadius,
                   display: 'flex',
                   alignItems: 'center',

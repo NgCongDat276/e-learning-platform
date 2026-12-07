@@ -3,6 +3,7 @@ import { Link, Outlet } from 'react-router-dom';
 import { Typography, Space, theme, Row, Col } from 'antd';
 import { BookOutlined, ArrowLeftOutlined } from '@ant-design/icons';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { useTranslation } from 'react-i18next';
 
 const { Text } = Typography;
@@ -42,7 +43,7 @@ export const AuthLayout: React.FC = () => {
               <span
                 style={{
                   color: token.colorPrimary,
-                  background: token.colorText,
+                  background: 'var(--c-ink-fixed)',
                   padding: '2px 6px',
                   borderRadius: 4,
                   fontSize: 13,
@@ -57,6 +58,7 @@ export const AuthLayout: React.FC = () => {
 
         <Space size="middle" align="center">
           <LanguageSwitcher />
+          <ThemeToggle />
           <Link
             to="/"
             style={{

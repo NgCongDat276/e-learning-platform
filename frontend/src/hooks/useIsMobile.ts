@@ -1,14 +1,20 @@
-import { useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
-const MOBILE_QUERY = '(max-width: 767px)';
+const PHONE_MAX_WIDTH = 767;
 
-const subscribe = (onChange: () => void) => {
-  const mediaQuery = window.matchMedia(MOBILE_QUERY);
-  mediaQuery.addEventListener('change', onChange);
-  return () => mediaQuery.removeEventListener('change', onChange);
+/** True when the screen is at most `maxWidth` wide (phone-sized by default); reads the real width on first render, so there is no layout flash. */
+export const useIsMobile = (maxWidth: number = PHONE_MAX_WIDTH): boolean => {
+  const query = `(max-width: ${maxWidth}px)`;
+
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const mediaQuery = window.matchMedia(query);
+      mediaQuery.addEventListener('change', onChange);
+      return () => mediaQuery.removeEventListener('change', onChange);
+    },
+    [query],
+  );
+  const getSnapshot = useCallback(() => window.matchMedia(query).matches, [query]);
+
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
 };
-
-const getSnapshot = () => window.matchMedia(MOBILE_QUERY).matches;
-
-/** True on phone-sized screens; reads the real width on first render, so there is no layout flash. */
-export const useIsMobile = (): boolean => useSyncExternalStore(subscribe, getSnapshot, () => false);

@@ -28,9 +28,9 @@ export const HeroSection: React.FC = () => {
         <Tag
           style={{
             borderRadius: 9999,
-            backgroundColor: '#dcfff1',
-            borderColor: '#7ee2b8',
-            color: '#262626',
+            backgroundColor: 'var(--c-success-bg)',
+            borderColor: 'var(--c-success-border)',
+            color: 'var(--c-text)',
             padding: '4px 14px',
             maxWidth: '100%',
             whiteSpace: 'normal',

@@ -16,11 +16,11 @@ export const TeachWithUsSection: React.FC = () => {
     <section id="teach-with-us" style={{ maxWidth: 1200, margin: '0 auto 80px', padding: '0 24px' }}>
       <div
         style={{
-          backgroundColor: '#262626',
+          backgroundColor: 'var(--c-ink-fixed)',
           color: '#fcfff7',
           borderRadius: token.borderRadiusLG,
           padding: '56px 48px',
-          border: '2px solid #262626',
+          border: '2px solid var(--c-ink-fixed)',
           boxShadow: '4px 4px 0 0 #a3e635',
         }}
       >
@@ -32,7 +32,7 @@ export const TeachWithUsSection: React.FC = () => {
                 fontWeight: 700,
                 fontSize: 11,
                 backgroundColor: token.colorPrimary,
-                color: '#262626',
+                color: 'var(--c-ink-fixed)',
                 border: 'none',
                 marginBottom: 16,
                 textTransform: 'uppercase',
@@ -59,18 +59,24 @@ export const TeachWithUsSection: React.FC = () => {
             </Paragraph>
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <Link to={isAuthenticated ? '/profile' : '/register'}>
+              <Link
+                to={isAuthenticated ? '/profile' : '/register'}
+                style={{ display: 'inline-block', maxWidth: '100%' }}
+              >
                 <Button
                   type="primary"
                   size="large"
                   icon={<SolutionOutlined />}
                   style={{
-                    height: 46,
-                    padding: '0 28px',
+                    height: 'auto',
+                    minHeight: 46,
+                    maxWidth: '100%',
+                    whiteSpace: 'normal',
+                    padding: '8px 28px',
                     fontWeight: 600,
                     backgroundColor: token.colorPrimary,
                     borderColor: token.colorPrimary,
-                    color: '#262626',
+                    color: 'var(--c-ink-fixed)',
                     boxShadow: '2px 2px 0 0 #ffffff',
                   }}
                 >
@@ -116,7 +122,7 @@ export const TeachWithUsSection: React.FC = () => {
                       height: 28,
                       borderRadius: '50%',
                       backgroundColor: token.colorPrimary,
-                      color: '#262626',
+                      color: 'var(--c-ink-fixed)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -144,7 +150,7 @@ export const TeachWithUsSection: React.FC = () => {
                       height: 28,
                       borderRadius: '50%',
                       backgroundColor: token.colorPrimary,
-                      color: '#262626',
+                      color: 'var(--c-ink-fixed)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -172,7 +178,7 @@ export const TeachWithUsSection: React.FC = () => {
                       height: 28,
                       borderRadius: '50%',
                       backgroundColor: token.colorPrimary,
-                      color: '#262626',
+                      color: 'var(--c-ink-fixed)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
