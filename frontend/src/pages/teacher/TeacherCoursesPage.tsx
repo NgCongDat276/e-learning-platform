@@ -673,6 +673,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <BookIcon style={{ marginRight: 6 }} />
                 {t('list.statTotal')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
@@ -694,6 +695,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <CircleCheckIcon style={{ marginRight: 6 }} />
                 {t('list.statPublished')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
@@ -715,6 +717,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <PencilIcon style={{ marginRight: 6 }} />
                 {t('list.statDrafts')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-warning-text)' }}>
@@ -736,6 +739,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <UsersIcon style={{ marginRight: 6 }} />
                 {t('list.statStudents')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>

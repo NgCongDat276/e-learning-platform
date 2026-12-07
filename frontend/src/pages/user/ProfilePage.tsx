@@ -18,7 +18,7 @@ import {
   Divider,
   Popconfirm,
 } from 'antd';
-import { CircleCheckIcon, ClockIcon, IdCardIcon, Link2Icon, LockIcon, MailIcon, RotateCwIcon, SaveIcon, ShieldCheckIcon, UserIcon } from "../../components/icons";
+import { CircleCheckIcon, ClockIcon, IdCardIcon, Link2Icon, LockIcon, MailIcon, RotateCwIcon, SaveIcon, SettingsIcon, ShieldCheckIcon, UserIcon } from "../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import { useAuth } from '../../context/useAuth';
@@ -182,6 +182,7 @@ export const ProfilePage: React.FC = () => {
       {/* Header Banner */}
       <div style={{ marginBottom: 28 }}>
         <Title level={2} style={{ margin: '0 0 6px 0', letterSpacing: -0.5 }}>
+          <SettingsIcon style={{ marginRight: 10 }} />
           {t('header.title')}
         </Title>
         <Paragraph type="secondary" style={{ margin: 0, fontSize: 15 }}>
