@@ -31,6 +31,20 @@ function shuffleArray<T>(array: T[]): T[] {
   return result;
 }
 
+/**
+ * Hạn chót nộp bài: giờ bắt đầu + thời gian làm bài + 1 phút châm chước cho độ trễ mạng.
+ * Trả về null nếu bài kiểm tra không giới hạn thời gian.
+ */
+function getAttemptDeadline(
+  startedAt: Date | null,
+  timeLimitMinutes: number | null,
+): Date | null {
+  if (!startedAt || !timeLimitMinutes || timeLimitMinutes <= 0) {
+    return null;
+  }
+  return new Date(startedAt.getTime() + timeLimitMinutes * 60 * 1000 + 60000);
+}
+
 export class QuizzesService {
   /**
    * Helper 1: Kiểm tra quyền quản lý khóa học (Lecturer sở hữu hoặc Admin)
@@ -818,17 +832,18 @@ export class QuizzesService {
 
     if (existingActive) {
       // Kiểm tra thời gian còn lại
-      if (quiz.time_limit_minutes && quiz.time_limit_minutes > 0) {
-        const startedTime = new Date(existingActive.started_at!).getTime();
-        const expireTime =
-          startedTime + quiz.time_limit_minutes * 60 * 1000 + 60000; // 1 min grace
-        if (Date.now() > expireTime) {
+      const deadline = getAttemptDeadline(
+        existingActive.started_at,
+        quiz.time_limit_minutes,
+      );
+      if (deadline) {
+        if (Date.now() > deadline.getTime()) {
           // Tự động kết thúc lượt làm bài đã quá giờ
           await prisma.quiz_attempts.update({
             where: { id: existingActive.id },
             data: {
               status: "submitted",
-              submitted_at: new Date(expireTime),
+              submitted_at: deadline,
             },
           });
         } else {
@@ -1145,6 +1160,26 @@ export class QuizzesService {
 
     if (attempt.status === "submitted") {
       throw new BadRequestError("This attempt has already been submitted");
+    }
+
+    // Nộp sau hạn chót: đóng lượt làm bài với 0 điểm, không chấm câu trả lời
+    const deadline = getAttemptDeadline(
+      attempt.started_at,
+      attempt.quizzes.time_limit_minutes,
+    );
+    if (deadline && Date.now() > deadline.getTime()) {
+      await prisma.quiz_attempts.update({
+        where: { id: attempt.id },
+        data: {
+          status: "submitted",
+          score: 0,
+          is_passed: false,
+          submitted_at: deadline,
+        },
+      });
+      throw new BadRequestError(
+        "The time limit for this quiz has expired. The attempt was closed with no score.",
+      );
     }
 
     // Chấm điểm từng câu hỏi
