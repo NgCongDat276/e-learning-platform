@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton, Empty, theme } from 'antd';
 import { PlayCircleOutlined, BookOutlined, UserOutlined } from '@ant-design/icons';
 import type { Course } from '../../../types/course.types';
-import { CURATED_COURSES } from '../data/home.data';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -28,12 +27,6 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
   const filteredRealCourses = backendCourses.filter((course) => {
     if (selectedLevel === 'All') return true;
     return course.level?.toLowerCase() === selectedLevel.toLowerCase();
-  });
-
-  // Fallback to curated mock if DB has no courses at all
-  const filteredCurated = CURATED_COURSES.filter((c) => {
-    if (selectedLevel === 'All') return true;
-    return c.level.toLowerCase() === selectedLevel.toLowerCase();
   });
 
   const formatPrice = (price: number | string | undefined) => {
@@ -329,98 +322,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
           </Row>
         )
       ) : (
-        /* Fallback to curated mock if database has 0 courses */
-        <Row gutter={[24, 24]}>
-          {filteredCurated.map((course) => (
-            <Col xs={24} md={12} lg={8} key={course.id}>
-              <Card
-                className="card-hard-shadow"
-                style={{
-                  backgroundColor: token.colorBgContainer,
-                  borderColor: token.colorBorder,
-                  borderRadius: token.borderRadiusLG,
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  overflow: 'hidden',
-                }}
-                styles={{
-                  body: {
-                    padding: '20px 22px',
-                    flex: 1,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  },
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      height: 160,
-                      width: 'calc(100% + 44px)',
-                      margin: '-20px -22px 16px -22px',
-                      overflow: 'hidden',
-                      position: 'relative',
-                      backgroundColor: '#303030',
-                    }}
-                  >
-                    <img
-                      src={course.thumbnail}
-                      alt={course.title}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        filter: 'brightness(0.92)',
-                      }}
-                    />
-                    <div style={{ position: 'absolute', top: 12, left: 12 }}>
-                      <Tag
-                        style={{
-                          borderRadius: 9999,
-                          fontWeight: 700,
-                          fontSize: 11,
-                          backgroundColor: '#ffffff',
-                          color: '#262626',
-                          border: '1px solid #262626',
-                        }}
-                      >
-                        {course.category}
-                      </Tag>
-                    </div>
-                  </div>
-
-                  <Title level={4} style={{ fontSize: 18, lineHeight: 1.35, margin: '0 0 8px 0' }}>
-                    {course.title}
-                  </Title>
-                  <Paragraph type="secondary" ellipsis={{ rows: 2 }} style={{ fontSize: 13, marginBottom: 14 }}>
-                    {course.description}
-                  </Paragraph>
-                </div>
-
-                <div
-                  style={{
-                    borderTop: `1px solid ${token.colorBorder}`,
-                    paddingTop: 14,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <Text strong style={{ fontSize: 18 }}>
-                    {course.price}
-                  </Text>
-                  <Link to={`/courses/${course.slug}`}>
-                    <Button type="primary" size="small" icon={<PlayCircleOutlined />} style={{ fontWeight: 600 }}>
-                      View Syllabus
-                    </Button>
-                  </Link>
-                </div>
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <Empty description="No courses have been published yet" style={{ padding: '48px 0' }} />
       )}
 
       {/* Bottom CTA to Full Catalog */}

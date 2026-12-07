@@ -4,8 +4,6 @@ import { Link } from 'react-router-dom';
 import {
   RocketOutlined,
   SolutionOutlined,
-  StarFilled,
-  CheckCircleFilled,
   SafetyCertificateOutlined,
 } from '@ant-design/icons';
 
@@ -127,18 +125,6 @@ export const HeroSection: React.FC = () => {
           fontWeight: 500,
         }}
       >
-        <Space size={8}>
-          <StarFilled style={{ color: '#eab308', fontSize: 16 }} />
-          <span>
-            <strong>4.9/5</strong> Rating from 3,800+ Engineers
-          </span>
-        </Space>
-        <Space size={8}>
-          <CheckCircleFilled style={{ color: token.colorSuccess, fontSize: 16 }} />
-          <span>
-            <strong>98.4%</strong> Chapter Assessment Pass Rate
-          </span>
-        </Space>
         <Space size={8}>
           <SafetyCertificateOutlined style={{ color: '#2563eb', fontSize: 16 }} />
           <span>

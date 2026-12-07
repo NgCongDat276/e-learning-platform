@@ -6,15 +6,15 @@ import { FeaturedCurricula } from './components/FeaturedCurricula';
 import { MethodologySection } from './components/MethodologySection';
 import { InteractiveDemoSection } from './components/InteractiveDemoSection';
 import { TeachWithUsSection } from './components/TeachWithUsSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqSection } from './components/FaqSection';
 import { HomeFooter } from './components/HomeFooter';
-import { getCoursesListApi } from '../../api/course.api';
-import type { Course } from '../../types/course.types';
+import { getCoursesListApi, getPublicMetricsApi } from '../../api/course.api';
+import type { Course, PublicMetrics } from '../../types/course.types';
 
 export const HomePage: React.FC = () => {
   const [backendCourses, setBackendCourses] = useState<Course[]>([]);
   const [loadingCourses, setLoadingCourses] = useState<boolean>(true);
+  const [metrics, setMetrics] = useState<PublicMetrics | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -26,18 +26,26 @@ export const HomePage: React.FC = () => {
         }
       })
       .catch(() => {
-        // Fallback safely to curated courses in FeaturedCurricula
+        // Keep the empty list; FeaturedCurricula shows its empty state
       })
       .finally(() => {
         if (isMounted) setLoadingCourses(false);
+      });
+
+    getPublicMetricsApi()
+      .then((res) => {
+        if (isMounted && res.success && res.data) {
+          setMetrics(res.data);
+        }
+      })
+      .catch(() => {
+        // Keep placeholders in MetricsRibbon
       });
 
     return () => {
       isMounted = false;
     };
   }, []);
-
-  const totalChapters = backendCourses.reduce((acc, c) => acc + (c._count?.chapters || 0), 0);
 
   return (
     <div
@@ -50,12 +58,11 @@ export const HomePage: React.FC = () => {
     >
       <HomeHeader />
       <HeroSection />
-      <MetricsRibbon totalCourses={backendCourses.length} totalChapters={totalChapters} />
+      <MetricsRibbon metrics={metrics} />
       <FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} />
       <MethodologySection />
       <InteractiveDemoSection />
       <TeachWithUsSection />
-      <TestimonialsSection />
       <FaqSection />
       <HomeFooter />
     </div>

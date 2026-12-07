@@ -139,33 +139,6 @@ export const LoginPage: React.FC = () => {
           />
         </Form.Item>
 
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            alignItems: 'center',
-            marginBottom: 24,
-          }}
-        >
-          {/* <Form.Item name="remember" valuePropName="checked" noStyle>
-            <Checkbox style={{ fontSize: 13, color: token.colorTextSecondary }}>
-              Remember me
-            </Checkbox>
-          </Form.Item> */}
-
-          <Link
-            to="/forgot-password"
-            style={{
-              fontSize: 13,
-              color: token.colorText,
-              textDecoration: 'underline',
-              fontWeight: 500,
-            }}
-          >
-            Forgot password?
-          </Link>
-        </div>
-
         <Form.Item style={{ marginBottom: 20 }}>
           <Button
             type="primary"
