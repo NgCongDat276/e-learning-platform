@@ -330,9 +330,9 @@ export const RegisterPage: React.FC = () => {
               </Text>
               <Tag
                 style={{
-                  backgroundColor: '#dcfff1',
-                  borderColor: '#7ee2b8',
-                  color: '#262626',
+                  backgroundColor: 'var(--c-success-bg)',
+                  borderColor: 'var(--c-success-border)',
+                  color: 'var(--c-text)',
                   borderRadius: 9999,
                   fontWeight: 600,
                   fontSize: 11,
@@ -432,8 +432,8 @@ export const RegisterPage: React.FC = () => {
             {/* Application Review Notice */}
             <div
               style={{
-                backgroundColor: '#dcfff1', // Mint Wash
-                border: '1px solid #7ee2b8', // Mint Edge
+                backgroundColor: 'var(--c-success-bg)', // Mint Wash
+                border: '1px solid var(--c-success-border)', // Mint Edge
                 borderRadius: 4,
                 padding: '12px 16px',
                 marginTop: 8,
@@ -441,7 +441,7 @@ export const RegisterPage: React.FC = () => {
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                 <CheckCircleFilled style={{ color: token.colorSuccess, marginTop: 2, fontSize: 16 }} />
-                <div style={{ fontSize: 13, color: '#262626', lineHeight: 1.5 }}>
+                <div style={{ fontSize: 13, color: 'var(--c-text)', lineHeight: 1.5 }}>
                   <Trans i18nKey="register.reviewNotice" ns="auth" components={{ strong: <strong /> }} />
                 </div>
               </div>

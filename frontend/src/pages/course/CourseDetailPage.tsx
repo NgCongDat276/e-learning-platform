@@ -293,7 +293,7 @@ export const CourseDetailPage: React.FC = () => {
               style={{
                 marginTop: 16,
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: "var(--c-ink-fixed)",
                 border: `1px solid ${token.colorText}`,
                 fontWeight: 600,
               }}
@@ -331,7 +331,7 @@ export const CourseDetailPage: React.FC = () => {
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
           border: `1px solid ${token.colorBorder}`,
-          boxShadow: "1px 1px 0px 0px #262626",
+          boxShadow: "1px 1px 0px 0px var(--c-shadow)",
           marginBottom: 32,
         }}
       >
@@ -342,9 +342,9 @@ export const CourseDetailPage: React.FC = () => {
               fontWeight: 700,
               fontSize: 11,
               borderRadius: 9999,
-              backgroundColor: "#dcfff1",
-              color: "#065f46",
-              border: "1px solid #7ee2b8",
+              backgroundColor: "var(--c-success-bg)",
+              color: "var(--c-success-text)",
+              border: "1px solid var(--c-success-border)",
             }}
           >
             {t(`common:level.${course.level}`, { defaultValue: course.level })}
@@ -356,9 +356,9 @@ export const CourseDetailPage: React.FC = () => {
                 fontWeight: 700,
                 fontSize: 11,
                 borderRadius: 9999,
-                backgroundColor: "#fef3c7",
-                color: "#b45309",
-                border: "1px solid #fde68a",
+                backgroundColor: "var(--c-warning-bg)",
+                color: "var(--c-warning-text)",
+                border: "1px solid var(--c-warning-border)",
               }}
             >
               {t("detail.draftPreview")}
@@ -404,7 +404,7 @@ export const CourseDetailPage: React.FC = () => {
               icon={<UserOutlined />}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: "var(--c-ink-fixed)",
                 fontWeight: 700,
               }}
             >
@@ -616,7 +616,7 @@ export const CourseDetailPage: React.FC = () => {
                 icon={<UserOutlined />}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: "var(--c-ink-fixed)",
                   fontWeight: 700,
                   fontSize: 22,
                   flexShrink: 0,
@@ -658,7 +658,7 @@ export const CourseDetailPage: React.FC = () => {
                 borderRadius: 8,
                 borderColor: token.colorBorder,
                 backgroundColor: token.colorBgContainer,
-                boxShadow: "2px 2px 0px 0px #262626",
+                boxShadow: "var(--shadow-hard)",
               }}
               styles={{
                 body: { padding: 24 },
@@ -765,9 +765,9 @@ export const CourseDetailPage: React.FC = () => {
                           borderRadius: 9999,
                           fontWeight: 600,
                           fontSize: 11,
-                          backgroundColor: "#ecfdf5",
+                          backgroundColor: "var(--c-success-bg)",
                           color: "#059669",
-                          border: "1px solid #a7f3d0",
+                          border: "1px solid var(--c-success-border)",
                         }}
                       >
                         {t("detail.pricing.payos")}
@@ -791,7 +791,7 @@ export const CourseDetailPage: React.FC = () => {
                     fontSize: 16,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: "var(--c-ink-fixed)",
                     border: `1px solid ${token.colorText}`,
                     boxShadow: "var(--shadow-hard)",
                     borderRadius: 4,
@@ -817,7 +817,7 @@ export const CourseDetailPage: React.FC = () => {
                     fontSize: 16,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: "var(--c-ink-fixed)",
                     border: `1px solid ${token.colorText}`,
                     boxShadow: "var(--shadow-hard)",
                     borderRadius: 4,
@@ -847,7 +847,7 @@ export const CourseDetailPage: React.FC = () => {
                     fontSize: 16,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: "var(--c-ink-fixed)",
                     border: `1px solid ${token.colorText}`,
                     boxShadow: "var(--shadow-hard)",
                     borderRadius: 4,

@@ -41,7 +41,7 @@ export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({ metrics }) => {
               <div
                 style={{
                   textAlign: 'center',
-                  borderRight: index < items.length - 1 ? '1px solid #f0f0f0' : undefined,
+                  borderRight: index < items.length - 1 ? '1px solid var(--c-border-soft)' : undefined,
                 }}
               >
                 <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1 }}>

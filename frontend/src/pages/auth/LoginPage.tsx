@@ -70,14 +70,14 @@ export const LoginPage: React.FC = () => {
             borderRadius: 8,
             backgroundColor: token.colorPrimary,
             border: `1px solid ${token.colorText}`,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: 12,
           }}
         >
-          <LoginOutlined style={{ fontSize: 24, color: token.colorText }} />
+          <LoginOutlined style={{ fontSize: 24, color: 'var(--c-ink-fixed)' }} />
         </div>
 
         <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>

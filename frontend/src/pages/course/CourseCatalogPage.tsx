@@ -184,9 +184,9 @@ export const CourseCatalogPage: React.FC = () => {
         return (
           <Tag
             style={{
-              backgroundColor: '#fee2e2',
-              color: '#991b1b',
-              border: '1px solid #fca5a5',
+              backgroundColor: 'var(--c-danger-bg)',
+              color: 'var(--c-danger-text)',
+              border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 700,
               fontSize: 11,
@@ -199,9 +199,9 @@ export const CourseCatalogPage: React.FC = () => {
         return (
           <Tag
             style={{
-              backgroundColor: '#fef3c7',
-              color: '#92400e',
-              border: '1px solid #fcd34d',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
+              border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 700,
               fontSize: 11,
@@ -215,9 +215,9 @@ export const CourseCatalogPage: React.FC = () => {
         return (
           <Tag
             style={{
-              backgroundColor: '#dcfff1',
-              color: '#065f46',
-              border: '1px solid #7ee2b8',
+              backgroundColor: 'var(--c-success-bg)',
+              color: 'var(--c-success-text)',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 700,
               fontSize: 11,
@@ -239,7 +239,7 @@ export const CourseCatalogPage: React.FC = () => {
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
           border: `1px solid ${token.colorBorder}`,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         }}
       >
         <Space direction="vertical" size="small" style={{ width: '100%' }}>
@@ -351,10 +351,10 @@ export const CourseCatalogPage: React.FC = () => {
                 onClick={() => triggerSearch(1, searchTerm, selectedLevel, selectedSort)}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   fontWeight: 600,
-                  boxShadow: '1px 1px 0px 0px #262626',
+                  boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                   borderRadius: 4,
                 }}
               >
@@ -448,7 +448,7 @@ export const CourseCatalogPage: React.FC = () => {
               onClick={handleResetFilters}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 border: `1px solid ${token.colorText}`,
                 fontWeight: 600,
                 marginTop: 8,
@@ -568,7 +568,7 @@ export const CourseCatalogPage: React.FC = () => {
                         icon={<UserOutlined />}
                         style={{
                           backgroundColor: token.colorPrimary,
-                          color: token.colorText,
+                          color: 'var(--c-ink-fixed)',
                           fontWeight: 700,
                         }}
                       >
@@ -618,9 +618,9 @@ export const CourseCatalogPage: React.FC = () => {
                           fontWeight: 600,
                           borderRadius: 4,
                           backgroundColor: token.colorPrimary,
-                          color: token.colorText,
+                          color: 'var(--c-ink-fixed)',
                           border: `1px solid ${token.colorText}`,
-                          boxShadow: '1px 1px 0px 0px #262626',
+                          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                         }}
                       >
                         {t('catalog.details')}

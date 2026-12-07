@@ -31,6 +31,7 @@ import { useAuth } from "../context/useAuth";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
@@ -80,14 +81,14 @@ export const MainLayout: React.FC = () => {
                   fontWeight: 700,
                   border: `1px solid ${token.colorBorder}`,
                   backgroundColor: isAdmin
-                    ? "#fef08a"
+                    ? "var(--c-warning-bg)"
                     : isLecturer
-                      ? "#e0e7ff"
-                      : "#f5f5f5",
+                      ? "var(--c-info-bg)"
+                      : "var(--c-surface-sunken)",
                   color: isAdmin
-                    ? "#713f12"
+                    ? "var(--c-warning-text)"
                     : isLecturer
-                      ? "#3730a3"
+                      ? "var(--c-info-text)"
                       : token.colorTextSecondary,
                 }}
               >
@@ -263,7 +264,7 @@ export const MainLayout: React.FC = () => {
                 <span
                   style={{
                     color: token.colorPrimary,
-                    background: token.colorText,
+                    background: "var(--c-ink-fixed)",
                     padding: "2px 6px",
                     borderRadius: 4,
                     fontSize: 13,
@@ -310,6 +311,7 @@ export const MainLayout: React.FC = () => {
             )}
 
             {!isMobile && <LanguageSwitcher />}
+            {!isMobile && <ThemeToggle />}
 
             <NotificationBell />
 
@@ -328,13 +330,13 @@ export const MainLayout: React.FC = () => {
                   borderRadius: token.borderRadius,
                   border: `1px solid ${token.colorBorder}`,
                   backgroundColor: token.colorBgContainer,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
               >
                 <Avatar
                   style={{
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: "var(--c-ink-fixed)",
                     fontWeight: 700,
                   }}
                   src={user.avatar_url || undefined}
@@ -369,6 +371,7 @@ export const MainLayout: React.FC = () => {
         ) : (
           <Space size="small">
             <LanguageSwitcher />
+            <ThemeToggle />
             <Link to="/login">
               <Button style={{ fontWeight: 600, borderRadius: 4 }}>
                 {t("auth.signIn")}
@@ -380,9 +383,9 @@ export const MainLayout: React.FC = () => {
                 style={{
                   fontWeight: 600,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: "var(--c-ink-fixed)",
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                   borderRadius: 4,
                 }}
               >
@@ -409,8 +412,9 @@ export const MainLayout: React.FC = () => {
           onClick={closeMenu}
           style={{ borderInlineEnd: "none" }}
         />
-        <div style={{ padding: "8px 16px" }}>
+        <div style={{ padding: "8px 16px", display: "flex", alignItems: "center", gap: 12 }}>
           <LanguageSwitcher />
+          <ThemeToggle />
         </div>
         {!isAuthenticated && (
           <div

@@ -28,8 +28,12 @@ import { useAuth } from "../../../context/useAuth";
 import { useIsMobile } from "../../../hooks/useIsMobile";
 import { NotificationBell } from "../../../components/NotificationBell";
 import { LanguageSwitcher } from "../../../components/LanguageSwitcher";
+import { ThemeToggle } from "../../../components/ThemeToggle";
 
 const { Text } = Typography;
+
+// Below this width the nav links and auth buttons no longer fit in one row.
+const HEADER_COMPACT_WIDTH = 1100;
 
 const NAV_LINKS = [
   { labelKey: "header.nav.courses", to: "/courses" },
@@ -52,6 +56,7 @@ const NavLink: React.FC<NavLinkProps> = ({ item, color, onClick }) => {
     textDecoration: "none",
     fontWeight: 500,
     fontSize: 14,
+    whiteSpace: "nowrap" as const,
   };
 
   return item.to ? (
@@ -70,7 +75,7 @@ export const HomeHeader: React.FC = () => {
   const { t } = useTranslation("home");
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(HEADER_COMPACT_WIDTH);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const openMenu = () => setMenuOpen(true);
@@ -107,9 +112,9 @@ export const HomeHeader: React.FC = () => {
               <Tag
                 style={{
                   fontSize: 10,
-                  backgroundColor: "#fef3c7",
-                  color: "#b45309",
-                  borderColor: "#fcd34d",
+                  backgroundColor: "var(--c-warning-bg)",
+                  color: "var(--c-warning-text)",
+                  borderColor: "var(--c-warning-border)",
                   borderRadius: 9999,
                 }}
               >
@@ -192,7 +197,7 @@ export const HomeHeader: React.FC = () => {
     >
       <div
         style={{
-          maxWidth: 1200,
+          maxWidth: 1280,
           margin: "0 auto",
           padding: isMobile ? "12px 16px" : "16px 24px",
           display: "flex",
@@ -216,7 +221,7 @@ export const HomeHeader: React.FC = () => {
             style={{
               width: 34,
               height: 34,
-              backgroundColor: token.colorText,
+              backgroundColor: "var(--c-ink-fixed)",
               borderRadius: token.borderRadius,
               display: "flex",
               alignItems: "center",
@@ -242,7 +247,7 @@ export const HomeHeader: React.FC = () => {
                 fontSize: 11,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: "var(--c-ink-fixed)",
                 padding: "2px 6px",
                 borderRadius: token.borderRadius,
                 border: `1px solid ${token.colorText}`,
@@ -255,7 +260,7 @@ export const HomeHeader: React.FC = () => {
 
         {/* Editorial Navigation Links */}
         {!isMobile && (
-          <nav style={{ display: "flex", alignItems: "center", gap: 28 }}>
+          <nav style={{ display: "flex", alignItems: "center", gap: 24 }}>
             {NAV_LINKS.map((item) => (
               <NavLink key={item.labelKey} item={item} color={token.colorText} />
             ))}
@@ -274,19 +279,19 @@ export const HomeHeader: React.FC = () => {
                     fontSize: 11,
                     borderRadius: 9999,
                     backgroundColor: isAdmin
-                      ? "#fef08a"
+                      ? "var(--c-warning-bg)"
                       : isLecturer
-                        ? "#e0e7ff"
+                        ? "var(--c-info-bg)"
                         : token.colorBgLayout,
                     borderColor: isAdmin
                       ? "#ca8a04"
                       : isLecturer
-                        ? "#a5b4fc"
+                        ? "var(--c-info-border)"
                         : token.colorBorder,
                     color: isAdmin
-                      ? "#713f12"
+                      ? "var(--c-warning-text)"
                       : isLecturer
-                        ? "#3730a3"
+                        ? "var(--c-info-text)"
                         : token.colorText,
                     padding: "2px 10px",
                   }}
@@ -296,6 +301,7 @@ export const HomeHeader: React.FC = () => {
               )}
 
               {!isMobile && <LanguageSwitcher />}
+              {!isMobile && <ThemeToggle />}
 
               <NotificationBell />
 
@@ -320,7 +326,7 @@ export const HomeHeader: React.FC = () => {
                   <Avatar
                     style={{
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: "var(--c-ink-fixed)",
                       fontWeight: 700,
                     }}
                     size="small"
@@ -354,6 +360,7 @@ export const HomeHeader: React.FC = () => {
           ) : (
             <Space size="small">
               <LanguageSwitcher />
+              <ThemeToggle />
               <Link to="/login">
                 <Button
                   size="middle"
@@ -401,8 +408,9 @@ export const HomeHeader: React.FC = () => {
             />
           ))}
         </nav>
-        <div style={{ marginTop: 24 }}>
+        <div style={{ marginTop: 24, display: "flex", alignItems: "center", gap: 12 }}>
           <LanguageSwitcher />
+          <ThemeToggle />
         </div>
         {!isAuthenticated && (
           <div

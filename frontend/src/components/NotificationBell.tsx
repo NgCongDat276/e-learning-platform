@@ -223,7 +223,7 @@ export const NotificationBell: React.FC = () => {
                 cursor: 'pointer',
                 backgroundColor: item.is_read
                   ? token.colorBgContainer
-                  : '#f7fee7',
+                  : 'var(--c-success-bg)',
                 borderBottom: `1px solid ${token.colorBorderSecondary}`,
                 transition: 'background-color 0.15s ease',
               }}
@@ -310,7 +310,7 @@ export const NotificationBell: React.FC = () => {
           padding: 0,
           borderRadius: 8,
           border: `1.5px solid ${token.colorBorder}`,
-          boxShadow: '2px 2px 0px 0px #262626',
+          boxShadow: 'var(--shadow-hard)',
           overflow: 'hidden',
         },
       }}

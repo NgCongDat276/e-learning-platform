@@ -64,7 +64,7 @@ export const InteractiveDemoSection: React.FC = () => {
                     width: 40,
                     height: 40,
                     borderRadius: token.borderRadius,
-                    backgroundColor: token.colorText,
+                    backgroundColor: 'var(--c-ink-fixed)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -124,8 +124,8 @@ export const InteractiveDemoSection: React.FC = () => {
                         width: 28,
                         height: 28,
                         borderRadius: '50%',
-                        backgroundColor: idx < 6 ? token.colorPrimary : '#e5e5e5',
-                        color: idx < 6 ? '#262626' : '#a3a3a3',
+                        backgroundColor: idx < 6 ? token.colorPrimary : 'var(--c-border)',
+                        color: idx < 6 ? 'var(--c-ink-fixed)' : 'var(--c-text-subtle)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -149,7 +149,7 @@ export const InteractiveDemoSection: React.FC = () => {
             <div
               style={{
                 padding: '14px 16px',
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--c-surface)',
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: token.borderRadius,
                 display: 'flex',
@@ -208,14 +208,14 @@ export const InteractiveDemoSection: React.FC = () => {
                 if (quizSubmitted) {
                   if (option.isCorrect) {
                     borderColor = token.colorSuccess;
-                    bg = '#dcfff1';
+                    bg = 'var(--c-success-bg)';
                   } else if (isSelected && !option.isCorrect) {
                     borderColor = token.colorError;
-                    bg = '#fee2e2';
+                    bg = 'var(--c-danger-bg)';
                   }
                 } else if (isSelected) {
                   borderColor = token.colorText;
-                  bg = '#f5f5f5';
+                  bg = 'var(--c-surface-sunken)';
                 }
 
                 return (
@@ -268,9 +268,9 @@ export const InteractiveDemoSection: React.FC = () => {
                 <div
                   style={{
                     padding: '14px 16px',
-                    backgroundColor: selectedQuizOption === 0 ? '#f0fdf4' : '#fff1f2',
+                    backgroundColor: selectedQuizOption === 0 ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
                     borderRadius: token.borderRadius,
-                    border: `1px solid ${selectedQuizOption === 0 ? '#bbf7d0' : '#fecdd3'}`,
+                    border: `1px solid ${selectedQuizOption === 0 ? 'var(--c-success-border)' : 'var(--c-danger-border)'}`,
                     marginBottom: 16,
                   }}
                 >
@@ -279,12 +279,12 @@ export const InteractiveDemoSection: React.FC = () => {
                     style={{
                       display: 'block',
                       marginBottom: 4,
-                      color: selectedQuizOption === 0 ? '#166534' : '#991b1b',
+                      color: selectedQuizOption === 0 ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                     }}
                   >
                     {selectedQuizOption === 0 ? t('demo.quiz.correct') : t('demo.quiz.incorrect')}
                   </Text>
-                  <Text style={{ fontSize: 13, color: '#374151' }}>
+                  <Text style={{ fontSize: 13, color: 'var(--c-text-muted)' }}>
                     {t(QUIZ_DEMO_DATA.explanation)}
                   </Text>
                 </div>

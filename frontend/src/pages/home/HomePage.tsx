@@ -50,8 +50,8 @@ export const HomePage: React.FC = () => {
   return (
     <div
       style={{
-        backgroundColor: 'var(--color-cream)',
-        color: 'var(--color-ink)',
+        backgroundColor: 'var(--c-layout)',
+        color: 'var(--c-text)',
         minHeight: '100vh',
         width: '100%',
       }}
