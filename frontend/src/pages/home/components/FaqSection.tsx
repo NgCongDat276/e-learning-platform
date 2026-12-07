@@ -2,6 +2,7 @@ import React from 'react';
 import { Collapse, Typography, Tag, theme } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { FAQ_DATA } from '../data/home.data';
+import { CircleHelpIcon } from '../../../components/icons';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -23,6 +24,7 @@ export const FaqSection: React.FC = () => {
             marginBottom: 8,
           }}
         >
+          <CircleHelpIcon style={{ marginRight: 4 }} />
           {t('faq.kicker')}
         </Tag>
         <Title level={2} style={{ fontSize: 32, letterSpacing: -0.8, margin: 0 }}>

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Row, Col, Typography, Tag, theme } from 'antd';
 import { useTranslation } from 'react-i18next';
+import { IconTile } from '../../../components/IconTile';
+import { BadgeCheckIcon, ClipboardCheckIcon, LayersIcon } from '../../../components/icons';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -51,6 +53,7 @@ export const MethodologySection: React.FC = () => {
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: token.borderRadiusLG,
                 height: '100%',
+                position: 'relative',
               }}
             >
               <div
@@ -65,6 +68,9 @@ export const MethodologySection: React.FC = () => {
                 }}
               >
                 01
+              </div>
+              <div style={{ position: 'absolute', top: 28, right: 28 }}>
+                <IconTile tone="neutral" icon={<LayersIcon />} />
               </div>
               <Title level={4} style={{ fontSize: 20, marginBottom: 12, letterSpacing: -0.4 }}>
                 {t('methodology.items.verticalSlice.title')}
@@ -83,6 +89,7 @@ export const MethodologySection: React.FC = () => {
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: token.borderRadiusLG,
                 height: '100%',
+                position: 'relative',
               }}
             >
               <div
@@ -97,6 +104,9 @@ export const MethodologySection: React.FC = () => {
                 }}
               >
                 02
+              </div>
+              <div style={{ position: 'absolute', top: 28, right: 28 }}>
+                <IconTile tone="lime" icon={<ClipboardCheckIcon />} />
               </div>
               <Title level={4} style={{ fontSize: 20, marginBottom: 12, letterSpacing: -0.4 }}>
                 {t('methodology.items.diagnosticQuizzes.title')}
@@ -115,6 +125,7 @@ export const MethodologySection: React.FC = () => {
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: token.borderRadiusLG,
                 height: '100%',
+                position: 'relative',
               }}
             >
               <div
@@ -129,6 +140,9 @@ export const MethodologySection: React.FC = () => {
                 }}
               >
                 03
+              </div>
+              <div style={{ position: 'absolute', top: 28, right: 28 }}>
+                <IconTile tone="info" icon={<BadgeCheckIcon />} />
               </div>
               <Title level={4} style={{ fontSize: 20, marginBottom: 12, letterSpacing: -0.4 }}>
                 {t('methodology.items.vettedEducators.title')}
