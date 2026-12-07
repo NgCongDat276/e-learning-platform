@@ -137,19 +137,23 @@ model lesson_progress {
 }
 
 model lessons {
-  id               String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  title            String            @db.VarChar(255)
-  lesson_type      lesson_type
-  content_url      String?
-  duration_seconds Int?              @default(0)
-  order_index      Int
-  created_at       DateTime?         @default(now()) @db.Timestamptz(6)
-  chapter_id       String            @db.Uuid
-  lesson_content   String?
-  comments         comments[]
-  lesson_progress  lesson_progress[]
-  chapters         chapters          @relation(fields: [chapter_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  quizzes          quizzes[]
+  id                      String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title                   String                    @db.VarChar(255)
+  lesson_type             lesson_type
+  content_url             String?
+  duration_seconds        Int?                      @default(0)
+  order_index             Int
+  created_at              DateTime?                 @default(now()) @db.Timestamptz(6)
+  chapter_id              String                    @db.Uuid
+  lesson_content          String?
+  comments                comments[]
+  lesson_progress         lesson_progress[]
+  chapters                chapters                  @relation(fields: [chapter_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quizzes                 quizzes[]
+  lesson_resources        lesson_resources[]
+  lesson_transcript       lesson_transcripts?
+  lesson_knowledge_chunks lesson_knowledge_chunks[]
+  ai_chat_sessions        ai_chat_sessions[]
 
   @@unique([chapter_id, order_index], map: "uniq_lessons_chapter_order")
   @@index([chapter_id], map: "idx_lessons_chapter_id")
@@ -313,6 +317,7 @@ model users {
   payout_requests_reviewer                               payout_requests[]     @relation("payout_requests_reviewer")
   platform_settings                                      platform_settings[]
   notifications                                          notifications[]
+  ai_chat_sessions                                       ai_chat_sessions[]
 
   @@index([email], map: "idx_users_email")
 }
@@ -451,6 +456,93 @@ model notifications {
   @@index([user_id, created_at(sort: Desc)], map: "idx_notifications_user_created")
 }
 
+model lesson_resources {
+  id              String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lesson_id       String                    @db.Uuid
+  title           String                    @db.VarChar(255)
+  file_name       String                    @db.VarChar(255)
+  file_url        String
+  r2_key          String                    @db.VarChar(500)
+  mime_type       String                    @db.VarChar(120)
+  file_size       Int?
+  include_in_ai   Boolean                   @default(true)
+  indexing_status indexing_status           @default(pending)
+  indexing_error  String?
+  chunk_count     Int                       @default(0)
+  indexed_at      DateTime?                 @db.Timestamptz(6)
+  created_by      String?                   @db.Uuid
+  created_at      DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime                  @default(now()) @db.Timestamptz(6)
+  lessons         lessons                   @relation(fields: [lesson_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  chunks          lesson_knowledge_chunks[]
+
+  @@index([lesson_id], map: "idx_lesson_resources_lesson_id")
+}
+
+model lesson_transcripts {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lesson_id       String            @unique @db.Uuid
+  source          transcript_source @default(auto_whisper)
+  language        String?           @default("vi") @db.VarChar(20)
+  raw_text        String
+  segments        Json?
+  indexing_status indexing_status   @default(pending)
+  indexing_error  String?
+  chunk_count     Int               @default(0)
+  indexed_at      DateTime?         @db.Timestamptz(6)
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime          @default(now()) @db.Timestamptz(6)
+  lessons         lessons           @relation(fields: [lesson_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model lesson_knowledge_chunks {
+  id            String                      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lesson_id     String                      @db.Uuid
+  resource_id   String?                     @db.Uuid
+  source_type   knowledge_source_type
+  source_title  String                      @db.VarChar(255)
+  chunk_index   Int
+  content       String
+  page_number   Int?
+  start_seconds Int?
+  end_seconds   Int?
+  token_count   Int?
+  embedding     Unsupported("vector(768)")?
+  created_at    DateTime                    @default(now()) @db.Timestamptz(6)
+  lessons       lessons                     @relation(fields: [lesson_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resource      lesson_resources?           @relation(fields: [resource_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([lesson_id], map: "idx_knowledge_chunks_lesson_id")
+  @@index([resource_id], map: "idx_knowledge_chunks_resource_id")
+}
+
+model ai_chat_sessions {
+  id         String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lesson_id  String             @db.Uuid
+  user_id    String             @db.Uuid
+  title      String?            @db.VarChar(255)
+  created_at DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at DateTime           @default(now()) @db.Timestamptz(6)
+  lessons    lessons            @relation(fields: [lesson_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users      users              @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  messages   ai_chat_messages[]
+
+  @@index([lesson_id, user_id], map: "idx_ai_chat_sessions_lesson_user")
+}
+
+model ai_chat_messages {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id  String           @db.Uuid
+  role        chat_role
+  content     String
+  citations   Json?
+  token_usage Json?
+  created_at  DateTime         @default(now()) @db.Timestamptz(6)
+  session     ai_chat_sessions @relation(fields: [session_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([session_id, created_at], map: "idx_ai_chat_messages_session_created")
+}
+
 enum comment_status {
   approved
   pending
@@ -546,4 +638,29 @@ enum notification_type {
   lecturer_request_submitted
   lecturer_request_reviewed
   lesson_comment
+}
+
+enum knowledge_source_type {
+  document
+  video_transcript
+  lesson_text
+}
+
+enum indexing_status {
+  pending
+  processing
+  ready
+  failed
+}
+
+enum transcript_source {
+  auto_whisper
+  auto_gemini
+  uploaded_subtitle
+  manual
+}
+
+enum chat_role {
+  user
+  assistant
 }
