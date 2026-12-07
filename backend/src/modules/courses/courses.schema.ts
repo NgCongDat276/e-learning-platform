@@ -1,6 +1,15 @@
 import { z } from "zod";
 import { course_level, course_status } from "@prisma/client";
 
+// Absolute URL, or a root-relative path to a cover served by the frontend (e.g. /covers/x.svg)
+const thumbnailUrlSchema = z
+  .string()
+  .trim()
+  .refine((value) => value.startsWith("/") || z.url().safeParse(value).success, "Invalid thumbnail URL format")
+  .optional()
+  .nullable()
+  .or(z.literal(""));
+
 /**
  * 1. Schema tạo khóa học mới (Lecturer / Admin)
  */
@@ -19,13 +28,7 @@ export const createCourseSchema = z.object({
     .optional()
     .nullable()
     .or(z.literal("")),
-  thumbnail_url: z
-    .string()
-    .trim()
-    .url("Invalid thumbnail URL format")
-    .optional()
-    .nullable()
-    .or(z.literal("")),
+  thumbnail_url: thumbnailUrlSchema,
   price: z.coerce
     .number({
       error: "Price must be a valid number",
@@ -59,13 +62,7 @@ export const updateCourseSchema = z
       .optional()
       .nullable()
       .or(z.literal("")),
-    thumbnail_url: z
-      .string()
-      .trim()
-      .url("Invalid thumbnail URL format")
-      .optional()
-      .nullable()
-      .or(z.literal("")),
+    thumbnail_url: thumbnailUrlSchema,
     price: z.coerce
       .number({
         error: "Price must be a valid number",
