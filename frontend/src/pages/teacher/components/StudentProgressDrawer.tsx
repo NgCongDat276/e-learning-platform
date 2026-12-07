@@ -9,16 +9,16 @@ import {
   Tag,
   Avatar,
   Progress,
-  Empty,
   theme,
 } from 'antd';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
-import { CircleCheckIcon, CircleHelpIcon, CircleMinusIcon, CirclePlayIcon, CircleXIcon, ClockIcon, FileTextIcon, UserIcon } from "../../../components/icons";
+import { CircleCheckIcon, CircleHelpIcon, CircleMinusIcon, CirclePlayIcon, CircleXIcon, ClockIcon, FileTextIcon, ListIcon, UserIcon } from "../../../components/icons";
 import type {
   CourseStudentItem,
   StudentLessonBreakdownItem,
 } from '../../../types/enrollment.types';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Text } = Typography;
 
@@ -235,7 +235,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
 
         {/* 2. Lesson-by-Lesson Breakdown */}
         {groupedChapters.length === 0 ? (
-          <Empty description={t('drawer.noLessons')} />
+          <EmptyState icon={<ListIcon />} description={t('drawer.noLessons')} />
         ) : (
           groupedChapters.map((ch, chIdx) => (
             <Card

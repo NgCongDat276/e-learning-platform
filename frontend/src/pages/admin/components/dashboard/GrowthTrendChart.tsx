@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
+import { Card,Skeleton, Space, Tag, Typography, theme } from 'antd';
 import { ChartLineIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type {
@@ -7,6 +7,7 @@ import type {
   StatsGranularity,
 } from '../../../../types/admin-stats.types';
 import { formatNumber, formatVnd } from './formatters';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Text, Title } = Typography;
 
@@ -138,7 +139,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : trend.length === 0 ? (
-        <Empty description={t('trend.empty')} />
+        <EmptyState icon={<ChartLineIcon />} description={t('trend.empty')} />
       ) : (
         <div style={{ position: 'relative' }}>
           <svg

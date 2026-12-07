@@ -1,10 +1,11 @@
 import React from 'react';
-import { Button, Card, Empty, List, Skeleton, Tag, Typography, theme } from 'antd';
+import { Button, Card,List, Skeleton, Tag, Typography, theme } from 'antd';
 import { ArrowRightIcon, ClipboardListIcon } from "../../../../components/icons";
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Text, Title } = Typography;
 
@@ -61,8 +62,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
       {loading ? (
         <Skeleton active paragraph={{ rows: 3 }} />
       ) : requests.length === 0 ? (
-        <Empty
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
+        <EmptyState icon={<ClipboardListIcon />}
           description={t('pendingRequests.empty')}
         />
       ) : (

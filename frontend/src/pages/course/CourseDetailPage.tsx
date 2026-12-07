@@ -12,12 +12,11 @@ import {
   Divider,
   Space,
   Skeleton,
-  Empty,
   Progress,
   theme,
   App,
 } from "antd";
-import { ArrowLeftIcon, BookIcon, ChevronRightIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CreditCardIcon, FileTextIcon, GlobeIcon, LogInIcon, ShieldCheckIcon, UserIcon, UsersIcon } from "../../components/icons";
+import { ArrowLeftIcon, BookIcon, ChevronRightIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CompassIcon, CreditCardIcon, FileTextIcon, GlobeIcon, LogInIcon, ShieldCheckIcon, UserIcon, UsersIcon } from "../../components/icons";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
@@ -32,6 +31,7 @@ import type { EnrollmentStatusResult } from "../../types/enrollment.types";
 import { useAuth } from "../../context/useAuth";
 import { getDegreeLabel } from "../../constants/degree-labels";
 import { getNumberLocale } from "../../i18n";
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -259,7 +259,7 @@ export const CourseDetailPage: React.FC = () => {
           border: `1px solid ${token.colorBorder}`,
         }}
       >
-        <Empty
+        <EmptyState icon={<CompassIcon />}
           description={
             <Space direction="vertical" size="small">
               <Text strong style={{ fontSize: 18 }}>
@@ -286,7 +286,7 @@ export const CourseDetailPage: React.FC = () => {
               {t("detail.backToCatalog")}
             </Button>
           </Link>
-        </Empty>
+        </EmptyState>
       </div>
     );
   }
@@ -480,9 +480,8 @@ export const CourseDetailPage: React.FC = () => {
             </div>
 
             {totalChapters === 0 ? (
-              <Empty
+              <EmptyState icon={<FileTextIcon />}
                 description={t("detail.syllabus.drafting")}
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
               />
             ) : (
               <Collapse

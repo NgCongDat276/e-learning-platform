@@ -11,7 +11,6 @@ import {
   Avatar,
   Progress,
   Button,
-  Empty,
   Skeleton,
   Modal,
   App,
@@ -20,7 +19,7 @@ import {
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import i18n, { getNumberLocale } from '../../../i18n';
-import { CircleCheckIcon, CircleXIcon, ClockIcon, EyeIcon, FileCheckIcon, TriangleAlertIcon, TrophyIcon, UserIcon } from "../../../components/icons";
+import { ChartColumnIcon, CircleCheckIcon, CircleXIcon, ClockIcon, EyeIcon, FileCheckIcon, HistoryIcon, SettingsIcon, TriangleAlertIcon, TrophyIcon, UserIcon } from "../../../components/icons";
 import {
   getTeacherQuizAnalyticsApi,
   getQuizAttemptResultApi,
@@ -30,6 +29,7 @@ import type {
   TeacherAttemptItem,
   QuizAttemptReviewData,
 } from '../../../types/quiz.types';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -318,7 +318,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         {loading ? (
           <Skeleton active paragraph={{ rows: 10 }} />
         ) : !analytics || !summary ? (
-          <Empty description={t('notConfigured')} />
+          <EmptyState icon={<SettingsIcon />} description={t('notConfigured')} />
         ) : (
           <Space direction="vertical" size={24} style={{ width: '100%' }}>
             {/* 1. KPI Summary Row */}
@@ -475,8 +475,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               }}
             >
               {hardestQuestions.length === 0 ? (
-                <Empty
-                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                <EmptyState icon={<ChartColumnIcon />}
                   description={t('hardest.empty')}
                 />
               ) : (
@@ -604,8 +603,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 size="middle"
                 locale={{
                   emptyText: (
-                    <Empty
-                      image={Empty.PRESENTED_IMAGE_SIMPLE}
+                    <EmptyState icon={<HistoryIcon />}
                       description={t('history.empty')}
                     />
                   ),
