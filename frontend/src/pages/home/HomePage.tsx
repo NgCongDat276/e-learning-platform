@@ -11,6 +11,7 @@ import { HomeFooter } from './components/HomeFooter';
 import { getCoursesListApi, getPublicMetricsApi } from '../../api/course.api';
 import type { Course, PublicMetrics } from '../../types/course.types';
 import { SkipLink } from '../../components/SkipLink';
+import { Reveal } from '../../components/Reveal';
 
 export const HomePage: React.FC = () => {
   const [backendCourses, setBackendCourses] = useState<Course[]>([]);
@@ -60,13 +61,15 @@ export const HomePage: React.FC = () => {
       <SkipLink />
       <HomeHeader />
       <main id="main-content">
-      <HeroSection />
-      <MetricsRibbon metrics={metrics} />
-      <FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} />
-      <MethodologySection />
-      <InteractiveDemoSection />
-      <TeachWithUsSection />
-      <FaqSection />
+      <div className="page-enter">
+        <HeroSection />
+      </div>
+      <Reveal><MetricsRibbon metrics={metrics} /></Reveal>
+      <Reveal><FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} /></Reveal>
+      <Reveal><MethodologySection /></Reveal>
+      <Reveal><InteractiveDemoSection /></Reveal>
+      <Reveal><TeachWithUsSection /></Reveal>
+      <Reveal><FaqSection /></Reveal>
       </main>
       <HomeFooter />
     </div>

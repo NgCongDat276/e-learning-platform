@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton,theme } from 'antd';
 import { BookIcon, BookOpenIcon, CirclePlayIcon, SearchXIcon, UserIcon } from "../../../components/icons";
+import { staggerStyle } from "../../../components/Reveal";
 import { useTranslation } from 'react-i18next';
 import type { Course } from '../../../types/course.types';
 import { getDegreeLabel } from '../../../constants/degree-labels';
@@ -162,7 +163,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
 
               return (
-                <Col xs={24} md={12} lg={8} key={course.id}>
+                <Col xs={24} md={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(idx)}>
                   <Card
                     className="card-hard-shadow"
                     style={{

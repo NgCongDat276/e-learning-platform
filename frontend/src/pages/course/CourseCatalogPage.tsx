@@ -16,6 +16,7 @@ import {
   App,
 } from 'antd';
 import { ArrowRightIcon, BookIcon, BookOpenIcon, FilterIcon, RotateCwIcon, SearchIcon, SearchXIcon, UserIcon } from "../../components/icons";
+import { staggerStyle } from "../../components/Reveal";
 import { Link, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -466,7 +467,7 @@ export const CourseCatalogPage: React.FC = () => {
             const studentsCount = course._count?.enrollments ?? 0;
 
             return (
-              <Col xs={24} sm={12} lg={8} key={course.id}>
+              <Col xs={24} sm={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(index)}>
                 <Card
                   hoverable
                   style={{

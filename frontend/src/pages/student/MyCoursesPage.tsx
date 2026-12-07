@@ -18,6 +18,7 @@ import {
   App,
 } from 'antd';
 import { ArrowRightIcon, BookOpenIcon, CircleCheckIcon, CirclePlayIcon, ClockIcon, CompassIcon, InfoIcon, RotateCwIcon, SearchIcon, SearchXIcon, TrophyIcon, UserIcon } from "../../components/icons";
+import { staggerStyle } from "../../components/Reveal";
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
@@ -432,7 +433,7 @@ export const MyCoursesPage: React.FC = () => {
               const classroomLink = `/courses/${course.slug}/learn`;
 
               return (
-                <Col xs={24} sm={12} lg={8} key={item.id}>
+                <Col xs={24} sm={12} lg={8} key={item.id} className="stagger-item" style={staggerStyle(index)}>
                   <Card
                     hoverable
                     style={{

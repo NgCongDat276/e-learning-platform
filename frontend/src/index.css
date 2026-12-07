@@ -232,3 +232,56 @@ body {
   display: inline-block;
   padding: 2px 0;
 }
+
+/* Motion: short entrances that settle on the normal layout (backwards fill leaves no transform behind). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.page-enter {
+  animation: fade-up 0.28s ease-out backwards;
+}
+
+.stagger-item {
+  animation: fade-up 0.35s ease-out backwards;
+  animation-delay: calc(min(var(--i, 0), 8) * 50ms);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.ant-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .stagger-item {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ant-btn:not(:disabled):active {
+    transform: none;
+  }
+
+  .card-hard-shadow:hover {
+    transform: none;
+  }
+}

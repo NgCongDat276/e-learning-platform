@@ -438,7 +438,9 @@ export const MainLayout: React.FC = () => {
           flex: 1,
         }}
       >
-        <Outlet />
+        <div key={location.pathname} className="page-enter">
+          <Outlet />
+        </div>
       </Content>
 
       {/* Footer */}
