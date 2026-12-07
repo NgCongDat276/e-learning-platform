@@ -218,7 +218,7 @@ export const ProfilePage: React.FC = () => {
               src={avatarUrlWatch || user?.avatar_url || undefined}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 fontSize: 26,
                 fontWeight: 700,
                 border: `2px solid ${token.colorBorder}`,
@@ -247,9 +247,9 @@ export const ProfilePage: React.FC = () => {
                     icon={<ClockCircleOutlined />}
                     style={{
                       borderRadius: 9999,
-                      backgroundColor: '#fef3c7',
-                      color: '#b45309',
-                      border: '1px solid #fcd34d',
+                      backgroundColor: 'var(--c-warning-bg)',
+                      color: 'var(--c-warning-text)',
+                      border: '1px solid var(--c-warning-border)',
                       fontWeight: 600,
                     }}
                   >
@@ -260,9 +260,9 @@ export const ProfilePage: React.FC = () => {
                   <Tag
                     style={{
                       borderRadius: 9999,
-                      backgroundColor: '#fee2e2',
+                      backgroundColor: 'var(--c-danger-bg)',
                       color: '#ef4444',
-                      border: '1px solid #fca5a5',
+                      border: '1px solid var(--c-danger-border)',
                       fontWeight: 600,
                     }}
                   >
@@ -328,8 +328,8 @@ export const ProfilePage: React.FC = () => {
                     style={{
                       marginBottom: 20,
                       borderRadius: 6,
-                      border: '1px solid #fcd34d',
-                      backgroundColor: '#fffbeb',
+                      border: '1px solid var(--c-warning-border)',
+                      backgroundColor: 'var(--c-warning-bg)',
                     }}
                   />
                 )}
@@ -352,7 +352,7 @@ export const ProfilePage: React.FC = () => {
                               backgroundColor: 'rgba(239, 68, 68, 0.08)',
                               borderRadius: 4,
                               borderLeft: '3px solid #ef4444',
-                              color: '#991b1b',
+                              color: 'var(--c-danger-text)',
                               fontSize: 13,
                               fontWeight: 500,
                             }}
@@ -364,7 +364,7 @@ export const ProfilePage: React.FC = () => {
                           style={{
                             marginTop: 14,
                             paddingTop: 12,
-                            borderTop: '1px dashed #fca5a5',
+                            borderTop: '1px dashed var(--c-danger-border)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
@@ -383,8 +383,8 @@ export const ProfilePage: React.FC = () => {
                             cancelText={t('common:actions.cancel')}
                             okButtonProps={{
                               style: {
-                                backgroundColor: '#262626',
-                                borderColor: '#262626',
+                                backgroundColor: 'var(--c-ink-fixed)',
+                                borderColor: 'var(--c-text)',
                                 color: '#ffffff',
                               },
                             }}
@@ -394,11 +394,11 @@ export const ProfilePage: React.FC = () => {
                               loading={reapplying}
                               icon={<ReloadOutlined />}
                               style={{
-                                backgroundColor: '#262626',
-                                borderColor: '#262626',
+                                backgroundColor: 'var(--c-ink-fixed)',
+                                borderColor: 'var(--c-text)',
                                 color: '#fcfff7',
                                 fontWeight: 600,
-                                boxShadow: '2px 2px 0 0 #262626',
+                                boxShadow: '2px 2px 0 0 var(--c-shadow)',
                               }}
                             >
                               {t('alerts.reapplyButton')}
@@ -410,8 +410,8 @@ export const ProfilePage: React.FC = () => {
                     style={{
                       marginBottom: 20,
                       borderRadius: 6,
-                      border: '1px solid #fca5a5',
-                      backgroundColor: '#fef2f2',
+                      border: '1px solid var(--c-danger-border)',
+                      backgroundColor: 'var(--c-danger-bg)',
                     }}
                   />
                 )}

@@ -144,8 +144,8 @@ export const CommentItem: React.FC<CommentItemProps> = ({
           src={comment.user.avatar_url || undefined}
           icon={!comment.user.avatar_url && !authorInitial ? <UserOutlined /> : undefined}
           style={{
-            backgroundColor: comment.user.is_course_lecturer ? '#dcfff1' : '#f5f5f4',
-            color: comment.user.is_course_lecturer ? '#065f46' : token.colorText,
+            backgroundColor: comment.user.is_course_lecturer ? 'var(--c-success-bg)' : 'var(--c-surface-alt)',
+            color: comment.user.is_course_lecturer ? 'var(--c-success-text)' : token.colorText,
             fontWeight: 700,
             border: `1px solid ${
               comment.user.is_course_lecturer ? '#059669' : token.colorText
@@ -181,9 +181,9 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   fontWeight: 700,
                   padding: '0 8px',
                   lineHeight: '18px',
-                  backgroundColor: '#dcfff1',
-                  borderColor: '#7ee2b8',
-                  color: '#065f46',
+                  backgroundColor: 'var(--c-success-bg)',
+                  borderColor: 'var(--c-success-border)',
+                  color: 'var(--c-success-text)',
                 }}
               >
                 {t('common:role.lecturer')}
@@ -199,9 +199,9 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   fontWeight: 700,
                   padding: '0 8px',
                   lineHeight: '18px',
-                  backgroundColor: '#eff6ff',
-                  borderColor: '#bfdbfe',
-                  color: '#1d4ed8',
+                  backgroundColor: 'var(--c-info-bg)',
+                  borderColor: 'var(--c-info-border)',
+                  color: 'var(--c-info-text)',
                 }}
               >
                 {t('common:role.admin')}
@@ -322,7 +322,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               style={{
                 marginTop: 12,
                 padding: '12px 14px',
-                backgroundColor: '#fcfff7',
+                backgroundColor: 'var(--c-layout)',
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: 6,
               }}

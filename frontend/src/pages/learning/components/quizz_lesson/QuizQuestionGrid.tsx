@@ -51,13 +51,13 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
                 width: 38,
                 height: 38,
                 borderRadius: 4,
-                border: `1px solid ${isCurrent ? '#262626' : hasAnswered ? '#a3e635' : token.colorBorder}`,
+                border: `1px solid ${isCurrent ? 'var(--c-text)' : hasAnswered ? '#a3e635' : token.colorBorder}`,
                 backgroundColor: isCurrent
-                  ? '#262626'
+                  ? 'var(--c-ink-fixed)'
                   : hasAnswered
-                    ? '#ecfccb'
+                    ? 'var(--c-success-bg)'
                     : token.colorBgContainer,
-                color: isCurrent ? '#ffffff' : hasAnswered ? '#3f6212' : token.colorText,
+                color: isCurrent ? '#ffffff' : hasAnswered ? 'var(--c-success-text)' : token.colorText,
                 fontWeight: 700,
                 fontSize: 13,
                 cursor: 'pointer',

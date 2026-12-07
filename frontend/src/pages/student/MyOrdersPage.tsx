@@ -161,8 +161,8 @@ export const MyOrdersPage: React.FC = () => {
               onClick={() => navigate(`/checkout/${record.orderCode}`)}
               style={{
                 backgroundColor: '#a3e635',
-                borderColor: '#262626',
-                color: '#262626',
+                borderColor: 'var(--c-text)',
+                color: 'var(--c-ink-fixed)',
                 fontWeight: 600,
                 borderRadius: 4,
               }}

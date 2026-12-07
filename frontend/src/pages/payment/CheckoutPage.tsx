@@ -385,14 +385,14 @@ export const CheckoutPage: React.FC = () => {
                       width: 112,
                       height: 76,
                       borderRadius: 6,
-                      background: '#f5f5f5',
+                      background: 'var(--c-surface-sunken)',
                       border: `1px solid ${token.colorBorder}`,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <CreditCardOutlined style={{ fontSize: 28, color: '#525252' }} />
+                    <CreditCardOutlined style={{ fontSize: 28, color: 'var(--c-text-muted)' }} />
                   </div>
                 )}
                 <div style={{ flex: 1 }}>
@@ -401,7 +401,7 @@ export const CheckoutPage: React.FC = () => {
                       borderRadius: 9999,
                       marginBottom: 6,
                       border: `1px solid ${token.colorBorder}`,
-                      background: '#f5f5f5',
+                      background: 'var(--c-surface-sunken)',
                       textTransform: 'uppercase',
                       fontSize: 11,
                       fontWeight: 600,
@@ -500,7 +500,7 @@ export const CheckoutPage: React.FC = () => {
 
                 <div
                   style={{
-                    background: '#f9fafb',
+                    background: 'var(--c-surface-alt)',
                     border: `1px solid ${token.colorBorder}`,
                     borderRadius: 8,
                     padding: 16,
@@ -541,11 +541,11 @@ export const CheckoutPage: React.FC = () => {
                     onClick={() => navigate(learnUrl)}
                     style={{
                       backgroundColor: '#a3e635',
-                      borderColor: '#262626',
-                      color: '#262626',
+                      borderColor: 'var(--c-text)',
+                      color: 'var(--c-ink-fixed)',
                       fontWeight: 700,
                       borderRadius: 4,
-                      boxShadow: '2px 2px 0 0 #262626',
+                      boxShadow: '2px 2px 0 0 var(--c-shadow)',
                     }}
                   >
                     {t('checkout.startLearning')}
@@ -585,11 +585,11 @@ export const CheckoutPage: React.FC = () => {
                     onClick={handleRecreateOrder}
                     style={{
                       backgroundColor: '#a3e635',
-                      borderColor: '#262626',
-                      color: '#262626',
+                      borderColor: 'var(--c-text)',
+                      color: 'var(--c-ink-fixed)',
                       fontWeight: 700,
                       borderRadius: 4,
-                      boxShadow: '2px 2px 0 0 #262626',
+                      boxShadow: '2px 2px 0 0 var(--c-shadow)',
                     }}
                   >
                     {t('checkout.createNewOrder')}
@@ -607,7 +607,7 @@ export const CheckoutPage: React.FC = () => {
           )}
 
           {order.status === 'pending' && (
-            <Card style={cardStyle('#262626')}>
+            <Card style={cardStyle('var(--c-text)')}>
               <div
                 style={{
                   display: 'flex',
@@ -625,7 +625,7 @@ export const CheckoutPage: React.FC = () => {
                 >
                   {t('checkout.awaitingPayment')}
                 </Tag>
-                <Text strong style={{ color: secondsLeft <= 60 ? '#ef4444' : '#262626' }}>
+                <Text strong style={{ color: secondsLeft <= 60 ? '#ef4444' : 'var(--c-text)' }}>
                   {t('checkout.expiresIn', { time: formatCountdown(secondsLeft) })}
                 </Text>
               </div>
@@ -636,8 +636,8 @@ export const CheckoutPage: React.FC = () => {
                   flexDirection: 'column',
                   alignItems: 'center',
                   padding: 20,
-                  background: '#fcfff7',
-                  border: '1.5px solid #262626',
+                  background: 'var(--c-layout)',
+                  border: '1.5px solid var(--c-text)',
                   borderRadius: 8,
                   marginBottom: 16,
                 }}
@@ -648,8 +648,8 @@ export const CheckoutPage: React.FC = () => {
                       background: '#ffffff',
                       padding: 14,
                       borderRadius: 8,
-                      border: '1.5px solid #262626',
-                      boxShadow: '2px 2px 0 0 #262626',
+                      border: '1.5px solid var(--c-text)',
+                      boxShadow: '2px 2px 0 0 var(--c-shadow)',
                     }}
                   >
                     <QRCodeSVG
@@ -678,7 +678,7 @@ export const CheckoutPage: React.FC = () => {
                   borderRadius: 8,
                   padding: 14,
                   marginBottom: 16,
-                  background: '#ffffff',
+                  background: 'var(--c-surface)',
                 }}
               >
                 <Space direction="vertical" size="small" style={{ width: '100%' }}>
@@ -761,11 +761,11 @@ export const CheckoutPage: React.FC = () => {
                   onClick={handleSyncPayment}
                   style={{
                     backgroundColor: '#a3e635',
-                    borderColor: '#262626',
-                    color: '#262626',
+                    borderColor: 'var(--c-text)',
+                    color: 'var(--c-ink-fixed)',
                     fontWeight: 700,
                     borderRadius: 4,
-                    boxShadow: '2px 2px 0 0 #262626',
+                    boxShadow: '2px 2px 0 0 var(--c-shadow)',
                   }}
                 >
                   {t('checkout.verifyNow')}

@@ -174,9 +174,9 @@ export const MyCoursesPage: React.FC = () => {
   // Render course level badge
   const renderLevelBadge = (level?: string | null) => {
     const config: Record<string, { label: string; bg: string; color: string; border: string }> = {
-      beginner: { label: t('common:level.beginner'), bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' },
-      intermediate: { label: t('common:level.intermediate'), bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
-      advanced: { label: t('common:level.advanced'), bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' },
+      beginner: { label: t('common:level.beginner'), bg: 'var(--c-success-bg)', color: 'var(--c-success-text)', border: 'var(--c-success-border)' },
+      intermediate: { label: t('common:level.intermediate'), bg: 'var(--c-info-bg)', color: 'var(--c-info-text)', border: 'var(--c-info-border)' },
+      advanced: { label: t('common:level.advanced'), bg: 'var(--c-danger-bg)', color: 'var(--c-danger-text)', border: 'var(--c-danger-border)' },
     };
 
     const cur = config[level || 'beginner'] || config.beginner;
@@ -215,7 +215,7 @@ export const MyCoursesPage: React.FC = () => {
             border: `1px solid ${token.colorBorder}`,
             borderRadius: 8,
             padding: isMobile ? '20px 16px' : '28px 32px',
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             marginBottom: 28,
             display: 'flex',
             alignItems: 'center',
@@ -233,9 +233,9 @@ export const MyCoursesPage: React.FC = () => {
                   fontSize: 11,
                   letterSpacing: 0.6,
                   textTransform: 'uppercase',
-                  backgroundColor: '#dcfff1',
-                  color: '#065f46',
-                  border: '1px solid #7ee2b8',
+                  backgroundColor: 'var(--c-success-bg)',
+                  color: 'var(--c-success-text)',
+                  border: '1px solid var(--c-success-border)',
                 }}
               >
                 {t('myCourses.workspaceTag')}
@@ -302,7 +302,7 @@ export const MyCoursesPage: React.FC = () => {
             borderRadius: 8,
             padding: '16px 20px',
             marginBottom: 24,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -355,7 +355,7 @@ export const MyCoursesPage: React.FC = () => {
                   style={{
                     borderRadius: 8,
                     borderColor: token.colorBorder,
-                    boxShadow: '1px 1px 0px 0px #262626',
+                    boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Skeleton.Image style={{ width: '100%', height: 160, marginBottom: 16 }} active />
@@ -372,7 +372,7 @@ export const MyCoursesPage: React.FC = () => {
               backgroundColor: token.colorBgContainer,
               borderRadius: 8,
               border: `1px solid ${token.colorBorder}`,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             }}
           >
             {courses.length === 0 ? (
@@ -396,7 +396,7 @@ export const MyCoursesPage: React.FC = () => {
                   style={{
                     marginTop: 12,
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: 'var(--c-ink-fixed)',
                     border: `1px solid ${token.colorText}`,
                     fontWeight: 700,
                     borderRadius: 4,
@@ -451,7 +451,7 @@ export const MyCoursesPage: React.FC = () => {
                       backgroundColor: token.colorBgContainer,
                       display: 'flex',
                       flexDirection: 'column',
-                      boxShadow: '1px 1px 0px 0px #262626',
+                      boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                       transition: 'all 0.2s ease',
                     }}
                     styles={{
@@ -473,7 +473,7 @@ export const MyCoursesPage: React.FC = () => {
                           margin: '-20px -20px 16px -20px',
                           overflow: 'hidden',
                           position: 'relative',
-                          backgroundColor: '#262626',
+                          backgroundColor: 'var(--c-ink-fixed)',
                         }}
                       >
                         <img
@@ -515,9 +515,9 @@ export const MyCoursesPage: React.FC = () => {
                                 borderRadius: 9999,
                                 fontWeight: 700,
                                 fontSize: 11,
-                                backgroundColor: '#dcfff1',
-                                color: '#065f46',
-                                border: '1px solid #7ee2b8',
+                                backgroundColor: 'var(--c-success-bg)',
+                                color: 'var(--c-success-text)',
+                                border: '1px solid var(--c-success-border)',
                                 margin: 0,
                               }}
                             >
@@ -530,7 +530,7 @@ export const MyCoursesPage: React.FC = () => {
                                 borderRadius: 9999,
                                 fontWeight: 700,
                                 fontSize: 11,
-                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                backgroundColor: 'color-mix(in srgb, var(--c-surface) 95%, transparent)',
                                 color: token.colorText,
                                 border: `1px solid ${token.colorBorder}`,
                                 margin: 0,
@@ -573,7 +573,7 @@ export const MyCoursesPage: React.FC = () => {
                           size={24}
                           src={course.instructor?.avatar_url || undefined}
                           icon={<UserOutlined />}
-                          style={{ backgroundColor: '#e5e7eb', color: '#4b5563' }}
+                          style={{ backgroundColor: 'var(--c-surface-sunken)', color: 'var(--c-text-muted)' }}
                         />
                         <Text type="secondary" style={{ fontSize: 13 }}>
                           {course.instructor?.full_name || t('myCourses.verifiedLecturer')}
@@ -635,9 +635,9 @@ export const MyCoursesPage: React.FC = () => {
                           borderRadius: 4,
                           fontWeight: 700,
                           backgroundColor: isCompleted ? '#059669' : token.colorPrimary,
-                          color: isCompleted ? '#ffffff' : token.colorText,
+                          color: isCompleted ? '#ffffff' : 'var(--c-ink-fixed)',
                           border: `1px solid ${token.colorText}`,
-                          boxShadow: '1px 1px 0px 0px #262626',
+                          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
