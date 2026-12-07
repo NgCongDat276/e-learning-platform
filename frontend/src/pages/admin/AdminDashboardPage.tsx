@@ -105,11 +105,11 @@ export const AdminDashboardPage: React.FC = () => {
           <Space size={10} align="center">
             <BarChartOutlined style={{ fontSize: 24, color: token.colorText }} />
             <Title level={2} style={{ margin: 0 }}>
-              Platform Analytics &amp; Overview
+              Phân tích &amp; Tổng quan nền tảng
             </Title>
           </Space>
           <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>
-            Track user growth, course performance, enrollments, and learning quality
+            Theo dõi tăng trưởng người dùng, hiệu quả khóa học, lượt đăng ký học và chất lượng học tập
           </Paragraph>
         </div>
 
@@ -172,7 +172,7 @@ export const AdminDashboardPage: React.FC = () => {
               label: (
                 <Space size={6}>
                   <BookOutlined />
-                  <span>Course Statistics</span>
+                  <span>Thống kê khóa học</span>
                 </Space>
               ),
               children: <CourseStatsTable timeRange={timeRangeQuery} />,
@@ -182,7 +182,7 @@ export const AdminDashboardPage: React.FC = () => {
               label: (
                 <Space size={6}>
                   <TeamOutlined />
-                  <span>Lecturer Statistics</span>
+                  <span>Thống kê giảng viên</span>
                 </Space>
               ),
               children: <LecturerStatsTable timeRange={timeRangeQuery} />,

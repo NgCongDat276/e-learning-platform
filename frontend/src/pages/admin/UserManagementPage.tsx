@@ -50,7 +50,7 @@ export const UserManagementPage: React.FC = () => {
       label: (
         <Space size="small" align="center">
           <TeamOutlined style={{ fontSize: 16 }} />
-          <span style={{ fontWeight: 600 }}>All Users</span>
+          <span style={{ fontWeight: 600 }}>Tất cả người dùng</span>
         </Space>
       ),
       children: <UsersDirectoryTab />,
@@ -60,7 +60,7 @@ export const UserManagementPage: React.FC = () => {
       label: (
         <Space size="small" align="center">
           <SolutionOutlined style={{ fontSize: 16 }} />
-          <span style={{ fontWeight: 600 }}>Lecturer Applications</span>
+          <span style={{ fontWeight: 600 }}>Đơn đăng ký giảng viên</span>
           {pendingCount > 0 && (
             <Badge
               count={pendingCount}
@@ -94,7 +94,7 @@ export const UserManagementPage: React.FC = () => {
               color: token.colorTextSecondary,
             }}
           >
-            Admin Console • User Management
+            Bảng quản trị • Quản lý người dùng
           </Text>
         </Space>
         <Title
@@ -106,7 +106,7 @@ export const UserManagementPage: React.FC = () => {
             color: token.colorText,
           }}
         >
-          User Management & Applications
+          Quản lý người dùng & đơn đăng ký
         </Title>
         <Paragraph
           type="secondary"
@@ -117,8 +117,8 @@ export const UserManagementPage: React.FC = () => {
             maxWidth: 720,
           }}
         >
-          Manage platform user accounts, control activation status, and review applications from
-          educators applying to become lecturers.
+          Quản lý tài khoản người dùng trên nền tảng, kiểm soát trạng thái hoạt động và xét duyệt đơn
+          đăng ký của những người muốn trở thành giảng viên.
         </Paragraph>
       </div>
 

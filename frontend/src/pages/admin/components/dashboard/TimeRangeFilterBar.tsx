@@ -18,9 +18,9 @@ interface TimeRangeFilterBarProps {
 }
 
 const PRESETS: Array<{ key: Exclude<PresetKey, 'custom'>; label: string }> = [
-  { key: '1d', label: '1 Day' },
-  { key: '7d', label: '7 Days' },
-  { key: '30d', label: '30 Days' },
+  { key: '1d', label: '1 ngày' },
+  { key: '7d', label: '7 ngày' },
+  { key: '30d', label: '30 ngày' },
 ];
 
 export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
@@ -91,7 +91,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
           color: token.colorText,
         }}
       >
-        <Text style={{ fontSize: 13 }}>Refresh</Text>
+        <Text style={{ fontSize: 13 }}>Làm mới</Text>
       </Button>
     </div>
   );

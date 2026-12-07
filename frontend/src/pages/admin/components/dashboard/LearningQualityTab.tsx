@@ -22,9 +22,9 @@ const LESSON_TYPE_META: Record<
   'video' | 'quiz' | 'text',
   { label: string; icon: React.ReactNode; color: string }
 > = {
-  video: { label: 'Video Lessons', icon: <PlayCircleOutlined />, color: '#2563eb' },
-  quiz: { label: 'Quiz Lessons', icon: <QuestionCircleOutlined />, color: '#059669' },
-  text: { label: 'Text Lessons', icon: <FileTextOutlined />, color: '#f59e0b' },
+  video: { label: 'Bài học video', icon: <PlayCircleOutlined />, color: '#2563eb' },
+  quiz: { label: 'Bài học kiểm tra', icon: <QuestionCircleOutlined />, color: '#059669' },
+  text: { label: 'Bài học văn bản', icon: <FileTextOutlined />, color: '#f59e0b' },
 };
 
 export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
@@ -77,7 +77,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
 
   const columns: ColumnsType<QuizQualityItem> = [
     {
-      title: 'Quiz / Lesson',
+      title: 'Bài kiểm tra / Bài học',
       dataIndex: 'quizTitle',
       key: 'quizTitle',
       render: (_, record) => (
@@ -86,21 +86,21 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             {record.quizTitle}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Course: {record.courseTitle}
+            Khóa học: {record.courseTitle}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Passing Score',
+      title: 'Điểm đạt',
       dataIndex: 'passingScore',
       key: 'passingScore',
       align: 'right',
       width: 120,
-      render: (val: number) => `${val} pts`,
+      render: (val: number) => `${val} điểm`,
     },
     {
-      title: 'Attempts (Period)',
+      title: 'Lượt làm bài (trong kỳ)',
       dataIndex: 'attemptsInPeriod',
       key: 'attemptsInPeriod',
       sorter: true,
@@ -110,7 +110,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Pass Rate',
+      title: 'Tỷ lệ đạt',
       dataIndex: 'passRate',
       key: 'passRate',
       sorter: true,
@@ -131,7 +131,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       ),
     },
     {
-      title: 'Avg. Score',
+      title: 'Điểm trung bình',
       dataIndex: 'averageScore',
       key: 'averageScore',
       sorter: true,
@@ -158,7 +158,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             <Row gutter={12}>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Quiz Submissions
+                  Lượt nộp bài kiểm tra
                 </Text>
                 <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
                   {formatNumber(summary?.quizAttemptsInPeriod ?? 0)}
@@ -166,7 +166,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
               </Col>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Pass Rate
+                  Tỷ lệ đạt
                 </Text>
                 <div
                   style={{
@@ -182,7 +182,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
               </Col>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Avg. Score
+                  Điểm trung bình
                 </Text>
                 <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
                   {summary?.averageQuizScore ?? 0}
@@ -238,7 +238,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       {/* Search + Quiz Table */}
       <Space wrap>
         <Input.Search
-          placeholder="Search by quiz, lesson, or course..."
+          placeholder="Tìm theo bài kiểm tra, bài học hoặc khóa học..."
           allowClear
           value={searchInput}
           onChange={(e) => {
@@ -270,7 +270,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Total ${total} quizzes`,
+          showTotal: (total) => `Tổng ${total} bài kiểm tra`,
         }}
       />
     </div>

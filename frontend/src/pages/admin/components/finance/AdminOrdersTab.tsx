@@ -11,17 +11,17 @@ import type { AdminOrderItem } from '../../../../types/revenue.types';
 const { Text } = Typography;
 
 const ORDER_STATUS_TAG: Record<OrderStatus, { color: string; label: string }> = {
-  pending: { color: 'warning', label: 'Pending' },
-  paid: { color: 'success', label: 'Paid' },
-  cancelled: { color: 'default', label: 'Cancelled' },
-  expired: { color: 'error', label: 'Expired' },
-  refunded: { color: 'purple', label: 'Refunded' },
+  pending: { color: 'warning', label: 'Chờ xử lý' },
+  paid: { color: 'success', label: 'Đã thanh toán' },
+  cancelled: { color: 'default', label: 'Đã hủy' },
+  expired: { color: 'error', label: 'Hết hạn' },
+  refunded: { color: 'purple', label: 'Đã hoàn tiền' },
 };
 
 const SOURCE_LABEL: Record<string, string> = {
-  global: 'Global',
-  lecturer: 'Lecturer',
-  course: 'Course',
+  global: 'Mặc định',
+  lecturer: 'Giảng viên',
+  course: 'Khóa học',
 };
 
 interface AdminOrdersTabProps {
@@ -55,7 +55,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           setTotal(res.pagination?.total || res.data.length);
         }
       } catch {
-        message.error('Failed to load orders');
+        message.error('Không thể tải danh sách đơn hàng');
       } finally {
         setLoading(false);
       }
@@ -78,7 +78,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           setTotal(res.pagination?.total || res.data.length);
         }
       } catch {
-        if (!ignore) message.error('Failed to load orders');
+        if (!ignore) message.error('Không thể tải danh sách đơn hàng');
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -95,7 +95,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       const res = await syncOrderWithPayOSApi(orderCode);
       if (res.success && res.data) {
         message.success(
-          `Order #${orderCode} synced: ${res.data.status.toUpperCase()}`
+          `Đã đồng bộ đơn hàng #${orderCode}: ${ORDER_STATUS_TAG[res.data.status].label}`
         );
         await fetchOrders();
         if (res.data.status === 'paid' && onOrderSynced) {
@@ -106,7 +106,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to sync with PayOS');
+        message.error('Không thể đồng bộ với PayOS');
       }
     } finally {
       setSyncingCode(null);
@@ -117,23 +117,23 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
 
   const columns: ColumnsType<AdminOrderItem> = [
     {
-      title: 'Order ID',
+      title: 'Mã đơn hàng',
       dataIndex: 'orderCode',
       render: (c: number) => <Text strong>#{c}</Text>,
     },
     {
-      title: 'Course & Lecturer',
+      title: 'Khóa học & Giảng viên',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.course.title}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Lecturer: {r.lecturer.fullName}
+            Giảng viên: {r.lecturer.fullName}
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Student',
+      title: 'Học viên',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text>{r.buyer.fullName}</Text>
@@ -144,23 +144,23 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       ),
     },
     {
-      title: 'Amount (GMV)',
+      title: 'Số tiền (GMV)',
       dataIndex: 'grossAmount',
       align: 'right',
       render: (v: number) => <Text strong>{formatVnd(v)}</Text>,
     },
     {
-      title: 'Revenue Split (Admin / Lecturer)',
+      title: 'Chia doanh thu (Quản trị viên / Giảng viên)',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text style={{ fontSize: 12 }}>
-            Admin ({r.platformFeeRate}%):{' '}
+            Quản trị viên ({r.platformFeeRate}%):{' '}
             <Text strong style={{ color: '#2563eb' }}>
               {formatVnd(r.platformFeeAmount)}
             </Text>
           </Text>
           <Text style={{ fontSize: 12 }}>
-            Lecturer: <Text strong style={{ color: '#059669' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
+            Giảng viên: <Text strong style={{ color: '#059669' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
             <Tag style={{ borderRadius: 9999, fontSize: 10 }}>
               {SOURCE_LABEL[r.commissionSource] || r.commissionSource}
             </Tag>
@@ -169,7 +169,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       ),
     },
     {
-      title: 'Status',
+      title: 'Trạng thái',
       dataIndex: 'status',
       render: (st: OrderStatus) => {
         const cfg = ORDER_STATUS_TAG[st];
@@ -181,12 +181,12 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       },
     },
     {
-      title: 'Timestamp',
+      title: 'Thời gian',
       render: (_, r) =>
-        new Date(r.paidAt || r.createdAt).toLocaleString('en-GB'),
+        new Date(r.paidAt || r.createdAt).toLocaleString('vi-VN'),
     },
     {
-      title: 'Reconciliation',
+      title: 'Đối soát',
       align: 'right',
       render: (_, r) =>
         r.status === 'pending' || r.status === 'expired' ? (
@@ -197,7 +197,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
             onClick={() => void handleSync(r.orderCode)}
             style={{ borderRadius: 4 }}
           >
-            Sync PayOS
+            Đồng bộ PayOS
           </Button>
         ) : (
           <Text type="secondary" style={{ fontSize: 12 }}>
@@ -221,7 +221,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
         <Space wrap>
           <Input.Search
             allowClear
-            placeholder="Search order ID, email, course..."
+            placeholder="Tìm mã đơn hàng, email, khóa học..."
             style={{ width: 280 }}
             onSearch={(val) => {
               setSearch(val);
@@ -230,7 +230,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           />
           <Select
             allowClear
-            placeholder="Filter by status"
+            placeholder="Lọc theo trạng thái"
             style={{ width: 170 }}
             value={status}
             onChange={(val) => {
@@ -238,10 +238,10 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
               setPage(1);
             }}
             options={[
-              { value: 'paid', label: 'Paid' },
-              { value: 'pending', label: 'Pending' },
-              { value: 'expired', label: 'Expired' },
-              { value: 'cancelled', label: 'Cancelled' },
+              { value: 'paid', label: 'Đã thanh toán' },
+              { value: 'pending', label: 'Chờ xử lý' },
+              { value: 'expired', label: 'Hết hạn' },
+              { value: 'cancelled', label: 'Đã hủy' },
             ]}
           />
         </Space>
@@ -250,7 +250,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           onClick={() => void fetchOrders()}
           style={{ borderRadius: 4 }}
         >
-          Refresh
+          Làm mới
         </Button>
       </div>
 
