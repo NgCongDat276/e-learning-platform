@@ -55,9 +55,9 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             <Space size="small" style={{ marginBottom: 8 }}>
               <Tag
                 style={{
-                  backgroundColor: '#fef3c7',
-                  color: '#b45309',
-                  border: '1px solid #fde68a',
+                  backgroundColor: 'var(--c-warning-bg)',
+                  color: 'var(--c-warning-text)',
+                  border: '1px solid var(--c-warning-border)',
                   borderRadius: 9999,
                   fontWeight: 700,
                   textTransform: 'uppercase',
@@ -100,7 +100,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: '#f59e0b',
-                  borderColor: '#262626',
+                  borderColor: 'var(--c-text)',
                   color: '#000000',
                   boxShadow: 'var(--shadow-hard)',
                   height: 44,
@@ -119,8 +119,8 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: token.colorPrimary,
-                  borderColor: '#262626',
-                  color: '#262626',
+                  borderColor: 'var(--c-text)',
+                  color: 'var(--c-ink-fixed)',
                   boxShadow: 'var(--shadow-hard)',
                   height: 44,
                   padding: '0 28px',
@@ -339,7 +339,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         fontWeight: 700,
                         backgroundColor: '#f59e0b',
                         color: '#000000',
-                        borderColor: '#262626',
+                        borderColor: 'var(--c-text)',
                       }}
                     >
                       {t('quiz.overview.resume')}

@@ -71,22 +71,22 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 textTransform: "uppercase",
                 backgroundColor:
                   lesson.lesson_type === "video"
-                    ? "#eff6ff"
+                    ? "var(--c-info-bg)"
                     : lesson.lesson_type === "quiz"
-                      ? "#fef3c7"
-                      : "#f0fdf4",
+                      ? "var(--c-warning-bg)"
+                      : "var(--c-success-bg)",
                 color:
                   lesson.lesson_type === "video"
-                    ? "#1d4ed8"
+                    ? "var(--c-info-text)"
                     : lesson.lesson_type === "quiz"
-                      ? "#b45309"
-                      : "#15803d",
+                      ? "var(--c-warning-text)"
+                      : "var(--c-success-text)",
                 border: `1px solid ${
                   lesson.lesson_type === "video"
-                    ? "#bfdbfe"
+                    ? "var(--c-info-border)"
                     : lesson.lesson_type === "quiz"
-                      ? "#fde68a"
-                      : "#bbf7d0"
+                      ? "var(--c-warning-border)"
+                      : "var(--c-success-border)"
                 }`,
               }}
             >
@@ -133,9 +133,9 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 fontWeight: 600,
                 fontSize: 13,
                 padding: "6px 14px",
-                backgroundColor: "#dcfff1",
-                border: "1px solid #7ee2b8",
-                color: "#065f46",
+                backgroundColor: "var(--c-success-bg)",
+                border: "1px solid var(--c-success-border)",
+                color: "var(--c-success-text)",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
@@ -161,11 +161,11 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               borderRadius: 4,
               fontWeight: 600,
               backgroundColor: lesson.is_completed
-                ? "#dcfff1"
+                ? "var(--c-success-bg)"
                 : token.colorBgContainer,
-              borderColor: lesson.is_completed ? "#7ee2b8" : token.colorBorder,
-              color: lesson.is_completed ? "#065f46" : token.colorText,
-              boxShadow: "1px 1px 0px 0px #262626",
+              borderColor: lesson.is_completed ? "var(--c-success-border)" : token.colorBorder,
+              color: lesson.is_completed ? "var(--c-success-text)" : token.colorText,
+              boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             }}
           >
             {lesson.is_completed ? t("lessonContent.completed") : t("lessonContent.markCompleted")}
@@ -181,7 +181,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             padding: "28px 32px",
             borderRadius: 8,
             border: `1px solid ${token.colorBorder}`,
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             marginBottom: 24,
           }}
         >
@@ -221,7 +221,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             marginBottom: 24,
           }}
         >
@@ -231,14 +231,14 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 width: 44,
                 height: 44,
                 borderRadius: 6,
-                backgroundColor: "#dcfff1",
-                border: "1px solid #7ee2b8",
+                backgroundColor: "var(--c-success-bg)",
+                border: "1px solid var(--c-success-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <FileTextOutlined style={{ fontSize: 22, color: "#065f46" }} />
+              <FileTextOutlined style={{ fontSize: 22, color: "var(--c-success-text)" }} />
             </div>
             <div>
               <Text
@@ -268,7 +268,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary, // #a3e635
-                color: token.colorText, // #262626
+                color: "var(--c-ink-fixed)", // #262626
                 border: `1px solid ${token.colorText}`,
                 boxShadow: "var(--shadow-hard)",
               }}

@@ -38,12 +38,12 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
             width: 64,
             height: 64,
             borderRadius: '50%',
-            backgroundColor: isPassed ? '#dcfce7' : '#fee2e2',
+            backgroundColor: isPassed ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 16px auto',
-            border: `2px solid ${isPassed ? '#86efac' : '#fca5a5'}`,
+            border: `2px solid ${isPassed ? 'var(--c-success-border)' : 'var(--c-danger-border)'}`,
           }}
         >
           {isPassed ? (
@@ -74,8 +74,8 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
             gap: 8,
             padding: '12px 28px',
             borderRadius: 8,
-            backgroundColor: isPassed ? '#f0fdf4' : '#fff1f2',
-            border: `1px solid ${isPassed ? '#bbf7d0' : '#fecdd3'}`,
+            backgroundColor: isPassed ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
+            border: `1px solid ${isPassed ? 'var(--c-success-border)' : 'var(--c-danger-border)'}`,
             marginBottom: 24,
           }}
         >
@@ -83,7 +83,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
             style={{
               fontSize: 48,
               fontWeight: 800,
-              color: isPassed ? '#166534' : '#991b1b',
+              color: isPassed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
               lineHeight: 1,
             }}
           >
@@ -114,8 +114,8 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: token.colorPrimary,
-                  color: '#262626',
-                  borderColor: '#262626',
+                  color: 'var(--c-ink-fixed)',
+                  borderColor: 'var(--c-text)',
                   boxShadow: 'var(--shadow-hard)',
                 }}
               >
@@ -140,11 +140,11 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
               key={q.id}
               style={{
                 backgroundColor: token.colorBgContainer,
-                border: `1px solid ${isCorrect ? '#86efac' : '#fca5a5'}`,
+                border: `1px solid ${isCorrect ? 'var(--c-success-border)' : 'var(--c-danger-border)'}`,
                 borderLeft: `6px solid ${isCorrect ? '#16a34a' : '#dc2626'}`,
                 borderRadius: 8,
                 padding: '24px 28px',
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
               <div
@@ -187,24 +187,24 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                   let indicator = null;
 
                   if (isSelected && isCorrect) {
-                    bg = '#dcfce7';
-                    borderColor = '#86efac';
+                    bg = 'var(--c-success-bg)';
+                    borderColor = 'var(--c-success-border)';
                     indicator = (
                       <Tag color="success" style={{ borderRadius: 4, fontWeight: 700 }}>
                         {t('quiz.review.yourCorrectAnswer')}
                       </Tag>
                     );
                   } else if (isSelected && !isCorrect) {
-                    bg = '#fee2e2';
-                    borderColor = '#fca5a5';
+                    bg = 'var(--c-danger-bg)';
+                    borderColor = 'var(--c-danger-border)';
                     indicator = (
                       <Tag color="error" style={{ borderRadius: 4, fontWeight: 700 }}>
                         {t('quiz.review.yourSelection')}
                       </Tag>
                     );
                   } else if (isKeyAnswer && reviewData.show_correct_answers) {
-                    bg = '#f0fdf4';
-                    borderColor = '#bbf7d0';
+                    bg = 'var(--c-success-bg)';
+                    borderColor = 'var(--c-success-border)';
                     indicator = (
                       <Tag color="cyan" style={{ borderRadius: 4, fontWeight: 700 }}>
                         {t('quiz.review.correctAnswer')}

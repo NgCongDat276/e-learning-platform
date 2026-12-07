@@ -71,7 +71,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
           src={userAvatar || undefined}
           icon={!userAvatar && !userInitial ? <UserOutlined /> : undefined}
           style={{
-            backgroundColor: '#fef9c3',
+            backgroundColor: 'var(--c-warning-bg)',
             color: token.colorText,
             fontWeight: 700,
             border: `1px solid ${token.colorText}`,
@@ -99,7 +99,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
             fontSize: 14,
             lineHeight: 1.6,
             padding: '10px 12px',
-            backgroundColor: '#fcfff7',
+            backgroundColor: 'var(--c-layout)',
             color: token.colorText,
           }}
         />
@@ -150,9 +150,9 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: trimmed ? token.colorPrimary : undefined,
-                color: trimmed ? token.colorText : undefined,
+                color: trimmed ? 'var(--c-ink-fixed)' : undefined,
                 border: trimmed ? `1px solid ${token.colorText}` : undefined,
-                boxShadow: trimmed ? '2px 2px 0px 0px #262626' : 'none',
+                boxShadow: trimmed ? '2px 2px 0px 0px var(--c-shadow)' : 'none',
               }}
             >
               {submitLabel ?? t('comments.postComment')}

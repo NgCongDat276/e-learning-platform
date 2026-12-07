@@ -10,6 +10,9 @@ import {
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "../../../hooks/useIsMobile";
+import { LanguageSwitcher } from "../../../components/LanguageSwitcher";
+import { ThemeToggle } from "../../../components/ThemeToggle";
+import { useThemeMode } from "../../../theme/useThemeMode";
 
 const { Text } = Typography;
 
@@ -37,12 +40,14 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
   const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const isMobile = useIsMobile();
+  const { mode } = useThemeMode();
 
   return (
     <header
       style={{
         height: 64,
-        backgroundColor: token.colorPrimaryBg, // #ffffff
+        backgroundColor:
+          mode === "dark" ? "var(--c-surface)" : token.colorPrimaryBg,
         borderBottom: `1px solid ${token.colorBorder}`, // #e5e5e5
         display: "flex",
         alignItems: "center",
@@ -81,7 +86,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
                 borderRadius: 4,
                 height: 38,
                 width: 38,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
             />
           </Link>
@@ -171,7 +176,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
             percent={progressPercent}
             size="small"
             strokeColor="#059669"
-            trailColor="#e5e5e5"
+            trailColor="var(--c-border)"
             style={{ width: isMobile ? 48 : 100, margin: 0 }}
             showInfo={false}
           />
@@ -184,10 +189,14 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
         </div>
 
         {!isMobile && (
-          <Divider
-            type="vertical"
-            style={{ borderColor: token.colorBorder, height: 26 }}
-          />
+          <>
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <Divider
+              type="vertical"
+              style={{ borderColor: token.colorBorder, height: 26 }}
+            />
+          </>
         )}
 
         {/* Sidebar Toggle Button */}
@@ -219,7 +228,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "1px 1px 0px 0px #262626",
+              boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             }}
           />
         </Tooltip>

@@ -296,7 +296,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         padding: '28px 32px',
         borderRadius: 8,
         border: `1px solid ${token.colorBorder}`,
-        boxShadow: '1px 1px 0px 0px #262626',
+        boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         marginTop: 28,
       }}
     >
@@ -338,7 +338,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
               fontWeight: 700,
               fontSize: 12,
               padding: '1px 10px',
-              backgroundColor: '#f5f5f4',
+              backgroundColor: 'var(--c-surface-alt)',
               borderColor: token.colorBorder,
               color: token.colorText,
             }}
@@ -415,7 +415,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
                   fontWeight: 600,
                   borderColor: token.colorText,
                   color: token.colorText,
-                  boxShadow: '1px 1px 0px 0px #262626',
+                  boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                 }}
               >
                 {t('comments.loadMore')}

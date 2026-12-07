@@ -40,7 +40,7 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
         style={{
           padding: "20px 20px 16px 20px",
           borderBottom: `1px solid ${token.colorBorder}`,
-          backgroundColor: "#fafafa",
+          backgroundColor: "var(--c-surface-alt)",
         }}
       >
         <Title
@@ -98,12 +98,12 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                           padding: "10px 12px",
                           borderRadius: 4,
                           cursor: "pointer",
-                          backgroundColor: isActive ? "#f0fdf4" : "transparent",
+                          backgroundColor: isActive ? "var(--c-success-bg)" : "transparent",
                           borderLeft: isActive
                             ? "3px solid #a3e635"
                             : "3px solid transparent",
                           border: isActive
-                            ? "1px solid #bbf7d0"
+                            ? "1px solid var(--c-success-border)"
                             : "1px solid transparent",
                           borderLeftWidth: isActive ? 3 : 1,
                           transition: "all 0.15s ease",
@@ -173,9 +173,9 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                                 fontSize: 10,
                                 borderRadius: 4,
                                 margin: 0,
-                                backgroundColor: "#fef3c7",
-                                borderColor: "#fde68a",
-                                color: "#b45309",
+                                backgroundColor: "var(--c-warning-bg)",
+                                borderColor: "var(--c-warning-border)",
+                                color: "var(--c-warning-text)",
                                 fontWeight: 600,
                               }}
                             >

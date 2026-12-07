@@ -49,7 +49,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             borderColor: token.colorBorder,
             color: token.colorText,
             fontWeight: 600,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           }}
         >
           {t('footer.previousLesson')}
@@ -67,7 +67,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
           style={{
             borderRadius: 4,
             backgroundColor: token.colorPrimary, // #a3e635
-            color: token.colorText, // #262626
+            color: 'var(--c-ink-fixed)', // #262626
             border: `1px solid ${token.colorText}`,
             fontWeight: 700,
             boxShadow: 'var(--shadow-hard)',
@@ -84,7 +84,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
           style={{
             borderRadius: 4,
             backgroundColor: token.colorPrimary,
-            color: token.colorText,
+            color: 'var(--c-ink-fixed)',
             border: `1px solid ${token.colorText}`,
             fontWeight: 700,
             boxShadow: 'var(--shadow-hard)',

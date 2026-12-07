@@ -13,7 +13,7 @@ interface StudentActivityHeatmapProps {
 }
 
 const LEVEL_COLORS: Record<number, string> = {
-  0: '#ebedf0', // No activity
+  0: 'var(--c-surface-sunken)', // No activity
   1: '#9be9a8', // Low
   2: '#40c463', // Medium
   3: '#30a14e', // High
@@ -118,7 +118,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           marginBottom: 20,
         }}
         styles={{ body: { padding: '20px 24px' } }}
@@ -134,7 +134,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
       style={{
         borderRadius: 8,
         borderColor: token.colorBorder,
-        boxShadow: '1px 1px 0px 0px #262626',
+        boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         backgroundColor: token.colorBgContainer,
         marginBottom: 20,
         width: '100%',
@@ -153,7 +153,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CalendarOutlined style={{ fontSize: 18, color: '#15803d' }} />
+          <CalendarOutlined style={{ fontSize: 18, color: 'var(--c-success-text)' }} />
           <div>
             <Title level={5} style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
               {t('heatmap.title')}
@@ -170,14 +170,14 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              backgroundColor: '#f0fdf4',
-              border: '1px solid #bbf7d0',
+              backgroundColor: 'var(--c-success-bg)',
+              border: '1px solid var(--c-success-border)',
               padding: '4px 12px',
               borderRadius: 9999,
             }}
           >
             <FireOutlined style={{ color: '#16a34a' }} />
-            <Text style={{ fontSize: 12, fontWeight: 600, color: '#166534' }}>
+            <Text style={{ fontSize: 12, fontWeight: 600, color: 'var(--c-success-text)' }}>
               {t('heatmap.activeDays', { count: heatmap.totalActiveDays })}
             </Text>
           </div>
@@ -186,13 +186,13 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              backgroundColor: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              backgroundColor: 'var(--c-surface-alt)',
+              border: '1px solid var(--c-border)',
               padding: '4px 12px',
               borderRadius: 9999,
             }}
           >
-            <Text style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>
+            <Text style={{ fontSize: 12, fontWeight: 600, color: 'var(--c-text-muted)' }}>
               {t('heatmap.activityCount', { count: heatmap.totalActivities })}
             </Text>
           </div>
@@ -251,7 +251,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
                 height: 105,
                 fontSize: 10,
                 fontWeight: 600,
-                color: token.colorTextQuaternary || '#9ca3af',
+                color: token.colorTextQuaternary || 'var(--c-text-subtle)',
                 userSelect: 'none',
                 textAlign: 'right',
                 paddingRight: 4,

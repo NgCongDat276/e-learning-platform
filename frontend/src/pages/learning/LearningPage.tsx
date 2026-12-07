@@ -317,7 +317,7 @@ export const LearningPage: React.FC = () => {
                 icon={<ArrowLeftOutlined />}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   boxShadow: 'var(--shadow-hard)',
                   fontWeight: 700,
@@ -358,7 +358,7 @@ export const LearningPage: React.FC = () => {
                 icon={<ArrowLeftOutlined />}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   boxShadow: 'var(--shadow-hard)',
                   fontWeight: 700,

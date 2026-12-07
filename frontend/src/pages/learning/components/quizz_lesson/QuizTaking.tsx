@@ -70,8 +70,8 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
             style={{
               borderRadius: 9999,
               fontWeight: 700,
-              backgroundColor: answeredCount === questions.length ? '#dcfff1' : '#f4f4f5',
-              color: answeredCount === questions.length ? '#065f46' : '#525252',
+              backgroundColor: answeredCount === questions.length ? 'var(--c-success-bg)' : 'var(--c-surface-alt)',
+              color: answeredCount === questions.length ? 'var(--c-success-text)' : 'var(--c-text-muted)',
               border: 'none',
             }}
           >
@@ -99,9 +99,9 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
             style={{
               borderRadius: 9999,
               fontWeight: 700,
-              backgroundColor: isSingle ? '#eff6ff' : '#faf5ff',
-              color: isSingle ? '#1d4ed8' : '#7e22ce',
-              border: `1px solid ${isSingle ? '#bfdbfe' : '#e9d5ff'}`,
+              backgroundColor: isSingle ? 'var(--c-info-bg)' : 'var(--c-purple-bg)',
+              color: isSingle ? 'var(--c-info-text)' : 'var(--c-purple-text)',
+              border: `1px solid ${isSingle ? 'var(--c-info-border)' : 'var(--c-purple-border)'}`,
             }}
           >
             {isSingle ? t('quiz.taking.singleChoice') : t('quiz.taking.multipleChoice')}
@@ -139,8 +139,8 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   gap: 14,
                   padding: '16px 20px',
                   borderRadius: 6,
-                  border: `1.5px solid ${isChecked ? '#262626' : token.colorBorder}`,
-                  backgroundColor: isChecked ? '#f7fee7' : token.colorBgContainer,
+                  border: `1.5px solid ${isChecked ? 'var(--c-text)' : token.colorBorder}`,
+                  backgroundColor: isChecked ? 'var(--c-success-bg)' : token.colorBgContainer,
                   boxShadow: isChecked ? 'var(--shadow-hard)' : 'none',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
@@ -214,9 +214,9 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
               okButtonProps={{
                 style: {
                   backgroundColor: token.colorPrimary,
-                  color: '#262626',
+                  color: 'var(--c-ink-fixed)',
                   fontWeight: 700,
-                  borderColor: '#262626',
+                  borderColor: 'var(--c-text)',
                 },
               }}
             >
@@ -227,8 +227,8 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: token.colorPrimary,
-                  color: '#262626',
-                  borderColor: '#262626',
+                  color: 'var(--c-ink-fixed)',
+                  borderColor: 'var(--c-text)',
                   boxShadow: 'var(--shadow-hard)',
                 }}
               >
