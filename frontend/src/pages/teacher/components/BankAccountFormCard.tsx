@@ -41,7 +41,7 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
   const handleSubmit = async (values: BankFormValues) => {
     const selectedBank = VIETNAM_BANKS.find((b) => b.bin === values.bankBin);
     if (!selectedBank) {
-      message.error('Please select a valid bank');
+      message.error('Vui lòng chọn ngân hàng hợp lệ');
       return;
     }
 
@@ -54,14 +54,14 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
         bankAccountName: values.bankAccountName.trim().toUpperCase(),
       });
       if (res.success && res.data) {
-        message.success('Bank account updated successfully');
+        message.success('Cập nhật tài khoản ngân hàng thành công');
         onSuccess(res.data);
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to save bank account details');
+        message.error('Không thể lưu thông tin tài khoản ngân hàng');
       }
     } finally {
       setSaving(false);
@@ -81,10 +81,10 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
         <BankOutlined style={{ fontSize: 22 }} />
         <div>
           <Title level={4} style={{ margin: 0 }}>
-            Payout Bank Account (VietQR)
+            Tài khoản ngân hàng nhận chi trả (VietQR)
           </Title>
           <Text type="secondary">
-            Admin will transfer payouts directly via VietQR to this account upon approval.
+            Quản trị viên sẽ chuyển khoản chi trả trực tiếp qua VietQR vào tài khoản này sau khi duyệt.
           </Text>
         </div>
       </Space>
@@ -92,19 +92,19 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
       <Alert
         type="info"
         showIcon
-        message="Please enter your exact account number and uppercase account holder name without accents (e.g. NGUYEN VAN A)."
+        message="Vui lòng nhập chính xác số tài khoản và tên chủ tài khoản viết hoa, không dấu (ví dụ: NGUYEN VAN A)."
         style={{ marginBottom: 20, borderRadius: 6 }}
       />
 
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
         <Form.Item
           name="bankBin"
-          label="Bank"
-          rules={[{ required: true, message: 'Please select a bank' }]}
+          label="Ngân hàng"
+          rules={[{ required: true, message: 'Vui lòng chọn ngân hàng' }]}
         >
           <Select
             showSearch
-            placeholder="Search and select a bank (VCB, MB, Techcombank...)"
+            placeholder="Tìm và chọn ngân hàng (VCB, MB, Techcombank...)"
             optionFilterProp="label"
             options={VIETNAM_BANKS.map((b) => ({
               value: b.bin,
@@ -115,22 +115,22 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
 
         <Form.Item
           name="bankAccountNumber"
-          label="Account Number"
+          label="Số tài khoản"
           rules={[
-            { required: true, message: 'Please enter your account number' },
-            { pattern: /^[A-Za-z0-9]+$/, message: 'Account number must contain letters and digits only' },
+            { required: true, message: 'Vui lòng nhập số tài khoản' },
+            { pattern: /^[A-Za-z0-9]+$/, message: 'Số tài khoản chỉ được chứa chữ cái và chữ số' },
           ]}
         >
-          <Input placeholder="e.g. 1012345678" style={{ borderRadius: 4 }} />
+          <Input placeholder="VD: 1012345678" style={{ borderRadius: 4 }} />
         </Form.Item>
 
         <Form.Item
           name="bankAccountName"
-          label="Account Holder Name (Uppercase, no accents)"
-          rules={[{ required: true, message: 'Please enter the account holder name' }]}
+          label="Tên chủ tài khoản (viết hoa, không dấu)"
+          rules={[{ required: true, message: 'Vui lòng nhập tên chủ tài khoản' }]}
         >
           <Input
-            placeholder="e.g. NGUYEN CONG DAT"
+            placeholder="VD: NGUYEN CONG DAT"
             style={{ borderRadius: 4, textTransform: 'uppercase' }}
           />
         </Form.Item>
@@ -149,7 +149,7 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
             boxShadow: '2px 2px 0 0 #262626',
           }}
         >
-          Save Bank Account
+          Lưu tài khoản ngân hàng
         </Button>
       </Form>
     </Card>

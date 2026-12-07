@@ -101,7 +101,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         const res = await updateCourseApi(courseToEdit.id, updatePayload);
         if (res.success && res.data) {
-          message.success('Course updated successfully!');
+          message.success('Cập nhật khóa học thành công!');
           onSuccess(res.data);
           onClose();
         }
@@ -117,7 +117,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         const res = await createCourseApi(createPayload);
         if (res.success && res.data) {
-          message.success('Course created successfully as draft!');
+          message.success('Tạo khóa học thành công (bản nháp)!');
           onSuccess(res.data);
           onClose();
         }
@@ -128,7 +128,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
       } else if (error instanceof Error && error.message.includes('validate')) {
         // Form validation error caught by AntD, no toast needed
       } else {
-        message.error(isEditing ? 'Failed to update course' : 'Failed to create course');
+        message.error(isEditing ? 'Không thể cập nhật khóa học' : 'Không thể tạo khóa học');
       }
     } finally {
       setSubmitting(false);
@@ -142,7 +142,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
         <Space align="center" size="small">
           <BookOutlined style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18, letterSpacing: -0.3 }}>
-            {isEditing ? 'Edit Course Details' : 'Create New Course'}
+            {isEditing ? 'Chỉnh sửa thông tin khóa học' : 'Tạo khóa học mới'}
           </Text>
         </Space>
       }
@@ -150,7 +150,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
       width={680}
       footer={[
         <Button key="cancel" onClick={onClose} style={{ borderRadius: 4 }}>
-          Cancel
+          Hủy
         </Button>,
         <Button
           key="submit"
@@ -167,31 +167,31 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             boxShadow: '1px 1px 0 0 #262626',
           }}
         >
-          {isEditing ? 'Save Changes' : 'Create Course'}
+          {isEditing ? 'Lưu thay đổi' : 'Tạo khóa học'}
         </Button>,
       ]}
       destroyOnClose
     >
       <Paragraph type="secondary" style={{ fontSize: 14, marginBottom: 20 }}>
         {isEditing
-          ? 'Update the course information. The course slug will be updated if you change the title.'
-          : 'Provide initial details for your new course. It will be saved as a Draft until you publish it.'}
+          ? 'Cập nhật thông tin khóa học. Đường dẫn (slug) của khóa học sẽ được cập nhật nếu bạn đổi tên.'
+          : 'Nhập thông tin ban đầu cho khóa học mới. Khóa học sẽ được lưu dưới dạng bản nháp cho đến khi bạn xuất bản.'}
       </Paragraph>
 
       <Form form={form} layout="vertical" initialValues={{ level: 'beginner', price: 0 }}>
         {/* Title */}
         <Form.Item
-          label={<Text strong>Course Title</Text>}
+          label={<Text strong>Tên khóa học</Text>}
           name="title"
           rules={[
-            { required: true, message: 'Please enter the course title' },
-            { min: 5, message: 'Title must be at least 5 characters' },
-            { max: 255, message: 'Title cannot exceed 255 characters' },
+            { required: true, message: 'Vui lòng nhập tên khóa học' },
+            { min: 5, message: 'Tên khóa học phải có ít nhất 5 ký tự' },
+            { max: 255, message: 'Tên khóa học không được vượt quá 255 ký tự' },
           ]}
-          tooltip="A concise and engaging title for your course."
+          tooltip="Một tên ngắn gọn và hấp dẫn cho khóa học của bạn."
         >
           <Input
-            placeholder="e.g. Master React & Node.js Fullstack Architecture"
+            placeholder="VD: Làm chủ kiến trúc Fullstack với React & Node.js"
             style={{ borderRadius: 4 }}
           />
         </Form.Item>
@@ -200,31 +200,31 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
         <Row gutter={16}>
           <Col xs={24} sm={12}>
             <Form.Item
-              label={<Text strong>Course Level</Text>}
+              label={<Text strong>Cấp độ khóa học</Text>}
               name="level"
-              rules={[{ required: true, message: 'Please select a level' }]}
+              rules={[{ required: true, message: 'Vui lòng chọn cấp độ' }]}
             >
               <Select style={{ borderRadius: 4 }}>
-                <Option value="beginner">Beginner</Option>
-                <Option value="intermediate">Intermediate</Option>
-                <Option value="advanced">Advanced</Option>
+                <Option value="beginner">Cơ bản</Option>
+                <Option value="intermediate">Trung cấp</Option>
+                <Option value="advanced">Nâng cao</Option>
               </Select>
             </Form.Item>
           </Col>
 
           <Col xs={24} sm={12}>
             <Form.Item
-              label={<Text strong>Price (VND)</Text>}
+              label={<Text strong>Giá (VND)</Text>}
               name="price"
               rules={[
-                { required: true, message: 'Please enter a price' },
+                { required: true, message: 'Vui lòng nhập giá' },
                 {
                   type: 'number',
                   min: 0,
-                  message: 'Price must be greater than or equal to 0',
+                  message: 'Giá phải lớn hơn hoặc bằng 0',
                 },
               ]}
-              tooltip="Set to 0 for a free course."
+              tooltip="Đặt bằng 0 nếu là khóa học miễn phí."
             >
               <InputNumber<number>
                 style={{ width: '100%', borderRadius: 4 }}
@@ -240,10 +240,10 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         {/* Thumbnail URL & Live Preview */}
         <Form.Item
-          label={<Text strong>Thumbnail Image URL</Text>}
+          label={<Text strong>URL ảnh bìa</Text>}
           name="thumbnail_url"
-          rules={[{ type: 'url', warningOnly: true, message: 'Please enter a valid URL' }]}
-          tooltip="Direct link to course cover image (JPEG, PNG, WebP)."
+          rules={[{ type: 'url', warningOnly: true, message: 'Vui lòng nhập URL hợp lệ' }]}
+          tooltip="Liên kết trực tiếp đến ảnh bìa khóa học (JPEG, PNG, WebP)."
         >
           <Input
             prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
@@ -269,18 +269,18 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
           >
             <Image
               src={thumbnailPreview}
-              alt="Thumbnail preview"
+              alt="Xem trước ảnh bìa"
               width={120}
               height={70}
               style={{ objectFit: 'cover', borderRadius: 4 }}
-              fallback="https://placehold.co/120x70?text=Invalid+Image"
+              fallback="https://placehold.co/120x70?text=Anh+khong+hop+le"
             />
             <div>
               <Text strong style={{ fontSize: 13, display: 'block' }}>
-                Thumbnail Preview
+                Xem trước ảnh bìa
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                This is how your course cover appears across the catalog.
+                Đây là cách ảnh bìa khóa học hiển thị trong danh mục.
               </Text>
             </div>
           </div>
@@ -297,7 +297,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             <Space size="small">
               <PictureOutlined style={{ color: token.colorTextSecondary }} />
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Enter an image URL above to preview the course thumbnail.
+                Nhập URL ảnh ở trên để xem trước ảnh bìa khóa học.
               </Text>
             </Space>
           </div>
@@ -305,13 +305,13 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         {/* Description */}
         <Form.Item
-          label={<Text strong>Course Overview & Description</Text>}
+          label={<Text strong>Tổng quan & mô tả khóa học</Text>}
           name="description"
-          rules={[{ max: 5000, message: 'Description cannot exceed 5000 characters' }]}
+          rules={[{ max: 5000, message: 'Mô tả không được vượt quá 5000 ký tự' }]}
         >
           <TextArea
             rows={4}
-            placeholder="Provide a comprehensive summary of what students will learn, prerequisites, and target audience..."
+            placeholder="Tóm tắt đầy đủ những gì học viên sẽ học, yêu cầu đầu vào và đối tượng phù hợp..."
             style={{ borderRadius: 4 }}
             showCount
             maxLength={5000}

@@ -122,7 +122,7 @@ export const TeacherCoursesPage: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Failed to fetch teaching courses');
+          message.error('Không thể tải danh sách khóa học giảng dạy');
         }
       } finally {
         setLoading(false);
@@ -197,8 +197,8 @@ export const TeacherCoursesPage: React.FC = () => {
       if (res.success) {
         message.success(
           nextStatus === 'published'
-            ? `Course "${course.title}" has been published!`
-            : `Course "${course.title}" moved to draft.`
+            ? `Khóa học "${course.title}" đã được xuất bản!`
+            : `Khóa học "${course.title}" đã được chuyển về bản nháp.`
         );
         setCourses((prev) =>
           prev.map((c) => (c.id === course.id ? { ...c, status: nextStatus } : c))
@@ -208,7 +208,7 @@ export const TeacherCoursesPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to change course status');
+        message.error('Không thể thay đổi trạng thái khóa học');
       }
     } finally {
       setActionLoadingId(null);
@@ -221,7 +221,7 @@ export const TeacherCoursesPage: React.FC = () => {
     try {
       const res = await deleteCourseApi(course.id);
       if (res.success) {
-        message.success(`Course "${course.title}" was deleted.`);
+        message.success(`Khóa học "${course.title}" đã được xóa.`);
         setCourses((prev) => prev.filter((c) => c.id !== course.id));
         setPagination((prev) => ({ ...prev, total: Math.max(0, prev.total - 1) }));
       }
@@ -229,7 +229,7 @@ export const TeacherCoursesPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to delete course');
+        message.error('Không thể xóa khóa học');
       }
     } finally {
       setActionLoadingId(null);
@@ -259,7 +259,7 @@ export const TeacherCoursesPage: React.FC = () => {
               padding: '2px 8px',
             }}
           >
-            Published
+            Đã xuất bản
           </Tag>
         );
       case 'hidden':
@@ -275,7 +275,7 @@ export const TeacherCoursesPage: React.FC = () => {
               padding: '2px 8px',
             }}
           >
-            Hidden
+            Đã ẩn
           </Tag>
         );
       case 'draft':
@@ -292,7 +292,7 @@ export const TeacherCoursesPage: React.FC = () => {
               padding: '2px 8px',
             }}
           >
-            Draft
+            Bản nháp
           </Tag>
         );
     }
@@ -301,18 +301,18 @@ export const TeacherCoursesPage: React.FC = () => {
   const renderLevelTag = (level: CourseLevel) => {
     switch (level) {
       case 'advanced':
-        return <Tag color="purple">Advanced</Tag>;
+        return <Tag color="purple">Nâng cao</Tag>;
       case 'intermediate':
-        return <Tag color="blue">Intermediate</Tag>;
+        return <Tag color="blue">Trung cấp</Tag>;
       case 'beginner':
       default:
-        return <Tag color="green">Beginner</Tag>;
+        return <Tag color="green">Cơ bản</Tag>;
     }
   };
 
   const columns: ColumnsType<Course> = [
     {
-      title: 'Course Overview',
+      title: 'Tổng quan khóa học',
       key: 'course',
       render: (_, record) => (
         <Space size="middle" align="start">
@@ -327,7 +327,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 borderRadius: 4,
                 border: `1px solid ${token.colorBorder}`,
               }}
-              fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='10' fill='%23999' dominant-baseline='middle' text-anchor='middle'%3ENo Cover%3C/text%3E%3C/svg%3E"
+              fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='10' fill='%23999' dominant-baseline='middle' text-anchor='middle'%3EKhông có ảnh bìa%3C/text%3E%3C/svg%3E"
               preview={false}
             />
           ) : (
@@ -362,7 +362,7 @@ export const TeacherCoursesPage: React.FC = () => {
       ),
     },
     {
-      title: 'Price',
+      title: 'Giá',
       dataIndex: 'price',
       key: 'price',
       width: 140,
@@ -371,7 +371,7 @@ export const TeacherCoursesPage: React.FC = () => {
         if (numPrice === 0) {
           return (
             <Tag color="cyan" style={{ borderRadius: 9999, fontWeight: 600 }}>
-              Free
+              Miễn phí
             </Tag>
           );
         }
@@ -386,7 +386,7 @@ export const TeacherCoursesPage: React.FC = () => {
       },
     },
     {
-      title: 'Curriculum & Students',
+      title: 'Nội dung & Học viên',
       key: 'stats',
       width: 180,
       render: (_, record) => (
@@ -394,11 +394,11 @@ export const TeacherCoursesPage: React.FC = () => {
           <Space size="small">
             <BookOutlined style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              <Text strong>{record._count?.chapters || 0}</Text> chapters
+              <Text strong>{record._count?.chapters || 0}</Text> chương
             </Text>
           </Space>
           <Space size="small">
-            <Tooltip title="Click to view enrolled students roster">
+            <Tooltip title="Nhấn để xem danh sách học viên đã đăng ký">
               <Link
                 to={`/teacher/courses/${record.id}/students`}
                 style={{
@@ -410,7 +410,7 @@ export const TeacherCoursesPage: React.FC = () => {
               >
                 <TeamOutlined style={{ color: token.colorTextSecondary }} />
                 <Text style={{ fontSize: 13, textDecoration: 'underline' }}>
-                  <Text strong>{record._count?.enrollments || 0}</Text> students
+                  <Text strong>{record._count?.enrollments || 0}</Text> học viên
                 </Text>
               </Link>
             </Tooltip>
@@ -419,14 +419,14 @@ export const TeacherCoursesPage: React.FC = () => {
       ),
     },
     {
-      title: 'Status',
+      title: 'Trạng thái',
       dataIndex: 'status',
       key: 'status',
       width: 130,
       render: (status: CourseStatus) => renderStatusTag(status),
     },
     {
-      title: 'Actions',
+      title: 'Thao tác',
       key: 'actions',
       width: 250,
       render: (_, record) => {
@@ -436,21 +436,21 @@ export const TeacherCoursesPage: React.FC = () => {
         return (
           <Space size="small">
             {/* View live/preview */}
-            <Tooltip title="Preview Course Page">
+            <Tooltip title="Xem trước trang khóa học">
               <Link to={`/courses/${record.slug}`} target="_blank">  
                 <Button size="small" icon={<EyeOutlined />} style={{ borderRadius: 4 }} />
               </Link>
             </Tooltip>
 
             {/* Curriculum Builder */}
-            <Tooltip title="Curriculum Builder (Chapters & Lessons)">
+            <Tooltip title="Trình xây dựng nội dung (Chương & Bài học)">
               <Link to={`/teacher/courses/${record.id}/builder`}>
                 <Button size="small" icon={<UnorderedListOutlined />} style={{ borderRadius: 4 }} />
               </Link>
             </Tooltip>
 
             {/* View Enrolled Students & Progress */}
-            <Tooltip title="View Enrolled Students & Learning Progress">
+            <Tooltip title="Xem học viên đã đăng ký & tiến độ học tập">
               <Link to={`/teacher/courses/${record.id}/students`}>
                 <Button
                   size="small"
@@ -466,7 +466,7 @@ export const TeacherCoursesPage: React.FC = () => {
             </Tooltip>
 
             {/* Edit details */}
-            <Tooltip title="Edit Course Details">
+            <Tooltip title="Chỉnh sửa thông tin khóa học">
               <Button
                 size="small"
                 icon={<EditOutlined />}
@@ -477,14 +477,14 @@ export const TeacherCoursesPage: React.FC = () => {
 
             {/* Toggle Published / Draft */}
             <Popconfirm
-              title={willPublish ? 'Publish this course?' : 'Move course to draft?'}
+              title={willPublish ? 'Xuất bản khóa học này?' : 'Chuyển khóa học về bản nháp?'}
               description={
                 willPublish
-                  ? 'Students will be able to discover and enroll in this course.'
-                  : 'The course will be hidden from the public catalog.'
+                  ? 'Học viên sẽ có thể tìm thấy và đăng ký khóa học này.'
+                  : 'Khóa học sẽ bị ẩn khỏi danh mục công khai.'
               }
-              okText={willPublish ? 'Publish' : 'Draft'}
-              cancelText="Cancel"
+              okText={willPublish ? 'Xuất bản' : 'Bản nháp'}
+              cancelText="Hủy"
               okButtonProps={{
                 style: willPublish
                   ? {
@@ -496,7 +496,7 @@ export const TeacherCoursesPage: React.FC = () => {
               }}
               onConfirm={() => handleToggleStatus(record)}
             >
-              <Tooltip title={willPublish ? 'Publish to Catalog' : 'Unpublish to Draft'}>
+              <Tooltip title={willPublish ? 'Xuất bản lên danh mục' : 'Ẩn và chuyển về bản nháp'}>
                 <Button
                   size="small"
                   loading={isActionLoading}
@@ -512,14 +512,14 @@ export const TeacherCoursesPage: React.FC = () => {
 
             {/* Delete Course */}
             <Popconfirm
-              title="Delete this course?"
-              description="This action cannot be undone. Only courses with 0 enrollments can be deleted."
-              okText="Delete"
-              cancelText="Cancel"
+              title="Xóa khóa học này?"
+              description="Hành động này không thể hoàn tác. Chỉ có thể xóa khóa học chưa có học viên đăng ký."
+              okText="Xóa"
+              cancelText="Hủy"
               okButtonProps={{ danger: true }}
               onConfirm={() => handleDeleteCourse(record)}
             >
-              <Tooltip title="Delete Course">
+              <Tooltip title="Xóa khóa học">
                 <Button
                   size="small"
                   danger
@@ -555,16 +555,16 @@ export const TeacherCoursesPage: React.FC = () => {
           <BookOutlined style={{ fontSize: 28, color: token.colorTextSecondary }} />
         </div>
         <Title level={4} style={{ margin: '0 0 8px', color: token.colorText }}>
-          {isFiltered ? 'No courses match your filters' : 'No courses created yet'}
+          {isFiltered ? 'Không có khóa học nào khớp với bộ lọc' : 'Chưa có khóa học nào được tạo'}
         </Title>
         <Paragraph type="secondary" style={{ maxWidth: 420, margin: '0 auto 16px' }}>
           {isFiltered
-            ? 'Try adjusting your search keyword or changing the level and status filters.'
-            : 'Start building your curriculum today. Create your first course to begin teaching students.'}
+            ? 'Hãy thử thay đổi từ khóa tìm kiếm hoặc bộ lọc cấp độ và trạng thái.'
+            : 'Hãy bắt đầu xây dựng nội dung giảng dạy ngay hôm nay. Tạo khóa học đầu tiên để bắt đầu dạy học viên.'}
         </Paragraph>
         {isFiltered ? (
           <Button onClick={handleResetFilters} style={{ borderRadius: 4 }}>
-            Clear All Filters
+            Xóa tất cả bộ lọc
           </Button>
         ) : (
           <Button
@@ -580,7 +580,7 @@ export const TeacherCoursesPage: React.FC = () => {
               boxShadow: '2px 2px 0 0 #262626',
             }}
           >
-            Create First Course
+            Tạo khóa học đầu tiên
           </Button>
         )}
       </div>
@@ -612,7 +612,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 color: token.colorTextSecondary,
               }}
             >
-              Teacher Portal • Curriculum Studio
+              Cổng giảng viên • Xưởng nội dung khóa học
             </Text>
           </Space>
           <Title
@@ -624,7 +624,7 @@ export const TeacherCoursesPage: React.FC = () => {
               color: token.colorText,
             }}
           >
-            My Teaching Courses
+            Khóa học giảng dạy của tôi
           </Title>
           <Paragraph
             type="secondary"
@@ -635,8 +635,8 @@ export const TeacherCoursesPage: React.FC = () => {
               maxWidth: 700,
             }}
           >
-            Create, manage, and publish your educational courses. Organize chapters, track enrolled
-            learners, and fine-tune your syllabus.
+            Tạo, quản lý và xuất bản các khóa học của bạn. Sắp xếp chương, theo dõi học viên đã đăng
+            ký và hoàn thiện nội dung giảng dạy.
           </Paragraph>
         </div>
 
@@ -657,7 +657,7 @@ export const TeacherCoursesPage: React.FC = () => {
             padding: '0 20px',
           }}
         >
-          Create New Course
+          Tạo khóa học mới
         </Button>
       </div>
 
@@ -675,7 +675,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Total Courses
+                Tổng số khóa học
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.total}
@@ -696,7 +696,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Published in View
+                Đã xuất bản (đang hiển thị)
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
                 {stats.published}
@@ -717,7 +717,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Drafts in View
+                Bản nháp (đang hiển thị)
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#b45309' }}>
                 {stats.drafts}
@@ -738,7 +738,7 @@ export const TeacherCoursesPage: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Total Learners
+                Tổng số học viên
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
                 {stats.students}
@@ -769,7 +769,7 @@ export const TeacherCoursesPage: React.FC = () => {
           <Col xs={24} lg={18}>
             <Space wrap size="middle">
               <Input
-                placeholder="Search course title or description..."
+                placeholder="Tìm theo tên hoặc mô tả khóa học..."
                 prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
@@ -783,10 +783,10 @@ export const TeacherCoursesPage: React.FC = () => {
                 onChange={(val) => setLevelFilter(val)}
                 style={{ width: 150, borderRadius: 4 }}
               >
-                <Option value="all">All Levels</Option>
-                <Option value="beginner">Beginner</Option>
-                <Option value="intermediate">Intermediate</Option>
-                <Option value="advanced">Advanced</Option>
+                <Option value="all">Tất cả cấp độ</Option>
+                <Option value="beginner">Cơ bản</Option>
+                <Option value="intermediate">Trung cấp</Option>
+                <Option value="advanced">Nâng cao</Option>
               </Select>
 
               <Select
@@ -794,10 +794,10 @@ export const TeacherCoursesPage: React.FC = () => {
                 onChange={(val) => setStatusFilter(val)}
                 style={{ width: 140, borderRadius: 4 }}
               >
-                <Option value="all">All Statuses</Option>
-                <Option value="published">Published</Option>
-                <Option value="draft">Draft</Option>
-                <Option value="hidden">Hidden</Option>
+                <Option value="all">Tất cả trạng thái</Option>
+                <Option value="published">Đã xuất bản</Option>
+                <Option value="draft">Bản nháp</Option>
+                <Option value="hidden">Đã ẩn</Option>
               </Select>
 
               <Button
@@ -812,7 +812,7 @@ export const TeacherCoursesPage: React.FC = () => {
                   fontWeight: 600,
                 }}
               >
-                Filter
+                Lọc
               </Button>
 
               {(searchKeyword || levelFilter !== 'all' || statusFilter !== 'all') && (
@@ -821,7 +821,7 @@ export const TeacherCoursesPage: React.FC = () => {
                   onClick={handleResetFilters}
                   style={{ borderRadius: 4 }}
                 >
-                  Reset
+                  Đặt lại
                 </Button>
               )}
             </Space>
@@ -829,8 +829,8 @@ export const TeacherCoursesPage: React.FC = () => {
 
           <Col xs={24} lg={6} style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Showing <Text strong>{courses.length}</Text> of <Text strong>{pagination.total}</Text>{' '}
-              courses
+              Hiển thị <Text strong>{courses.length}</Text> / <Text strong>{pagination.total}</Text>{' '}
+              khóa học
             </Text>
           </Col>
         </Row>
@@ -848,7 +848,7 @@ export const TeacherCoursesPage: React.FC = () => {
             total: pagination.total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '20'],
-            showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} courses`,
+            showTotal: (total, range) => `${range[0]}-${range[1]} / ${total} khóa học`,
           }}
           onChange={handleTableChange}
           scroll={{ x: 800 }}

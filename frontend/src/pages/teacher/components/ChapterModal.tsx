@@ -55,7 +55,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
           title: values.title.trim(),
         });
         if (res.success) {
-          message.success('Chapter updated successfully');
+          message.success('Cập nhật chương thành công');
           onSuccess();
           onClose();
         }
@@ -65,7 +65,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
           title: values.title.trim(),
         });
         if (res.success) {
-          message.success('Chapter created successfully');
+          message.success('Tạo chương thành công');
           onSuccess();
           onClose();
         }
@@ -76,7 +76,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
       } else if (error instanceof Error && error.message.includes('validate')) {
         // Form validation error caught by AntD
       } else {
-        message.error(isEditing ? 'Failed to update chapter' : 'Failed to create chapter');
+        message.error(isEditing ? 'Không thể cập nhật chương' : 'Không thể tạo chương');
       }
     } finally {
       setSubmitting(false);
@@ -90,7 +90,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
         <Space align="center" size="small">
           <FolderOutlined style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18 }}>
-            {isEditing ? 'Edit Chapter Title' : 'Add New Chapter'}
+            {isEditing ? 'Chỉnh sửa tên chương' : 'Thêm chương mới'}
           </Text>
         </Space>
       }
@@ -98,7 +98,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
       destroyOnClose
       footer={[
         <Button key="cancel" onClick={onClose} style={{ borderRadius: 4 }}>
-          Cancel
+          Hủy
         </Button>,
         <Button
           key="submit"
@@ -115,28 +115,28 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
             boxShadow: '1px 1px 0px 0px #262626',
           }}
         >
-          {isEditing ? 'Save Changes' : 'Create Chapter'}
+          {isEditing ? 'Lưu thay đổi' : 'Tạo chương'}
         </Button>,
       ]}
     >
       <Paragraph type="secondary" style={{ fontSize: 14, marginBottom: 20 }}>
         {isEditing
-          ? 'Rename this chapter. All lessons inside this chapter will be preserved.'
-          : 'Chapters organize your curriculum into sequential modules or topics.'}
+          ? 'Đổi tên chương này. Tất cả bài học trong chương sẽ được giữ nguyên.'
+          : 'Chương giúp tổ chức nội dung khóa học thành các phần hoặc chủ đề theo trình tự.'}
       </Paragraph>
 
       <Form form={form} layout="vertical">
         <Form.Item
-          label={<Text strong>Chapter Title</Text>}
+          label={<Text strong>Tên chương</Text>}
           name="title"
           rules={[
-            { required: true, message: 'Please enter a chapter title' },
-            { min: 3, message: 'Chapter title must be at least 3 characters' },
-            { max: 255, message: 'Chapter title cannot exceed 255 characters' },
+            { required: true, message: 'Vui lòng nhập tên chương' },
+            { min: 3, message: 'Tên chương phải có ít nhất 3 ký tự' },
+            { max: 255, message: 'Tên chương không được vượt quá 255 ký tự' },
           ]}
         >
           <Input
-            placeholder="e.g. Chapter 1: Introduction to System Architecture"
+            placeholder="VD: Chương 1: Giới thiệu về kiến trúc hệ thống"
             style={{ borderRadius: 4 }}
             autoFocus
           />

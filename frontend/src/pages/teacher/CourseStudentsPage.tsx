@@ -58,21 +58,21 @@ type ActiveTabKey = "analytics" | "students";
 type LessonTypeFilter = "all" | "video" | "text" | "quiz";
 
 const formatDurationMin = (seconds?: number | null): string => {
-  if (!seconds || seconds <= 0) return "Self-paced";
+  if (!seconds || seconds <= 0) return "Tự học";
   const mins = Math.ceil(seconds / 60);
-  return `${mins} min`;
+  return `${mins} phút`;
 };
 
 const formatRelativeActivity = (iso?: string | null): string => {
   if (!iso) return "—";
   const diffMs = Date.now() - new Date(iso).getTime();
   const diffMins = Math.floor(diffMs / 60000);
-  if (diffMins < 60) return `${Math.max(1, diffMins)}m ago`;
+  if (diffMins < 60) return `${Math.max(1, diffMins)} phút trước`;
   const diffHours = Math.floor(diffMins / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return `${diffHours} giờ trước`;
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 30) return `${diffDays}d ago`;
-  return new Date(iso).toLocaleDateString("en-US", {
+  if (diffDays < 30) return `${diffDays} ngày trước`;
+  return new Date(iso).toLocaleDateString("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -121,10 +121,10 @@ export const CourseStudentsPage: React.FC = () => {
       if (isAxiosError(err)) {
         message.error(
           err.response?.data?.message ||
-            "Failed to load course analytics and students",
+            "Không thể tải phân tích khóa học và danh sách học viên",
         );
       } else {
-        message.error("An unexpected error occurred while loading data");
+        message.error("Đã xảy ra lỗi không mong muốn khi tải dữ liệu");
       }
     } finally {
       setLoading(false);
@@ -240,39 +240,39 @@ export const CourseStudentsPage: React.FC = () => {
   // Export to CSV
   const handleExportCSV = () => {
     if (students.length === 0 || !course) {
-      message.warning("No student records to export");
+      message.warning("Không có dữ liệu học viên để xuất");
       return;
     }
 
     const headers = [
-      "Student ID",
-      "Full Name",
+      "Mã học viên",
+      "Họ và tên",
       "Email",
-      "Enrolled Date",
-      "Completed Lessons",
-      "Total Lessons",
-      "Progress (%)",
-      "Avg Quiz Score (%)",
-      "Passed Quizzes",
-      "Status",
+      "Ngày đăng ký",
+      "Số bài đã hoàn thành",
+      "Tổng số bài học",
+      "Tiến độ (%)",
+      "Điểm kiểm tra trung bình (%)",
+      "Số bài kiểm tra đạt",
+      "Trạng thái",
     ];
     const rows = students.map((s) => [
       `"${s.student.id}"`,
       `"${s.student.full_name}"`,
       `"${s.student.email}"`,
-      `"${new Date(s.enrolledAt).toLocaleDateString("en-US")}"`,
+      `"${new Date(s.enrolledAt).toLocaleDateString("vi-VN")}"`,
       s.completedLessons,
       s.totalLessons,
       `${s.progressPercent}%`,
       s.avgQuizScore !== null && s.avgQuizScore !== undefined
         ? `${s.avgQuizScore}%`
-        : "N/A",
+        : "Không có",
       `${s.passedQuizzesCount ?? 0}/${s.totalQuizzesCount ?? 0}`,
       s.progressPercent === 100
-        ? "Completed"
+        ? "Hoàn thành"
         : s.completedLessons > 0
-          ? "In Progress"
-          : "Not Started",
+          ? "Đang học"
+          : "Chưa bắt đầu",
     ]);
 
     const csvContent =
@@ -286,7 +286,7 @@ export const CourseStudentsPage: React.FC = () => {
     link.click();
     document.body.removeChild(link);
 
-    message.success("Course report exported as CSV successfully");
+    message.success("Đã xuất báo cáo khóa học ra tệp CSV thành công");
   };
 
   // ==========================================
@@ -294,7 +294,7 @@ export const CourseStudentsPage: React.FC = () => {
   // ==========================================
   const lessonColumns: ColumnsType<LessonAnalyticsItem> = [
     {
-      title: "Lesson",
+      title: "Bài học",
       key: "lesson",
       width: 310,
       render: (_, record) => (
@@ -305,12 +305,12 @@ export const CourseStudentsPage: React.FC = () => {
           <div style={{ marginTop: 2 }}>
             {record.lesson_type === "quiz" ? (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Passing score: {record.quizMetrics?.passingScore ?? 60}% • Max
-                attempts: {record.quizMetrics?.maxAttempts ?? 1}
+                Điểm đạt: {record.quizMetrics?.passingScore ?? 60}% • Số lượt
+                làm tối đa: {record.quizMetrics?.maxAttempts ?? 1}
               </Text>
             ) : (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Duration: {formatDurationMin(record.duration_seconds)}
+                Thời lượng: {formatDurationMin(record.duration_seconds)}
               </Text>
             )}
           </div>
@@ -318,7 +318,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Type",
+      title: "Loại",
       dataIndex: "lesson_type",
       key: "lesson_type",
       width: 115,
@@ -355,7 +355,7 @@ export const CourseStudentsPage: React.FC = () => {
                 borderColor: "#fde68a",
               }}
             >
-              Quiz
+              Kiểm tra
             </Tag>
           );
         }
@@ -372,13 +372,13 @@ export const CourseStudentsPage: React.FC = () => {
               borderColor: "#bbf7d0",
             }}
           >
-            Text
+            Văn bản
           </Tag>
         );
       },
     },
     {
-      title: "Student Views / Participation",
+      title: "Lượt xem / Tham gia của học viên",
       key: "views",
       width: 210,
       sorter: (a, b) => a.viewedStudentsCount - b.viewedStudentsCount,
@@ -390,17 +390,17 @@ export const CourseStudentsPage: React.FC = () => {
               {record.viewedStudentsCount} / {metrics.total}
             </Text>
             <Text type="secondary" style={{ fontSize: 12.5 }}>
-              learners
+              học viên
             </Text>
           </Space>
           <div style={{ marginTop: 2 }}>
             {record.lesson_type === "quiz" ? (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {record.quizMetrics?.totalAttempts ?? 0} total submissions
+                {record.quizMetrics?.totalAttempts ?? 0} lượt nộp bài
               </Text>
             ) : (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {record.completedStudentsCount} marked completed
+                {record.completedStudentsCount} đã hoàn thành
               </Text>
             )}
           </div>
@@ -408,7 +408,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Completion Rate",
+      title: "Tỷ lệ hoàn thành",
       key: "completionRate",
       width: 200,
       sorter: (a, b) => a.completionRate - b.completionRate,
@@ -422,7 +422,7 @@ export const CourseStudentsPage: React.FC = () => {
             }}
           >
             <Text type="secondary" style={{ fontSize: 12 }}>
-              {record.completedStudentsCount}/{metrics.total} finished
+              {record.completedStudentsCount}/{metrics.total} đã học xong
             </Text>
             <Text strong style={{ fontSize: 12 }}>
               {record.completionRate}%
@@ -444,7 +444,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Detailed Metrics & Quiz Insights",
+      title: "Chỉ số chi tiết & phân tích bài kiểm tra",
       key: "details",
       render: (_, record) => {
         if (record.lesson_type === "quiz") {
@@ -470,7 +470,7 @@ export const CourseStudentsPage: React.FC = () => {
                     color: token.colorText,
                   }}
                 >
-                  Avg Score:{" "}
+                  Điểm trung bình:{" "}
                   {qm?.avgScore !== null && qm?.avgScore !== undefined
                     ? `${qm.avgScore}%`
                     : "—"}
@@ -486,7 +486,7 @@ export const CourseStudentsPage: React.FC = () => {
                     color: "#065f46",
                   }}
                 >
-                  Pass Rate:{" "}
+                  Tỷ lệ đạt:{" "}
                   {qm?.passRate !== null && qm?.passRate !== undefined
                     ? `${qm.passRate}%`
                     : "—"}
@@ -524,7 +524,7 @@ export const CourseStudentsPage: React.FC = () => {
                   boxShadow: "1px 1px 0px 0px #262626",
                 }}
               >
-                Quiz Analytics
+                Phân tích bài kiểm tra
               </Button>
             </div>
           );
@@ -543,7 +543,7 @@ export const CourseStudentsPage: React.FC = () => {
                   color: token.colorText,
                 }}
               >
-                Avg. Watch: {record.avgWatchPercent}%
+                Xem trung bình: {record.avgWatchPercent}%
               </Tag>
             )}
 
@@ -562,8 +562,7 @@ export const CourseStudentsPage: React.FC = () => {
                     : token.colorTextSecondary,
               }}
             >
-              {record.commentsCount} comment
-              {record.commentsCount === 1 ? "" : "s"}
+              {record.commentsCount} bình luận
             </Tag>
           </Space>
         );
@@ -576,7 +575,7 @@ export const CourseStudentsPage: React.FC = () => {
   // ==========================================
   const studentColumns: ColumnsType<CourseStudentItem> = [
     {
-      title: "Student",
+      title: "Học viên",
       key: "student",
       width: 260,
       render: (_, record) => (
@@ -608,7 +607,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Enrolled & Last Active",
+      title: "Đăng ký & Hoạt động gần nhất",
       dataIndex: "enrolledAt",
       key: "enrolledAt",
       width: 180,
@@ -621,7 +620,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{ color: token.colorTextSecondary, fontSize: 12 }}
             />
             <Text style={{ fontSize: 13 }}>
-              {new Date(enrolledAt).toLocaleDateString("en-US", {
+              {new Date(enrolledAt).toLocaleDateString("vi-VN", {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
@@ -630,14 +629,14 @@ export const CourseStudentsPage: React.FC = () => {
           </Space>
           <div>
             <Text type="secondary" style={{ fontSize: 11.5 }}>
-              Active: {formatRelativeActivity(record.lastActivityAt)}
+              Hoạt động: {formatRelativeActivity(record.lastActivityAt)}
             </Text>
           </div>
         </div>
       ),
     },
     {
-      title: "Lesson Progress",
+      title: "Tiến độ bài học",
       key: "progress",
       width: 220,
       sorter: (a, b) => a.progressPercent - b.progressPercent,
@@ -654,7 +653,7 @@ export const CourseStudentsPage: React.FC = () => {
               }}
             >
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {record.completedLessons}/{record.totalLessons} lessons
+                {record.completedLessons}/{record.totalLessons} bài học
               </Text>
               <Text
                 strong
@@ -677,7 +676,7 @@ export const CourseStudentsPage: React.FC = () => {
       },
     },
     {
-      title: "Quiz Performance",
+      title: "Kết quả kiểm tra",
       key: "quizScore",
       width: 175,
       sorter: (a, b) => (a.avgQuizScore ?? -1) - (b.avgQuizScore ?? -1),
@@ -685,7 +684,7 @@ export const CourseStudentsPage: React.FC = () => {
         if (metrics.totalQuizzes === 0) {
           return (
             <Text type="secondary" style={{ fontSize: 12.5 }}>
-              No quizzes in course
+              Khóa học chưa có bài kiểm tra
             </Text>
           );
         }
@@ -694,19 +693,19 @@ export const CourseStudentsPage: React.FC = () => {
           <div>
             <Text strong style={{ fontSize: 13.5, display: "block" }}>
               {record.avgQuizScore !== null && record.avgQuizScore !== undefined
-                ? `Avg: ${record.avgQuizScore}%`
-                : "Not attempted"}
+                ? `Trung bình: ${record.avgQuizScore}%`
+                : "Chưa làm"}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Passed {record.passedQuizzesCount ?? 0} /{" "}
-              {record.totalQuizzesCount ?? metrics.totalQuizzes} quizzes
+              Đạt {record.passedQuizzesCount ?? 0} /{" "}
+              {record.totalQuizzesCount ?? metrics.totalQuizzes} bài kiểm tra
             </Text>
           </div>
         );
       },
     },
     {
-      title: "Status",
+      title: "Trạng thái",
       key: "status",
       width: 130,
       render: (_, record) => {
@@ -723,7 +722,7 @@ export const CourseStudentsPage: React.FC = () => {
                 border: "1px solid #7ee2b8",
               }}
             >
-              Completed
+              Hoàn thành
             </Tag>
           );
         }
@@ -740,7 +739,7 @@ export const CourseStudentsPage: React.FC = () => {
                 border: "1px solid #bfdbfe",
               }}
             >
-              In Progress
+              Đang học
             </Tag>
           );
         }
@@ -755,13 +754,13 @@ export const CourseStudentsPage: React.FC = () => {
               border: `1px solid ${token.colorBorder}`,
             }}
           >
-            Not Started
+            Chưa bắt đầu
           </Tag>
         );
       },
     },
     {
-      title: "Action",
+      title: "Thao tác",
       key: "action",
       width: 130,
       align: "right",
@@ -777,7 +776,7 @@ export const CourseStudentsPage: React.FC = () => {
             boxShadow: "1px 1px 0px 0px #262626",
           }}
         >
-          Details
+          Chi tiết
         </Button>
       ),
     },
@@ -801,16 +800,16 @@ export const CourseStudentsPage: React.FC = () => {
                 <Link to="/teacher/courses">
                   <Space size={4}>
                     <BookOutlined />
-                    <span>Teaching Workspace</span>
+                    <span>Không gian giảng dạy</span>
                   </Space>
                 </Link>
               ),
             },
             {
-              title: course?.title || "Course Details",
+              title: course?.title || "Chi tiết khóa học",
             },
             {
-              title: "Analytics & Learners",
+              title: "Phân tích & Học viên",
             },
           ]}
         />
@@ -838,7 +837,7 @@ export const CourseStudentsPage: React.FC = () => {
                 onClick={() => navigate("/teacher/courses")}
                 style={{ borderRadius: 4 }}
               >
-                Back to Courses
+                Quay lại danh sách khóa học
               </Button>
               <Tag
                 style={{
@@ -852,7 +851,7 @@ export const CourseStudentsPage: React.FC = () => {
                   border: "1px solid #7ee2b8",
                 }}
               >
-                COURSE ANALYTICS
+                PHÂN TÍCH KHÓA HỌC
               </Tag>
             </Space>
 
@@ -865,15 +864,15 @@ export const CourseStudentsPage: React.FC = () => {
               }}
             >
               {loading && !course
-                ? "Loading Course Analytics..."
-                : course?.title || "Course Analytics"}
+                ? "Đang tải phân tích khóa học..."
+                : course?.title || "Phân tích khóa học"}
             </Title>
             <Paragraph
               type="secondary"
               style={{ margin: 0, fontSize: 14, maxWidth: 680 }}
             >
-              Monitor lesson-by-lesson view counts, inspect quiz average scores
-              and hardest questions, and track individual student progress.
+              Theo dõi lượt xem từng bài học, xem điểm trung bình và các câu hỏi
+              khó nhất của bài kiểm tra, đồng thời theo dõi tiến độ từng học viên.
             </Paragraph>
           </div>
 
@@ -884,7 +883,7 @@ export const CourseStudentsPage: React.FC = () => {
                   icon={<UnorderedListOutlined />}
                   style={{ borderRadius: 4, fontWeight: 600 }}
                 >
-                  Curriculum Builder
+                  Trình xây dựng nội dung
                 </Button>
               </Link>
             )}
@@ -898,7 +897,7 @@ export const CourseStudentsPage: React.FC = () => {
                 fontWeight: 600,
               }}
             >
-              Export CSV
+              Xuất CSV
             </Button>
 
             <Button
@@ -947,7 +946,7 @@ export const CourseStudentsPage: React.FC = () => {
                       display: "block",
                     }}
                   >
-                    Total Learners
+                    Tổng số học viên
                   </Text>
                   <Title
                     level={3}
@@ -956,7 +955,7 @@ export const CourseStudentsPage: React.FC = () => {
                     {loading ? "..." : metrics.total}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {metrics.completed} graduated • {metrics.inProgress} active
+                    {metrics.completed} đã hoàn thành khóa • {metrics.inProgress} đang hoạt động
                   </Text>
                 </div>
               </div>
@@ -998,7 +997,7 @@ export const CourseStudentsPage: React.FC = () => {
                       display: "block",
                     }}
                   >
-                    Avg. Course Progress
+                    Tiến độ khóa học trung bình
                   </Text>
                   <Title
                     level={3}
@@ -1007,8 +1006,8 @@ export const CourseStudentsPage: React.FC = () => {
                     {loading ? "..." : `${metrics.avgProgress}%`}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {metrics.totalChapters} chapters • {metrics.totalLessons}{" "}
-                    lessons
+                    {metrics.totalChapters} chương • {metrics.totalLessons}{" "}
+                    bài học
                   </Text>
                 </div>
               </div>
@@ -1050,7 +1049,7 @@ export const CourseStudentsPage: React.FC = () => {
                       display: "block",
                     }}
                   >
-                    Avg. Quiz Score
+                    Điểm kiểm tra trung bình
                   </Text>
                   <Title
                     level={3}
@@ -1064,8 +1063,8 @@ export const CourseStudentsPage: React.FC = () => {
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
                     {metrics.quizPassRate !== null
-                      ? `${metrics.quizPassRate}% pass rate (${metrics.totalQuizAttempts} tries)`
-                      : `${metrics.totalQuizzes} quizzes configured`}
+                      ? `Tỷ lệ đạt ${metrics.quizPassRate}% (${metrics.totalQuizAttempts} lượt làm)`
+                      : `${metrics.totalQuizzes} bài kiểm tra đã cấu hình`}
                   </Text>
                 </div>
               </div>
@@ -1107,7 +1106,7 @@ export const CourseStudentsPage: React.FC = () => {
                       display: "block",
                     }}
                   >
-                    Lesson Comments
+                    Bình luận bài học
                   </Text>
                   <Title
                     level={3}
@@ -1116,7 +1115,7 @@ export const CourseStudentsPage: React.FC = () => {
                     {loading ? "..." : metrics.totalComments}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    Total Q&A discussions
+                    Tổng số thảo luận hỏi đáp
                   </Text>
                 </div>
               </div>
@@ -1154,7 +1153,7 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "analytics" ? "2px 2px 0px 0px #262626" : "none",
             }}
           >
-            1. Lesson & Quiz Analytics ({metrics.totalLessons})
+            1. Phân tích bài học & bài kiểm tra ({metrics.totalLessons})
           </Button>
 
           <Button
@@ -1176,7 +1175,7 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "students" ? "2px 2px 0px 0px #262626" : "none",
             }}
           >
-            2. Enrolled Students List ({metrics.total})
+            2. Danh sách học viên đã đăng ký ({metrics.total})
           </Button>
         </div>
 
@@ -1206,19 +1205,19 @@ export const CourseStudentsPage: React.FC = () => {
                 onChange={(val) => setLessonTypeFilter(val as LessonTypeFilter)}
                 options={[
                   {
-                    label: `All Lessons (${lessonTypeCounts.all})`,
+                    label: `Tất cả bài học (${lessonTypeCounts.all})`,
                     value: "all",
                   },
                   {
-                    label: `Video Lessons (${lessonTypeCounts.video})`,
+                    label: `Bài học video (${lessonTypeCounts.video})`,
                     value: "video",
                   },
                   {
-                    label: `Text / PDF (${lessonTypeCounts.text})`,
+                    label: `Văn bản / PDF (${lessonTypeCounts.text})`,
                     value: "text",
                   },
                   {
-                    label: `Quizzes (${lessonTypeCounts.quiz})`,
+                    label: `Bài kiểm tra (${lessonTypeCounts.quiz})`,
                     value: "quiz",
                   },
                 ]}
@@ -1226,8 +1225,8 @@ export const CourseStudentsPage: React.FC = () => {
               />
 
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Click <strong>Quiz Analytics</strong> on any quiz row to view
-                average scores, pass rates, and most-missed questions.
+                Nhấn <strong>Phân tích bài kiểm tra</strong> ở hàng bài kiểm tra bất kỳ để xem
+                điểm trung bình, tỷ lệ đạt và các câu hỏi sai nhiều nhất.
               </Text>
             </div>
 
@@ -1250,7 +1249,7 @@ export const CourseStudentsPage: React.FC = () => {
                   padding: 24,
                 }}
               >
-                <Empty description="No lessons match the selected filter." />
+                <Empty description="Không có bài học nào khớp với bộ lọc đã chọn." />
               </Card>
             ) : (
               <Space direction="vertical" size={20} style={{ width: "100%" }}>
@@ -1269,7 +1268,7 @@ export const CourseStudentsPage: React.FC = () => {
                             border: "none",
                           }}
                         >
-                          CHAPTER {chapter.order_index}
+                          CHƯƠNG {chapter.order_index}
                         </Tag>
                         <Text strong style={{ fontSize: 16 }}>
                           {chapter.title}
@@ -1278,8 +1277,7 @@ export const CourseStudentsPage: React.FC = () => {
                     }
                     extra={
                       <Text type="secondary" style={{ fontSize: 12.5 }}>
-                        {chapter.lessons.length} lesson
-                        {chapter.lessons.length === 1 ? "" : "s"}
+                        {chapter.lessons.length} bài học
                       </Text>
                     }
                     styles={{ body: { padding: 0 } }}
@@ -1331,13 +1329,13 @@ export const CourseStudentsPage: React.FC = () => {
                   setStatusFilter(val as "all" | "in_progress" | "completed")
                 }
                 options={[
-                  { label: `All Students (${metrics.total})`, value: "all" },
+                  { label: `Tất cả học viên (${metrics.total})`, value: "all" },
                   {
-                    label: `In Progress (${metrics.inProgress + metrics.notStarted})`,
+                    label: `Đang học (${metrics.inProgress + metrics.notStarted})`,
                     value: "in_progress",
                   },
                   {
-                    label: `Completed (${metrics.completed})`,
+                    label: `Hoàn thành (${metrics.completed})`,
                     value: "completed",
                   },
                 ]}
@@ -1351,7 +1349,7 @@ export const CourseStudentsPage: React.FC = () => {
                       style={{ color: token.colorTextSecondary }}
                     />
                   }
-                  placeholder="Search student name or email..."
+                  placeholder="Tìm theo tên hoặc email học viên..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   allowClear
@@ -1385,7 +1383,7 @@ export const CourseStudentsPage: React.FC = () => {
                     showSizeChanger: true,
                     pageSizeOptions: ["10", "20", "50"],
                     showTotal: (total, range) =>
-                      `${range[0]}-${range[1]} of ${total} students`,
+                      `${range[0]}-${range[1]} / ${total} học viên`,
                   }}
                   locale={{
                     emptyText: (
@@ -1394,7 +1392,7 @@ export const CourseStudentsPage: React.FC = () => {
                         description={
                           searchTerm || statusFilter !== "all" ? (
                             <Text type="secondary">
-                              No students match your filter criteria.
+                              Không có học viên nào khớp với bộ lọc.
                             </Text>
                           ) : (
                             <Space
@@ -1403,15 +1401,15 @@ export const CourseStudentsPage: React.FC = () => {
                               style={{ padding: "36px 0" }}
                             >
                               <Text strong style={{ fontSize: 16 }}>
-                                No students enrolled yet
+                                Chưa có học viên nào đăng ký
                               </Text>
                               <Text
                                 type="secondary"
                                 style={{ fontSize: 14, maxWidth: 420 }}
                               >
-                                When students enroll in this course, their
-                                progress metrics and quiz scores will appear
-                                here.
+                                Khi học viên đăng ký khóa học này, tiến độ học
+                                tập và điểm kiểm tra của họ sẽ hiển thị tại
+                                đây.
                               </Text>
                             </Space>
                           )
