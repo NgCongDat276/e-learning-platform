@@ -1,5 +1,7 @@
 {
-  "language": { "label": "Ngôn ngữ" },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
   "actions": {
     "save": "Lưu",
     "cancel": "Hủy",
@@ -43,5 +45,9 @@
     "minutesAgo_other": "{{count}} phút trước",
     "hoursAgo_other": "{{count}} giờ trước",
     "daysAgo_other": "{{count}} ngày trước"
+  },
+  "theme": {
+    "switchToLight": "Chuyển sang giao diện sáng",
+    "switchToDark": "Chuyển sang giao diện tối"
   }
 }

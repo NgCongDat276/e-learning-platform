@@ -5,7 +5,8 @@ import enUS from 'antd/locale/en_US';
 import { useTranslation } from 'react-i18next';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppRoutes } from './routes/AppRoutes';
-import { lmsThemeConfig } from './theme/themeConfig';
+import { getThemeConfig } from './theme/themeConfig';
+import { useThemeMode } from './theme/useThemeMode';
 import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { RealtimeListener } from './components/RealtimeListener';
@@ -23,10 +24,11 @@ const queryClient = new QueryClient({
 
 function App() {
   const { i18n } = useTranslation();
+  const { mode } = useThemeMode();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ConfigProvider theme={lmsThemeConfig} locale={i18n.language === 'en' ? enUS : viVN}>
+      <ConfigProvider theme={getThemeConfig(mode)} locale={i18n.language === 'en' ? enUS : viVN}>
         <AntdApp>
           <BrowserRouter>
             <AuthProvider>
