@@ -65,7 +65,7 @@ export const MainLayout: React.FC = () => {
               <Tag
                 style={{
                   borderRadius: 9999,
-                  fontSize: 10,
+                  fontSize: 12,
                   textTransform: "uppercase",
                   fontWeight: 700,
                   border: `1px solid ${token.colorBorder}`,
@@ -290,7 +290,7 @@ export const MainLayout: React.FC = () => {
                 style={{
                   textTransform: "uppercase",
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 12,
                   borderRadius: 9999,
                   backgroundColor: token.colorBgLayout,
                   borderColor: token.colorBorder,

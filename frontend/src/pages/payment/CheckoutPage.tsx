@@ -390,7 +390,7 @@ export const CheckoutPage: React.FC = () => {
                       border: `1px solid ${token.colorBorder}`,
                       background: 'var(--c-surface-sunken)',
                       textTransform: 'uppercase',
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 600,
                     }}
                   >

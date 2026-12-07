@@ -226,7 +226,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 margin: 0,
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
+                fontSize: 12,
                 backgroundColor: record.is_passed ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
                 borderColor: record.is_passed ? 'var(--c-success-border)' : 'var(--c-danger-border)',
                 color: record.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
@@ -248,7 +248,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <ClockIcon style={{ marginRight: 5, color: 'var(--c-text-subtle)' }} />
             {formatDurationSecs(record.duration_seconds)}
           </Text>
-          <Text type="secondary" style={{ fontSize: 11.5 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {formatDateTime(record.submitted_at || record.started_at)}
           </Text>
         </div>
@@ -286,7 +286,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
           <div>
             <Text
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: 0.8,
@@ -335,7 +335,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
@@ -348,7 +348,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   >
                     {summary.avg_score !== null ? `${summary.avg_score}%` : '—'}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {t('kpi.range', {
                       value:
                         summary.lowest_score !== null
@@ -371,7 +371,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
@@ -387,7 +387,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   >
                     {summary.pass_rate !== null ? `${summary.pass_rate}%` : '—'}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {t('kpi.passedStudents', {
                       passed: summary.passed_students,
                       total: summary.unique_students,
@@ -408,7 +408,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
@@ -418,7 +418,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {summary.submitted_attempts}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {t('kpi.passThreshold', { score: summary.passing_score })}
                   </Text>
                 </Card>
@@ -436,7 +436,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
@@ -446,7 +446,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {formatDurationSecs(summary.avg_duration_seconds)}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {t('kpi.limit', {
                       value: summary.time_limit_minutes
                         ? t('kpi.limitMinutes', { minutes: summary.time_limit_minutes })
@@ -536,7 +536,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                           <Tag
                             style={{
                               margin: 0,
-                              fontSize: 11,
+                              fontSize: 12,
                               borderRadius: 9999,
                             }}
                           >
@@ -545,7 +545,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                           <Tag
                             style={{
                               margin: 0,
-                              fontSize: 11,
+                              fontSize: 12,
                               borderRadius: 9999,
                               textTransform: 'capitalize',
                             }}
@@ -621,7 +621,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Text
               type="secondary"
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 display: 'block',
@@ -741,7 +741,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             <Tag
                               style={{
                                 margin: 0,
-                                fontSize: 11,
+                                fontSize: 12,
                                 borderRadius: 9999,
                                 backgroundColor: opt.is_correct
                                   ? 'var(--c-success-bg)'
@@ -760,7 +760,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               icon={<TrophyIcon />}
                               style={{
                                 margin: 0,
-                                fontSize: 11,
+                                fontSize: 12,
                                 borderRadius: 9999,
                                 backgroundColor: 'var(--c-success-bg)',
                                 color: 'var(--c-success-text)',

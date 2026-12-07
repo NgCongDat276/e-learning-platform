@@ -57,7 +57,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   borderRadius: 9999,
                   fontWeight: 700,
                   textTransform: 'uppercase',
-                  fontSize: 11,
+                  fontSize: 12,
                 }}
               >
                 {t('quiz.overview.tag')}
@@ -65,7 +65,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               {isPassed && (
                 <Tag
                   color="success"
-                  style={{ borderRadius: 9999, fontWeight: 700, fontSize: 11 }}
+                  style={{ borderRadius: 9999, fontWeight: 700, fontSize: 12 }}
                 >
                   {t('quiz.overview.passedBadge')}
                 </Tag>

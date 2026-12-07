@@ -317,7 +317,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: "uppercase",
                 backgroundColor: "var(--c-info-bg)",
                 color: "var(--c-info-text)",
@@ -335,7 +335,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: "uppercase",
                 backgroundColor: "var(--c-warning-bg)",
                 color: "var(--c-warning-text)",
@@ -352,7 +352,7 @@ export const CourseStudentsPage: React.FC = () => {
             style={{
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
               textTransform: "uppercase",
               backgroundColor: "var(--c-success-bg)",
               color: "var(--c-success-text)",
@@ -626,7 +626,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Text>
           </Space>
           <div>
-            <Text type="secondary" style={{ fontSize: 11.5 }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>
               {t("studentColumns.activity", {
                 value: formatRelativeActivity(record.lastActivityAt),
               })}
@@ -721,7 +721,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
+                fontSize: 12,
                 backgroundColor: "var(--c-success-bg)",
                 color: "var(--c-success-text)",
                 border: "1px solid var(--c-success-border)",
@@ -738,7 +738,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
+                fontSize: 12,
                 backgroundColor: "var(--c-info-bg)",
                 color: "var(--c-info-text)",
                 border: "1px solid var(--c-info-border)",
@@ -753,7 +753,7 @@ export const CourseStudentsPage: React.FC = () => {
             style={{
               borderRadius: 9999,
               fontWeight: 600,
-              fontSize: 11,
+              fontSize: 12,
               backgroundColor: "var(--c-surface-sunken)",
               color: token.colorTextSecondary,
               border: `1px solid ${token.colorBorder}`,
@@ -848,7 +848,7 @@ export const CourseStudentsPage: React.FC = () => {
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 0.6,
                   textTransform: "uppercase",
                   backgroundColor: "var(--c-success-bg)",
@@ -945,7 +945,7 @@ export const CourseStudentsPage: React.FC = () => {
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
@@ -999,7 +999,7 @@ export const CourseStudentsPage: React.FC = () => {
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
@@ -1053,7 +1053,7 @@ export const CourseStudentsPage: React.FC = () => {
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
@@ -1115,7 +1115,7 @@ export const CourseStudentsPage: React.FC = () => {
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",

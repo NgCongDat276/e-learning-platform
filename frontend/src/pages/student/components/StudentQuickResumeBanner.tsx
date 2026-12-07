@@ -121,7 +121,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 backgroundColor: 'rgba(0, 0, 0, 0.75)',
                 color: '#fff',
                 borderRadius: 3,
-                fontSize: 10,
+                fontSize: 12,
                 padding: '1px 4px',
                 display: 'flex',
                 alignItems: 'center',
@@ -139,7 +139,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0.5,
                   textTransform: 'uppercase',
                   backgroundColor: 'var(--c-success-bg)',
@@ -179,8 +179,8 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               </Text>
               {hasWatched && (
                 <Space size={4}>
-                  <ClockIcon style={{ fontSize: 11, color: token.colorTextSecondary }} />
-                  <Text type="secondary" style={{ fontSize: 11 }}>
+                  <ClockIcon style={{ fontSize: 12, color: token.colorTextSecondary }} />
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {t('quickResume.pausedAt', { time: formatSeconds(lastLesson.lastWatchedPosition) })}
                   </Text>
                 </Space>
@@ -204,7 +204,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: 11,
+                fontSize: 12,
                 marginBottom: 2,
               }}
             >

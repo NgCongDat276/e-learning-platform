@@ -460,7 +460,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             style={{
                               borderRadius: 9999,
                               fontWeight: 700,
-                              fontSize: 11,
+                              fontSize: 12,
                               backgroundColor: 'var(--c-surface-alt)',
                               border: 'none',
                             }}
@@ -601,7 +601,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             style={{
                               borderRadius: 9999,
                               fontWeight: 700,
-                              fontSize: 10,
+                              fontSize: 12,
                               textTransform: 'uppercase',
                               backgroundColor:
                                 q.question_type === 'single_choice' ? 'var(--c-info-bg)' : 'var(--c-purple-bg)',
@@ -620,11 +620,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                                   ? 'error'
                                   : 'warning'
                             }
-                            style={{ borderRadius: 9999, fontWeight: 700, fontSize: 10 }}
+                            style={{ borderRadius: 9999, fontWeight: 700, fontSize: 12 }}
                           >
                             {t(`difficulty.${q.difficulty}`, { defaultValue: q.difficulty })}
                           </Tag>
-                          <Tag style={{ borderRadius: 9999, fontSize: 10 }}>{t('points', { points: q.points })}</Tag>
+                          <Tag style={{ borderRadius: 9999, fontSize: 12 }}>{t('points', { points: q.points })}</Tag>
                         </Space>
 
                         <Space size="small">
@@ -681,7 +681,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             <Tag
                               icon={<CircleCheckIcon />}
                               color="success"
-                              style={{ borderRadius: 4, fontSize: 11 }}
+                              style={{ borderRadius: 4, fontSize: 12 }}
                             >
                               {t('correct')}
                             </Tag>

@@ -325,7 +325,7 @@ export const RegisterPage: React.FC = () => {
                   color: 'var(--c-text)',
                   borderRadius: 9999,
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 12,
                 }}
               >
                 {t('register.forLecturers')}

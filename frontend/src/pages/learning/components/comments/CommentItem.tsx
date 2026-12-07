@@ -171,7 +171,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                 style={{
                   margin: 0,
                   borderRadius: 9999,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   padding: '0 8px',
                   lineHeight: '18px',
@@ -189,7 +189,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                 style={{
                   margin: 0,
                   borderRadius: 9999,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   padding: '0 8px',
                   lineHeight: '18px',

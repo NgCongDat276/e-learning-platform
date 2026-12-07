@@ -161,7 +161,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
               >
                 {t("header.lessonsProgress", { completed: completedLessons, total: totalLessons, percent: progressPercent })}
               </Text>
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {progressPercent === 100 ? t("header.completed") : t("header.inProgress")}
               </Text>
             </div>

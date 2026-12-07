@@ -325,7 +325,7 @@ export const CourseDetailPage: React.FC = () => {
             style={{
               textTransform: "uppercase",
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
               borderRadius: 9999,
               backgroundColor: "var(--c-success-bg)",
               color: "var(--c-success-text)",
@@ -339,7 +339,7 @@ export const CourseDetailPage: React.FC = () => {
               style={{
                 textTransform: "uppercase",
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 borderRadius: 9999,
                 backgroundColor: "var(--c-warning-bg)",
                 color: "var(--c-warning-text)",
@@ -691,7 +691,7 @@ export const CourseDetailPage: React.FC = () => {
                         padding: "2px 10px",
                         borderRadius: 9999,
                         textTransform: "uppercase",
-                        fontSize: 11,
+                        fontSize: 12,
                       }}
                     >
                       {enrollmentStatus.isAuthor
@@ -748,7 +748,7 @@ export const CourseDetailPage: React.FC = () => {
                         style={{
                           borderRadius: 9999,
                           fontWeight: 600,
-                          fontSize: 11,
+                          fontSize: 12,
                           backgroundColor: "var(--c-success-bg)",
                           color: "var(--c-success-text)",
                           border: "1px solid var(--c-success-border)",

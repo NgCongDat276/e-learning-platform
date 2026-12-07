@@ -46,6 +46,7 @@ const NavLink: React.FC<NavLinkProps> = ({ item, color, onClick }) => {
     fontWeight: 500,
     fontSize: 14,
     whiteSpace: "nowrap" as const,
+    padding: "4px 0",
   };
 
   return item.to ? (
@@ -100,7 +101,7 @@ export const HomeHeader: React.FC = () => {
             <div style={{ marginTop: 6 }}>
               <Tag
                 style={{
-                  fontSize: 10,
+                  fontSize: 12,
                   backgroundColor: "var(--c-warning-bg)",
                   color: "var(--c-warning-text)",
                   borderColor: "var(--c-warning-border)",
@@ -233,7 +234,7 @@ export const HomeHeader: React.FC = () => {
             </Text>
             <span
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary,
                 color: "var(--c-ink-fixed)",
@@ -265,7 +266,7 @@ export const HomeHeader: React.FC = () => {
                   style={{
                     textTransform: "uppercase",
                     fontWeight: 700,
-                    fontSize: 11,
+                    fontSize: 12,
                     borderRadius: 9999,
                     backgroundColor: isAdmin
                       ? "var(--c-warning-bg)"

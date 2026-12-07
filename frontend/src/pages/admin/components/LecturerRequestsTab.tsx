@@ -365,7 +365,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               rel="noopener noreferrer"
               style={{ padding: 0, height: 'auto', fontSize: 12, color: token.colorInfo }}
             >
-              {t('viewCv')} <Link2Icon style={{ fontSize: 10 }} />
+              {t('viewCv')} <Link2Icon style={{ fontSize: 12 }} />
             </Button>
           )}
         </Space>
@@ -415,7 +415,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               {t('reviewedBy')} <Text strong>{record.reviewer?.full_name || t('common:role.admin')}</Text>
             </Text>
             {record.reviewed_at && (
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {new Date(record.reviewed_at).toLocaleDateString(getNumberLocale(), {
                   day: '2-digit',
                   month: '2-digit',

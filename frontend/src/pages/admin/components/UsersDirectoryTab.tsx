@@ -256,7 +256,7 @@ export const UsersDirectoryTab: React.FC = () => {
                   color="default"
                   style={{
                     marginLeft: 8,
-                    fontSize: 11,
+                    fontSize: 12,
                     borderRadius: 9999,
                     border: `1px solid ${token.colorText}`,
                   }}
@@ -443,6 +443,7 @@ export const UsersDirectoryTab: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -464,6 +465,7 @@ export const UsersDirectoryTab: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -485,6 +487,7 @@ export const UsersDirectoryTab: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -506,6 +509,7 @@ export const UsersDirectoryTab: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >

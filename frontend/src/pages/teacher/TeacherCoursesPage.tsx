@@ -601,7 +601,7 @@ export const TeacherCoursesPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '16px 24px 48px' }}>
+    <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 40 }}>
       {/* Header Banner */}
       <div
         style={{
@@ -682,6 +682,7 @@ export const TeacherCoursesPage: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -704,6 +705,7 @@ export const TeacherCoursesPage: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -726,6 +728,7 @@ export const TeacherCoursesPage: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -748,6 +751,7 @@ export const TeacherCoursesPage: React.FC = () => {
               borderRadius: 8,
               borderColor: token.colorBorder,
               boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >

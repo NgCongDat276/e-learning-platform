@@ -30,7 +30,7 @@ export const TeachWithUsSection: React.FC = () => {
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 backgroundColor: token.colorPrimary,
                 color: 'var(--c-ink-fixed)',
                 border: 'none',

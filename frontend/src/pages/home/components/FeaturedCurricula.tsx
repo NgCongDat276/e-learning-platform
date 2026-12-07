@@ -76,7 +76,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: 'uppercase',
                 backgroundColor: token.colorBgLayout,
                 borderColor: token.colorBorder,
@@ -89,7 +89,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                 style={{
                   borderRadius: 9999,
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 12,
                   backgroundColor: 'var(--c-success-bg)',
                   color: 'var(--c-success-text)',
                   borderColor: 'var(--c-success-border)',
@@ -220,7 +220,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             style={{
                               borderRadius: 9999,
                               fontWeight: 700,
-                              fontSize: 11,
+                              fontSize: 12,
                               backgroundColor:
                                 isAdvanced ? 'var(--c-danger-bg)' : isIntermediate ? 'var(--c-warning-bg)' : 'var(--c-success-bg)',
                               color:
@@ -235,7 +235,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 600,
-                                fontSize: 11,
+                                fontSize: 12,
                                 backgroundColor: 'var(--c-surface)',
                                 color: 'var(--c-text)',
                                 border: '1px solid var(--c-text)',
@@ -280,7 +280,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                           <Text strong style={{ fontSize: 13, display: 'block', lineHeight: 1.2 }}>
                             {instructorName}
                           </Text>
-                          <Text type="secondary" style={{ fontSize: 11 }}>
+                          <Text type="secondary" style={{ fontSize: 12 }}>
                             {(course.users?.teacher_profile?.degree &&
                               getDegreeLabel(course.users.teacher_profile.degree)) ||
                               t('featured.verifiedInstructor')}
@@ -304,7 +304,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         <Text strong style={{ fontSize: 18, color: token.colorText, display: 'block' }}>
                           {formatPrice(course.price)}
                         </Text>
-                        <Text type="secondary" style={{ fontSize: 11 }}>
+                        <Text type="secondary" style={{ fontSize: 12 }}>
                           <BookIcon style={{ marginRight: 4 }} />
                           {t('featured.chapters', { count: chaptersCount })} {enrollmentsCount > 0 ? `· ${t('featured.enrolled', { count: enrollmentsCount })}` : ''}
                         </Text>

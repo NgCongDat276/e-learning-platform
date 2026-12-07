@@ -167,7 +167,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           </Text>
           <Text style={{ fontSize: 12 }}>
             {t('orders.lecturer')}: <Text strong style={{ color: 'var(--c-success-text)' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
-            <Tag style={{ borderRadius: 9999, fontSize: 10 }}>
+            <Tag style={{ borderRadius: 9999, fontSize: 12 }}>
               {SOURCE_LABEL_KEY[r.commissionSource]
                 ? t(SOURCE_LABEL_KEY[r.commissionSource])
                 : r.commissionSource}
