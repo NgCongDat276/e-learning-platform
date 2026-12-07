@@ -517,7 +517,7 @@ export const CourseStudentsPage: React.FC = () => {
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
@@ -1159,7 +1159,7 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "analytics"
                   ? token.colorPrimary
                   : token.colorBgContainer,
-              color: token.colorText,
+              color: activeTab === "analytics" ? "var(--c-ink-fixed)" : token.colorText,
               border: `1px solid ${
                 activeTab === "analytics" ? token.colorText : token.colorBorder
               }`,
@@ -1181,7 +1181,7 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "students"
                   ? token.colorPrimary
                   : token.colorBgContainer,
-              color: token.colorText,
+              color: activeTab === "students" ? "var(--c-ink-fixed)" : token.colorText,
               border: `1px solid ${
                 activeTab === "students" ? token.colorText : token.colorBorder
               }`,

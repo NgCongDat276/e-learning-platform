@@ -20,7 +20,7 @@ interface CourseStatsTableProps {
 }
 
 const STATUS_COLOR: Record<string, { bg: string; text: string; labelKey: string }> = {
-  published: { bg: 'var(--c-success-bg)', text: '#059669', labelKey: 'common:courseStatus.published' },
+  published: { bg: 'var(--c-success-bg)', text: 'var(--c-success-text)', labelKey: 'common:courseStatus.published' },
   draft: { bg: 'var(--c-warning-bg)', text: 'var(--c-warning-text)', labelKey: 'common:courseStatus.draft' },
   hidden: { bg: 'var(--c-surface-sunken)', text: 'var(--c-text-muted)', labelKey: 'common:courseStatus.hidden' },
 };

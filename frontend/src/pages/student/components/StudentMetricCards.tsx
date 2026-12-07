@@ -192,7 +192,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#2563eb',
+                color: 'var(--c-info-text)',
                 fontSize: 22,
                 flexShrink: 0,
               }}

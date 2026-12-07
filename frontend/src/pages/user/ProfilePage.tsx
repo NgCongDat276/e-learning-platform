@@ -251,7 +251,7 @@ export const ProfilePage: React.FC = () => {
                     style={{
                       borderRadius: 9999,
                       backgroundColor: 'var(--c-danger-bg)',
-                      color: '#ef4444',
+                      color: 'var(--c-danger-text)',
                       border: '1px solid var(--c-danger-border)',
                       fontWeight: 600,
                     }}

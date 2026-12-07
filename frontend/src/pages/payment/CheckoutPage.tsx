@@ -427,7 +427,7 @@ export const CheckoutPage: React.FC = () => {
                   <Text strong style={{ fontSize: 16 }}>
                     {t('checkout.totalAmount')}
                   </Text>
-                  <Title level={3} style={{ margin: 0, color: '#059669' }}>
+                  <Title level={3} style={{ margin: 0, color: 'var(--c-success-text)' }}>
                     {formatVnd(order.grossAmount)}
                   </Title>
                 </div>
@@ -471,7 +471,7 @@ export const CheckoutPage: React.FC = () => {
             <Card style={cardStyle('#059669')}>
               <div style={{ textAlign: 'center', padding: '16px 8px' }}>
                 <CircleCheckIcon
-                  style={{ fontSize: 56, color: '#059669', marginBottom: 12 }}
+                  style={{ fontSize: 56, color: 'var(--c-success-text)', marginBottom: 12 }}
                 />
                 <Title level={3} style={{ margin: '0 0 8px 0' }}>
                   {t('checkout.paidTitle')}
@@ -551,7 +551,7 @@ export const CheckoutPage: React.FC = () => {
             <Card style={cardStyle('#ef4444')}>
               <div style={{ textAlign: 'center', padding: '20px 8px' }}>
                 <CircleXIcon
-                  style={{ fontSize: 52, color: '#ef4444', marginBottom: 12 }}
+                  style={{ fontSize: 52, color: 'var(--c-danger-text)', marginBottom: 12 }}
                 />
                 <Title level={3} style={{ margin: '0 0 8px 0' }}>
                   {order.status === 'expired'
@@ -654,7 +654,7 @@ export const CheckoutPage: React.FC = () => {
                   />
                 )}
                 <Space style={{ marginTop: 12 }}>
-                  <ShieldCheckIcon style={{ color: '#059669' }} />
+                  <ShieldCheckIcon style={{ color: 'var(--c-success-text)' }} />
                   <Text strong>VietQR · Napas 24/7</Text>
                 </Space>
               </div>
@@ -696,7 +696,7 @@ export const CheckoutPage: React.FC = () => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Text type="secondary">{t('checkout.amount')}</Text>
                     <Space size="small">
-                      <Text strong style={{ color: '#059669' }}>
+                      <Text strong style={{ color: 'var(--c-success-text)' }}>
                         {formatVnd(order.grossAmount)}
                       </Text>
                       <Button

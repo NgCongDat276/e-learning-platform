@@ -121,7 +121,7 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                           {lesson.is_completed ? (
                             <CircleCheckIcon
                               style={{
-                                color: "#059669",
+                                color: "var(--c-success-text)",
                                 fontSize: 16,
                                 flexShrink: 0,
                               }}

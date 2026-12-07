@@ -158,7 +158,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
               {t('quiz.overview.passingBenchmark')}
             </Text>
-            <Text strong style={{ fontSize: 18, color: '#059669' }}>
+            <Text strong style={{ fontSize: 18, color: 'var(--c-success-text)' }}>
               {t('quiz.overview.passingScore', { score: quiz.passing_score })}
             </Text>
           </div>
@@ -219,7 +219,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                 fontSize: 18,
                 color:
                   (studentSummary?.best_score || 0) >= quiz.passing_score
-                    ? '#059669'
+                    ? 'var(--c-success-text)'
                     : token.colorText,
               }}
             >
@@ -304,7 +304,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                       strong
                       style={{
                         fontSize: 18,
-                        color: attempt.is_passed ? '#059669' : '#dc2626',
+                        color: attempt.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                       }}
                     >
                       {attempt.score}%

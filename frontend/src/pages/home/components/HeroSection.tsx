@@ -127,7 +127,7 @@ export const HeroSection: React.FC = () => {
         }}
       >
         <Space size={8}>
-          <ShieldCheckIcon style={{ color: '#2563eb', fontSize: 16 }} />
+          <ShieldCheckIcon style={{ color: 'var(--c-info-text)', fontSize: 16 }} />
           <span>
             <Trans i18nKey="hero.vetted" ns="home" components={{ strong: <strong /> }} />
           </span>

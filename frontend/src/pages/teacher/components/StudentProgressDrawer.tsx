@@ -256,11 +256,11 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                 const isLast = idx === ch.items.length - 1;
                 const typeIcon =
                   item.lessonType === 'video' ? (
-                    <CirclePlayIcon style={{ color: '#2563eb' }} />
+                    <CirclePlayIcon style={{ color: 'var(--c-info-text)' }} />
                   ) : item.lessonType === 'quiz' ? (
-                    <CircleHelpIcon style={{ color: '#d97706' }} />
+                    <CircleHelpIcon style={{ color: 'var(--c-warning-text)' }} />
                   ) : (
-                    <FileTextIcon style={{ color: '#059669' }} />
+                    <FileTextIcon style={{ color: 'var(--c-success-text)' }} />
                   );
 
                 return (

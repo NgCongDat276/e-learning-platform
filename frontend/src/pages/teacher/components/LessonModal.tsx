@@ -319,7 +319,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
           onClick={handleSubmit}
           style={{
             backgroundColor: token.colorPrimary,
-            color: token.colorText,
+            color: 'var(--c-ink-fixed)',
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 600,
@@ -454,7 +454,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
 
             {!!(uploadedFileName || contentUrl) && !uploading && (
               <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <CircleCheckIcon style={{ color: '#059669' }} />
+                <CircleCheckIcon style={{ color: 'var(--c-success-text)' }} />
                 <Text style={{ fontSize: 12 }}>
                   {uploadedFileName
                     ? t('lessonModal.ready', { name: uploadedFileName })

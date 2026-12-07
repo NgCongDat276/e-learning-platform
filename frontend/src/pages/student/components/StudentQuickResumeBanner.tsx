@@ -52,7 +52,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
   const renderLessonTypeIcon = (type: string) => {
     switch (type) {
       case 'video':
-        return <CirclePlayIcon style={{ color: '#2563eb' }} />;
+        return <CirclePlayIcon style={{ color: 'var(--c-info-text)' }} />;
       case 'quiz':
         return <CircleHelpIcon style={{ color: '#7c3aed' }} />;
       default:

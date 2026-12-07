@@ -197,7 +197,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               justifyContent: "center",
             }}
           >
-            <SettingsIcon style={{ color: "#2563eb", fontSize: 16 }} />
+            <SettingsIcon style={{ color: "var(--c-info-text)", fontSize: 16 }} />
           </div>
           <div>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>

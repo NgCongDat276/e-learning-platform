@@ -24,7 +24,7 @@ export const QuizNotConfigured: React.FC = () => {
       <CircleHelpIcon
         style={{
           fontSize: 44,
-          color: '#f59e0b',
+          color: 'var(--c-warning-text)',
           marginBottom: 16,
         }}
       />

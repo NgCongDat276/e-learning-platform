@@ -323,7 +323,7 @@ export const CourseBuilderPage: React.FC = () => {
                   textTransform: 'uppercase',
                   backgroundColor:
                     course?.status === 'published' ? 'var(--c-success-bg)' : 'var(--c-warning-bg)',
-                  color: course?.status === 'published' ? '#059669' : 'var(--c-warning-text)',
+                  color: course?.status === 'published' ? 'var(--c-success-text)' : 'var(--c-warning-text)',
                   border: `1px solid ${
                     course?.status === 'published' ? 'var(--c-success-border)' : 'var(--c-warning-border)'
                   }`,
@@ -377,7 +377,7 @@ export const CourseBuilderPage: React.FC = () => {
               onClick={handleOpenAddChapter}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 border: `1px solid ${token.colorText}`,
                 borderRadius: 4,
                 fontWeight: 600,
@@ -426,7 +426,7 @@ export const CourseBuilderPage: React.FC = () => {
             </Text>
           </Space>
           <Space size="small">
-            <CloudUploadIcon style={{ color: '#059669' }} />
+            <CloudUploadIcon style={{ color: 'var(--c-success-text)' }} />
             <Text type="secondary" style={{ fontSize: 13 }}>
               {t('stats.storageActive')}
             </Text>
@@ -463,7 +463,7 @@ export const CourseBuilderPage: React.FC = () => {
               onClick={handleOpenAddChapter}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 border: `1px solid ${token.colorText}`,
                 fontWeight: 600,
                 marginTop: 12,
@@ -592,7 +592,7 @@ export const CourseBuilderPage: React.FC = () => {
                       onClick={() => handleOpenAddLesson(chapter)}
                       style={{
                         backgroundColor: token.colorPrimary,
-                        color: token.colorText,
+                        color: 'var(--c-ink-fixed)',
                         border: `1px solid ${token.colorText}`,
                         fontWeight: 600,
                         borderRadius: 4,
@@ -627,12 +627,12 @@ export const CourseBuilderPage: React.FC = () => {
 
                         const renderTypeIcon = () => {
                           if (lesson.lesson_type === 'quiz') {
-                            return <CircleHelpIcon style={{ color: '#2563eb', fontSize: 16 }} />;
+                            return <CircleHelpIcon style={{ color: 'var(--c-info-text)', fontSize: 16 }} />;
                           }
                           if (lesson.lesson_type === 'text') {
-                            return <FileTextIcon style={{ color: '#f59e0b', fontSize: 16 }} />;
+                            return <FileTextIcon style={{ color: 'var(--c-warning-text)', fontSize: 16 }} />;
                           }
-                          return <CirclePlayIcon style={{ color: '#059669', fontSize: 16 }} />;
+                          return <CirclePlayIcon style={{ color: 'var(--c-success-text)', fontSize: 16 }} />;
                         };
 
                         const durationMinutes = lesson.duration_seconds

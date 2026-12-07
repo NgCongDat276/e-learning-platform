@@ -110,7 +110,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
           onClick={handleSubmit}
           style={{
             backgroundColor: token.colorPrimary,
-            color: token.colorText,
+            color: 'var(--c-ink-fixed)',
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 600,

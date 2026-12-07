@@ -64,7 +64,7 @@ export const UserManagementPage: React.FC = () => {
               count={pendingCount}
               overflowCount={99}
               style={{
-                backgroundColor: '#ef4444',
+                backgroundColor: '#dc2626',
                 color: '#ffffff',
                 fontWeight: 700,
                 boxShadow: 'none',

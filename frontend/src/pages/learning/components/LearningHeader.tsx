@@ -177,7 +177,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
 
           {progressPercent === 100 && (
             <Tooltip title={t("header.allCompletedCongrats")}>
-              <TrophyIcon style={{ color: "#059669", fontSize: 18 }} />
+              <TrophyIcon style={{ color: "var(--c-success-text)", fontSize: 18 }} />
             </Tooltip>
           )}
         </div>

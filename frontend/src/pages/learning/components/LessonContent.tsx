@@ -136,7 +136,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 gap: 6,
               }}
             >
-              <CircleCheckIcon style={{ color: "#059669" }} />
+              <CircleCheckIcon style={{ color: "var(--c-success-text)" }} />
               {t("lessonContent.assessmentPassed")}
             </Tag>
           ) : null
@@ -146,7 +146,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             loading={togglingCompletion}
             icon={
               lesson.is_completed ? (
-                <CircleCheckIcon style={{ color: "#059669" }} />
+                <CircleCheckIcon style={{ color: "var(--c-success-text)" }} />
               ) : (
                 <CircleCheckIcon />
               )

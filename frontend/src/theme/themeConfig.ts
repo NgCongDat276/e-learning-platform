@@ -8,6 +8,9 @@ interface Palette {
   container: string;
   text: string;
   textSecondary: string;
+  textMuted: string;
+  success: string;
+  error: string;
   border: string;
   tooltip: string;
   shadow: string;
@@ -19,6 +22,9 @@ const PALETTES: Record<ThemeMode, Palette> = {
     container: "#ffffff", // Paper White (Cards, modals)
     text: "#262626", // Ink (Primary text)
     textSecondary: "#525252", // Muted (Descriptions, meta)
+    textMuted: "#6b6b6b", // Captions, placeholders (5.3:1 on white)
+    success: "#047857",
+    error: "#dc2626",
     border: "#e5e5e5", // Rule (Dividers, borders)
     tooltip: "#262626", // Ink background for Tooltips
     shadow: "#262626",
@@ -28,6 +34,9 @@ const PALETTES: Record<ThemeMode, Palette> = {
     container: "#1f1f1f",
     text: "#f0f0f0",
     textSecondary: "#b3b3b3",
+    textMuted: "#9a9a9a",
+    success: "#34d399",
+    error: "#f87171",
     border: "#3d3d3d",
     tooltip: "#3d3d3d",
     shadow: "#000000",
@@ -53,12 +62,15 @@ export const getThemeConfig = (mode: ThemeMode): ThemeConfig => {
       colorBgContainer: palette.container,
       colorText: palette.text,
       colorTextSecondary: palette.textSecondary,
+      colorTextDescription: palette.textMuted,
+      colorTextTertiary: palette.textMuted,
+      colorTextPlaceholder: palette.textMuted,
       colorBorder: palette.border,
       colorBorderSecondary: palette.border,
 
       // 2. Feedback / Learning Status
-      colorSuccess: "#059669", // Completed, Passed quiz
-      colorError: "#ef4444", // Failed, Expired, Input error
+      colorSuccess: palette.success, // Completed, Passed quiz
+      colorError: palette.error, // Failed, Expired, Input error
       colorWarning: "#f59e0b", // Due soon, Warning
       colorInfo: "#2563eb", // Instructor note, info
 
@@ -85,6 +97,18 @@ export const getThemeConfig = (mode: ThemeMode): ThemeConfig => {
       },
       Tag: {
         borderRadiusSM: 9999, // Pill tags
+      },
+      // Lime on a light surface is 1.5:1, so the selected nav/tab label stays ink; lime stays on the indicator line.
+      Menu: {
+        itemSelectedColor: palette.text,
+        horizontalItemSelectedColor: palette.text,
+        itemHoverColor: palette.text,
+        horizontalItemHoverColor: palette.text,
+      },
+      Tabs: {
+        itemSelectedColor: palette.text,
+        itemHoverColor: palette.text,
+        itemActiveColor: palette.text,
       },
       Progress: {
         defaultColor: "#a3e635", // Lime progress stroke

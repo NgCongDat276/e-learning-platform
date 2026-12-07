@@ -70,6 +70,7 @@
   --c-purple-bg: #faf5ff;
   --c-purple-border: #e9d5ff;
   --c-purple-text: #7e22ce;
+  --c-indigo-text: #4338ca;
 }
 
 [data-theme='dark'] {
@@ -101,6 +102,7 @@
   --c-purple-bg: #2a1740;
   --c-purple-border: #5b3a8a;
   --c-purple-text: #d8b4fe;
+  --c-indigo-text: #a5b4fc;
 }
 
 *, *::before, *::after {
@@ -151,4 +153,47 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* antd preset tag colors miss 4.5:1 on their tinted backgrounds; map them to the checked status tokens. */
+.ant-tag.ant-tag-filled.ant-tag-green:not(.ant-tag-disabled):not(.ant-tag-solid),
+.ant-tag.ant-tag-filled.ant-tag-success:not(.ant-tag-disabled):not(.ant-tag-solid) {
+  color: var(--c-success-text);
+  background: var(--c-success-bg);
+  border-color: var(--c-success-border);
+}
+
+.ant-tag.ant-tag-filled.ant-tag-cyan:not(.ant-tag-disabled):not(.ant-tag-solid),
+.ant-tag.ant-tag-filled.ant-tag-blue:not(.ant-tag-disabled):not(.ant-tag-solid) {
+  color: var(--c-info-text);
+  background: var(--c-info-bg);
+  border-color: var(--c-info-border);
+}
+
+.ant-tag.ant-tag-filled.ant-tag-purple:not(.ant-tag-disabled):not(.ant-tag-solid) {
+  color: var(--c-purple-text);
+  background: var(--c-purple-bg);
+  border-color: var(--c-purple-border);
+}
+
+.ant-tag.ant-tag-filled.ant-tag-warning:not(.ant-tag-disabled):not(.ant-tag-solid) {
+  color: var(--c-warning-text);
+  background: var(--c-warning-bg);
+  border-color: var(--c-warning-border);
+}
+
+.ant-tag.ant-tag-filled.ant-tag-error:not(.ant-tag-disabled):not(.ant-tag-solid) {
+  color: var(--c-danger-text);
+  background: var(--c-danger-bg);
+  border-color: var(--c-danger-border);
+}
+
+/* Lime page number on white is 1.5:1; keep the lime border and use ink for the digit. */
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--c-text);
+}
+
+/* White text on the dark-theme error red is 3.6:1; use the darker red for count badges in both themes. */
+.ant-badge .ant-scroll-number.ant-badge-count:not(.ant-badge-count-dot) {
+  background: #dc2626;
 }
