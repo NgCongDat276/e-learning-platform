@@ -2,6 +2,7 @@
   "language": {
     "label": "Language"
   },
+  "skipToContent": "Skip to main content",
   "filters": {
     "level": "Level",
     "price": "Price",

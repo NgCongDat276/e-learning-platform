@@ -336,7 +336,7 @@ export const TeacherRevenuePage: React.FC = () => {
         <Space align="center">
           <WalletIcon style={{ fontSize: 26 }} />
           <div>
-            <Title level={3} style={{ margin: 0 }}>
+            <Title level={1} style={{ margin: 0, fontSize: 24 }}>
               {t('page.title')}
             </Title>
             <Text type="secondary">

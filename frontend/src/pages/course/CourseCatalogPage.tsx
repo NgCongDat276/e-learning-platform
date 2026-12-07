@@ -252,7 +252,7 @@ export const CourseCatalogPage: React.FC = () => {
             <BookOpenIcon style={{ marginRight: 4 }} />
             {t('catalog.kicker')}
           </Tag>
-          <Title level={2} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
+          <Title level={1} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
             {t('catalog.title')}
           </Title>
           <Paragraph

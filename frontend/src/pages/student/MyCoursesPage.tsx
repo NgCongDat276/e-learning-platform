@@ -233,7 +233,7 @@ export const MyCoursesPage: React.FC = () => {
                 {t('myCourses.portalSubtitle')}
               </Text>
             </div>
-            <Title level={2} style={{ margin: 0, fontSize: 28, letterSpacing: -0.6 }}>
+            <Title level={1} style={{ margin: 0, fontSize: 28, letterSpacing: -0.6 }}>
               {t('myCourses.title')}
             </Title>
             <Paragraph

@@ -96,7 +96,7 @@ export const UserManagementPage: React.FC = () => {
           </Text>
         </Space>
         <Title
-          level={2}
+          level={1}
           style={{
             margin: 0,
             fontSize: 32,

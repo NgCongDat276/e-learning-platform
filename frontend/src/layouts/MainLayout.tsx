@@ -20,6 +20,7 @@ import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { SkipLink } from "../components/SkipLink";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
@@ -205,6 +206,7 @@ export const MainLayout: React.FC = () => {
     <Layout
       style={{ minHeight: "100vh", backgroundColor: token.colorBgLayout }}
     >
+      <SkipLink />
       {/* Top Header */}
       <Header
         style={{
@@ -427,6 +429,7 @@ export const MainLayout: React.FC = () => {
 
       {/* Main Body */}
       <Content
+        id="main-content"
         style={{
           maxWidth: 1160,
           width: "100%",

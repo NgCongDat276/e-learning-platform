@@ -80,7 +80,7 @@ export const LoginPage: React.FC = () => {
           <LogInIcon style={{ fontSize: 24, color: 'var(--c-ink-fixed)' }} />
         </div>
 
-        <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
+        <Title level={1} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
           {t('login.title')}
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>

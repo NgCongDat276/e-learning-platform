@@ -2,6 +2,7 @@
   "language": {
     "label": "Ngôn ngữ"
   },
+  "skipToContent": "Chuyển đến nội dung chính",
   "filters": {
     "level": "Cấp độ",
     "price": "Mức giá",
