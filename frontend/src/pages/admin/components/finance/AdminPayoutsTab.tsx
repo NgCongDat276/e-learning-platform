@@ -227,7 +227,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => (
-        <Text strong style={{ color: '#059669' }}>
+        <Text strong style={{ color: 'var(--c-success-text)' }}>
           {formatVnd(v)}
         </Text>
       ),
@@ -398,7 +398,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         width={520}
         title={
           <Space>
-            <CircleCheckIcon style={{ color: '#059669' }} />
+            <CircleCheckIcon style={{ color: 'var(--c-success-text)' }} />
             <span>{t('payouts.completeModal.title')}</span>
           </Space>
         }
@@ -433,7 +433,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                   background: '#ffffff',
                 }}
               />
-              <Title level={4} style={{ margin: '10px 0 2px 0', color: '#059669' }}>
+              <Title level={4} style={{ margin: '10px 0 2px 0', color: 'var(--c-success-text)' }}>
                 {formatVnd(selectedPayout.amount)}
               </Title>
               <Text strong>
@@ -504,7 +504,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         footer={null}
         title={
           <Space>
-            <CircleXIcon style={{ color: '#ef4444' }} />
+            <CircleXIcon style={{ color: 'var(--c-danger-text)' }} />
             <span>{t('payouts.rejectModal.title')}</span>
           </Space>
         }

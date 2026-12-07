@@ -477,13 +477,13 @@ export const CommissionSettingsTab: React.FC = () => {
                 <Divider style={{ margin: '6px 0' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Text>{t('commission.simulator.adminProfit', { rate: defaultRate })}</Text>
-                  <Text strong style={{ color: '#2563eb' }}>
+                  <Text strong style={{ color: 'var(--c-info-text)' }}>
                     {simAdmin.toLocaleString(getNumberLocale())} ₫
                   </Text>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Text>{t('commission.simulator.lecturerEarnings', { rate: 100 - defaultRate })}</Text>
-                  <Text strong style={{ color: '#059669' }}>
+                  <Text strong style={{ color: 'var(--c-success-text)' }}>
                     {simLecturer.toLocaleString(getNumberLocale())} ₫
                   </Text>
                 </div>

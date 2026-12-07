@@ -209,7 +209,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               strong
               style={{
                 fontSize: 15,
-                color: record.is_passed ? '#059669' : '#ef4444',
+                color: record.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
               }}
             >
               {record.score}%
@@ -382,7 +382,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     level={3}
                     style={{
                       margin: '4px 0 2px 0',
-                      color: '#059669',
+                      color: 'var(--c-success-text)',
                     }}
                   >
                     {summary.pass_rate !== null ? `${summary.pass_rate}%` : '—'}
@@ -461,7 +461,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Card
               title={
                 <Space size={8}>
-                  <TriangleAlertIcon style={{ color: '#f59e0b' }} />
+                  <TriangleAlertIcon style={{ color: 'var(--c-warning-text)' }} />
                   <Text strong style={{ fontSize: 15 }}>
                     {t('hardest.title')}
                   </Text>

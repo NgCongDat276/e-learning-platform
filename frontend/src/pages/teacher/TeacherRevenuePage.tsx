@@ -190,7 +190,7 @@ export const TeacherRevenuePage: React.FC = () => {
       dataIndex: 'lecturerNetAmount',
       align: 'right',
       render: (v: number) => (
-        <Text strong style={{ color: '#059669' }}>
+        <Text strong style={{ color: 'var(--c-success-text)' }}>
           +{formatVnd(v)}
         </Text>
       ),
@@ -445,7 +445,7 @@ export const TeacherRevenuePage: React.FC = () => {
               <Text type="secondary">
                 <DollarSignIcon /> {t('stats.totalNet')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-info-text)' }}>
                 {formatVnd(wallet?.totalNetEarned || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
@@ -460,7 +460,7 @@ export const TeacherRevenuePage: React.FC = () => {
               <Text type="secondary">
                 <WalletIcon /> {t('stats.available')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-success-text)' }}>
                 {formatVnd(wallet?.availableBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>

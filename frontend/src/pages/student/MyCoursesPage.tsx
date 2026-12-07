@@ -590,7 +590,7 @@ export const MyCoursesPage: React.FC = () => {
                           <Text type="secondary">
                             {t('myCourses.lessonsDone', { completed: completedLessons, total: totalLessons })}
                           </Text>
-                          <Text strong style={{ color: isCompleted ? '#059669' : token.colorText }}>
+                          <Text strong style={{ color: isCompleted ? 'var(--c-success-text)' : token.colorText }}>
                             {progressPercent}%
                           </Text>
                         </div>

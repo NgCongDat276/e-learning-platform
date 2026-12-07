@@ -251,7 +251,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
                 height: 105,
                 fontSize: 10,
                 fontWeight: 600,
-                color: token.colorTextQuaternary || 'var(--c-text-subtle)',
+                color: 'var(--c-text-subtle)',
                 userSelect: 'none',
                 textAlign: 'right',
                 paddingRight: 4,

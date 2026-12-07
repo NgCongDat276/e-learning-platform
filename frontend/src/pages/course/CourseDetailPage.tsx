@@ -540,7 +540,7 @@ export const CourseDetailPage: React.FC = () => {
                                 />
                               ) : (
                                 <CirclePlayIcon
-                                  style={{ color: "#059669" }}
+                                  style={{ color: "var(--c-success-text)" }}
                                 />
                               )}
                               <Text style={{ fontSize: 14 }}>
@@ -750,7 +750,7 @@ export const CourseDetailPage: React.FC = () => {
                           fontWeight: 600,
                           fontSize: 11,
                           backgroundColor: "var(--c-success-bg)",
-                          color: "#059669",
+                          color: "var(--c-success-text)",
                           border: "1px solid var(--c-success-border)",
                         }}
                       >
@@ -850,25 +850,25 @@ export const CourseDetailPage: React.FC = () => {
                 style={{ display: "flex", flexDirection: "column", gap: 12 }}
               >
                 <Space size="small">
-                  <CircleCheckIcon style={{ color: "#059669" }} />
+                  <CircleCheckIcon style={{ color: "var(--c-success-text)" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.lifetimeAccess")}
                   </Text>
                 </Space>
                 <Space size="small">
-                  <CircleCheckIcon style={{ color: "#059669" }} />
+                  <CircleCheckIcon style={{ color: "var(--c-success-text)" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.exercises")}
                   </Text>
                 </Space>
                 <Space size="small">
-                  <ShieldCheckIcon style={{ color: "#059669" }} />
+                  <ShieldCheckIcon style={{ color: "var(--c-success-text)" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.record")}
                   </Text>
                 </Space>
                 <Space size="small">
-                  <GlobeIcon style={{ color: "#059669" }} />
+                  <GlobeIcon style={{ color: "var(--c-success-text)" }} />
                   <Text style={{ fontSize: 13 }}>
                     {t("detail.checklist.selfPaced")}
                   </Text>

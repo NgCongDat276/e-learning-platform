@@ -306,7 +306,7 @@ export const UsersDirectoryTab: React.FC = () => {
           );
         }
         return (
-          <Text type="secondary" style={{ fontSize: 12, color: token.colorTextDisabled }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             —
           </Text>
         );
@@ -342,7 +342,7 @@ export const UsersDirectoryTab: React.FC = () => {
             icon={<CircleCheckIcon />}
             style={{
               backgroundColor: 'var(--c-success-bg)',
-              color: '#059669',
+              color: 'var(--c-success-text)',
               border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
@@ -356,7 +356,7 @@ export const UsersDirectoryTab: React.FC = () => {
             icon={<BanIcon />}
             style={{
               backgroundColor: 'var(--c-danger-bg)',
-              color: '#ef4444',
+              color: 'var(--c-danger-text)',
               border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 600,
@@ -419,7 +419,7 @@ export const UsersDirectoryTab: React.FC = () => {
                 ...(willActivate
                   ? {
                       borderColor: '#059669',
-                      color: '#059669',
+                      color: 'var(--c-success-text)',
                     }
                   : {}),
               }}
@@ -472,7 +472,7 @@ export const UsersDirectoryTab: React.FC = () => {
                 <CircleCheckIcon style={{ marginRight: 6 }} />
                 {t('directory.metrics.activeInView')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-success-text)' }}>
                 {stats.active}
               </Title>
             </Space>
@@ -493,7 +493,7 @@ export const UsersDirectoryTab: React.FC = () => {
                 <GraduationCapIcon style={{ marginRight: 6 }} />
                 {t('directory.metrics.lecturersInView')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-indigo-text)' }}>
                 {stats.lecturers}
               </Title>
             </Space>

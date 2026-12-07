@@ -139,7 +139,7 @@ export const AdminFinancePage: React.FC = () => {
               <Text type="secondary">
                 <DollarSignIcon /> {t('cards.adminProfit')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-info-text)' }}>
                 {formatVnd(summary?.allTime.adminProfit || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
@@ -155,7 +155,7 @@ export const AdminFinancePage: React.FC = () => {
               <Text type="secondary">
                 <WalletIcon /> {t('cards.lecturerEarnings')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-success-text)' }}>
                 {formatVnd(summary?.allTime.lecturerNet || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
@@ -171,7 +171,7 @@ export const AdminFinancePage: React.FC = () => {
               <Text type="secondary">
                 <LandmarkIcon /> {t('cards.pendingPayouts')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#f59e0b' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-warning-text)' }}>
                 {formatVnd(summary?.pendingPayouts.totalAmount || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>

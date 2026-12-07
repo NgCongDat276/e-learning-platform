@@ -44,20 +44,20 @@ function formatRelativeTime(isoDate: string): string {
 function getNotificationIcon(type: NotificationType): React.ReactNode {
   switch (type) {
     case 'order_paid':
-      return <ShoppingCartIcon style={{ color: '#059669' }} />;
+      return <ShoppingCartIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'course_sale':
-      return <DollarSignIcon style={{ color: '#059669' }} />;
+      return <DollarSignIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'course_enrolled':
-      return <BookIcon style={{ color: '#059669' }} />;
+      return <BookIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'payout_requested':
     case 'payout_reviewed':
-      return <WalletIcon style={{ color: '#2563eb' }} />;
+      return <WalletIcon style={{ color: 'var(--c-info-text)' }} />;
     case 'lecturer_request_submitted':
-      return <UserPlusIcon style={{ color: '#f59e0b' }} />;
+      return <UserPlusIcon style={{ color: 'var(--c-warning-text)' }} />;
     case 'lecturer_request_reviewed':
-      return <ShieldCheckIcon style={{ color: '#059669' }} />;
+      return <ShieldCheckIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'lesson_comment':
-      return <MessageSquareIcon style={{ color: '#2563eb' }} />;
+      return <MessageSquareIcon style={{ color: 'var(--c-info-text)' }} />;
     default:
       return <BellIcon />;
   }
@@ -256,7 +256,7 @@ export const NotificationBell: React.FC = () => {
                         width: 8,
                         height: 8,
                         borderRadius: '50%',
-                        backgroundColor: '#ef4444',
+                        backgroundColor: '#dc2626',
                         flexShrink: 0,
                       }}
                     />

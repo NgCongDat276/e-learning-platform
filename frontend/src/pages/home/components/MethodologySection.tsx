@@ -96,7 +96,7 @@ export const MethodologySection: React.FC = () => {
                 style={{
                   fontSize: 48,
                   fontWeight: 800,
-                  color: token.colorPrimary,
+                  color: token.colorText,
                   lineHeight: 1,
                   marginBottom: 16,
                   fontFamily: 'var(--font-fraunces)',

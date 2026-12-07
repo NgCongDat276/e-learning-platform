@@ -267,7 +267,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             icon={<CircleCheckIcon />}
             style={{
               backgroundColor: 'var(--c-success-bg)',
-              color: '#059669',
+              color: 'var(--c-success-text)',
               border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
@@ -283,7 +283,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             icon={<CircleXIcon />}
             style={{
               backgroundColor: 'var(--c-danger-bg)',
-              color: '#ef4444',
+              color: 'var(--c-danger-text)',
               border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 600,
@@ -485,7 +485,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                       style={{
                         borderRadius: 4,
                         borderColor: '#059669',
-                        color: '#059669',
+                        color: 'var(--c-success-text)',
                         fontWeight: 600,
                       }}
                     />
@@ -528,7 +528,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
                 {t('status.pending')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#f59e0b' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-warning-text)' }}>
                 {stats.pending}
               </Title>
             </Space>
@@ -548,7 +548,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
                 {t('status.approved')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-success-text)' }}>
                 {stats.approved}
               </Title>
             </Space>
@@ -568,7 +568,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
                 {t('status.rejected')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#ef4444' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-danger-text)' }}>
                 {stats.rejected}
               </Title>
             </Space>

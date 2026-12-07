@@ -23,9 +23,9 @@ const LESSON_TYPE_META: Record<
   'video' | 'quiz' | 'text',
   { labelKey: string; icon: React.ReactNode; color: string }
 > = {
-  video: { labelKey: 'learningQuality.lessonType.video', icon: <CirclePlayIcon />, color: '#2563eb' },
-  quiz: { labelKey: 'learningQuality.lessonType.quiz', icon: <CircleHelpIcon />, color: '#059669' },
-  text: { labelKey: 'learningQuality.lessonType.text', icon: <FileTextIcon />, color: '#f59e0b' },
+  video: { labelKey: 'learningQuality.lessonType.video', icon: <CirclePlayIcon />, color: 'var(--c-info-text)' },
+  quiz: { labelKey: 'learningQuality.lessonType.quiz', icon: <CircleHelpIcon />, color: 'var(--c-success-text)' },
+  text: { labelKey: 'learningQuality.lessonType.text', icon: <FileTextIcon />, color: 'var(--c-warning-text)' },
 };
 
 export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({

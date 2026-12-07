@@ -241,7 +241,7 @@ export const TeacherCoursesPage: React.FC = () => {
             icon={<CircleCheckIcon />}
             style={{
               backgroundColor: 'var(--c-success-bg)',
-              color: '#059669',
+              color: 'var(--c-success-text)',
               border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
@@ -488,7 +488,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 style: willPublish
                   ? {
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: 'var(--c-ink-fixed)',
                       border: `1px solid ${token.colorText}`,
                     }
                   : undefined,
@@ -572,7 +572,7 @@ export const TeacherCoursesPage: React.FC = () => {
             onClick={handleOpenCreateModal}
             style={{
               backgroundColor: token.colorPrimary,
-              color: token.colorText,
+              color: 'var(--c-ink-fixed)',
               border: `1px solid ${token.colorText}`,
               borderRadius: 4,
               fontWeight: 600,
@@ -646,7 +646,7 @@ export const TeacherCoursesPage: React.FC = () => {
           onClick={handleOpenCreateModal}
           style={{
             backgroundColor: token.colorPrimary,
-            color: token.colorText,
+            color: 'var(--c-ink-fixed)',
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 700,
@@ -698,7 +698,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 <CircleCheckIcon style={{ marginRight: 6 }} />
                 {t('list.statPublished')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-success-text)' }}>
                 {stats.published}
               </Title>
             </Space>
@@ -742,7 +742,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 <UsersIcon style={{ marginRight: 6 }} />
                 {t('list.statStudents')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-indigo-text)' }}>
                 {stats.students}
               </Title>
             </Space>
@@ -808,7 +808,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 style={{
                   borderRadius: 4,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,

@@ -161,12 +161,12 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
         <Space direction="vertical" size={0}>
           <Text style={{ fontSize: 12 }}>
             {t('orders.admin', { rate: r.platformFeeRate })}:{' '}
-            <Text strong style={{ color: '#2563eb' }}>
+            <Text strong style={{ color: 'var(--c-info-text)' }}>
               {formatVnd(r.platformFeeAmount)}
             </Text>
           </Text>
           <Text style={{ fontSize: 12 }}>
-            {t('orders.lecturer')}: <Text strong style={{ color: '#059669' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
+            {t('orders.lecturer')}: <Text strong style={{ color: 'var(--c-success-text)' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
             <Tag style={{ borderRadius: 9999, fontSize: 10 }}>
               {SOURCE_LABEL_KEY[r.commissionSource]
                 ? t(SOURCE_LABEL_KEY[r.commissionSource])

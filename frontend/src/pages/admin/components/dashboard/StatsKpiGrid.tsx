@@ -184,7 +184,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 fontWeight: 600,
                 border: 'none',
                 backgroundColor: kpis.pendingActions.total > 0 ? token.colorWarning : 'var(--c-border)',
-                color: kpis.pendingActions.total > 0 ? '#ffffff' : 'var(--c-text)',
+                color: kpis.pendingActions.total > 0 ? 'var(--c-ink-fixed)' : 'var(--c-text)',
               }}
             >
               {t('kpi.pending.badge')}
