@@ -56,9 +56,9 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
               style={{
                 borderRadius: 4,
                 fontWeight: isActive ? 600 : 500,
-                borderColor: isActive ? '#262626' : token.colorBorder,
-                color: '#262626',
-                boxShadow: isActive ? '2px 2px 0px 0px #262626' : 'none',
+                borderColor: isActive ? 'var(--c-text)' : token.colorBorder,
+                color: isActive ? 'var(--c-ink-fixed)' : 'var(--c-text)',
+                boxShadow: isActive ? '2px 2px 0px 0px var(--c-shadow)' : 'none',
               }}
             >
               {t(preset.labelKey)}

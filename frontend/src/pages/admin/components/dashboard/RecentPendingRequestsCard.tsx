@@ -25,8 +25,8 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
       }}
       styles={{ body: { padding: 20 } }}
     >
@@ -49,9 +49,9 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
           onClick={() => navigate('/admin/users')}
           style={{
             borderRadius: 4,
-            color: '#262626',
+            color: 'var(--c-ink-fixed)',
             fontWeight: 600,
-            boxShadow: '2px 2px 0px 0px #262626',
+            boxShadow: '2px 2px 0px 0px var(--c-shadow)',
           }}
         >
           {t('pendingRequests.reviewNow')}
@@ -92,8 +92,8 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
                       margin: 0,
                       fontSize: 11,
                       border: 'none',
-                      backgroundColor: '#fef3c7',
-                      color: '#92400e',
+                      backgroundColor: 'var(--c-warning-bg)',
+                      color: 'var(--c-warning-text)',
                     }}
                   >
                     {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : t('common.notAvailable')}

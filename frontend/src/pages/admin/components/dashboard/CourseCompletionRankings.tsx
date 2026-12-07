@@ -33,20 +33,24 @@ const RankListCard: React.FC<RankListCardProps> = ({
 
   const getBadgeColors = (index: number) => {
     if (isHighest) {
-      return { bg: '#ecfdf5', text: token.colorSuccess, border: '#a7f3d0' };
+      return {
+        bg: 'var(--c-success-bg)',
+        text: token.colorSuccess,
+        border: 'var(--c-success-border)',
+      };
     }
     if (index < 3) {
-      return { bg: '#fef2f2', text: token.colorError, border: '#fecaca' };
+      return { bg: 'var(--c-danger-bg)', text: token.colorError, border: 'var(--c-danger-border)' };
     }
-    return { bg: '#fffbeb', text: '#d97706', border: '#fde68a' };
+    return { bg: 'var(--c-warning-bg)', text: '#d97706', border: 'var(--c-warning-border)' };
   };
 
   return (
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         height: '100%',
       }}
       styles={{ body: { padding: 20 } }}

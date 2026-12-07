@@ -66,8 +66,8 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         height: '100%',
       }}
       styles={{ body: { padding: 20 } }}
@@ -91,9 +91,9 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
             <Tag
               style={{
                 borderRadius: 9999,
-                border: '1px solid #262626',
-                backgroundColor: '#fcfff7',
-                color: '#262626',
+                border: '1px solid var(--c-text)',
+                backgroundColor: 'var(--c-layout)',
+                color: 'var(--c-text)',
                 fontWeight: 500,
               }}
             >
@@ -196,7 +196,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 y1={pad.top}
                 x2={getX(hoverIdx)}
                 y2={pad.top + plotH}
-                stroke="#262626"
+                stroke="var(--c-text)"
                 strokeDasharray="3 3"
                 strokeOpacity={0.4}
               />
@@ -251,8 +251,8 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 marginTop: 8,
                 padding: '8px 12px',
                 borderRadius: 6,
-                backgroundColor: '#fcfff7',
-                border: '1px solid #262626',
+                backgroundColor: 'var(--c-layout)',
+                border: '1px solid var(--c-text)',
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: 16,
