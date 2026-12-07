@@ -1,0 +1,199 @@
+{
+  "header": {
+    "menu": "Menu",
+    "nav": {
+      "courses": "Courses",
+      "methodology": "Methodology",
+      "interactive": "Interactive Canvas",
+      "teach": "Teach with Us",
+      "faq": "FAQ"
+    },
+    "applicantPending": "Applicant Pending",
+    "userMenu": {
+      "accountSettings": "Account Settings",
+      "myOrders": "My Orders",
+      "adminDashboard": "Admin Dashboard",
+      "userManagement": "User Management",
+      "financePayouts": "Finance & Payouts",
+      "teachingWorkspace": "Teaching Workspace",
+      "revenueWallet": "Revenue & Wallet",
+      "myCourses": "My Courses",
+      "signOut": "Sign Out"
+    },
+    "signIn": "Sign In",
+    "getStartedFree": "Get Started Free"
+  },
+  "hero": {
+    "kicker": "✦ The Editorial Broadsheet System · 2026 Edition",
+    "title": "A Practical & Focused <em>Learning Platform</em> for Students",
+    "subtitle": "Built for engineers who demand depth over trivia. Complete end-to-end production systems, interactive chapter diagnostic assessments, and verified instructor masterclasses.",
+    "exploreCatalog": "Explore Course Catalog",
+    "teach": "Teach on Edutech",
+    "vetted": "<strong>100%</strong> Vetted & Verified Instructors"
+  },
+  "metrics": {
+    "publishedCourses": "Published Courses",
+    "lessons": "Lessons",
+    "registeredUsers": "Registered Users",
+    "approvedInstructors": "Approved Instructors"
+  },
+  "featured": {
+    "kicker": "Curated Directory",
+    "liveData_one": "● Live Database: {{count}} Course",
+    "liveData_other": "● Live Database: {{count}} Courses",
+    "title": "Production-Grade Curricula & Deep Dives",
+    "subtitle": "Rigorous vertical slices built with real-world stacks. Zero toy examples.",
+    "allLevels": "All Levels",
+    "noCoursesForLevel": "No courses found for level {{level}}",
+    "free": "Free",
+    "defaultInstructor": "Edutech Instructor",
+    "defaultDescription": "Comprehensive curriculum with hands-on exercises and architecture.",
+    "verifiedInstructor": "Verified Instructor",
+    "chapters_one": "{{count}} chapter",
+    "chapters_other": "{{count}} chapters",
+    "enrolled_one": "{{count}} enrolled",
+    "enrolled_other": "{{count}} enrolled",
+    "viewSyllabus": "View Syllabus",
+    "empty": "No courses have been published yet",
+    "browseAll": "Browse All Courses in Catalog →"
+  },
+  "methodology": {
+    "kicker": "Pedagogical Framework",
+    "title": "The Edutech Broadsheet Standard",
+    "subtitle": "Three engineering principles engineered to take software practitioners from passive observers to autonomous builders.",
+    "items": {
+      "verticalSlice": {
+        "title": "Vertical-Slice Architecture",
+        "description": "We don't teach isolated syntax or artificial toy snippets. Every course builds complete end-to-end applications: database schemas, JWT authentication, backend controllers, client caching, and cloud asset processing."
+      },
+      "diagnosticQuizzes": {
+        "title": "Precision Diagnostic Quizzes",
+        "description": "Passive video watching creates the illusion of mastery. Our chapter-level automated quizzes test your conceptual decision-making with immediate explanation rationales and diagnostic benchmarks."
+      },
+      "vettedEducators": {
+        "title": "Vetted Educator Credentials",
+        "description": "Anyone can record a video, but only verified practitioners teach on Edutech. Every instructor application undergoes thorough administrator evaluation of degrees, portfolio projects, and technical depth."
+      }
+    }
+  },
+  "demo": {
+    "kicker": "Live Interactive Simulator",
+    "title": "Experience the Student Interface",
+    "subtitle": "Try an interactive assessment right now and inspect our momentum tracker.",
+    "streak": {
+      "title": "Learning Habit Streak",
+      "tagline": "Consistency over cramming",
+      "active": "Active",
+      "daysInARow": "days in a row",
+      "message": "You are in the top 5% of active engineering learners this week. Complete today's module to maintain streak.",
+      "weeklyTarget": "Weekly Target: 6 / 7 Lessons",
+      "onTrack": "85% on track"
+    },
+    "weekdays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "nextUp": {
+      "title": "Next Up: Chapter 4 · Database Indexing",
+      "estimate": "Estimated time: 18 minutes",
+      "resume": "Resume"
+    },
+    "quiz": {
+      "heading": "Module Diagnostic Check · Chapter 3",
+      "badge": "1 Question Interactive Demo",
+      "submit": "Submit Answer",
+      "correct": "✓ Excellent Analysis",
+      "incorrect": "✕ Re-evaluate Concept",
+      "reset": "Reset Assessment"
+    }
+  },
+  "quiz": {
+    "prompt": "In a high-throughput video streaming platform, why is direct presigned URL upload preferred over routing large video files through your primary API server?",
+    "options": {
+      "0": "It completely eliminates application server memory & bandwidth bottlenecks by offloading ingestion directly to cloud storage.",
+      "1": "It automatically encrypts the developer workstation using local hardware security keys.",
+      "2": "It converts video frames into JPEG thumbnails directly inside the PostgreSQL database engine.",
+      "3": "It prevents web browsers from establishing any HTTPS connections with the server."
+    },
+    "explanation": "Correct! Presigned URLs grant time-limited upload permissions directly to cloud object storage (S3/R2), preventing the Node.js API server from suffering memory exhaustion or thread saturation while transferring gigabytes of media."
+  },
+  "teach": {
+    "kicker": "Instructor Partnership Program",
+    "title": "Are You a Senior Engineer or Educator?",
+    "titleAccent": "Share Your Craft.",
+    "description": "We maintain the highest pedagogical standard in engineering education. Apply to become an instructor, get your credentials reviewed by our team, and gain access to our unified course authoring studio and video pipelines.",
+    "apply": "Apply to Teach on Edutech",
+    "guidelines": "Review Guidelines",
+    "steps": {
+      "heading": "Three-Step Educator Onboarding",
+      "1": {
+        "title": "Register & Submit Portfolio",
+        "description": "Select Lecturer at signup and provide your degree, industry CV, and expertise domain."
+      },
+      "2": {
+        "title": "Admin Verification & Review",
+        "description": "Our administration team audits candidate credentials to guarantee authentic industry depth."
+      },
+      "3": {
+        "title": "Publish & Earn Revenue",
+        "description": "Access the Instructor Studio, draft courses, organize video chapters, and mentor students."
+      }
+    }
+  },
+  "faq": {
+    "kicker": "Clear Inquiries",
+    "title": "Frequently Asked Questions",
+    "items": {
+      "1": {
+        "question": "How does Edutech differ from general online video libraries?",
+        "answer": "Traditional video platforms focus on superficial copy-along coding without architectural context. Edutech organizes curricula around full vertical slices, where each lesson connects directly to schema design, error handling, security validations, and chapter-by-chapter automated diagnostic testing."
+      },
+      "2": {
+        "question": "Are course completion certificates accredited and verifiable?",
+        "answer": "Yes. Once you complete 100% of the lessons in a published curriculum and score at least 80% on all chapter quizzes, a cryptographically signed completion certificate is issued with a permanent public verification URL."
+      },
+      "3": {
+        "question": "What are the criteria for becoming an approved Lecturer?",
+        "answer": "Applicants must submit their academic qualifications (e.g. Bachelor's, Master's, Doctorate, or Industry Expert credentials) and a valid CV or portfolio. Our platform administrators review each application to ensure instructors possess authentic industry or teaching experience. If rejected, candidates can update their qualifications and re-apply from their profile."
+      },
+      "4": {
+        "question": "Can I access courses across desktop and mobile devices?",
+        "answer": "Yes. The entire platform is built with responsive Ant Design layout primitives and modern CSS, allowing you to watch lessons, review code samples, and take quizzes seamlessly across desktop browsers, tablets, and mobile screens."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "The editorial broadsheet learning platform crafted for serious engineering practitioners. Built with precision typography, strict design tokens, and production depth.",
+    "status": "All platform systems operational (Spring 2026)",
+    "curricula": {
+      "heading": "Curricula",
+      "webArchitecture": "Web Architecture",
+      "cloud": "Cloud & Infrastructure",
+      "algorithms": "Algorithms & CS",
+      "security": "Security & Audit"
+    },
+    "platform": {
+      "heading": "Platform",
+      "methodology": "Methodology",
+      "simulator": "Interactive Simulator",
+      "faq": "Frequently Asked Questions",
+      "accountSettings": "Account Settings"
+    },
+    "instructors": {
+      "heading": "Instructors",
+      "apply": "Apply to Teach",
+      "standards": "Pedagogical Standards",
+      "studio": "Instructor Studio",
+      "governance": "Governance Portal"
+    },
+    "copyright": "EDUTECH LMS © 2026. Built with Lime-Marker Editorial Broadsheet Design System & Ant Design Tokens.",
+    "language": "English (US)",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  }
+}

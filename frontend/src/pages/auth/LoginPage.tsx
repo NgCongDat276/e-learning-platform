@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Form, Input, Button, Card, Typography, Alert, App, theme } from 'antd';
 import { MailOutlined, LockOutlined, ArrowRightOutlined, LoginOutlined } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/useAuth';
 import type { LoginRequest } from '../../types/auth.types';
 import type { ApiResponse } from '../../types/api';
@@ -11,6 +12,7 @@ const { Title, Text, Paragraph } = Typography;
 
 export const LoginPage: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('auth');
   const { login } = useAuth();
   const navigate = useNavigate();
   const { message } = App.useApp();
@@ -29,10 +31,10 @@ export const LoginPage: React.FC = () => {
         password: values.password,
       });
 
-      message.success('Đăng nhập thành công! Chào mừng bạn quay lại.');
+      message.success(t('login.success'));
       navigate('/');
     } catch (error: unknown) {
-      let msg = 'Đăng nhập thất bại. Vui lòng kiểm tra lại email hoặc mật khẩu.';
+      let msg = t('login.failed');
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -79,10 +81,10 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
-          Đăng nhập
+          {t('login.title')}
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>
-          Nhập thông tin đăng nhập để tiếp tục hành trình học tập của bạn
+          {t('login.subtitle')}
         </Paragraph>
       </div>
 
@@ -109,11 +111,11 @@ export const LoginPage: React.FC = () => {
         requiredMark={false}
       >
         <Form.Item
-          label={<Text strong>Địa chỉ email</Text>}
+          label={<Text strong>{t('fields.email')}</Text>}
           name="email"
           rules={[
-            { required: true, message: 'Vui lòng nhập địa chỉ email' },
-            { type: 'email', message: 'Vui lòng nhập địa chỉ email hợp lệ' },
+            { required: true, message: t('validation.emailRequired') },
+            { type: 'email', message: t('validation.emailInvalid') },
           ]}
         >
           <Input
@@ -126,9 +128,9 @@ export const LoginPage: React.FC = () => {
         </Form.Item>
 
         <Form.Item
-          label={<Text strong>Mật khẩu</Text>}
+          label={<Text strong>{t('fields.password')}</Text>}
           name="password"
-          rules={[{ required: true, message: 'Vui lòng nhập mật khẩu' }]}
+          rules={[{ required: true, message: t('validation.passwordRequired') }]}
         >
           <Input.Password
             size="large"
@@ -154,7 +156,7 @@ export const LoginPage: React.FC = () => {
               fontWeight: 600,
             }}
           >
-            Đăng nhập
+            {t('login.submit')}
           </Button>
         </Form.Item>
       </Form>
@@ -168,7 +170,7 @@ export const LoginPage: React.FC = () => {
           fontSize: 14,
         }}
       >
-        <Text type="secondary">Chưa có tài khoản EDUTECH? </Text>
+        <Text type="secondary">{t('login.noAccount')} </Text>
         <Link
           to="/register"
           style={{
@@ -177,7 +179,7 @@ export const LoginPage: React.FC = () => {
             textDecoration: 'underline',
           }}
         >
-          Đăng ký ngay
+          {t('login.signUpNow')}
         </Link>
       </div>
     </Card>

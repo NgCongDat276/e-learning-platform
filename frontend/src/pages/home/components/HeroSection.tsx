@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Typography, Space, Tag, theme } from 'antd';
 import { Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import {
   RocketOutlined,
   SolutionOutlined,
@@ -11,6 +12,7 @@ const { Title, Paragraph } = Typography;
 
 export const HeroSection: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
 
   return (
     <section
@@ -38,7 +40,7 @@ export const HeroSection: React.FC = () => {
             textTransform: 'uppercase',
           }}
         >
-          ✦ Hệ thống Editorial Broadsheet · Phiên bản 2026
+          {t('hero.kicker')}
         </Tag>
       </div>
 
@@ -55,11 +57,13 @@ export const HeroSection: React.FC = () => {
           margin: '0 auto 20px',
         }}
       >
-        Nền tảng{' '}
-        <span className="font-editorial" style={{ fontStyle: 'italic', fontWeight: 600 }}>
-          học tập
-        </span>{' '}
-        thực tiễn & tập trung dành cho học viên
+        <Trans
+          i18nKey="hero.title"
+          ns="home"
+          components={{
+            em: <span className="font-editorial" style={{ fontStyle: 'italic', fontWeight: 600 }} />,
+          }}
+        />
       </Title>
 
       {/* Subtitle */}
@@ -72,8 +76,7 @@ export const HeroSection: React.FC = () => {
           lineHeight: 1.6,
         }}
       >
-        Dành cho các kỹ sư đề cao chiều sâu hơn kiến thức vụn vặt. Hệ thống sản phẩm hoàn chỉnh từ đầu đến cuối,
-        bài đánh giá chẩn đoán tương tác theo từng chương và các khóa học chuyên sâu từ giảng viên đã được xác minh.
+        {t('hero.subtitle')}
       </Paragraph>
 
       {/* Action Buttons */}
@@ -91,7 +94,7 @@ export const HeroSection: React.FC = () => {
               boxShadow: 'var(--shadow-hard)',
             }}
           >
-            Khám phá danh mục khóa học
+            {t('hero.exploreCatalog')}
           </Button>
         </Link>
         <a href="#teach-with-us">
@@ -106,7 +109,7 @@ export const HeroSection: React.FC = () => {
               backgroundColor: token.colorBgContainer,
             }}
           >
-            Giảng dạy trên Edutech
+            {t('hero.teach')}
           </Button>
         </a>
       </div>
@@ -130,7 +133,7 @@ export const HeroSection: React.FC = () => {
         <Space size={8}>
           <SafetyCertificateOutlined style={{ color: '#2563eb', fontSize: 16 }} />
           <span>
-            <strong>100%</strong> giảng viên được kiểm duyệt & xác minh
+            <Trans i18nKey="hero.vetted" ns="home" components={{ strong: <strong /> }} />
           </span>
         </Space>
       </div>

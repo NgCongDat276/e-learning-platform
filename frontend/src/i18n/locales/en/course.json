@@ -1,0 +1,107 @@
+{
+  "free": "Free",
+  "chapters_one": "{{count}} chapter",
+  "chapters_other": "{{count}} chapters",
+  "lessons_one": "{{count}} lesson",
+  "lessons_other": "{{count}} lessons",
+  "enrolled_one": "{{count}} enrolled",
+  "enrolled_other": "{{count}} enrolled",
+  "catalog": {
+    "loadFailed": "Failed to load courses catalog",
+    "kicker": "Curriculum Directory",
+    "title": "Explore Verified Engineering Courses",
+    "subtitle": "Master production-grade stacks with rigorous vertical curricula, architectural deep-dives, and hands-on exercises built by certified practitioners.",
+    "searchPlaceholder": "Search by title or topic...",
+    "allLevels": "All Levels",
+    "allPricing": "All Pricing",
+    "freeOnly": "Free Only",
+    "paidOnly": "Paid Only",
+    "sort": {
+      "latest": "Sort: Newest First",
+      "oldest": "Sort: Oldest First",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low"
+    },
+    "resetFilters": "Reset Filters",
+    "showing": "Showing <strong>{{shown}}</strong> courses (Total available: <strong>{{total}}</strong>)",
+    "activeFilters": "Active Filters Applied",
+    "noResults": {
+      "title": "No courses found matching your criteria",
+      "hint": "Try adjusting your keywords, switching levels, or clearing price filters."
+    },
+    "clearAllFilters": "Clear All Filters",
+    "verifiedLecturer": "Verified Lecturer",
+    "defaultDescription": "Comprehensive vertical curriculum with real-world stacks and architectural deep dives.",
+    "courseAuthor": "Course Author",
+    "details": "Details"
+  },
+  "detail": {
+    "loadFailed": "Failed to load course details",
+    "selfPaced": "Self-paced",
+    "duration": {
+      "hours": "{{hours}}h",
+      "hoursMinutes": "{{hours}}h {{minutes}}m",
+      "minutes": "{{minutes}} minutes"
+    },
+    "signInToEnroll": "Please sign in to enroll in this course",
+    "paymentOrderFailed": "Failed to create payment order. Please try again.",
+    "enrollSuccess": "Successfully enrolled in course! Welcome aboard.",
+    "enrollFailed": "Failed to enroll in course. Please try again.",
+    "notFound": {
+      "title": "Course Not Found",
+      "description": "The requested course slug might have been renamed, removed, or is still in draft mode."
+    },
+    "backToCatalog": "Back to Catalog",
+    "verifiedLecturer": "Verified Lecturer",
+    "breadcrumbHome": "Home",
+    "breadcrumbCourses": "Courses",
+    "draftPreview": "Draft Preview",
+    "slugLabel": "Slug:",
+    "defaultDescription": "Comprehensive vertical curriculum with real-world stacks and architectural deep dives.",
+    "courseInstructor": "Course Instructor",
+    "stats": {
+      "chapter_one": "Chapter",
+      "chapter_other": "Chapters",
+      "lesson_one": "Lesson",
+      "lesson_other": "Lessons",
+      "enrolled": "Enrolled"
+    },
+    "syllabus": {
+      "title": "Curriculum Structure",
+      "drafting": "Curriculum is currently being drafted by the instructor.",
+      "chapterLabel": "Chapter {{number}}: {{title}}",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "noLessons": "No lessons added to this chapter yet."
+    },
+    "instructorProfile": "Instructor Profile",
+    "leadInstructor": "Lead Instructor",
+    "specialist": "Specialist in {{expertise}}",
+    "defaultBio": "Dedicated instructor committed to building production-grade learning curriculums with practical industry standards.",
+    "enrollment": {
+      "instructorView": "Instructor View",
+      "enrolled": "Enrolled",
+      "percentCompleted": "{{percent}}% Completed",
+      "lessonsCompleted": "{{completed}} of {{total}} lessons completed"
+    },
+    "pricing": {
+      "oneTime": "One-time purchase · Full lifetime access",
+      "payos": "PayOS · VietQR Instant Checkout"
+    },
+    "cta": {
+      "enterClassroom": "Enter Classroom (Instructor)",
+      "review": "Review Course Material",
+      "continue": "Continue Learning",
+      "signInToBuy": "Sign in to Buy · {{price}}",
+      "buy": "Buy Course · {{price}}",
+      "signInToEnrollFree": "Sign In To Enroll Free",
+      "enrollFree": "Enroll For Free"
+    },
+    "checklist": {
+      "lifetimeAccess": "Full lifetime access to all lessons",
+      "exercises": "Hands-on exercises & code samples",
+      "record": "Official course completion record",
+      "selfPaced": "Self-paced learning on any device"
+    }
+  }
+}

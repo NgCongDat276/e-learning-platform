@@ -1,0 +1,49 @@
+{
+  "backToHome": "Back to Home",
+  "menu": "Menu",
+  "authLayout": { "backToHome": "Back to Home" },
+  "footer": {
+    "copyright": "EDUTECH LMS © 2026. Editorial Broadsheet Design System & Ant Design Tokens."
+  },
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "myCourses": "My Courses",
+    "teachingWorkspace": "Teaching Workspace",
+    "revenueWallet": "Revenue & Wallet",
+    "dashboard": "Dashboard",
+    "userManagement": "User Management",
+    "financePayouts": "Finance & Payouts"
+  },
+  "userMenu": {
+    "profile": "My Profile",
+    "myOrders": "My Orders",
+    "adminDashboard": "Admin Dashboard",
+    "signOut": "Sign Out"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "getStarted": "Get Started",
+    "loginFailed": "Sign in failed",
+    "registerFailed": "Registration failed"
+  },
+  "forbidden": { "message": "Sorry, you do not have permission to access this page." },
+  "notFound": { "message": "Sorry, the page you visited does not exist or has been moved." },
+  "realtime": {
+    "newSaleTitle": "New Course Sale!",
+    "newSaleDescription": "You earned {{amount}} from \"{{courseTitle}}\" (Order #{{orderCode}})."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet"
+  },
+  "degree": {
+    "bachelor": "Bachelor's Degree",
+    "engineer": "Engineer's Degree",
+    "master": "Master's Degree",
+    "doctorate": "Ph.D. / Doctorate",
+    "professor": "Professor / Associate Professor",
+    "industryExpert": "Industry Expert"
+  }
+}

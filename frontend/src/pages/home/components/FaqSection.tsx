@@ -1,11 +1,13 @@
 import React from 'react';
 import { Collapse, Typography, Tag, theme } from 'antd';
+import { useTranslation } from 'react-i18next';
 import { FAQ_DATA } from '../data/home.data';
 
 const { Title, Paragraph, Text } = Typography;
 
 export const FaqSection: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
 
   return (
     <section id="faq" style={{ maxWidth: 840, margin: '0 auto 96px', padding: '0 24px' }}>
@@ -21,10 +23,10 @@ export const FaqSection: React.FC = () => {
             marginBottom: 8,
           }}
         >
-          Giải đáp thắc mắc
+          {t('faq.kicker')}
         </Tag>
         <Title level={2} style={{ fontSize: 32, letterSpacing: -0.8, margin: 0 }}>
-          Câu hỏi thường gặp
+          {t('faq.title')}
         </Title>
       </div>
 
@@ -41,12 +43,12 @@ export const FaqSection: React.FC = () => {
           key: item.key,
           label: (
             <Text strong style={{ fontSize: 15 }}>
-              {item.question}
+              {t(item.question)}
             </Text>
           ),
           children: (
             <Paragraph type="secondary" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-              {item.answer}
+              {t(item.answer)}
             </Paragraph>
           ),
         }))}

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Layout,
   Typography,
@@ -29,18 +30,14 @@ import {
 import { useAuth } from "../context/useAuth";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
 
-const ROLE_LABELS: Record<string, string> = {
-  admin: "Quản trị viên",
-  lecturer: "Giảng viên",
-  student: "Học viên",
-};
-
 export const MainLayout: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation("layout");
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -57,6 +54,9 @@ export const MainLayout: React.FC = () => {
 
   const isAdmin = user?.role?.toLowerCase() === "admin";
   const isLecturer = user?.role?.toLowerCase() === "lecturer";
+  const roleLabel = user?.role
+    ? t(`common:role.${user.role.toLowerCase()}`, { defaultValue: user.role })
+    : "";
 
   const userMenuItems: MenuProps["items"] = [
     {
@@ -91,7 +91,7 @@ export const MainLayout: React.FC = () => {
                       : token.colorTextSecondary,
                 }}
               >
-                {ROLE_LABELS[user.role.toLowerCase()] ?? user.role}
+                {roleLabel}
               </Tag>
             </div>
           )}
@@ -102,34 +102,34 @@ export const MainLayout: React.FC = () => {
     {
       key: "profile",
       icon: <UserOutlined />,
-      label: <Link to="/profile">Hồ sơ của tôi</Link>,
+      label: <Link to="/profile">{t("userMenu.profile")}</Link>,
     },
     {
       key: "my-courses",
       icon: <ReadOutlined />,
-      label: <Link to="/my-courses">Khóa học của tôi</Link>,
+      label: <Link to="/my-courses">{t("nav.myCourses")}</Link>,
     },
     {
       key: "my-orders",
       icon: <CreditCardOutlined />,
-      label: <Link to="/my-orders">Đơn hàng của tôi</Link>,
+      label: <Link to="/my-orders">{t("userMenu.myOrders")}</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
             icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Bảng điều khiển quản trị</Link>,
+            label: <Link to="/admin/dashboard">{t("userMenu.adminDashboard")}</Link>,
           },
           {
             key: "admin-users",
             icon: <TeamOutlined />,
-            label: <Link to="/admin/users">Quản lý người dùng</Link>,
+            label: <Link to="/admin/users">{t("nav.userManagement")}</Link>,
           },
           {
             key: "admin-finance",
             icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Tài chính & Chi trả</Link>,
+            label: <Link to="/admin/finance">{t("nav.financePayouts")}</Link>,
           },
         ]
       : []),
@@ -138,12 +138,12 @@ export const MainLayout: React.FC = () => {
           {
             key: "teacher-courses",
             icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Không gian giảng dạy</Link>,
+            label: <Link to="/teacher/courses">{t("nav.teachingWorkspace")}</Link>,
           },
           {
             key: "teacher-revenue",
             icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Doanh thu & Ví</Link>,
+            label: <Link to="/teacher/revenue">{t("nav.revenueWallet")}</Link>,
           },
         ]
       : []),
@@ -152,7 +152,7 @@ export const MainLayout: React.FC = () => {
       key: "logout",
       danger: true,
       icon: <LogoutOutlined />,
-      label: "Đăng xuất",
+      label: t("userMenu.signOut"),
       onClick: handleLogout,
     },
   ];
@@ -161,19 +161,19 @@ export const MainLayout: React.FC = () => {
     {
       key: "/",
       icon: <AppstoreOutlined />,
-      label: <Link to="/">Trang chủ</Link>,
+      label: <Link to="/">{t("nav.home")}</Link>,
     },
     {
       key: "/courses",
       icon: <BookOutlined />,
-      label: <Link to="/courses">Khóa học</Link>,
+      label: <Link to="/courses">{t("nav.courses")}</Link>,
     },
     ...(isAuthenticated
       ? [
           {
             key: "/my-courses",
             icon: <ReadOutlined />,
-            label: <Link to="/my-courses">Khóa học của tôi</Link>,
+            label: <Link to="/my-courses">{t("nav.myCourses")}</Link>,
           },
         ]
       : []),
@@ -182,12 +182,12 @@ export const MainLayout: React.FC = () => {
           {
             key: "/teacher/courses",
             icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Không gian giảng dạy</Link>,
+            label: <Link to="/teacher/courses">{t("nav.teachingWorkspace")}</Link>,
           },
           {
             key: "/teacher/revenue",
             icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Doanh thu & Ví</Link>,
+            label: <Link to="/teacher/revenue">{t("nav.revenueWallet")}</Link>,
           },
         ]
       : []),
@@ -196,17 +196,17 @@ export const MainLayout: React.FC = () => {
           {
             key: "/admin/dashboard",
             icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Bảng điều khiển</Link>,
+            label: <Link to="/admin/dashboard">{t("nav.dashboard")}</Link>,
           },
           {
             key: "/admin/users",
             icon: <TeamOutlined />,
-            label: <Link to="/admin/users">Quản lý người dùng</Link>,
+            label: <Link to="/admin/users">{t("nav.userManagement")}</Link>,
           },
           {
             key: "/admin/finance",
             icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Tài chính & Chi trả</Link>,
+            label: <Link to="/admin/finance">{t("nav.financePayouts")}</Link>,
           },
         ]
       : []),
@@ -305,9 +305,11 @@ export const MainLayout: React.FC = () => {
                   borderColor: token.colorBorder,
                 }}
               >
-                {ROLE_LABELS[user.role.toLowerCase()] ?? user.role}
+                {roleLabel}
               </Tag>
             )}
+
+            {!isMobile && <LanguageSwitcher />}
 
             <NotificationBell />
 
@@ -351,7 +353,7 @@ export const MainLayout: React.FC = () => {
             {isMobile && (
               <Button
                 type="text"
-                aria-label="Menu"
+                aria-label={t("menu")}
                 icon={<MenuOutlined />}
                 onClick={openMenu}
               />
@@ -360,15 +362,16 @@ export const MainLayout: React.FC = () => {
         ) : isMobile ? (
           <Button
             type="text"
-            aria-label="Menu"
+            aria-label={t("menu")}
             icon={<MenuOutlined />}
             onClick={openMenu}
           />
         ) : (
           <Space size="small">
+            <LanguageSwitcher />
             <Link to="/login">
               <Button style={{ fontWeight: 600, borderRadius: 4 }}>
-                Đăng nhập
+                {t("auth.signIn")}
               </Button>
             </Link>
             <Link to="/register">
@@ -383,7 +386,7 @@ export const MainLayout: React.FC = () => {
                   borderRadius: 4,
                 }}
               >
-                Bắt đầu ngay
+                {t("auth.getStarted")}
               </Button>
             </Link>
           </Space>
@@ -406,6 +409,9 @@ export const MainLayout: React.FC = () => {
           onClick={closeMenu}
           style={{ borderInlineEnd: "none" }}
         />
+        <div style={{ padding: "8px 16px" }}>
+          <LanguageSwitcher />
+        </div>
         {!isAuthenticated && (
           <div
             style={{
@@ -416,11 +422,11 @@ export const MainLayout: React.FC = () => {
             }}
           >
             <Link to="/login" onClick={closeMenu}>
-              <Button block>Đăng nhập</Button>
+              <Button block>{t("auth.signIn")}</Button>
             </Link>
             <Link to="/register" onClick={closeMenu}>
               <Button type="primary" block>
-                Bắt đầu ngay
+                {t("auth.getStarted")}
               </Button>
             </Link>
           </div>
@@ -452,8 +458,7 @@ export const MainLayout: React.FC = () => {
         }}
       >
         <Text type="secondary">
-          EDUTECH LMS © 2026. Hệ thống thiết kế Editorial Broadsheet & Ant Design
-          Tokens.
+          {t("footer.copyright")}
         </Text>
       </Footer>
     </Layout>

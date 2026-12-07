@@ -1,0 +1,196 @@
+{
+  "header": {
+    "menu": "Menu",
+    "nav": {
+      "courses": "Khóa học",
+      "methodology": "Phương pháp",
+      "interactive": "Trải nghiệm tương tác",
+      "teach": "Trở thành giảng viên",
+      "faq": "Câu hỏi thường gặp"
+    },
+    "applicantPending": "Đơn đang chờ duyệt",
+    "userMenu": {
+      "accountSettings": "Cài đặt tài khoản",
+      "myOrders": "Đơn hàng của tôi",
+      "adminDashboard": "Bảng điều khiển quản trị",
+      "userManagement": "Quản lý người dùng",
+      "financePayouts": "Tài chính & Chi trả",
+      "teachingWorkspace": "Không gian giảng dạy",
+      "revenueWallet": "Doanh thu & Ví",
+      "myCourses": "Khóa học của tôi",
+      "signOut": "Đăng xuất"
+    },
+    "signIn": "Đăng nhập",
+    "getStartedFree": "Bắt đầu miễn phí"
+  },
+  "hero": {
+    "kicker": "✦ Hệ thống Editorial Broadsheet · Phiên bản 2026",
+    "title": "Nền tảng <em>học tập</em> thực tiễn & tập trung dành cho học viên",
+    "subtitle": "Dành cho các kỹ sư đề cao chiều sâu hơn kiến thức vụn vặt. Hệ thống sản phẩm hoàn chỉnh từ đầu đến cuối, bài đánh giá chẩn đoán tương tác theo từng chương và các khóa học chuyên sâu từ giảng viên đã được xác minh.",
+    "exploreCatalog": "Khám phá danh mục khóa học",
+    "teach": "Giảng dạy trên Edutech",
+    "vetted": "<strong>100%</strong> giảng viên được kiểm duyệt & xác minh"
+  },
+  "metrics": {
+    "publishedCourses": "Khóa học đã xuất bản",
+    "lessons": "Bài học",
+    "registeredUsers": "Người dùng đã đăng ký",
+    "approvedInstructors": "Giảng viên đã duyệt"
+  },
+  "featured": {
+    "kicker": "Danh mục chọn lọc",
+    "liveData_other": "● Dữ liệu trực tiếp: {{count}} khóa học",
+    "title": "Khóa học chuẩn thực tế & phân tích chuyên sâu",
+    "subtitle": "Các lát cắt dọc chặt chẽ xây dựng trên công nghệ thực tế. Không có ví dụ đồ chơi.",
+    "allLevels": "Mọi cấp độ",
+    "noCoursesForLevel": "Không tìm thấy khóa học nào ở cấp độ {{level}}",
+    "free": "Miễn phí",
+    "defaultInstructor": "Giảng viên Edutech",
+    "defaultDescription": "Khóa học toàn diện với bài tập thực hành và kiến trúc hệ thống.",
+    "verifiedInstructor": "Giảng viên đã xác minh",
+    "chapters_other": "{{count}} chương",
+    "enrolled_other": "{{count}} đã đăng ký",
+    "viewSyllabus": "Xem nội dung",
+    "empty": "Chưa có khóa học nào được xuất bản",
+    "browseAll": "Xem tất cả khóa học trong danh mục →"
+  },
+  "methodology": {
+    "kicker": "Khung sư phạm",
+    "title": "Tiêu chuẩn Edutech Broadsheet",
+    "subtitle": "Ba nguyên tắc kỹ thuật giúp người làm phần mềm chuyển từ người quan sát thụ động thành người tự chủ xây dựng sản phẩm.",
+    "items": {
+      "verticalSlice": {
+        "title": "Kiến trúc Vertical-Slice",
+        "description": "Chúng tôi không dạy cú pháp rời rạc hay những đoạn mã minh họa gượng ép. Mỗi khóa học xây dựng một ứng dụng hoàn chỉnh từ đầu đến cuối: lược đồ cơ sở dữ liệu, xác thực JWT, controller phía backend, bộ nhớ đệm phía client và xử lý tài nguyên trên đám mây."
+      },
+      "diagnosticQuizzes": {
+        "title": "Bài kiểm tra chẩn đoán chính xác",
+        "description": "Xem video thụ động chỉ tạo ra ảo giác đã nắm vững kiến thức. Các bài kiểm tra tự động theo từng chương giúp bạn kiểm tra khả năng ra quyết định, kèm giải thích ngay lập tức và các mốc chẩn đoán."
+      },
+      "vettedEducators": {
+        "title": "Giảng viên được kiểm duyệt",
+        "description": "Ai cũng có thể quay video, nhưng chỉ những chuyên gia đã được xác minh mới giảng dạy trên Edutech. Mỗi đơn đăng ký giảng viên đều được quản trị viên đánh giá kỹ lưỡng về bằng cấp, dự án trong hồ sơ năng lực và chiều sâu chuyên môn."
+      }
+    }
+  },
+  "demo": {
+    "kicker": "Trình mô phỏng tương tác trực tiếp",
+    "title": "Trải nghiệm giao diện học viên",
+    "subtitle": "Thử ngay một bài đánh giá tương tác và xem bộ theo dõi đà học tập của chúng tôi.",
+    "streak": {
+      "title": "Chuỗi ngày học liên tiếp",
+      "tagline": "Đều đặn quan trọng hơn học dồn",
+      "active": "Đang hoạt động",
+      "daysInARow": "ngày liên tiếp",
+      "message": "Bạn nằm trong top 5% học viên kỹ thuật chăm chỉ nhất tuần này. Hoàn thành học phần hôm nay để giữ chuỗi ngày học.",
+      "weeklyTarget": "Mục tiêu tuần: 6 / 7 bài học",
+      "onTrack": "Đạt 85% tiến độ"
+    },
+    "weekdays": {
+      "mon": "T2",
+      "tue": "T3",
+      "wed": "T4",
+      "thu": "T5",
+      "fri": "T6",
+      "sat": "T7",
+      "sun": "CN"
+    },
+    "nextUp": {
+      "title": "Tiếp theo: Chương 4 · Đánh chỉ mục cơ sở dữ liệu",
+      "estimate": "Thời gian ước tính: 18 phút",
+      "resume": "Tiếp tục học"
+    },
+    "quiz": {
+      "heading": "Kiểm tra chẩn đoán học phần · Chương 3",
+      "badge": "Demo tương tác 1 câu hỏi",
+      "submit": "Gửi đáp án",
+      "correct": "✓ Phân tích xuất sắc",
+      "incorrect": "✕ Hãy xem lại khái niệm",
+      "reset": "Làm lại bài đánh giá"
+    }
+  },
+  "quiz": {
+    "prompt": "Trong một nền tảng phát video có lưu lượng lớn, vì sao nên tải lên trực tiếp bằng presigned URL thay vì đưa các tệp video lớn đi qua máy chủ API chính?",
+    "options": {
+      "0": "Loại bỏ hoàn toàn nút thắt về bộ nhớ và băng thông của máy chủ ứng dụng bằng cách chuyển việc tiếp nhận dữ liệu trực tiếp lên kho lưu trữ đám mây.",
+      "1": "Tự động mã hóa máy trạm của lập trình viên bằng khóa bảo mật phần cứng cục bộ.",
+      "2": "Chuyển các khung hình video thành ảnh thu nhỏ JPEG ngay bên trong công cụ cơ sở dữ liệu PostgreSQL.",
+      "3": "Ngăn trình duyệt web thiết lập bất kỳ kết nối HTTPS nào với máy chủ."
+    },
+    "explanation": "Chính xác! Presigned URL cấp quyền tải lên có thời hạn trực tiếp tới kho lưu trữ đối tượng trên đám mây (S3/R2), giúp máy chủ API Node.js không bị cạn kiệt bộ nhớ hay quá tải luồng khi truyền hàng gigabyte dữ liệu media."
+  },
+  "teach": {
+    "kicker": "Chương trình đối tác giảng viên",
+    "title": "Bạn là kỹ sư cao cấp hay nhà giáo dục?",
+    "titleAccent": "Hãy chia sẻ nghề của bạn.",
+    "description": "Chúng tôi duy trì tiêu chuẩn sư phạm cao nhất trong giáo dục kỹ thuật. Đăng ký trở thành giảng viên, để đội ngũ của chúng tôi xem xét hồ sơ năng lực và sử dụng không gian soạn khóa học cùng quy trình xử lý video thống nhất.",
+    "apply": "Đăng ký giảng dạy trên Edutech",
+    "guidelines": "Xem hướng dẫn",
+    "steps": {
+      "heading": "Quy trình trở thành giảng viên gồm ba bước",
+      "1": {
+        "title": "Đăng ký & nộp hồ sơ năng lực",
+        "description": "Chọn Giảng viên khi đăng ký và cung cấp bằng cấp, CV chuyên môn cùng lĩnh vực chuyên sâu của bạn."
+      },
+      "2": {
+        "title": "Quản trị viên xác minh & xét duyệt",
+        "description": "Đội ngũ quản trị kiểm tra hồ sơ ứng viên để đảm bảo chiều sâu thực tiễn trong ngành."
+      },
+      "3": {
+        "title": "Xuất bản & tạo doanh thu",
+        "description": "Truy cập không gian giảng dạy, soạn khóa học, sắp xếp các chương video và hướng dẫn học viên."
+      }
+    }
+  },
+  "faq": {
+    "kicker": "Giải đáp thắc mắc",
+    "title": "Câu hỏi thường gặp",
+    "items": {
+      "1": {
+        "question": "Edutech khác gì so với các thư viện video trực tuyến thông thường?",
+        "answer": "Các nền tảng video truyền thống chỉ tập trung vào việc gõ code theo mẫu một cách bề mặt, thiếu bối cảnh kiến trúc. Edutech tổ chức nội dung khóa học theo các lát cắt dọc hoàn chỉnh, trong đó mỗi bài học gắn trực tiếp với thiết kế lược đồ, xử lý lỗi, kiểm tra bảo mật và các bài kiểm tra chẩn đoán tự động theo từng chương."
+      },
+      "2": {
+        "question": "Chứng chỉ hoàn thành khóa học có được công nhận và xác minh được không?",
+        "answer": "Có. Khi bạn hoàn thành 100% bài học trong một khóa học đã xuất bản và đạt tối thiểu 80% ở tất cả bài kiểm tra chương, hệ thống sẽ cấp chứng chỉ hoàn thành có chữ ký mật mã cùng đường dẫn xác minh công khai vĩnh viễn."
+      },
+      "3": {
+        "question": "Tiêu chí để trở thành giảng viên được duyệt là gì?",
+        "answer": "Ứng viên cần nộp trình độ học vấn (ví dụ: Cử nhân, Thạc sĩ, Tiến sĩ hoặc chứng nhận chuyên gia trong ngành) cùng CV hoặc hồ sơ năng lực hợp lệ. Quản trị viên của nền tảng sẽ xem xét từng đơn để đảm bảo giảng viên có kinh nghiệm thực tế trong ngành hoặc kinh nghiệm giảng dạy. Nếu bị từ chối, ứng viên có thể cập nhật trình độ và đăng ký lại từ trang hồ sơ của mình."
+      },
+      "4": {
+        "question": "Tôi có thể học trên cả máy tính và thiết bị di động không?",
+        "answer": "Có. Toàn bộ nền tảng được xây dựng với các thành phần bố cục responsive của Ant Design và CSS hiện đại, cho phép bạn xem bài học, xem lại mã mẫu và làm bài kiểm tra mượt mà trên trình duyệt máy tính, máy tính bảng và màn hình điện thoại."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Nền tảng học tập theo phong cách editorial broadsheet dành cho những người làm kỹ thuật nghiêm túc. Xây dựng với kiểu chữ chính xác, design token chặt chẽ và chiều sâu thực tiễn.",
+    "status": "Mọi hệ thống nền tảng đang hoạt động bình thường (Xuân 2026)",
+    "curricula": {
+      "heading": "Chương trình học",
+      "webArchitecture": "Kiến trúc Web",
+      "cloud": "Đám mây & Hạ tầng",
+      "algorithms": "Thuật toán & Khoa học máy tính",
+      "security": "Bảo mật & Kiểm toán"
+    },
+    "platform": {
+      "heading": "Nền tảng",
+      "methodology": "Phương pháp",
+      "simulator": "Trình mô phỏng tương tác",
+      "faq": "Câu hỏi thường gặp",
+      "accountSettings": "Cài đặt tài khoản"
+    },
+    "instructors": {
+      "heading": "Giảng viên",
+      "apply": "Đăng ký giảng dạy",
+      "standards": "Tiêu chuẩn sư phạm",
+      "studio": "Không gian giảng dạy",
+      "governance": "Cổng quản trị"
+    },
+    "copyright": "EDUTECH LMS © 2026. Xây dựng với hệ thống thiết kế Lime-Marker Editorial Broadsheet & Ant Design Tokens.",
+    "language": "Tiếng Việt",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản dịch vụ"
+  }
+}
