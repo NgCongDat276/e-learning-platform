@@ -5,7 +5,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Badge,
   Button,
-  Empty,
   Popover,
   Spin,
   Typography,
@@ -24,6 +23,7 @@ import type {
   NotificationType,
 } from '../types/notification.types';
 import i18n, { getNumberLocale } from '../i18n';
+import { EmptyState } from "../components/EmptyState";
 
 const { Text } = Typography;
 
@@ -187,8 +187,7 @@ export const NotificationBell: React.FC = () => {
           </div>
         ) : items.length === 0 ? (
           <div style={{ padding: '28px 16px' }}>
-            <Empty
-              image={Empty.PRESENTED_IMAGE_SIMPLE}
+            <EmptyState icon={<BellIcon />}
               description={t('notifications.empty')}
             />
           </div>

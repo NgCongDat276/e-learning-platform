@@ -6,7 +6,6 @@ import {
   Space,
   Tag,
   Card,
-  Empty,
   Spin,
   Popconfirm,
   Modal,
@@ -22,7 +21,7 @@ import {
 } from 'antd';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
-import { ArrowLeftIcon, CircleCheckIcon, DatabaseIcon, FilePlusIcon, FolderOpenIcon, PencilIcon, PlusIcon, Trash2Icon } from "../../../components/icons";
+import { ArrowLeftIcon, CircleCheckIcon, CircleHelpIcon, DatabaseIcon, FilePlusIcon, FolderOpenIcon, PencilIcon, PlusIcon, Trash2Icon } from "../../../components/icons";
 import {
   getCourseQuestionBanksApi,
   getQuestionBankByIdApi,
@@ -41,6 +40,7 @@ import type {
   QuestionType,
   QuestionDifficulty,
 } from '../../../types/quiz.types';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
@@ -397,7 +397,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 <Spin size="large" />
               </div>
             ) : banks.length === 0 ? (
-              <Empty
+              <EmptyState icon={<DatabaseIcon />}
                 description={t('noBanks')}
                 style={{ margin: '60px 0' }}
               >
@@ -415,7 +415,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 >
                   {t('createFirstBank')}
                 </Button>
-              </Empty>
+              </EmptyState>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {banks.map((bank) => (
@@ -551,7 +551,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 <Spin size="large" />
               </div>
             ) : !selectedBank.bank_questions || selectedBank.bank_questions.length === 0 ? (
-              <Empty
+              <EmptyState icon={<CircleHelpIcon />}
                 description={t('noQuestions')}
                 style={{ margin: '60px 0' }}
               >
@@ -569,7 +569,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 >
                   {t('createFirstQuestion')}
                 </Button>
-              </Empty>
+              </EmptyState>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {selectedBank.bank_questions.map((q, idx) => (

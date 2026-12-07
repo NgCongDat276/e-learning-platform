@@ -9,14 +9,13 @@ import {
   Button,
   Tag,
   Pagination,
-  Empty,
   Skeleton,
   Avatar,
   Space,
   theme,
   App,
 } from 'antd';
-import { ArrowRightIcon, BookIcon, BookOpenIcon, FilterIcon, RotateCwIcon, SearchIcon, UserIcon } from "../../components/icons";
+import { ArrowRightIcon, BookIcon, BookOpenIcon, FilterIcon, RotateCwIcon, SearchIcon, SearchXIcon, UserIcon } from "../../components/icons";
 import { Link, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -28,6 +27,7 @@ import type {
   CourseLevel,
   CoursesListQuery,
 } from '../../types/course.types';
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
@@ -425,7 +425,7 @@ export const CourseCatalogPage: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          <Empty
+          <EmptyState icon={<SearchXIcon />}
             description={
               <Space direction="vertical" size="small">
                 <Text strong style={{ fontSize: 16 }}>
@@ -450,7 +450,7 @@ export const CourseCatalogPage: React.FC = () => {
             >
               {t('catalog.clearAllFilters')}
             </Button>
-          </Empty>
+          </EmptyState>
         </div>
       ) : (
         <Row gutter={[24, 24]}>

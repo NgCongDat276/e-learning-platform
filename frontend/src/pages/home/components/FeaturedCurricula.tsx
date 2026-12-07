@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton, Empty, theme } from 'antd';
-import { BookIcon, CirclePlayIcon, UserIcon } from "../../../components/icons";
+import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton,theme } from 'antd';
+import { BookIcon, BookOpenIcon, CirclePlayIcon, SearchXIcon, UserIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type { Course } from '../../../types/course.types';
 import { getDegreeLabel } from '../../../constants/degree-labels';
 import { getNumberLocale } from '../../../i18n';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -148,7 +149,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
       ) : hasRealCourses ? (
         /* Real Courses from PostgreSQL Database */
         filteredRealCourses.length === 0 ? (
-          <Empty description={t('featured.noCoursesForLevel', { level: getLevelLabel(selectedLevel.toLowerCase()) })} style={{ padding: '48px 0' }} />
+          <EmptyState icon={<SearchXIcon />} description={t('featured.noCoursesForLevel', { level: getLevelLabel(selectedLevel.toLowerCase()) })} style={{ padding: '48px 0' }} />
         ) : (
           <Row gutter={[24, 24]}>
             {filteredRealCourses.map((course, idx) => {
@@ -331,7 +332,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
           </Row>
         )
       ) : (
-        <Empty description={t('featured.empty')} style={{ padding: '48px 0' }} />
+        <EmptyState icon={<BookOpenIcon />} description={t('featured.empty')} style={{ padding: '48px 0' }} />
       )}
 
       {/* Bottom CTA to Full Catalog */}

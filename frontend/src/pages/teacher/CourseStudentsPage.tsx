@@ -12,7 +12,6 @@ import {
   Row,
   Col,
   Card,
-  Empty,
   Breadcrumb,
   Skeleton,
   App,
@@ -33,6 +32,7 @@ import type {
 import { QuizAnalyticsDrawer } from "./components/QuizAnalyticsDrawer";
 import { StudentProgressDrawer } from "./components/StudentProgressDrawer";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -1266,7 +1266,7 @@ export const CourseStudentsPage: React.FC = () => {
                   padding: 24,
                 }}
               >
-                <Empty description={t("empty.noLessons")} />
+                <EmptyState icon={<ListIcon />} description={t("empty.noLessons")} />
               </Card>
             ) : (
               <Space direction="vertical" size={20} style={{ width: "100%" }}>
@@ -1410,8 +1410,7 @@ export const CourseStudentsPage: React.FC = () => {
                   }}
                   locale={{
                     emptyText: (
-                      <Empty
-                        image={Empty.PRESENTED_IMAGE_SIMPLE}
+                      <EmptyState icon={<UsersIcon />}
                         description={
                           searchTerm || statusFilter !== "all" ? (
                             <Text type="secondary">

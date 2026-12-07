@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { App, Button, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
+import { App, Button,Skeleton, Space, Tag, Typography, theme } from 'antd';
 import { ChevronDownIcon, MessageCircleIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../context/useAuth';
@@ -13,6 +13,7 @@ import {
 import type { LessonCommentItem } from '../../../../types/comment.types';
 import { CommentComposer } from './CommentComposer';
 import { CommentItem } from './CommentItem';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Title, Text } = Typography;
 
@@ -377,8 +378,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         </div>
       ) : comments.length === 0 ? (
         <div style={{ padding: '36px 16px 20px 16px' }}>
-          <Empty
-            image={Empty.PRESENTED_IMAGE_SIMPLE}
+          <EmptyState icon={<MessageCircleIcon />}
             description={
               <Text type="secondary" style={{ fontSize: 14 }}>
                 {t('comments.empty')}

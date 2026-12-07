@@ -6,7 +6,6 @@ import {
   Space,
   Tag,
   Breadcrumb,
-  Empty,
   Skeleton,
   Popconfirm,
   Tooltip,
@@ -14,7 +13,7 @@ import {
   App,
   theme,
 } from 'antd';
-import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, BookIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CloudUploadIcon, DatabaseIcon, FileTextIcon, PencilIcon, PlusIcon, SettingsIcon, Trash2Icon } from "../../components/icons";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, BookIcon, BookOpenIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CloudUploadIcon, DatabaseIcon, FileTextIcon, PencilIcon, PlusIcon, SettingsIcon, Trash2Icon } from "../../components/icons";
 import { useParams, Link } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -36,6 +35,7 @@ import { ChapterModal } from './components/ChapterModal';
 import { LessonModal } from './components/LessonModal';
 import { QuizConfigModal } from './components/QuizConfigModal';
 import { QuestionBankDrawer } from './components/QuestionBankDrawer';
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -445,7 +445,7 @@ export const CourseBuilderPage: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          <Empty
+          <EmptyState icon={<BookOpenIcon />}
             description={
               <Space direction="vertical" size="small">
                 <Text strong style={{ fontSize: 16 }}>
@@ -471,7 +471,7 @@ export const CourseBuilderPage: React.FC = () => {
             >
               {t('empty.addFirst')}
             </Button>
-          </Empty>
+          </EmptyState>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>

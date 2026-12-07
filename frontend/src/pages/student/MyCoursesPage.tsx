@@ -11,14 +11,13 @@ import {
   Button,
   Space,
   Avatar,
-  Empty,
   Skeleton,
   Segmented,
   Tooltip,
   theme,
   App,
 } from 'antd';
-import { ArrowRightIcon, CircleCheckIcon, CirclePlayIcon, ClockIcon, CompassIcon, InfoIcon, RotateCwIcon, SearchIcon, TrophyIcon, UserIcon } from "../../components/icons";
+import { ArrowRightIcon, BookOpenIcon, CircleCheckIcon, CirclePlayIcon, ClockIcon, CompassIcon, InfoIcon, RotateCwIcon, SearchIcon, SearchXIcon, TrophyIcon, UserIcon } from "../../components/icons";
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
@@ -36,6 +35,7 @@ import {
   StudentQuickResumeBanner,
 } from './components';
 import { useIsMobile } from '../../hooks/useIsMobile';
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -365,8 +365,7 @@ export const MyCoursesPage: React.FC = () => {
             }}
           >
             {courses.length === 0 ? (
-              <Empty
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
+              <EmptyState icon={<BookOpenIcon />}
                 description={
                   <Space direction="vertical" size={6} style={{ maxWidth: 440 }}>
                     <Text strong style={{ fontSize: 17 }}>
@@ -394,9 +393,9 @@ export const MyCoursesPage: React.FC = () => {
                 >
                   {t('myCourses.viewCatalog')}
                 </Button>
-              </Empty>
+              </EmptyState>
             ) : (
-              <Empty
+              <EmptyState icon={<SearchXIcon />}
                 description={
                   <Space direction="vertical" size={6}>
                     <Text strong style={{ fontSize: 16 }}>
@@ -417,7 +416,7 @@ export const MyCoursesPage: React.FC = () => {
                 >
                   {t('myCourses.resetFilters')}
                 </Button>
-              </Empty>
+              </EmptyState>
             )}
           </div>
         ) : (

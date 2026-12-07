@@ -1,12 +1,13 @@
 import React from 'react';
-import { Card, Col, Empty, Row, Skeleton, Space, Typography, theme } from 'antd';
-import { TrendingDownIcon, TrendingUpIcon } from "../../../../components/icons";
+import { Card, Col,Row, Skeleton, Space, Typography, theme } from 'antd';
+import { TrendingDownIcon, TrendingUpIcon, TrophyIcon } from "../../../../components/icons";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getAdminCourseRankingsApi } from '../../../../api/admin-stats.api';
 import type { CourseCompletionRankItem } from '../../../../types/admin-stats.types';
 import { formatNumber } from './formatters';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Text, Title } = Typography;
 
@@ -76,8 +77,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : items.length === 0 ? (
-        <Empty
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
+        <EmptyState icon={<TrophyIcon />}
           description={t('rankings.empty', { min: minEnrollments })}
         />
       ) : (
