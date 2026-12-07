@@ -332,7 +332,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 600,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           }}
         >
           {isEditing ? t('lessonModal.saveChanges') : t('lessonModal.createLesson')}
@@ -492,8 +492,8 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 marginTop: 10,
                 padding: '10px 14px',
                 borderRadius: 6,
-                backgroundColor: detectedVideoSeconds ? '#f0fdf4' : '#f8fafc',
-                border: detectedVideoSeconds ? '1px solid #bbf7d0' : '1px solid #e2e8f0',
+                backgroundColor: detectedVideoSeconds ? 'var(--c-success-bg)' : 'var(--c-surface-alt)',
+                border: detectedVideoSeconds ? '1px solid var(--c-success-border)' : '1px solid var(--c-border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -509,7 +509,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                   style={{
                     fontSize: 12,
                     fontWeight: detectedVideoSeconds ? 600 : 400,
-                    color: detectedVideoSeconds ? '#166534' : token.colorTextSecondary,
+                    color: detectedVideoSeconds ? 'var(--c-success-text)' : token.colorTextSecondary,
                   }}
                 >
                   {detectedVideoSeconds

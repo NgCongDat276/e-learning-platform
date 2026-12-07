@@ -308,7 +308,7 @@ export const CourseBuilderPage: React.FC = () => {
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
           border: `1px solid ${token.colorBorder}`,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         }}
       >
         <div
@@ -321,7 +321,7 @@ export const CourseBuilderPage: React.FC = () => {
           }}
         >
           <div>
-            <Space size="middle" align="center" style={{ marginBottom: 8 }}>
+            <Space size="middle" align="center" wrap style={{ marginBottom: 8 }}>
               <Link to="/teacher/courses">
                 <Button
                   size="small"
@@ -338,10 +338,10 @@ export const CourseBuilderPage: React.FC = () => {
                   fontSize: 11,
                   textTransform: 'uppercase',
                   backgroundColor:
-                    course?.status === 'published' ? '#dcfff1' : '#fef3c7',
-                  color: course?.status === 'published' ? '#059669' : '#b45309',
+                    course?.status === 'published' ? 'var(--c-success-bg)' : 'var(--c-warning-bg)',
+                  color: course?.status === 'published' ? '#059669' : 'var(--c-warning-text)',
                   border: `1px solid ${
-                    course?.status === 'published' ? '#7ee2b8' : '#fde68a'
+                    course?.status === 'published' ? 'var(--c-success-border)' : 'var(--c-warning-border)'
                   }`,
                 }}
               >
@@ -369,7 +369,7 @@ export const CourseBuilderPage: React.FC = () => {
           </div>
 
           {/* Actions: Question Banks & Add Chapter */}
-          <Space size="middle">
+          <Space size="middle" wrap>
             <Button
               size="large"
               icon={<DatabaseOutlined />}
@@ -380,7 +380,7 @@ export const CourseBuilderPage: React.FC = () => {
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: 4,
                 fontWeight: 600,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
               {t('header.questionBanks')}
@@ -397,7 +397,7 @@ export const CourseBuilderPage: React.FC = () => {
                 border: `1px solid ${token.colorText}`,
                 borderRadius: 4,
                 fontWeight: 600,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               {t('header.addChapter')}
@@ -503,7 +503,7 @@ export const CourseBuilderPage: React.FC = () => {
                   borderRadius: 8,
                   borderColor: token.colorBorder,
                   backgroundColor: token.colorBgContainer,
-                  boxShadow: '1px 1px 0px 0px #262626',
+                  boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                 }}
                 styles={{
                   body: { padding: '20px 24px' },
@@ -523,7 +523,7 @@ export const CourseBuilderPage: React.FC = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <Tag
                       style={{
-                        backgroundColor: '#262626',
+                        backgroundColor: 'var(--c-ink-fixed)',
                         color: token.colorPrimary,
                         fontWeight: 700,
                         fontSize: 12,
@@ -705,9 +705,9 @@ export const CourseBuilderPage: React.FC = () => {
                                       style={{
                                         fontSize: 10,
                                         borderRadius: 9999,
-                                        backgroundColor: '#dcfff1',
-                                        color: '#065f46',
-                                        borderColor: '#7ee2b8',
+                                        backgroundColor: 'var(--c-success-bg)',
+                                        color: 'var(--c-success-text)',
+                                        borderColor: 'var(--c-success-border)',
                                       }}
                                     >
                                       {t('lesson.mediaLinked')}
@@ -749,9 +749,9 @@ export const CourseBuilderPage: React.FC = () => {
                                     }
                                     style={{
                                       borderRadius: 4,
-                                      backgroundColor: '#eff6ff',
-                                      color: '#1d4ed8',
-                                      borderColor: '#bfdbfe',
+                                      backgroundColor: 'var(--c-info-bg)',
+                                      color: 'var(--c-info-text)',
+                                      borderColor: 'var(--c-info-border)',
                                     }}
                                   />
                                 </Tooltip>

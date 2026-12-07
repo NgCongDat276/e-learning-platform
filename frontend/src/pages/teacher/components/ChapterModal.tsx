@@ -114,7 +114,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 600,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           }}
         >
           {isEditing ? t('chapterModal.saveChanges') : t('chapterModal.createChapter')}

@@ -254,9 +254,9 @@ export const TeacherCoursesPage: React.FC = () => {
           <Tag
             icon={<CheckCircleOutlined />}
             style={{
-              backgroundColor: '#dcfff1',
+              backgroundColor: 'var(--c-success-bg)',
               color: '#059669',
-              border: '1px solid #7ee2b8',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -270,7 +270,7 @@ export const TeacherCoursesPage: React.FC = () => {
           <Tag
             icon={<StopOutlined />}
             style={{
-              backgroundColor: '#f5f5f5',
+              backgroundColor: 'var(--c-surface-sunken)',
               color: token.colorTextSecondary,
               border: `1px solid ${token.colorBorder}`,
               borderRadius: 9999,
@@ -287,9 +287,9 @@ export const TeacherCoursesPage: React.FC = () => {
           <Tag
             icon={<ClockCircleOutlined />}
             style={{
-              backgroundColor: '#fef3c7',
-              color: '#b45309',
-              border: '1px solid #fde68a',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
+              border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -339,7 +339,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 width: 100,
                 height: 60,
                 borderRadius: 4,
-                backgroundColor: '#f5f5f5',
+                backgroundColor: 'var(--c-surface-sunken)',
                 border: `1px solid ${token.colorBorder}`,
                 display: 'flex',
                 alignItems: 'center',
@@ -470,8 +470,8 @@ export const TeacherCoursesPage: React.FC = () => {
                   icon={<TeamOutlined />}
                   style={{
                     borderRadius: 4,
-                    backgroundColor: '#f0fdf4',
-                    borderColor: '#bbf7d0',
+                    backgroundColor: 'var(--c-success-bg)',
+                    borderColor: 'var(--c-success-border)',
                     color: '#16a34a',
                   }}
                 />
@@ -557,7 +557,7 @@ export const TeacherCoursesPage: React.FC = () => {
             width: 64,
             height: 64,
             borderRadius: '50%',
-            backgroundColor: '#f5f5f5',
+            backgroundColor: 'var(--c-surface-sunken)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -590,7 +590,7 @@ export const TeacherCoursesPage: React.FC = () => {
               border: `1px solid ${token.colorText}`,
               borderRadius: 4,
               fontWeight: 600,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
           >
             {t('list.createFirst')}
@@ -664,7 +664,7 @@ export const TeacherCoursesPage: React.FC = () => {
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 700,
-            boxShadow: '2px 2px 0 0 #262626',
+            boxShadow: '2px 2px 0 0 var(--c-shadow)',
             height: 44,
             padding: '0 20px',
           }}
@@ -681,7 +681,7 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -702,7 +702,7 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -723,7 +723,7 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -731,7 +731,7 @@ export const TeacherCoursesPage: React.FC = () => {
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
                 {t('list.statDrafts')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#b45309' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-warning-text)' }}>
                 {stats.drafts}
               </Title>
             </Space>
@@ -744,7 +744,7 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -766,7 +766,7 @@ export const TeacherCoursesPage: React.FC = () => {
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '2px 2px 0 0 #262626',
+          boxShadow: '2px 2px 0 0 var(--c-shadow)',
           backgroundColor: token.colorBgContainer,
         }}
         styles={{ body: { padding: 24 } }}
@@ -820,7 +820,7 @@ export const TeacherCoursesPage: React.FC = () => {
                   backgroundColor: token.colorPrimary,
                   color: token.colorText,
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,
                 }}
               >

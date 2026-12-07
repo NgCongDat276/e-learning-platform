@@ -302,7 +302,7 @@ export const TeacherRevenuePage: React.FC = () => {
       render: (v: number) => (
         <Text
           strong
-          style={{ color: v > 0 ? '#059669' : v < 0 ? '#ef4444' : '#525252' }}
+          style={{ color: v > 0 ? '#059669' : v < 0 ? '#ef4444' : 'var(--c-text-muted)' }}
         >
           {v > 0 ? `+${formatVnd(v)}` : formatVnd(v)}
         </Text>
@@ -417,8 +417,8 @@ export const TeacherRevenuePage: React.FC = () => {
                   onClick={() => setActiveTab('bank')}
                   style={{
                     backgroundColor: '#a3e635',
-                    borderColor: '#262626',
-                    color: '#262626',
+                    borderColor: 'var(--c-ink-fixed)',
+                    color: 'var(--c-ink-fixed)',
                     fontWeight: 600,
                     borderRadius: 4,
                   }}

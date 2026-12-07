@@ -93,7 +93,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
             src={student.avatar_url || undefined}
             icon={!student.avatar_url ? <UserOutlined /> : undefined}
             style={{
-              backgroundColor: '#fef9c3',
+              backgroundColor: 'var(--c-warning-bg)',
               color: token.colorText,
               border: `1px solid ${token.colorText}`,
               fontWeight: 700,
@@ -134,7 +134,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorText}`,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               <Text
@@ -175,7 +175,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorText}`,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               <Text
@@ -219,7 +219,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorText}`,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               <Text
@@ -258,7 +258,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorBorder}`,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
               {ch.items.map((item, idx) => {
@@ -355,9 +355,9 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               margin: 0,
                               borderRadius: 9999,
                               fontWeight: 600,
-                              backgroundColor: '#dcfff1',
-                              borderColor: '#7ee2b8',
-                              color: '#065f46',
+                              backgroundColor: 'var(--c-success-bg)',
+                              borderColor: 'var(--c-success-border)',
+                              color: 'var(--c-success-text)',
                             }}
                           >
                             {t('drawer.passed', { score: item.quizBestScore })}
@@ -369,9 +369,9 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               margin: 0,
                               borderRadius: 9999,
                               fontWeight: 600,
-                              backgroundColor: '#fef2f2',
-                              borderColor: '#fecaca',
-                              color: '#b91c1c',
+                              backgroundColor: 'var(--c-danger-bg)',
+                              borderColor: 'var(--c-danger-border)',
+                              color: 'var(--c-danger-text)',
                             }}
                           >
                             {t('drawer.failed', { score: item.quizBestScore })}
@@ -384,9 +384,9 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             margin: 0,
                             borderRadius: 9999,
                             fontWeight: 600,
-                            backgroundColor: '#dcfff1',
-                            borderColor: '#7ee2b8',
-                            color: '#065f46',
+                            backgroundColor: 'var(--c-success-bg)',
+                            borderColor: 'var(--c-success-border)',
+                            color: 'var(--c-success-text)',
                           }}
                         >
                           {t('status.completed')}
@@ -398,9 +398,9 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             margin: 0,
                             borderRadius: 9999,
                             fontWeight: 600,
-                            backgroundColor: '#fef9c3',
-                            borderColor: '#fde047',
-                            color: '#854d0e',
+                            backgroundColor: 'var(--c-warning-bg)',
+                            borderColor: 'var(--c-warning-border)',
+                            color: 'var(--c-warning-text)',
                           }}
                         >
                           {t('status.inProgress')}

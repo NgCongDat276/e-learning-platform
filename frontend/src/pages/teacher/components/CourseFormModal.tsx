@@ -166,7 +166,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 600,
-            boxShadow: '1px 1px 0 0 #262626',
+            boxShadow: '1px 1px 0 0 var(--c-shadow)',
           }}
         >
           {isEditing ? t('courseForm.saveChanges') : t('courseForm.createCourse')}

@@ -370,8 +370,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary,
-                color: '#262626',
-                borderColor: '#262626',
+                color: 'var(--c-ink-fixed)',
+                borderColor: 'var(--c-ink-fixed)',
                 boxShadow: 'var(--shadow-hard)',
               }}
             >
@@ -386,8 +386,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary,
-                color: '#262626',
-                borderColor: '#262626',
+                color: 'var(--c-ink-fixed)',
+                borderColor: 'var(--c-ink-fixed)',
                 boxShadow: 'var(--shadow-hard)',
               }}
             >
@@ -418,8 +418,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     borderRadius: 4,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: '#262626',
-                    borderColor: '#262626',
+                    color: 'var(--c-ink-fixed)',
+                    borderColor: 'var(--c-ink-fixed)',
                   }}
                 >
                   {t('createFirstBank')}
@@ -436,7 +436,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       border: `1px solid ${token.colorBorder}`,
                       borderRadius: 8,
                       padding: '20px 24px',
-                      boxShadow: '1px 1px 0px 0px #262626',
+                      boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -450,14 +450,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                           width: 44,
                           height: 44,
                           borderRadius: 6,
-                          backgroundColor: '#ecfccb',
-                          border: '1px solid #bef264',
+                          backgroundColor: 'var(--c-success-bg)',
+                          border: '1px solid var(--c-success-border)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}
                       >
-                        <FolderOpenOutlined style={{ fontSize: 22, color: '#3f6212' }} />
+                        <FolderOpenOutlined style={{ fontSize: 22, color: 'var(--c-success-text)' }} />
                       </div>
 
                       <div>
@@ -470,7 +470,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                               borderRadius: 9999,
                               fontWeight: 700,
                               fontSize: 11,
-                              backgroundColor: '#f4f4f5',
+                              backgroundColor: 'var(--c-surface-alt)',
                               border: 'none',
                             }}
                           >
@@ -572,8 +572,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     borderRadius: 4,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: '#262626',
-                    borderColor: '#262626',
+                    color: 'var(--c-ink-fixed)',
+                    borderColor: 'var(--c-ink-fixed)',
                   }}
                 >
                   {t('createFirstQuestion')}
@@ -589,7 +589,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       border: `1px solid ${token.colorBorder}`,
                       borderRadius: 8,
                       backgroundColor: token.colorBgContainer,
-                      boxShadow: '1px 1px 0px 0px #262626',
+                      boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                     }}
                     title={
                       <div
@@ -611,9 +611,9 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                               fontSize: 10,
                               textTransform: 'uppercase',
                               backgroundColor:
-                                q.question_type === 'single_choice' ? '#eff6ff' : '#faf5ff',
+                                q.question_type === 'single_choice' ? 'var(--c-info-bg)' : 'var(--c-purple-bg)',
                               color:
-                                q.question_type === 'single_choice' ? '#1d4ed8' : '#7e22ce',
+                                q.question_type === 'single_choice' ? 'var(--c-info-text)' : 'var(--c-purple-text)',
                               border: 'none',
                             }}
                           >
@@ -675,8 +675,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             justifyContent: 'space-between',
                             padding: '6px 12px',
                             borderRadius: 4,
-                            backgroundColor: opt.is_correct ? '#f0fdf4' : token.colorBgLayout,
-                            border: `1px solid ${opt.is_correct ? '#bbf7d0' : token.colorBorderSecondary}`,
+                            backgroundColor: opt.is_correct ? 'var(--c-success-bg)' : token.colorBgLayout,
+                            border: `1px solid ${opt.is_correct ? 'var(--c-success-border)' : token.colorBorderSecondary}`,
                           }}
                         >
                           <Text style={{ fontSize: 13, color: token.colorText }}>
@@ -716,8 +716,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         okButtonProps={{
           style: {
             backgroundColor: token.colorPrimary,
-            color: '#262626',
-            borderColor: '#262626',
+            color: 'var(--c-ink-fixed)',
+            borderColor: 'var(--c-ink-fixed)',
             fontWeight: 700,
           },
         }}
@@ -757,8 +757,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         okButtonProps={{
           style: {
             backgroundColor: token.colorPrimary,
-            color: '#262626',
-            borderColor: '#262626',
+            color: 'var(--c-ink-fixed)',
+            borderColor: 'var(--c-ink-fixed)',
             fontWeight: 700,
           },
         }}

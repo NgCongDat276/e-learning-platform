@@ -339,9 +339,9 @@ export const CourseStudentsPage: React.FC = () => {
                 fontWeight: 700,
                 fontSize: 11,
                 textTransform: "uppercase",
-                backgroundColor: "#eff6ff",
-                color: "#1d4ed8",
-                borderColor: "#bfdbfe",
+                backgroundColor: "var(--c-info-bg)",
+                color: "var(--c-info-text)",
+                borderColor: "var(--c-info-border)",
               }}
             >
               {t("lessonType.video")}
@@ -357,9 +357,9 @@ export const CourseStudentsPage: React.FC = () => {
                 fontWeight: 700,
                 fontSize: 11,
                 textTransform: "uppercase",
-                backgroundColor: "#fef3c7",
-                color: "#b45309",
-                borderColor: "#fde68a",
+                backgroundColor: "var(--c-warning-bg)",
+                color: "var(--c-warning-text)",
+                borderColor: "var(--c-warning-border)",
               }}
             >
               {t("lessonType.quiz")}
@@ -374,9 +374,9 @@ export const CourseStudentsPage: React.FC = () => {
               fontWeight: 700,
               fontSize: 11,
               textTransform: "uppercase",
-              backgroundColor: "#f0fdf4",
-              color: "#15803d",
-              borderColor: "#bbf7d0",
+              backgroundColor: "var(--c-success-bg)",
+              color: "var(--c-success-text)",
+              borderColor: "var(--c-success-border)",
             }}
           >
             {t("lessonType.text")}
@@ -479,8 +479,8 @@ export const CourseStudentsPage: React.FC = () => {
                     margin: 0,
                     borderRadius: 9999,
                     fontWeight: 700,
-                    backgroundColor: "#fef9c3",
-                    borderColor: "#fde047",
+                    backgroundColor: "var(--c-warning-bg)",
+                    borderColor: "var(--c-warning-border)",
                     color: token.colorText,
                   }}
                 >
@@ -497,9 +497,9 @@ export const CourseStudentsPage: React.FC = () => {
                     margin: 0,
                     borderRadius: 9999,
                     fontWeight: 600,
-                    backgroundColor: "#dcfff1",
-                    borderColor: "#7ee2b8",
-                    color: "#065f46",
+                    backgroundColor: "var(--c-success-bg)",
+                    borderColor: "var(--c-success-border)",
+                    color: "var(--c-success-text)",
                   }}
                 >
                   {t("lessonColumns.passRate", {
@@ -539,7 +539,7 @@ export const CourseStudentsPage: React.FC = () => {
                   backgroundColor: token.colorPrimary,
                   color: token.colorText,
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
               >
                 {t("lessonColumns.quizAnalytics")}
@@ -556,7 +556,7 @@ export const CourseStudentsPage: React.FC = () => {
                 style={{
                   margin: 0,
                   borderRadius: 9999,
-                  backgroundColor: "#f5f5f4",
+                  backgroundColor: "var(--c-surface-alt)",
                   borderColor: token.colorBorder,
                   color: token.colorText,
                 }}
@@ -571,12 +571,12 @@ export const CourseStudentsPage: React.FC = () => {
                 margin: 0,
                 borderRadius: 9999,
                 backgroundColor:
-                  record.commentsCount > 0 ? "#eff6ff" : "#f5f5f4",
+                  record.commentsCount > 0 ? "var(--c-info-bg)" : "var(--c-surface-alt)",
                 borderColor:
-                  record.commentsCount > 0 ? "#bfdbfe" : token.colorBorder,
+                  record.commentsCount > 0 ? "var(--c-info-border)" : token.colorBorder,
                 color:
                   record.commentsCount > 0
-                    ? "#1d4ed8"
+                    ? "var(--c-info-text)"
                     : token.colorTextSecondary,
               }}
             >
@@ -603,7 +603,7 @@ export const CourseStudentsPage: React.FC = () => {
             src={record.student.avatar_url || undefined}
             icon={!record.student.avatar_url ? <UserOutlined /> : undefined}
             style={{
-              backgroundColor: "#fef9c3",
+              backgroundColor: "var(--c-warning-bg)",
               color: token.colorText,
               border: `1px solid ${token.colorText}`,
               fontWeight: 700,
@@ -742,9 +742,9 @@ export const CourseStudentsPage: React.FC = () => {
                 borderRadius: 9999,
                 fontWeight: 600,
                 fontSize: 11,
-                backgroundColor: "#dcfff1",
-                color: "#065f46",
-                border: "1px solid #7ee2b8",
+                backgroundColor: "var(--c-success-bg)",
+                color: "var(--c-success-text)",
+                border: "1px solid var(--c-success-border)",
               }}
             >
               {t("status.completed")}
@@ -759,9 +759,9 @@ export const CourseStudentsPage: React.FC = () => {
                 borderRadius: 9999,
                 fontWeight: 600,
                 fontSize: 11,
-                backgroundColor: "#eff6ff",
-                color: "#1d4ed8",
-                border: "1px solid #bfdbfe",
+                backgroundColor: "var(--c-info-bg)",
+                color: "var(--c-info-text)",
+                border: "1px solid var(--c-info-border)",
               }}
             >
               {t("status.inProgress")}
@@ -774,7 +774,7 @@ export const CourseStudentsPage: React.FC = () => {
               borderRadius: 9999,
               fontWeight: 600,
               fontSize: 11,
-              backgroundColor: "#f5f5f5",
+              backgroundColor: "var(--c-surface-sunken)",
               color: token.colorTextSecondary,
               border: `1px solid ${token.colorBorder}`,
             }}
@@ -798,7 +798,7 @@ export const CourseStudentsPage: React.FC = () => {
             borderRadius: 4,
             fontWeight: 600,
             borderColor: token.colorText,
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
           }}
         >
           {t("studentColumns.details")}
@@ -846,7 +846,7 @@ export const CourseStudentsPage: React.FC = () => {
             border: `1px solid ${token.colorBorder}`,
             borderRadius: 8,
             padding: isMobile ? "20px 16px" : "24px 32px",
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             marginBottom: 24,
             display: "flex",
             alignItems: "center",
@@ -871,9 +871,9 @@ export const CourseStudentsPage: React.FC = () => {
                   fontSize: 11,
                   letterSpacing: 0.6,
                   textTransform: "uppercase",
-                  backgroundColor: "#dcfff1",
-                  color: "#065f46",
-                  border: "1px solid #7ee2b8",
+                  backgroundColor: "var(--c-success-bg)",
+                  color: "var(--c-success-text)",
+                  border: "1px solid var(--c-success-border)",
                 }}
               >
                 {t("header.badge")}
@@ -940,7 +940,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -950,15 +950,15 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#eff6ff",
-                    border: "1px solid #bfdbfe",
+                    backgroundColor: "var(--c-info-bg)",
+                    border: "1px solid var(--c-info-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <TeamOutlined style={{ fontSize: 20, color: "#1d4ed8" }} />
+                  <TeamOutlined style={{ fontSize: 20, color: "var(--c-info-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -994,7 +994,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -1004,15 +1004,15 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#dcfff1",
-                    border: "1px solid #7ee2b8",
+                    backgroundColor: "var(--c-success-bg)",
+                    border: "1px solid var(--c-success-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <TrophyOutlined style={{ fontSize: 20, color: "#065f46" }} />
+                  <TrophyOutlined style={{ fontSize: 20, color: "var(--c-success-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1048,7 +1048,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -1058,15 +1058,15 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#fef3c7",
-                    border: "1px solid #fde68a",
+                    backgroundColor: "var(--c-warning-bg)",
+                    border: "1px solid var(--c-warning-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <AimOutlined style={{ fontSize: 20, color: "#b45309" }} />
+                  <AimOutlined style={{ fontSize: 20, color: "var(--c-warning-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1110,7 +1110,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -1120,15 +1120,15 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#f3e8ff",
-                    border: "1px solid #e9d5ff",
+                    backgroundColor: "var(--c-purple-bg)",
+                    border: "1px solid var(--c-purple-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <CommentOutlined style={{ fontSize: 20, color: "#7e22ce" }} />
+                  <CommentOutlined style={{ fontSize: 20, color: "var(--c-purple-text)" }} />
                 </div>
                 <div>
                   <Text
@@ -1184,7 +1184,7 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "analytics" ? token.colorText : token.colorBorder
               }`,
               boxShadow:
-                activeTab === "analytics" ? "2px 2px 0px 0px #262626" : "none",
+                activeTab === "analytics" ? "2px 2px 0px 0px var(--c-shadow)" : "none",
             }}
           >
             {t("tabs.analytics", { total: metrics.totalLessons })}
@@ -1206,7 +1206,7 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "students" ? token.colorText : token.colorBorder
               }`,
               boxShadow:
-                activeTab === "students" ? "2px 2px 0px 0px #262626" : "none",
+                activeTab === "students" ? "2px 2px 0px 0px var(--c-shadow)" : "none",
             }}
           >
             {t("tabs.students", { total: metrics.total })}
@@ -1226,7 +1226,7 @@ export const CourseStudentsPage: React.FC = () => {
                 borderRadius: 8,
                 padding: "14px 20px",
                 marginBottom: 20,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -1272,7 +1272,7 @@ export const CourseStudentsPage: React.FC = () => {
                 style={{
                   borderRadius: 8,
                   borderColor: token.colorBorder,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
               >
                 <Skeleton active paragraph={{ rows: 6 }} />
@@ -1282,7 +1282,7 @@ export const CourseStudentsPage: React.FC = () => {
                 style={{
                   borderRadius: 8,
                   borderColor: token.colorBorder,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                   padding: 24,
                 }}
               >
@@ -1300,7 +1300,7 @@ export const CourseStudentsPage: React.FC = () => {
                             margin: 0,
                             borderRadius: 4,
                             fontWeight: 700,
-                            backgroundColor: "#262626",
+                            backgroundColor: "var(--c-ink-fixed)",
                             color: "#ffffff",
                             border: "none",
                           }}
@@ -1321,7 +1321,7 @@ export const CourseStudentsPage: React.FC = () => {
                     style={{
                       borderRadius: 8,
                       borderColor: token.colorBorder,
-                      boxShadow: "1px 1px 0px 0px #262626",
+                      boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                       overflow: "hidden",
                     }}
                   >
@@ -1352,7 +1352,7 @@ export const CourseStudentsPage: React.FC = () => {
                 borderRadius: 8,
                 padding: "16px 20px",
                 marginBottom: 20,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -1402,7 +1402,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 backgroundColor: token.colorBgContainer,
               }}
               styles={{ body: { padding: 0 } }}
