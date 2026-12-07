@@ -65,7 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('refreshToken', res.data.refreshToken);
       setUser(res.data.user);
     } else {
-      throw new Error(res.message || 'Sign in failed');
+      throw new Error(res.message || 'Đăng nhập thất bại');
     }
   };
 
@@ -77,7 +77,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('refreshToken', res.data.refreshToken);
       setUser(res.data.user);
     } else {
-      throw new Error(res.message || 'Registration failed');
+      throw new Error(res.message || 'Đăng ký thất bại');
     }
   };
 

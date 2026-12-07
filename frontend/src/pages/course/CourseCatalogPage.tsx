@@ -27,6 +27,7 @@ import {
 import { Link, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { getCoursesListApi } from '../../api/course.api';
+import { DEGREE_LABELS } from '../../constants/degree-labels';
 import type {
   Course,
   CourseLevel,
@@ -107,7 +108,7 @@ export const CourseCatalogPage: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Failed to load courses catalog');
+          message.error('Không thể tải danh mục khóa học');
         }
       } finally {
         setLoading(false);
@@ -159,7 +160,7 @@ export const CourseCatalogPage: React.FC = () => {
 
   const formatPrice = (price: number | string | undefined) => {
     if (price === undefined || price === null || price === 0 || price === '0') {
-      return 'Free';
+      return 'Miễn phí';
     }
     const num = Number(price);
     if (isNaN(num)) return String(price);
@@ -188,7 +189,7 @@ export const CourseCatalogPage: React.FC = () => {
               fontSize: 11,
             }}
           >
-            Advanced
+            Nâng cao
           </Tag>
         );
       case 'intermediate':
@@ -203,7 +204,7 @@ export const CourseCatalogPage: React.FC = () => {
               fontSize: 11,
             }}
           >
-            Intermediate
+            Trung cấp
           </Tag>
         );
       case 'beginner':
@@ -219,7 +220,7 @@ export const CourseCatalogPage: React.FC = () => {
               fontSize: 11,
             }}
           >
-            Beginner
+            Cơ bản
           </Tag>
         );
     }
@@ -252,17 +253,17 @@ export const CourseCatalogPage: React.FC = () => {
               padding: '2px 10px',
             }}
           >
-            Curriculum Directory
+            Danh mục khóa học
           </Tag>
           <Title level={2} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
-            Explore Verified Engineering Courses
+            Khám phá các khóa học kỹ thuật đã được kiểm duyệt
           </Title>
           <Paragraph
             type="secondary"
             style={{ fontSize: 15, margin: 0, maxWidth: 680, lineHeight: 1.5 }}
           >
-            Master production-grade stacks with rigorous vertical curricula, architectural
-            deep-dives, and hands-on exercises built by certified practitioners.
+            Làm chủ các công nghệ chuẩn thực tế với nội dung khóa học bài bản, phân tích kiến trúc
+            chuyên sâu và bài tập thực hành do các chuyên gia được chứng nhận xây dựng.
           </Paragraph>
         </Space>
       </div>
@@ -283,7 +284,7 @@ export const CourseCatalogPage: React.FC = () => {
             <Input
               size="middle"
               prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
-              placeholder="Search by title or topic..."
+              placeholder="Tìm theo tiêu đề hoặc chủ đề..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onPressEnter={() => triggerSearch(1, searchTerm, selectedLevel, selectedSort)}
@@ -302,10 +303,10 @@ export const CourseCatalogPage: React.FC = () => {
                 triggerSearch(1, searchTerm, val, selectedSort);
               }}
             >
-              <Option value="all">All Levels</Option>
-              <Option value="beginner">Beginner</Option>
-              <Option value="intermediate">Intermediate</Option>
-              <Option value="advanced">Advanced</Option>
+              <Option value="all">Mọi cấp độ</Option>
+              <Option value="beginner">Cơ bản</Option>
+              <Option value="intermediate">Trung cấp</Option>
+              <Option value="advanced">Nâng cao</Option>
             </Select>
           </Col>
 
@@ -316,9 +317,9 @@ export const CourseCatalogPage: React.FC = () => {
               value={priceType}
               onChange={(val) => setPriceType(val)}
             >
-              <Option value="all">All Pricing</Option>
-              <Option value="free">Free Only</Option>
-              <Option value="paid">Paid Only</Option>
+              <Option value="all">Mọi mức giá</Option>
+              <Option value="free">Chỉ miễn phí</Option>
+              <Option value="paid">Chỉ có phí</Option>
             </Select>
           </Col>
 
@@ -332,10 +333,10 @@ export const CourseCatalogPage: React.FC = () => {
                 triggerSearch(1, searchTerm, selectedLevel, val);
               }}
             >
-              <Option value="latest">Sort: Newest First</Option>
-              <Option value="oldest">Sort: Oldest First</Option>
-              <Option value="price_asc">Price: Low to High</Option>
-              <Option value="price_desc">Price: High to Low</Option>
+              <Option value="latest">Sắp xếp: Mới nhất</Option>
+              <Option value="oldest">Sắp xếp: Cũ nhất</Option>
+              <Option value="price_asc">Giá: Thấp đến cao</Option>
+              <Option value="price_desc">Giá: Cao đến thấp</Option>
             </Select>
           </Col>
 
@@ -360,7 +361,7 @@ export const CourseCatalogPage: React.FC = () => {
               <Button
                 icon={<ReloadOutlined />}
                 onClick={handleResetFilters}
-                title="Reset Filters"
+                title="Đặt lại bộ lọc"
                 style={{ borderRadius: 4 }}
               />
             </Space>
@@ -380,7 +381,7 @@ export const CourseCatalogPage: React.FC = () => {
           }}
         >
           <Text type="secondary">
-            Showing <Text strong>{displayedCourses.length}</Text> courses (Total available:{' '}
+            Hiển thị <Text strong>{displayedCourses.length}</Text> khóa học (Tổng số:{' '}
             <Text strong>{totalCount}</Text>)
           </Text>
           {(searchTerm || selectedLevel !== 'all' || priceType !== 'all') && (
@@ -390,7 +391,7 @@ export const CourseCatalogPage: React.FC = () => {
               onClose={handleResetFilters}
               style={{ borderRadius: 9999, margin: 0 }}
             >
-              Active Filters Applied
+              Đang áp dụng bộ lọc
             </Tag>
           )}
         </div>
@@ -428,10 +429,10 @@ export const CourseCatalogPage: React.FC = () => {
             description={
               <Space direction="vertical" size="small">
                 <Text strong style={{ fontSize: 16 }}>
-                  No courses found matching your criteria
+                  Không tìm thấy khóa học phù hợp với tiêu chí của bạn
                 </Text>
                 <Text type="secondary">
-                  Try adjusting your keywords, switching levels, or clearing price filters.
+                  Hãy thử đổi từ khóa, chọn cấp độ khác hoặc xóa bộ lọc giá.
                 </Text>
               </Space>
             }
@@ -447,7 +448,7 @@ export const CourseCatalogPage: React.FC = () => {
                 marginTop: 8,
               }}
             >
-              Clear All Filters
+              Xóa tất cả bộ lọc
             </Button>
           </Empty>
         </div>
@@ -456,7 +457,7 @@ export const CourseCatalogPage: React.FC = () => {
           {displayedCourses.map((course, index) => {
             const thumbnailSrc =
               course.thumbnail_url || fallbackThumbnails[index % fallbackThumbnails.length];
-            const instructorName = course.users?.full_name || 'Verified Lecturer';
+            const instructorName = course.users?.full_name || 'Giảng viên đã xác minh';
             const chaptersCount = course._count?.chapters ?? 0;
             const studentsCount = course._count?.enrollments ?? 0;
 
@@ -544,7 +545,7 @@ export const CourseCatalogPage: React.FC = () => {
                       style={{ fontSize: 13, lineHeight: 1.55, marginBottom: 14 }}
                     >
                       {course.description ||
-                        'Comprehensive vertical curriculum with real-world stacks and architectural deep dives.'}
+                        'Khóa học toàn diện theo lát cắt dọc với công nghệ thực tế và phân tích kiến trúc chuyên sâu.'}
                     </Paragraph>
 
                     {/* Instructor meta */}
@@ -573,7 +574,10 @@ export const CourseCatalogPage: React.FC = () => {
                           {instructorName}
                         </Text>
                         <Text type="secondary" style={{ fontSize: 11 }}>
-                          {course.users?.teacher_profile?.degree || 'Course Author'}
+                          {(course.users?.teacher_profile?.degree &&
+                            (DEGREE_LABELS[course.users.teacher_profile.degree] ??
+                              course.users.teacher_profile.degree)) ||
+                            'Tác giả khóa học'}
                         </Text>
                       </div>
                     </div>
@@ -596,8 +600,8 @@ export const CourseCatalogPage: React.FC = () => {
                       </Text>
                       <Text type="secondary" style={{ fontSize: 12 }}>
                         <BookOutlined style={{ marginRight: 4 }} />
-                        {chaptersCount} chapters
-                        {studentsCount > 0 ? ` · ${studentsCount} enrolled` : ''}
+                        {chaptersCount} chương
+                        {studentsCount > 0 ? ` · ${studentsCount} đã đăng ký` : ''}
                       </Text>
                     </div>
 
@@ -615,7 +619,7 @@ export const CourseCatalogPage: React.FC = () => {
                           boxShadow: '1px 1px 0px 0px #262626',
                         }}
                       >
-                        Details
+                        Chi tiết
                       </Button>
                     </Link>
                   </div>

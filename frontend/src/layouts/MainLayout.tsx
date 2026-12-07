@@ -33,6 +33,12 @@ import { NotificationBell } from "../components/NotificationBell";
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
 
+const ROLE_LABELS: Record<string, string> = {
+  admin: "Quản trị viên",
+  lecturer: "Giảng viên",
+  student: "Học viên",
+};
+
 export const MainLayout: React.FC = () => {
   const { token } = theme.useToken();
   const { user, logout, isAuthenticated } = useAuth();
@@ -85,7 +91,7 @@ export const MainLayout: React.FC = () => {
                       : token.colorTextSecondary,
                 }}
               >
-                {user.role}
+                {ROLE_LABELS[user.role.toLowerCase()] ?? user.role}
               </Tag>
             </div>
           )}
@@ -96,34 +102,34 @@ export const MainLayout: React.FC = () => {
     {
       key: "profile",
       icon: <UserOutlined />,
-      label: <Link to="/profile">My Profile</Link>,
+      label: <Link to="/profile">Hồ sơ của tôi</Link>,
     },
     {
       key: "my-courses",
       icon: <ReadOutlined />,
-      label: <Link to="/my-courses">My Courses</Link>,
+      label: <Link to="/my-courses">Khóa học của tôi</Link>,
     },
     {
       key: "my-orders",
       icon: <CreditCardOutlined />,
-      label: <Link to="/my-orders">My Orders</Link>,
+      label: <Link to="/my-orders">Đơn hàng của tôi</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
             icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Admin Dashboard</Link>,
+            label: <Link to="/admin/dashboard">Bảng điều khiển quản trị</Link>,
           },
           {
             key: "admin-users",
             icon: <TeamOutlined />,
-            label: <Link to="/admin/users">User Management</Link>,
+            label: <Link to="/admin/users">Quản lý người dùng</Link>,
           },
           {
             key: "admin-finance",
             icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Finance & Payouts</Link>,
+            label: <Link to="/admin/finance">Tài chính & Chi trả</Link>,
           },
         ]
       : []),
@@ -132,12 +138,12 @@ export const MainLayout: React.FC = () => {
           {
             key: "teacher-courses",
             icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Teaching Workspace</Link>,
+            label: <Link to="/teacher/courses">Không gian giảng dạy</Link>,
           },
           {
             key: "teacher-revenue",
             icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Revenue & Wallet</Link>,
+            label: <Link to="/teacher/revenue">Doanh thu & Ví</Link>,
           },
         ]
       : []),
@@ -146,7 +152,7 @@ export const MainLayout: React.FC = () => {
       key: "logout",
       danger: true,
       icon: <LogoutOutlined />,
-      label: "Sign Out",
+      label: "Đăng xuất",
       onClick: handleLogout,
     },
   ];
@@ -155,19 +161,19 @@ export const MainLayout: React.FC = () => {
     {
       key: "/",
       icon: <AppstoreOutlined />,
-      label: <Link to="/">Home</Link>,
+      label: <Link to="/">Trang chủ</Link>,
     },
     {
       key: "/courses",
       icon: <BookOutlined />,
-      label: <Link to="/courses">Courses</Link>,
+      label: <Link to="/courses">Khóa học</Link>,
     },
     ...(isAuthenticated
       ? [
           {
             key: "/my-courses",
             icon: <ReadOutlined />,
-            label: <Link to="/my-courses">My Courses</Link>,
+            label: <Link to="/my-courses">Khóa học của tôi</Link>,
           },
         ]
       : []),
@@ -176,12 +182,12 @@ export const MainLayout: React.FC = () => {
           {
             key: "/teacher/courses",
             icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Teaching Workspace</Link>,
+            label: <Link to="/teacher/courses">Không gian giảng dạy</Link>,
           },
           {
             key: "/teacher/revenue",
             icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Revenue & Wallet</Link>,
+            label: <Link to="/teacher/revenue">Doanh thu & Ví</Link>,
           },
         ]
       : []),
@@ -190,17 +196,17 @@ export const MainLayout: React.FC = () => {
           {
             key: "/admin/dashboard",
             icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Dashboard</Link>,
+            label: <Link to="/admin/dashboard">Bảng điều khiển</Link>,
           },
           {
             key: "/admin/users",
             icon: <TeamOutlined />,
-            label: <Link to="/admin/users">User Management</Link>,
+            label: <Link to="/admin/users">Quản lý người dùng</Link>,
           },
           {
             key: "/admin/finance",
             icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Finance & Payouts</Link>,
+            label: <Link to="/admin/finance">Tài chính & Chi trả</Link>,
           },
         ]
       : []),
@@ -273,7 +279,6 @@ export const MainLayout: React.FC = () => {
           {!isMobile && (
             <Menu
               mode="horizontal"
-              disabledOverflow={true}
               selectedKeys={[location.pathname]}
               items={navMenuItems}
               style={{
@@ -300,7 +305,7 @@ export const MainLayout: React.FC = () => {
                   borderColor: token.colorBorder,
                 }}
               >
-                {user.role}
+                {ROLE_LABELS[user.role.toLowerCase()] ?? user.role}
               </Tag>
             )}
 
@@ -363,7 +368,7 @@ export const MainLayout: React.FC = () => {
           <Space size="small">
             <Link to="/login">
               <Button style={{ fontWeight: 600, borderRadius: 4 }}>
-                Sign In
+                Đăng nhập
               </Button>
             </Link>
             <Link to="/register">
@@ -378,7 +383,7 @@ export const MainLayout: React.FC = () => {
                   borderRadius: 4,
                 }}
               >
-                Get Started
+                Bắt đầu ngay
               </Button>
             </Link>
           </Space>
@@ -411,11 +416,11 @@ export const MainLayout: React.FC = () => {
             }}
           >
             <Link to="/login" onClick={closeMenu}>
-              <Button block>Sign In</Button>
+              <Button block>Đăng nhập</Button>
             </Link>
             <Link to="/register" onClick={closeMenu}>
               <Button type="primary" block>
-                Get Started
+                Bắt đầu ngay
               </Button>
             </Link>
           </div>
@@ -447,7 +452,7 @@ export const MainLayout: React.FC = () => {
         }}
       >
         <Text type="secondary">
-          EDUTECH LMS © 2026. Editorial Broadsheet Design System & Ant Design
+          EDUTECH LMS © 2026. Hệ thống thiết kế Editorial Broadsheet & Ant Design
           Tokens.
         </Text>
       </Footer>

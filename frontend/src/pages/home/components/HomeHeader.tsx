@@ -30,12 +30,18 @@ import { NotificationBell } from "../../../components/NotificationBell";
 const { Text } = Typography;
 
 const NAV_LINKS = [
-  { label: "Courses", to: "/courses" },
-  { label: "Methodology", href: "#methodology" },
-  { label: "Interactive Canvas", href: "#interactive-demo" },
-  { label: "Teach with Us", href: "#teach-with-us" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Khóa học", to: "/courses" },
+  { label: "Phương pháp", href: "#methodology" },
+  { label: "Trải nghiệm tương tác", href: "#interactive-demo" },
+  { label: "Trở thành giảng viên", href: "#teach-with-us" },
+  { label: "Câu hỏi thường gặp", href: "#faq" },
 ];
+
+const ROLE_LABELS: Record<string, string> = {
+  admin: "Quản trị viên",
+  lecturer: "Giảng viên",
+  student: "Học viên",
+};
 
 interface NavLinkProps {
   item: (typeof NAV_LINKS)[number];
@@ -106,7 +112,7 @@ export const HomeHeader: React.FC = () => {
                   borderRadius: 9999,
                 }}
               >
-                Applicant Pending
+                Đơn đang chờ duyệt
               </Tag>
             </div>
           )}
@@ -117,29 +123,29 @@ export const HomeHeader: React.FC = () => {
     {
       key: "profile",
       icon: <UserOutlined />,
-      label: <Link to="/profile">Account Settings</Link>,
+      label: <Link to="/profile">Cài đặt tài khoản</Link>,
     },
     {
       key: "my-orders",
       icon: <CreditCardOutlined />,
-      label: <Link to="/my-orders">My Orders</Link>,
+      label: <Link to="/my-orders">Đơn hàng của tôi</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
             icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Admin Dashboard</Link>,
+            label: <Link to="/admin/dashboard">Bảng điều khiển quản trị</Link>,
           },
           {
             key: "admin-users",
             icon: <TeamOutlined />,
-            label: <Link to="/admin/users">User Management</Link>,
+            label: <Link to="/admin/users">Quản lý người dùng</Link>,
           },
           {
             key: "admin-finance",
             icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Finance & Payouts</Link>,
+            label: <Link to="/admin/finance">Tài chính & Chi trả</Link>,
           },
         ]
       : []),
@@ -148,19 +154,19 @@ export const HomeHeader: React.FC = () => {
           {
             key: "teacher-courses",
             icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Teaching Workspace</Link>,
+            label: <Link to="/teacher/courses">Không gian giảng dạy</Link>,
           },
           {
             key: "teacher-revenue",
             icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Revenue & Wallet</Link>,
+            label: <Link to="/teacher/revenue">Doanh thu & Ví</Link>,
           },
         ]
       : [
           {
             key: "courses",
             icon: <BookOutlined />,
-            label: <Link to="/my-courses">My Courses</Link>,
+            label: <Link to="/my-courses">Khóa học của tôi</Link>,
           },
         ]),
     { type: "divider" },
@@ -168,7 +174,7 @@ export const HomeHeader: React.FC = () => {
       key: "logout",
       danger: true,
       icon: <LogoutOutlined />,
-      label: "Sign Out",
+      label: "Đăng xuất",
       onClick: handleLogout,
     },
   ];
@@ -284,7 +290,7 @@ export const HomeHeader: React.FC = () => {
                     padding: "2px 10px",
                   }}
                 >
-                  {user.role}
+                  {ROLE_LABELS[user.role.toLowerCase()] ?? user.role}
                 </Tag>
               )}
 
@@ -352,7 +358,7 @@ export const HomeHeader: React.FC = () => {
                     borderRadius: token.borderRadius,
                   }}
                 >
-                  Sign In
+                  Đăng nhập
                 </Button>
               </Link>
               <Link to="/register">
@@ -366,7 +372,7 @@ export const HomeHeader: React.FC = () => {
                     boxShadow: "var(--shadow-hard)",
                   }}
                 >
-                  Get Started Free
+                  Bắt đầu miễn phí
                 </Button>
               </Link>
             </Space>
@@ -401,11 +407,11 @@ export const HomeHeader: React.FC = () => {
             }}
           >
             <Link to="/login" onClick={closeMenu}>
-              <Button block>Sign In</Button>
+              <Button block>Đăng nhập</Button>
             </Link>
             <Link to="/register" onClick={closeMenu}>
               <Button type="primary" block icon={<UserAddOutlined />}>
-                Get Started Free
+                Bắt đầu miễn phí
               </Button>
             </Link>
           </div>

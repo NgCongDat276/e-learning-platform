@@ -30,13 +30,13 @@ export const MethodologySection: React.FC = () => {
               marginBottom: 8,
             }}
           >
-            Pedagogical Framework
+            Khung sư phạm
           </Tag>
           <Title level={2} style={{ fontSize: 36, letterSpacing: -1, margin: '6px 0 12px 0' }}>
-            The Edutech Broadsheet Standard
+            Tiêu chuẩn Edutech Broadsheet
           </Title>
           <Text type="secondary" style={{ fontSize: 16 }}>
-            Three engineering principles engineered to take software practitioners from passive observers to autonomous builders.
+            Ba nguyên tắc kỹ thuật giúp người làm phần mềm chuyển từ người quan sát thụ động thành người tự chủ xây dựng sản phẩm.
           </Text>
         </div>
 
@@ -65,11 +65,11 @@ export const MethodologySection: React.FC = () => {
                 01
               </div>
               <Title level={4} style={{ fontSize: 20, marginBottom: 12, letterSpacing: -0.4 }}>
-                Vertical-Slice Architecture
+                Kiến trúc Vertical-Slice
               </Title>
               <Paragraph type="secondary" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                We don't teach isolated syntax or artificial toy snippets. Every course builds complete end-to-end applications:
-                database schemas, JWT authentication, backend controllers, client caching, and cloud asset processing.
+                Chúng tôi không dạy cú pháp rời rạc hay những đoạn mã minh họa gượng ép. Mỗi khóa học xây dựng một ứng dụng hoàn chỉnh từ đầu đến cuối:
+                lược đồ cơ sở dữ liệu, xác thực JWT, controller phía backend, bộ nhớ đệm phía client và xử lý tài nguyên trên đám mây.
               </Paragraph>
             </div>
           </Col>
@@ -98,11 +98,11 @@ export const MethodologySection: React.FC = () => {
                 02
               </div>
               <Title level={4} style={{ fontSize: 20, marginBottom: 12, letterSpacing: -0.4 }}>
-                Precision Diagnostic Quizzes
+                Bài kiểm tra chẩn đoán chính xác
               </Title>
               <Paragraph type="secondary" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                Passive video watching creates the illusion of mastery. Our chapter-level automated quizzes test your conceptual
-                decision-making with immediate explanation rationales and diagnostic benchmarks.
+                Xem video thụ động chỉ tạo ra ảo giác đã nắm vững kiến thức. Các bài kiểm tra tự động theo từng chương giúp bạn kiểm tra
+                khả năng ra quyết định, kèm giải thích ngay lập tức và các mốc chẩn đoán.
               </Paragraph>
             </div>
           </Col>
@@ -131,11 +131,11 @@ export const MethodologySection: React.FC = () => {
                 03
               </div>
               <Title level={4} style={{ fontSize: 20, marginBottom: 12, letterSpacing: -0.4 }}>
-                Vetted Educator Credentials
+                Giảng viên được kiểm duyệt
               </Title>
               <Paragraph type="secondary" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                Anyone can record a video, but only verified practitioners teach on Edutech. Every instructor application
-                undergoes thorough administrator evaluation of degrees, portfolio projects, and technical depth.
+                Ai cũng có thể quay video, nhưng chỉ những chuyên gia đã được xác minh mới giảng dạy trên Edutech. Mỗi đơn đăng ký giảng viên
+                đều được quản trị viên đánh giá kỹ lưỡng về bằng cấp, dự án trong hồ sơ năng lực và chiều sâu chuyên môn.
               </Paragraph>
             </div>
           </Col>

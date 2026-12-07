@@ -63,7 +63,7 @@ export const AuthLayout: React.FC = () => {
             textDecoration: 'none',
           }}
         >
-          <ArrowLeftOutlined /> Back to Home
+          <ArrowLeftOutlined /> Về trang chủ
         </Link>
       </header>
 
@@ -108,7 +108,7 @@ export const AuthLayout: React.FC = () => {
         }}
       >
         <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>
-          EDUTECH LMS © 2026. Editorial Broadsheet Design System & Ant Design Tokens.
+          EDUTECH LMS © 2026. Hệ thống thiết kế Editorial Broadsheet & Ant Design Tokens.
         </Text>
       </footer>
     </div>

@@ -24,8 +24,8 @@ export const RealtimeListener: React.FC = () => {
 
     const handleNewSale = (payload: LecturerNewSalePayload) => {
       notification.success({
-        title: 'New Course Sale!',
-        description: `You earned ${formatVnd(payload.lecturerNetAmount)} from "${payload.courseTitle}" (Order #${payload.orderCode}).`,
+        title: 'Có đơn mua khóa học mới!',
+        description: `Bạn nhận được ${formatVnd(payload.lecturerNetAmount)} từ khóa học "${payload.courseTitle}" (Đơn hàng #${payload.orderCode}).`,
         placement: 'topRight',
         duration: 6,
       });

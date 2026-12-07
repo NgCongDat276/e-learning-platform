@@ -3,8 +3,21 @@ import { Link } from 'react-router-dom';
 import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton, Empty, theme } from 'antd';
 import { PlayCircleOutlined, BookOutlined, UserOutlined } from '@ant-design/icons';
 import type { Course } from '../../../types/course.types';
+import { DEGREE_LABELS } from '../../../constants/degree-labels';
 
 const { Title, Paragraph, Text } = Typography;
+
+const LEVEL_LABELS: Record<string, string> = {
+  beginner: 'Cơ bản',
+  intermediate: 'Trung cấp',
+  advanced: 'Nâng cao',
+};
+
+const STATUS_LABELS: Record<string, string> = {
+  draft: 'Bản nháp',
+  published: 'Đã xuất bản',
+  hidden: 'Đã ẩn',
+};
 
 interface FeaturedCurriculaProps {
   backendCourses?: Course[];
@@ -31,7 +44,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
 
   const formatPrice = (price: number | string | undefined) => {
     if (price === undefined || price === null || price === 0 || price === '0') {
-      return 'Free';
+      return 'Miễn phí';
     }
     const num = Number(price);
     if (isNaN(num)) return String(price);
@@ -74,7 +87,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                 borderColor: token.colorBorder,
               }}
             >
-              Curated Directory
+              Danh mục chọn lọc
             </Tag>
             {hasRealCourses && (
               <Tag
@@ -87,15 +100,15 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   borderColor: '#7ee2b8',
                 }}
               >
-                ● Live Database: {backendCourses.length} Courses
+                ● Dữ liệu trực tiếp: {backendCourses.length} khóa học
               </Tag>
             )}
           </div>
           <Title level={2} style={{ margin: 0, fontSize: 32, letterSpacing: -0.8 }}>
-            Production-Grade Curricula & Deep Dives
+            Khóa học chuẩn thực tế & phân tích chuyên sâu
           </Title>
           <Text type="secondary" style={{ fontSize: 15, marginTop: 4, display: 'block' }}>
-            Rigorous vertical slices built with real-world stacks. Zero toy examples.
+            Các lát cắt dọc chặt chẽ xây dựng trên công nghệ thực tế. Không có ví dụ đồ chơi.
           </Text>
         </div>
 
@@ -120,7 +133,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   transition: 'all 0.15s ease',
                 }}
               >
-                {lvl === 'All' ? 'All Levels' : lvl}
+                {lvl === 'All' ? 'Mọi cấp độ' : LEVEL_LABELS[lvl.toLowerCase()]}
               </button>
             );
           })}
@@ -141,14 +154,14 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
       ) : hasRealCourses ? (
         /* Real Courses from PostgreSQL Database */
         filteredRealCourses.length === 0 ? (
-          <Empty description={`No courses found for level ${selectedLevel}`} style={{ padding: '48px 0' }} />
+          <Empty description={`Không tìm thấy khóa học nào ở cấp độ ${LEVEL_LABELS[selectedLevel.toLowerCase()]}`} style={{ padding: '48px 0' }} />
         ) : (
           <Row gutter={[24, 24]}>
             {filteredRealCourses.map((course, idx) => {
-              const levelStr = course.level?.toUpperCase() || 'BEGINNER';
+              const levelStr = (LEVEL_LABELS[course.level] ?? course.level ?? LEVEL_LABELS.beginner).toUpperCase();
               const isAdvanced = course.level === 'advanced';
               const isIntermediate = course.level === 'intermediate';
-              const instructorName = course.users?.full_name || 'Edutech Instructor';
+              const instructorName = course.users?.full_name || 'Giảng viên Edutech';
               const chaptersCount = course._count?.chapters ?? 0;
               const enrollmentsCount = course._count?.enrollments ?? 0;
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
@@ -233,7 +246,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                                 border: '1px solid #262626',
                               }}
                             >
-                              {course.status.toUpperCase()}
+                              {(STATUS_LABELS[course.status] ?? course.status).toUpperCase()}
                             </Tag>
                           )}
                         </div>
@@ -251,7 +264,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         ellipsis={{ rows: 2 }}
                         style={{ fontSize: 13, lineHeight: 1.55, marginBottom: 14 }}
                       >
-                        {course.description || 'Comprehensive curriculum with hands-on exercises and architecture.'}
+                        {course.description || 'Khóa học toàn diện với bài tập thực hành và kiến trúc hệ thống.'}
                       </Paragraph>
 
                       {/* Instructor Info */}
@@ -273,7 +286,10 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             {instructorName}
                           </Text>
                           <Text type="secondary" style={{ fontSize: 11 }}>
-                            {course.users?.teacher_profile?.degree || 'Verified Instructor'}
+                            {(course.users?.teacher_profile?.degree &&
+                              (DEGREE_LABELS[course.users.teacher_profile.degree] ??
+                                course.users.teacher_profile.degree)) ||
+                              'Giảng viên đã xác minh'}
                           </Text>
                         </div>
                       </div>
@@ -296,7 +312,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         </Text>
                         <Text type="secondary" style={{ fontSize: 11 }}>
                           <BookOutlined style={{ marginRight: 4 }} />
-                          {chaptersCount} chapters {enrollmentsCount > 0 ? `· ${enrollmentsCount} enrolled` : ''}
+                          {chaptersCount} chương {enrollmentsCount > 0 ? `· ${enrollmentsCount} đã đăng ký` : ''}
                         </Text>
                       </div>
 
@@ -311,7 +327,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             boxShadow: 'var(--shadow-hard)',
                           }}
                         >
-                          View Syllabus
+                          Xem nội dung
                         </Button>
                       </Link>
                     </div>
@@ -322,7 +338,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
           </Row>
         )
       ) : (
-        <Empty description="No courses have been published yet" style={{ padding: '48px 0' }} />
+        <Empty description="Chưa có khóa học nào được xuất bản" style={{ padding: '48px 0' }} />
       )}
 
       {/* Bottom CTA to Full Catalog */}
@@ -340,7 +356,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               boxShadow: '1px 1px 0px 0px #262626',
             }}
           >
-            Browse All Courses in Catalog →
+            Xem tất cả khóa học trong danh mục →
           </Button>
         </Link>
       </div>

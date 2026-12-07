@@ -29,10 +29,10 @@ export const LoginPage: React.FC = () => {
         password: values.password,
       });
 
-      message.success('Sign in successful! Welcome back.');
+      message.success('Đăng nhập thành công! Chào mừng bạn quay lại.');
       navigate('/');
     } catch (error: unknown) {
-      let msg = 'Sign in failed. Please check your email or password.';
+      let msg = 'Đăng nhập thất bại. Vui lòng kiểm tra lại email hoặc mật khẩu.';
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -79,10 +79,10 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
-          Sign In
+          Đăng nhập
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>
-          Enter your credentials to continue your learning journey
+          Nhập thông tin đăng nhập để tiếp tục hành trình học tập của bạn
         </Paragraph>
       </div>
 
@@ -109,11 +109,11 @@ export const LoginPage: React.FC = () => {
         requiredMark={false}
       >
         <Form.Item
-          label={<Text strong>Email Address</Text>}
+          label={<Text strong>Địa chỉ email</Text>}
           name="email"
           rules={[
-            { required: true, message: 'Please enter your email address' },
-            { type: 'email', message: 'Please enter a valid email address' },
+            { required: true, message: 'Vui lòng nhập địa chỉ email' },
+            { type: 'email', message: 'Vui lòng nhập địa chỉ email hợp lệ' },
           ]}
         >
           <Input
@@ -126,9 +126,9 @@ export const LoginPage: React.FC = () => {
         </Form.Item>
 
         <Form.Item
-          label={<Text strong>Password</Text>}
+          label={<Text strong>Mật khẩu</Text>}
           name="password"
-          rules={[{ required: true, message: 'Please enter your password' }]}
+          rules={[{ required: true, message: 'Vui lòng nhập mật khẩu' }]}
         >
           <Input.Password
             size="large"
@@ -154,7 +154,7 @@ export const LoginPage: React.FC = () => {
               fontWeight: 600,
             }}
           >
-            Sign In
+            Đăng nhập
           </Button>
         </Form.Item>
       </Form>
@@ -168,7 +168,7 @@ export const LoginPage: React.FC = () => {
           fontSize: 14,
         }}
       >
-        <Text type="secondary">Don't have an account on EDUTECH? </Text>
+        <Text type="secondary">Chưa có tài khoản EDUTECH? </Text>
         <Link
           to="/register"
           style={{
@@ -177,7 +177,7 @@ export const LoginPage: React.FC = () => {
             textDecoration: 'underline',
           }}
         >
-          Sign up now
+          Đăng ký ngay
         </Link>
       </div>
     </Card>

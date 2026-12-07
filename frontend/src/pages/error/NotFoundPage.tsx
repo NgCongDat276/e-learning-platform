@@ -8,11 +8,11 @@ export const NotFoundPage: React.FC = () => {
       <Result
         status="404"
         title="404"
-        subTitle="Sorry, the page you visited does not exist or has been moved."
+        subTitle="Xin lỗi, trang bạn truy cập không tồn tại hoặc đã được di chuyển."
         extra={
           <Link to="/">
             <Button type="primary" size="large">
-              Back to Home
+              Về trang chủ
             </Button>
           </Link>
         }
