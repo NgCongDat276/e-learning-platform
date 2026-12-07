@@ -15,6 +15,12 @@ import { LessonCommentsSection } from "./comments";
 
 const { Title, Text, Paragraph } = Typography;
 
+const LESSON_TYPE_LABELS: Record<string, string> = {
+  video: "Bài học video",
+  text: "Bài học văn bản",
+  quiz: "Bài kiểm tra",
+};
+
 interface LessonContentProps {
   lesson: ClassroomLesson;
   chapter: ClassroomChapter | null;
@@ -82,12 +88,12 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 }`,
               }}
             >
-              {lesson.lesson_type} Lesson
+              {LESSON_TYPE_LABELS[lesson.lesson_type] ?? lesson.lesson_type}
             </Tag>
 
             {chapter && (
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Chapter:{" "}
+                Chương:{" "}
                 <Text strong style={{ color: token.colorText }}>
                   {chapter.title}
                 </Text>
@@ -132,7 +138,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               }}
             >
               <CheckCircleFilled style={{ color: "#059669" }} />
-              Assessment Passed
+              Đã đạt bài kiểm tra
             </Tag>
           ) : null
         ) : (
@@ -158,7 +164,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               boxShadow: "1px 1px 0px 0px #262626",
             }}
           >
-            {lesson.is_completed ? "Completed" : "Mark As Completed"}
+            {lesson.is_completed ? "Hoàn thành" : "Đánh dấu hoàn thành"}
           </Button>
         )}
       </div>
@@ -184,7 +190,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               letterSpacing: -0.3,
             }}
           >
-            Lesson Walkthrough & Lecture Notes
+            Hướng dẫn bài học và ghi chú bài giảng
           </Title>
           <Paragraph
             style={{
@@ -239,10 +245,10 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                   color: token.colorText,
                 }}
               >
-                Lesson Document & Slides (PDF)
+                Tài liệu và slide bài học (PDF)
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Hosted on Cloudflare R2 High-speed Edge Storage
+                Lưu trữ trên Cloudflare R2, tốc độ truy cập cao
               </Text>
             </div>
           </div>
@@ -263,7 +269,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 boxShadow: "var(--shadow-hard)",
               }}
             >
-              Open PDF Document
+              Mở tài liệu PDF
             </Button>
           </a>
         </div>

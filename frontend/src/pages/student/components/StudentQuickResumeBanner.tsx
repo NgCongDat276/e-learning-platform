@@ -154,10 +154,10 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 }}
               >
                 {lastLesson.isCompleted
-                  ? 'COURSE COMPLETED'
+                  ? 'ĐÃ HOÀN THÀNH KHÓA HỌC'
                   : lastLesson.isNextLesson
-                  ? 'UP NEXT'
-                  : 'IN PROGRESS'}
+                  ? 'BÀI TIẾP THEO'
+                  : 'ĐANG HỌC'}
               </Tag>
               <Text type="secondary" style={{ fontSize: 12 }} ellipsis>
                 {lastLesson.courseTitle}
@@ -186,7 +186,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 <Space size={4}>
                   <ClockCircleOutlined style={{ fontSize: 11, color: token.colorTextSecondary }} />
                   <Text type="secondary" style={{ fontSize: 11 }}>
-                    Paused at: {formatSeconds(lastLesson.lastWatchedPosition)}
+                    Tạm dừng tại: {formatSeconds(lastLesson.lastWatchedPosition)}
                   </Text>
                 </Space>
               )}
@@ -213,7 +213,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 marginBottom: 2,
               }}
             >
-              <Text type="secondary">Course Progress</Text>
+              <Text type="secondary">Tiến độ khóa học</Text>
               <Text strong>{lastLesson.progressPercent}%</Text>
             </div>
             <Progress
@@ -246,7 +246,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               gap: 8,
             }}
           >
-            {lastLesson.isCompleted ? 'Review Lesson' : 'Resume Learning'}
+            {lastLesson.isCompleted ? 'Ôn lại bài học' : 'Tiếp tục học'}
             <RightOutlined style={{ fontSize: 12 }} />
           </Button>
         </div>

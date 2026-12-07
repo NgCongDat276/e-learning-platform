@@ -50,7 +50,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             boxShadow: '1px 1px 0px 0px #262626',
           }}
         >
-          Previous Lesson
+          Bài học trước
         </Button>
       ) : (
         <div />
@@ -73,7 +73,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             padding: '0 20px',
           }}
         >
-          Next: {nextLesson.title}
+          Tiếp theo: {nextLesson.title}
         </Button>
       ) : (
         <Button
@@ -90,7 +90,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             padding: '0 20px',
           }}
         >
-          Curriculum Complete!
+          Đã hoàn thành khóa học!
         </Button>
       )}
     </footer>

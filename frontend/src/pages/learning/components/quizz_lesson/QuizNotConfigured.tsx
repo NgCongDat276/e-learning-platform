@@ -27,14 +27,14 @@ export const QuizNotConfigured: React.FC = () => {
         }}
       />
       <Title level={3} style={{ margin: '0 0 10px 0', fontSize: 22 }}>
-        Assessment Pending Configuration
+        Bài kiểm tra đang chờ thiết lập
       </Title>
       <Paragraph
         type="secondary"
         style={{ maxWidth: 560, margin: '0 auto', fontSize: 14, lineHeight: 1.6 }}
       >
-        The lecturer has not configured question rules or added question banks for this quiz
-        lesson yet. Please check back later or proceed with the curriculum walkthrough.
+        Giảng viên chưa thiết lập quy tắc hoặc thêm ngân hàng câu hỏi cho bài kiểm tra này.
+        Vui lòng quay lại sau hoặc tiếp tục với các bài học khác.
       </Paragraph>
     </div>
   );

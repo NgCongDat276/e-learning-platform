@@ -75,7 +75,7 @@ export const LearningPage: React.FC = () => {
       if (isAxiosError(err) && err.response?.status) {
         setErrorStatus(err.response.status);
       } else {
-        message.error('Failed to load classroom curriculum');
+        message.error('Không thể tải nội dung khóa học');
       }
     } finally {
       setLoading(false);
@@ -149,7 +149,7 @@ export const LearningPage: React.FC = () => {
     if (!activeLesson) return;
     if (!activeLesson.is_completed) {
       await handleToggleComplete(true);
-      message.success('Lesson completed! Awesome progress.');
+      message.success('Đã hoàn thành bài học! Bạn đang tiến bộ rất tốt.');
     }
   };
 
@@ -226,7 +226,7 @@ export const LearningPage: React.FC = () => {
         }
       }
     } catch {
-      message.error('Failed to update lesson completion status');
+      message.error('Không thể cập nhật trạng thái hoàn thành bài học');
     } finally {
       setTogglingCompletion(false);
     }
@@ -247,9 +247,9 @@ export const LearningPage: React.FC = () => {
 
   // Helper format duration
   const formatDuration = (totalSeconds: number | null | undefined) => {
-    if (!totalSeconds || totalSeconds <= 0) return 'Self-paced';
+    if (!totalSeconds || totalSeconds <= 0) return 'Tự học theo tốc độ riêng';
     const minutes = Math.ceil(totalSeconds / 60);
-    return `${minutes} min`;
+    return `${minutes} phút`;
   };
 
   // 1. Loading State (Light Theme)
@@ -305,8 +305,8 @@ export const LearningPage: React.FC = () => {
       >
         <Result
           status="403"
-          title="Access Restricted"
-          subTitle="You must enroll in this course before accessing the learning classroom."
+          title="Truy cập bị hạn chế"
+          subTitle="Bạn cần đăng ký khóa học này trước khi vào lớp học."
           extra={
             <Link to={`/courses/${slug}`}>
               <Button
@@ -322,7 +322,7 @@ export const LearningPage: React.FC = () => {
                   borderRadius: 4,
                 }}
               >
-                Go To Course Overview & Enroll
+                Đến trang khóa học và đăng ký học
               </Button>
             </Link>
           }
@@ -346,8 +346,8 @@ export const LearningPage: React.FC = () => {
       >
         <Result
           status="404"
-          title="Curriculum Not Found"
-          subTitle="The course curriculum you are looking for does not exist or has not been published yet."
+          title="Không tìm thấy nội dung khóa học"
+          subTitle="Nội dung khóa học bạn đang tìm không tồn tại hoặc chưa được xuất bản."
           extra={
             <Link to="/courses">
               <Button
@@ -363,7 +363,7 @@ export const LearningPage: React.FC = () => {
                   borderRadius: 4,
                 }}
               >
-                Browse Other Courses
+                Xem các khóa học khác
               </Button>
             </Link>
           }
@@ -390,7 +390,7 @@ export const LearningPage: React.FC = () => {
       {/* 1. TOP HEADER */}
       <LearningHeader
         courseTitle={classroomData.course.title}
-        lessonTitle={activeLesson ? activeLesson.title : 'Loading lesson...'}
+        lessonTitle={activeLesson ? activeLesson.title : 'Đang tải bài học...'}
         courseSlug={classroomData.course.slug}
         progressPercent={progressPercent}
         completedLessons={completedLessons}

@@ -60,7 +60,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
           setTotalPages(res.pagination?.totalPages ?? 1);
         }
       } catch {
-        message.error('Failed to load lesson discussions');
+        message.error('Không thể tải thảo luận của bài học');
       } finally {
         setLoading(false);
         setLoadingMore(false);
@@ -220,12 +220,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await createLessonCommentApi(lessonId, { content });
       if (res.success && res.data) {
         applyCreatedComment(res.data);
-        message.success('Comment posted');
+        message.success('Đã đăng bình luận');
         return true;
       }
       return false;
     } catch {
-      message.error('Failed to post comment');
+      message.error('Không thể đăng bình luận');
       return false;
     } finally {
       setPostingRoot(false);
@@ -245,12 +245,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
 
       if (res.success && res.data) {
         applyCreatedComment(res.data);
-        message.success('Reply posted');
+        message.success('Đã đăng trả lời');
         return true;
       }
       return false;
     } catch {
-      message.error('Failed to post reply');
+      message.error('Không thể đăng trả lời');
       return false;
     }
   };
@@ -264,12 +264,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await updateCommentApi(commentId, { content });
       if (res.success && res.data) {
         applyUpdatedComment(res.data);
-        message.success('Comment updated');
+        message.success('Đã cập nhật bình luận');
         return true;
       }
       return false;
     } catch {
-      message.error('Failed to update comment');
+      message.error('Không thể cập nhật bình luận');
       return false;
     }
   };
@@ -280,10 +280,10 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await deleteCommentApi(commentId);
       if (res.success) {
         applyDeletedComment(commentId);
-        message.success('Comment deleted');
+        message.success('Đã xóa bình luận');
       }
     } catch {
-      message.error('Failed to delete comment');
+      message.error('Không thể xóa bình luận');
     }
   };
 
@@ -327,7 +327,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
               color: token.colorText,
             }}
           >
-            Lesson Discussion & Q&A
+            Thảo luận & Hỏi đáp
           </Title>
           <Tag
             style={{
@@ -346,7 +346,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         </Space>
 
         <Text type="secondary" style={{ fontSize: 13 }}>
-          Have a question about this lesson? Discuss with your instructor and peers.
+          Có thắc mắc về bài học này? Hãy trao đổi với giảng viên và các bạn học.
         </Text>
       </div>
 
@@ -360,8 +360,8 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         <CommentComposer
           userAvatar={user?.avatar_url}
           userName={user?.full_name}
-          placeholder="Ask a question, share a tip, or discuss key takeaways from this lesson..."
-          submitLabel="Post Comment"
+          placeholder="Đặt câu hỏi, chia sẻ mẹo hoặc thảo luận những điểm chính của bài học..."
+          submitLabel="Đăng bình luận"
           submitting={postingRoot}
           onSubmit={handleCreateRootComment}
         />
@@ -379,7 +379,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={
               <Text type="secondary" style={{ fontSize: 14 }}>
-                No questions or comments for this lesson yet. Be the first to start the discussion!
+                Bài học này chưa có câu hỏi hoặc bình luận nào. Hãy là người đầu tiên bắt đầu thảo luận!
               </Text>
             }
           />
@@ -416,7 +416,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
                   boxShadow: '1px 1px 0px 0px #262626',
                 }}
               >
-                Load More Discussions
+                Tải thêm thảo luận
               </Button>
             </div>
           )}

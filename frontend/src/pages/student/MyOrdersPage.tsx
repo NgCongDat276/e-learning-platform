@@ -27,11 +27,11 @@ const STATUS_TAG_CONFIG: Record<
   OrderStatus,
   { color: string; label: string }
 > = {
-  pending: { color: 'warning', label: 'Pending' },
-  paid: { color: 'success', label: 'Paid' },
-  cancelled: { color: 'default', label: 'Cancelled' },
-  expired: { color: 'error', label: 'Expired' },
-  refunded: { color: 'purple', label: 'Refunded' },
+  pending: { color: 'warning', label: 'Chờ thanh toán' },
+  paid: { color: 'success', label: 'Đã thanh toán' },
+  cancelled: { color: 'default', label: 'Đã hủy' },
+  expired: { color: 'error', label: 'Đã hết hạn' },
+  refunded: { color: 'purple', label: 'Đã hoàn tiền' },
 };
 
 export const MyOrdersPage: React.FC = () => {
@@ -60,7 +60,7 @@ export const MyOrdersPage: React.FC = () => {
         setTotal(res.pagination?.total || res.data.length);
       }
     } catch {
-      message.error('Failed to load order history');
+      message.error('Không thể tải lịch sử đơn hàng');
     } finally {
       setLoading(false);
     }
@@ -81,7 +81,7 @@ export const MyOrdersPage: React.FC = () => {
         }
       } catch {
         if (!ignore) {
-          message.error('Failed to load order history');
+          message.error('Không thể tải lịch sử đơn hàng');
         }
       } finally {
         if (!ignore) {
@@ -97,27 +97,27 @@ export const MyOrdersPage: React.FC = () => {
 
   const columns: ColumnsType<OrderItem> = [
     {
-      title: 'Order ID',
+      title: 'Mã đơn hàng',
       dataIndex: 'orderCode',
       key: 'orderCode',
       render: (code: number) => <Text strong>#{code}</Text>,
     },
     {
-      title: 'Course',
+      title: 'Khóa học',
       key: 'course',
       render: (_, record) => (
         <Space direction="vertical" size={0}>
-          <Text strong>{record.course?.title || 'Course'}</Text>
+          <Text strong>{record.course?.title || 'Khóa học'}</Text>
           {record.course?.instructor && (
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Instructor: {record.course.instructor.fullName}
+              Giảng viên: {record.course.instructor.fullName}
             </Text>
           )}
         </Space>
       ),
     },
     {
-      title: 'Amount',
+      title: 'Số tiền',
       dataIndex: 'grossAmount',
       key: 'grossAmount',
       align: 'right',
@@ -126,7 +126,7 @@ export const MyOrdersPage: React.FC = () => {
       ),
     },
     {
-      title: 'Status',
+      title: 'Trạng thái',
       dataIndex: 'status',
       key: 'status',
       render: (status: OrderStatus) => {
@@ -142,13 +142,13 @@ export const MyOrdersPage: React.FC = () => {
       },
     },
     {
-      title: 'Created At',
+      title: 'Ngày tạo',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      render: (date: string) => new Date(date).toLocaleString('en-GB'),
+      render: (date: string) => new Date(date).toLocaleString('vi-VN'),
     },
     {
-      title: 'Actions',
+      title: 'Thao tác',
       key: 'actions',
       align: 'right',
       render: (_, record) => {
@@ -167,7 +167,7 @@ export const MyOrdersPage: React.FC = () => {
                 borderRadius: 4,
               }}
             >
-              Pay Now
+              Thanh toán ngay
             </Button>
           );
         }
@@ -179,7 +179,7 @@ export const MyOrdersPage: React.FC = () => {
               onClick={() => navigate(`/courses/${record.course!.slug}/learn`)}
               style={{ borderRadius: 4 }}
             >
-              Go to Course
+              Vào khóa học
             </Button>
           );
         }
@@ -189,7 +189,7 @@ export const MyOrdersPage: React.FC = () => {
             onClick={() => navigate(`/checkout/${record.orderCode}`)}
             style={{ borderRadius: 4 }}
           >
-            Details
+            Chi tiết
           </Button>
         );
       },
@@ -212,10 +212,10 @@ export const MyOrdersPage: React.FC = () => {
           <CreditCardOutlined style={{ fontSize: 24 }} />
           <div>
             <Title level={3} style={{ margin: 0 }}>
-              My Orders
+              Đơn hàng của tôi
             </Title>
             <Text type="secondary">
-              Track your course payment orders via PayOS VietQR
+              Theo dõi các đơn thanh toán khóa học qua PayOS VietQR
             </Text>
           </div>
         </Space>
@@ -223,7 +223,7 @@ export const MyOrdersPage: React.FC = () => {
         <Space>
           <Select
             allowClear
-            placeholder="Filter by status"
+            placeholder="Lọc theo trạng thái"
             style={{ width: 170 }}
             value={statusFilter}
             onChange={(val) => {
@@ -231,10 +231,10 @@ export const MyOrdersPage: React.FC = () => {
               setPage(1);
             }}
             options={[
-              { value: 'pending', label: 'Pending' },
-              { value: 'paid', label: 'Paid' },
-              { value: 'expired', label: 'Expired' },
-              { value: 'cancelled', label: 'Cancelled' },
+              { value: 'pending', label: 'Chờ thanh toán' },
+              { value: 'paid', label: 'Đã thanh toán' },
+              { value: 'expired', label: 'Đã hết hạn' },
+              { value: 'cancelled', label: 'Đã hủy' },
             ]}
           />
           <Button
@@ -242,7 +242,7 @@ export const MyOrdersPage: React.FC = () => {
             onClick={() => void fetchOrders()}
             style={{ borderRadius: 4 }}
           >
-            Refresh
+            Làm mới
           </Button>
         </Space>
       </div>

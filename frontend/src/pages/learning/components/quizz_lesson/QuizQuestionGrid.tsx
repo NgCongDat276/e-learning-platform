@@ -33,7 +33,7 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
           marginBottom: 12,
         }}
       >
-        Question Navigation Grid ({totalQuestions} Questions)
+        Danh sách câu hỏi ({totalQuestions} câu)
       </Text>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

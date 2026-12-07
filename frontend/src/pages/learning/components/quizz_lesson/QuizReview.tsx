@@ -52,7 +52,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
         </div>
 
         <Title level={2} style={{ margin: '0 0 6px 0', fontSize: 26 }}>
-          {isPassed ? 'Assessment Mastered!' : 'Benchmark Not Met'}
+          {isPassed ? 'Bạn đã đạt bài kiểm tra!' : 'Chưa đạt điểm yêu cầu'}
         </Title>
 
         <Paragraph
@@ -60,8 +60,8 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
           style={{ maxWidth: 520, margin: '0 auto 24px auto', fontSize: 15 }}
         >
           {isPassed
-            ? 'Excellent conceptual execution! Your completion status has been updated across the curriculum.'
-            : 'Review your incorrect questions below, study the walkthrough notes, and retake the test when ready.'}
+            ? 'Làm rất tốt! Trạng thái hoàn thành của bạn đã được cập nhật trong khóa học.'
+            : 'Hãy xem lại các câu sai bên dưới, ôn lại ghi chú bài học và làm lại bài khi bạn đã sẵn sàng.'}
         </Paragraph>
 
         {/* Large Score Metric */}
@@ -88,7 +88,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
             {reviewData.score}%
           </Text>
           <Text type="secondary" style={{ fontSize: 15 }}>
-            (Passing Benchmark: {reviewData.passing_score}%)
+            (Điểm đạt: {reviewData.passing_score}%)
           </Text>
         </div>
 
@@ -99,7 +99,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
               onClick={() => void onBackToOverview()}
               style={{ borderRadius: 4, fontWeight: 600 }}
             >
-              Back to Assessment Hub
+              Quay lại trang bài kiểm tra
             </Button>
 
             {studentSummary?.can_attempt && (
@@ -117,7 +117,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                   boxShadow: 'var(--shadow-hard)',
                 }}
               >
-                Retake Assessment
+                Làm lại
               </Button>
             )}
           </Space>
@@ -127,7 +127,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
       {/* Question-by-Question Review Breakdown */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Title level={4} style={{ margin: '8px 0', fontSize: 18 }}>
-          Question Breakdown & Detailed Analysis
+          Chi tiết từng câu hỏi
         </Title>
 
         {reviewData.questions.map((q, qIndex) => {
@@ -155,18 +155,18 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
               >
                 <Space size="small">
                   <Text strong style={{ fontSize: 15 }}>
-                    Question {qIndex + 1}
+                    Câu hỏi {qIndex + 1}
                   </Text>
                   <Tag
                     color={isCorrect ? 'success' : 'error'}
                     style={{ borderRadius: 9999, fontWeight: 700 }}
                   >
-                    {isCorrect ? 'CORRECT' : 'INCORRECT'}
+                    {isCorrect ? 'ĐÚNG' : 'SAI'}
                   </Tag>
                 </Space>
 
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 600 }}>
-                  Earned: {q.points_earned} / {q.points} pt
+                  Đạt được: {q.points_earned} / {q.points} điểm
                 </Text>
               </div>
 
@@ -189,7 +189,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                     borderColor = '#86efac';
                     indicator = (
                       <Tag color="success" style={{ borderRadius: 4, fontWeight: 700 }}>
-                        Your Correct Answer ✓
+                        Bạn chọn đúng ✓
                       </Tag>
                     );
                   } else if (isSelected && !isCorrect) {
@@ -197,7 +197,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                     borderColor = '#fca5a5';
                     indicator = (
                       <Tag color="error" style={{ borderRadius: 4, fontWeight: 700 }}>
-                        Your Selection ✕
+                        Bạn đã chọn ✕
                       </Tag>
                     );
                   } else if (isKeyAnswer && reviewData.show_correct_answers) {
@@ -205,7 +205,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                     borderColor = '#bbf7d0';
                     indicator = (
                       <Tag color="cyan" style={{ borderRadius: 4, fontWeight: 700 }}>
-                        Correct Answer
+                        Đáp án đúng
                       </Tag>
                     );
                   }

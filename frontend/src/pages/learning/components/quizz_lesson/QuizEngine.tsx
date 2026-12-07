@@ -69,7 +69,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         setMyAttempts(attemptsRes.data);
       }
     } catch {
-      message.error('Failed to load quiz details');
+      message.error('Không thể tải thông tin bài kiểm tra');
     } finally {
       setLoading(false);
     }
@@ -92,7 +92,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         }
       })
       .catch(() => {
-        if (isMounted) message.error('Failed to load quiz details');
+        if (isMounted) message.error('Không thể tải thông tin bài kiểm tra');
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -112,7 +112,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
     if (remainingSeconds <= 0) {
       if (timerRef.current) clearInterval(timerRef.current);
-      message.warning('Time has expired! Submitting your assessment automatically...');
+      message.warning('Đã hết giờ! Bài làm của bạn sẽ được nộp tự động...');
       autoSubmitRef.current();
       return;
     }
@@ -157,10 +157,10 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
         setViewMode('taking');
       } else {
-        message.error(res.message || 'Could not start quiz attempt');
+        message.error(res.message || 'Không thể bắt đầu lượt làm bài');
       }
     } catch (err: unknown) {
-      const errMessage = err instanceof Error ? err.message : 'Error starting quiz';
+      const errMessage = err instanceof Error ? err.message : 'Lỗi khi bắt đầu bài kiểm tra';
       message.error(errMessage);
     } finally {
       setLoading(false);
@@ -191,7 +191,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         setViewMode('taking');
       }
     } catch {
-      message.error('Failed to resume ongoing quiz');
+      message.error('Không thể tiếp tục bài kiểm tra đang làm dở');
     } finally {
       setLoading(false);
     }
@@ -220,10 +220,10 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         setReviewData(res.data);
         setViewMode('review');
       } else {
-        message.error('Could not load quiz review');
+        message.error('Không thể tải phần xem lại bài kiểm tra');
       }
     } catch {
-      message.error('Failed to fetch attempt results');
+      message.error('Không thể tải kết quả lượt làm bài');
     } finally {
       setLoadingReview(false);
     }
@@ -247,8 +247,8 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       if (res.success && res.data) {
         message.success(
           res.data.is_passed
-            ? 'Congratulations! You passed the assessment!'
-            : 'Assessment submitted. Review your score below.'
+            ? 'Chúc mừng! Bạn đã đạt bài kiểm tra!'
+            : 'Đã nộp bài. Xem điểm của bạn bên dưới.'
         );
 
         if (res.data.is_passed && onLessonPassed) {
@@ -258,10 +258,10 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         // Fetch detailed review
         await handleViewReview(activeAttempt.attempt_id);
       } else {
-        message.error(res.message || 'Failed to submit quiz');
+        message.error(res.message || 'Không thể nộp bài kiểm tra');
       }
     } catch {
-      message.error('Error submitting assessment');
+      message.error('Lỗi khi nộp bài kiểm tra');
     } finally {
       setSubmitting(false);
     }

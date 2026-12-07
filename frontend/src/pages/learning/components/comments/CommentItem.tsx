@@ -32,15 +32,15 @@ const formatRelativeTime = (isoString: string): string => {
   const date = new Date(isoString);
   const diffSeconds = Math.floor((Date.now() - date.getTime()) / 1000);
 
-  if (diffSeconds < 45) return 'Just now';
+  if (diffSeconds < 45) return 'Vừa xong';
   const diffMinutes = Math.floor(diffSeconds / 60);
-  if (diffMinutes < 60) return `${diffMinutes}m ago`;
+  if (diffMinutes < 60) return `${diffMinutes} phút trước`;
   const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return `${diffHours} giờ trước`;
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays < 7) return `${diffDays} ngày trước`;
 
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString('vi-VN', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -183,7 +183,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   color: '#065f46',
                 }}
               >
-                Instructor
+                Giảng viên
               </Tag>
             )}
 
@@ -201,13 +201,13 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   color: '#1d4ed8',
                 }}
               >
-                Admin
+                Quản trị viên
               </Tag>
             )}
 
             <Text type="secondary" style={{ fontSize: 12 }}>
               • {formatRelativeTime(comment.created_at)}
-              {isEdited ? ' (edited)' : ''}
+              {isEdited ? ' (đã chỉnh sửa)' : ''}
             </Text>
           </Space>
 
@@ -216,7 +216,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
             <div style={{ marginTop: 8, marginBottom: 4 }}>
               <CommentComposer
                 initialValue={comment.content}
-                submitLabel="Save Changes"
+                submitLabel="Lưu thay đổi"
                 submitting={submittingEdit}
                 autoFocus
                 showCancel
@@ -256,7 +256,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   height: 24,
                 }}
               >
-                Reply
+                Trả lời
               </Button>
 
               {canEdit && (
@@ -275,16 +275,16 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                     height: 24,
                   }}
                 >
-                  Edit
+                  Chỉnh sửa
                 </Button>
               )}
 
               {canDelete && (
                 <Popconfirm
-                  title="Delete this comment?"
-                  description="This action cannot be undone."
-                  okText="Delete"
-                  cancelText="Cancel"
+                  title="Xóa bình luận này?"
+                  description="Hành động này không thể hoàn tác."
+                  okText="Xóa"
+                  cancelText="Hủy"
                   okButtonProps={{
                     danger: true,
                     loading: deleting,
@@ -306,7 +306,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                       height: 24,
                     }}
                   >
-                    Delete
+                    Xóa
                   </Button>
                 </Popconfirm>
               )}
@@ -327,11 +327,11 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               <CommentComposer
                 userAvatar={currentUserAvatar}
                 userName={currentUserName}
-                placeholder={`Reply to ${comment.user.full_name}...`}
+                placeholder={`Trả lời ${comment.user.full_name}...`}
                 initialValue={
                   isReply ? `@${comment.user.full_name} ` : ''
                 }
-                submitLabel="Post Reply"
+                submitLabel="Đăng trả lời"
                 submitting={submittingReply}
                 autoFocus
                 showCancel

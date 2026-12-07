@@ -61,14 +61,14 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   fontSize: 11,
                 }}
               >
-                Diagnostic Quiz
+                Bài kiểm tra
               </Tag>
               {isPassed && (
                 <Tag
                   color="success"
                   style={{ borderRadius: 9999, fontWeight: 700, fontSize: 11 }}
                 >
-                  Passed ✓
+                  Đã đạt ✓
                 </Tag>
               )}
             </Space>
@@ -104,7 +104,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   padding: '0 24px',
                 }}
               >
-                Resume In-Progress Quiz
+                Tiếp tục bài đang làm
               </Button>
             ) : canAttempt ? (
               <Button
@@ -123,7 +123,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   padding: '0 28px',
                 }}
               >
-                {myAttempts.length > 0 ? 'Retake Assessment' : 'Start Assessment'}
+                {myAttempts.length > 0 ? 'Làm lại' : 'Bắt đầu làm bài'}
               </Button>
             ) : (
               <Button
@@ -131,7 +131,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                 size="large"
                 style={{ borderRadius: 4, fontWeight: 600, height: 44 }}
               >
-                Attempts Limit Reached
+                Đã hết số lượt làm bài
               </Button>
             )}
           </div>
@@ -157,10 +157,10 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Passing Benchmark
+              Điểm đạt
             </Text>
             <Text strong style={{ fontSize: 18, color: '#059669' }}>
-              {quiz.passing_score}% Score
+              {quiz.passing_score}% điểm
             </Text>
           </div>
 
@@ -173,12 +173,12 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Allocated Duration
+              Thời gian làm bài
             </Text>
             <Text strong style={{ fontSize: 18, color: token.colorText }}>
               {quiz.time_limit_minutes && quiz.time_limit_minutes > 0
-                ? `${quiz.time_limit_minutes} Minutes`
-                : 'Untimed'}
+                ? `${quiz.time_limit_minutes} phút`
+                : 'Không giới hạn'}
             </Text>
           </div>
 
@@ -191,14 +191,14 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Attempts Allowance
+              Số lượt làm bài
             </Text>
             <Text strong style={{ fontSize: 18, color: token.colorText }}>
-              {quiz.max_attempts > 0 ? `${quiz.max_attempts} Times` : 'Unlimited'}
+              {quiz.max_attempts > 0 ? `${quiz.max_attempts} lượt` : 'Không giới hạn'}
             </Text>
             {quiz.max_attempts > 0 && (
               <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 2 }}>
-                ({Math.max(0, quiz.max_attempts - myAttempts.length)} remaining)
+                (còn {Math.max(0, quiz.max_attempts - myAttempts.length)} lượt)
               </Text>
             )}
           </div>
@@ -212,7 +212,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Best Record
+              Điểm cao nhất
             </Text>
             <Text
               strong
@@ -226,7 +226,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             >
               {studentSummary?.best_score !== undefined
                 ? `${studentSummary.best_score}%`
-                : 'N/A'}
+                : 'Chưa có'}
             </Text>
           </div>
         </div>
@@ -246,7 +246,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
             <HistoryOutlined style={{ fontSize: 18, color: token.colorPrimary }} />
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
-              Previous Assessment Attempts
+              Các lượt làm bài trước
             </Title>
           </div>
 
@@ -268,7 +268,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               >
                 <Space size="middle" wrap>
                   <Text strong style={{ fontSize: 15 }}>
-                    Attempt #{attempt.attempt_number}
+                    Lượt làm #{attempt.attempt_number}
                   </Text>
                   <Tag
                     color={
@@ -281,15 +281,15 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                     style={{ borderRadius: 9999, fontWeight: 700 }}
                   >
                     {attempt.status === 'in_progress'
-                      ? 'IN PROGRESS'
+                      ? 'ĐANG LÀM'
                       : attempt.is_passed
-                        ? 'PASSED'
-                        : 'FAILED'}
+                        ? 'ĐẠT'
+                        : 'CHƯA ĐẠT'}
                   </Tag>
                   {attempt.submitted_at && (
                     <Text type="secondary" style={{ fontSize: 13 }}>
-                      {new Date(attempt.submitted_at).toLocaleDateString()} at{' '}
-                      {new Date(attempt.submitted_at).toLocaleTimeString([], {
+                      {new Date(attempt.submitted_at).toLocaleDateString('vi-VN')} lúc{' '}
+                      {new Date(attempt.submitted_at).toLocaleTimeString('vi-VN', {
                         hour: '2-digit',
                         minute: '2-digit',
                       })}
@@ -322,7 +322,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         borderColor: token.colorBorder,
                       }}
                     >
-                      Review
+                      Xem lại
                     </Button>
                   ) : (
                     <Button
@@ -337,7 +337,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         borderColor: '#262626',
                       }}
                     >
-                      Resume
+                      Tiếp tục
                     </Button>
                   )}
                 </div>
