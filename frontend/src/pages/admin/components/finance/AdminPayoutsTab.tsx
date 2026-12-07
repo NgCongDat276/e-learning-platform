@@ -284,8 +284,8 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
               }}
               style={{
                 backgroundColor: '#a3e635',
-                borderColor: '#262626',
-                color: '#262626',
+                borderColor: 'var(--c-text)',
+                color: 'var(--c-ink-fixed)',
                 fontWeight: 600,
                 borderRadius: 4,
               }}
@@ -360,11 +360,11 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
               loading={generatingCycle}
               style={{
                 backgroundColor: '#a3e635',
-                borderColor: '#262626',
-                color: '#262626',
+                borderColor: 'var(--c-text)',
+                color: 'var(--c-ink-fixed)',
                 fontWeight: 700,
                 borderRadius: 4,
-                boxShadow: '2px 2px 0 0 #262626',
+                boxShadow: '2px 2px 0 0 var(--c-shadow)',
               }}
             >
               {t('payouts.runCycle.button')}
@@ -421,8 +421,8 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <div
               style={{
                 textAlign: 'center',
-                background: '#fcfff7',
-                border: '1.5px solid #262626',
+                background: 'var(--c-layout)',
+                border: '1.5px solid var(--c-text)',
                 borderRadius: 8,
                 padding: 16,
                 marginBottom: 16,
@@ -435,7 +435,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                   maxWidth: 260,
                   width: '100%',
                   borderRadius: 8,
-                  border: '1px solid #e5e5e5',
+                  border: '1px solid var(--c-border)',
                   background: '#ffffff',
                 }}
               />
@@ -487,8 +487,8 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                   loading={submitting}
                   style={{
                     backgroundColor: '#a3e635',
-                    borderColor: '#262626',
-                    color: '#262626',
+                    borderColor: 'var(--c-text)',
+                    color: 'var(--c-ink-fixed)',
                     fontWeight: 700,
                     borderRadius: 4,
                   }}

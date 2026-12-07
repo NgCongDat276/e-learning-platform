@@ -20,9 +20,9 @@ interface CourseStatsTableProps {
 }
 
 const STATUS_COLOR: Record<string, { bg: string; text: string; labelKey: string }> = {
-  published: { bg: '#ecfdf5', text: '#059669', labelKey: 'common:courseStatus.published' },
-  draft: { bg: '#fef3c7', text: '#b45309', labelKey: 'common:courseStatus.draft' },
-  hidden: { bg: '#f5f5f5', text: '#525252', labelKey: 'common:courseStatus.hidden' },
+  published: { bg: 'var(--c-success-bg)', text: '#059669', labelKey: 'common:courseStatus.published' },
+  draft: { bg: 'var(--c-warning-bg)', text: 'var(--c-warning-text)', labelKey: 'common:courseStatus.draft' },
+  hidden: { bg: 'var(--c-surface-sunken)', text: 'var(--c-text-muted)', labelKey: 'common:courseStatus.hidden' },
 };
 
 export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({

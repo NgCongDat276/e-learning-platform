@@ -191,8 +191,8 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorText}`,
-              backgroundColor: '#fef08a',
-              color: '#713f12',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
               fontWeight: 600,
               padding: '2px 10px',
             }}
@@ -207,8 +207,8 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorText}`,
-              backgroundColor: '#e0e7ff',
-              color: '#3730a3',
+              backgroundColor: 'var(--c-info-bg)',
+              color: 'var(--c-info-text)',
               fontWeight: 600,
               padding: '2px 10px',
             }}
@@ -224,7 +224,7 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorBorder}`,
-              backgroundColor: '#f5f5f5',
+              backgroundColor: 'var(--c-surface-sunken)',
               color: token.colorTextSecondary,
               fontWeight: 500,
               padding: '2px 10px',
@@ -248,10 +248,10 @@ export const UsersDirectoryTab: React.FC = () => {
             icon={<UserOutlined />}
             style={{
               backgroundColor: token.colorPrimary,
-              color: token.colorText,
+              color: 'var(--c-ink-fixed)',
               fontWeight: 700,
               border: `1px solid ${token.colorBorder}`,
-              boxShadow: '1px 1px 0 0 #262626',
+              boxShadow: '1px 1px 0 0 var(--c-shadow)',
             }}
           >
             {record.full_name?.charAt(0).toUpperCase()}
@@ -349,9 +349,9 @@ export const UsersDirectoryTab: React.FC = () => {
           <Tag
             icon={<CheckCircleOutlined />}
             style={{
-              backgroundColor: '#dcfff1',
+              backgroundColor: 'var(--c-success-bg)',
               color: '#059669',
-              border: '1px solid #7ee2b8',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -363,9 +363,9 @@ export const UsersDirectoryTab: React.FC = () => {
           <Tag
             icon={<StopOutlined />}
             style={{
-              backgroundColor: '#fee2e2',
+              backgroundColor: 'var(--c-danger-bg)',
               color: '#ef4444',
-              border: '1px solid #fca5a5',
+              border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -409,9 +409,9 @@ export const UsersDirectoryTab: React.FC = () => {
               style: willActivate
                 ? {
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: 'var(--c-ink-fixed)',
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '1px 1px 0 0 #262626',
+                    boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   }
                 : undefined,
             }}
@@ -450,7 +450,7 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -470,7 +470,7 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -490,7 +490,7 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -510,7 +510,7 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -532,7 +532,7 @@ export const UsersDirectoryTab: React.FC = () => {
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '2px 2px 0 0 #262626',
+          boxShadow: '2px 2px 0 0 var(--c-shadow)',
           backgroundColor: token.colorBgContainer,
         }}
         styles={{ body: { padding: 24 } }}
@@ -571,9 +571,9 @@ export const UsersDirectoryTab: React.FC = () => {
                 style={{
                   borderRadius: 4,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,
                 }}
               >

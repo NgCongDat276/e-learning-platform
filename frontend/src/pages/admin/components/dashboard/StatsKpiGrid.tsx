@@ -27,8 +27,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
-    border: `1px solid #262626`,
-    boxShadow: '2px 2px 0px 0px #262626',
+    border: `1px solid var(--c-text)`,
+    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
     backgroundColor: token.colorBgContainer,
     height: '100%',
   };
@@ -56,7 +56,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           margin: 0,
           fontWeight: 600,
           border: 'none',
-          backgroundColor: isPositive ? '#ecfdf5' : '#fef2f2',
+          backgroundColor: isPositive ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
           color: isPositive ? token.colorSuccess : token.colorError,
         }}
       >
@@ -105,7 +105,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 margin: 0,
                 fontWeight: 600,
                 border: 'none',
-                backgroundColor: '#f0fdf4',
+                backgroundColor: 'var(--c-success-bg)',
                 color: token.colorSuccess,
               }}
             >
@@ -174,7 +174,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           onClick={() => navigate('/admin/users')}
           style={{
             ...cardStyle,
-            backgroundColor: kpis.pendingActions.total > 0 ? '#fffbeb' : token.colorBgContainer,
+            backgroundColor: kpis.pendingActions.total > 0 ? 'var(--c-warning-bg)' : token.colorBgContainer,
             cursor: 'pointer',
           }}
           styles={{ body: { padding: 18 } }}
@@ -190,8 +190,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 margin: 0,
                 fontWeight: 600,
                 border: 'none',
-                backgroundColor: kpis.pendingActions.total > 0 ? token.colorWarning : '#e5e5e5',
-                color: kpis.pendingActions.total > 0 ? '#ffffff' : '#262626',
+                backgroundColor: kpis.pendingActions.total > 0 ? token.colorWarning : 'var(--c-border)',
+                color: kpis.pendingActions.total > 0 ? '#ffffff' : 'var(--c-text)',
               }}
             >
               {t('kpi.pending.badge')}

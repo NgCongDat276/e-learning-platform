@@ -247,8 +247,8 @@ export const CommissionSettingsTab: React.FC = () => {
             }
             style={{
               backgroundColor: '#a3e635',
-              borderColor: '#262626',
-              color: '#262626',
+              borderColor: 'var(--c-text)',
+              color: 'var(--c-ink-fixed)',
               fontWeight: 600,
               borderRadius: 4,
             }}
@@ -334,8 +334,8 @@ export const CommissionSettingsTab: React.FC = () => {
             }
             style={{
               backgroundColor: '#a3e635',
-              borderColor: '#262626',
-              color: '#262626',
+              borderColor: 'var(--c-text)',
+              color: 'var(--c-ink-fixed)',
               fontWeight: 600,
               borderRadius: 4,
             }}
@@ -374,7 +374,7 @@ export const CommissionSettingsTab: React.FC = () => {
             <span>{t('commission.global.title')}</span>
           </Space>
         }
-        style={{ borderRadius: 8, border: '1.5px solid #262626' }}
+        style={{ borderRadius: 8, border: '1.5px solid var(--c-text)' }}
       >
         <Row gutter={[24, 24]} align="middle">
           <Col xs={24} lg={14}>
@@ -447,11 +447,11 @@ export const CommissionSettingsTab: React.FC = () => {
                 onClick={() => void handleSaveGlobal()}
                 style={{
                   backgroundColor: '#a3e635',
-                  borderColor: '#262626',
-                  color: '#262626',
+                  borderColor: 'var(--c-text)',
+                  color: 'var(--c-ink-fixed)',
                   fontWeight: 700,
                   borderRadius: 4,
-                  boxShadow: '2px 2px 0 0 #262626',
+                  boxShadow: '2px 2px 0 0 var(--c-shadow)',
                 }}
               >
                 {t('commission.global.save')}
@@ -462,8 +462,8 @@ export const CommissionSettingsTab: React.FC = () => {
           <Col xs={24} lg={10}>
             <div
               style={{
-                background: '#fcfff7',
-                border: '1.5px solid #262626',
+                background: 'var(--c-layout)',
+                border: '1.5px solid var(--c-text)',
                 borderRadius: 8,
                 padding: 16,
               }}

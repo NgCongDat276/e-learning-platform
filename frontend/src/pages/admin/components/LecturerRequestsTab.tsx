@@ -262,9 +262,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Tag
             icon={<ClockCircleOutlined />}
             style={{
-              backgroundColor: '#fef3c7',
-              color: '#b45309',
-              border: '1px solid #fcd34d',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
+              border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -278,9 +278,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Tag
             icon={<CheckCircleOutlined />}
             style={{
-              backgroundColor: '#dcfff1',
+              backgroundColor: 'var(--c-success-bg)',
               color: '#059669',
-              border: '1px solid #7ee2b8',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -294,9 +294,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Tag
             icon={<CloseCircleOutlined />}
             style={{
-              backgroundColor: '#fee2e2',
+              backgroundColor: 'var(--c-danger-bg)',
               color: '#ef4444',
-              border: '1px solid #fca5a5',
+              border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
@@ -320,11 +320,11 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             src={record.candidate.avatar_url}
             icon={<UserOutlined />}
             style={{
-              backgroundColor: '#e0e7ff',
-              color: '#3730a3',
+              backgroundColor: 'var(--c-info-bg)',
+              color: 'var(--c-info-text)',
               fontWeight: 700,
               border: `1px solid ${token.colorBorder}`,
-              boxShadow: '1px 1px 0 0 #262626',
+              boxShadow: '1px 1px 0 0 var(--c-shadow)',
             }}
           >
             {record.candidate.full_name?.charAt(0).toUpperCase()}
@@ -481,9 +481,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   okButtonProps={{
                     style: {
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: 'var(--c-ink-fixed)',
                       border: `1px solid ${token.colorText}`,
-                      boxShadow: '1px 1px 0 0 #262626',
+                      boxShadow: '1px 1px 0 0 var(--c-shadow)',
                       fontWeight: 600,
                     },
                   }}
@@ -532,7 +532,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -552,7 +552,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -572,7 +572,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -592,7 +592,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
@@ -614,7 +614,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '2px 2px 0 0 #262626',
+          boxShadow: '2px 2px 0 0 var(--c-shadow)',
           backgroundColor: token.colorBgContainer,
         }}
         styles={{ body: { padding: 24 } }}
@@ -653,9 +653,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 style={{
                   borderRadius: 4,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,
                 }}
               >
@@ -795,11 +795,11 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 src={selectedRequest.candidate.avatar_url}
                 icon={<UserOutlined />}
                 style={{
-                  backgroundColor: '#e0e7ff',
-                  color: '#3730a3',
+                  backgroundColor: 'var(--c-info-bg)',
+                  color: 'var(--c-info-text)',
                   fontSize: 22,
                   fontWeight: 700,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                 }}
               >
                 {selectedRequest.candidate.full_name?.charAt(0).toUpperCase()}
@@ -918,9 +918,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                     style={{
                       flex: 1,
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: 'var(--c-ink-fixed)',
                       border: `1px solid ${token.colorText}`,
-                      boxShadow: '1px 1px 0 0 #262626',
+                      boxShadow: '1px 1px 0 0 var(--c-shadow)',
                       fontWeight: 600,
                     }}
                   >

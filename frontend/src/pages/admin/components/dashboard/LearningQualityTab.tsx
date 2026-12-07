@@ -123,7 +123,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
           style={{
             borderRadius: 9999,
             border: 'none',
-            backgroundColor: val >= 60 ? '#ecfdf5' : '#fef2f2',
+            backgroundColor: val >= 60 ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
             color: val >= 60 ? token.colorSuccess : token.colorError,
             fontWeight: 600,
           }}
@@ -153,7 +153,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             style={{
               borderRadius: 8,
               border: `1px solid ${token.colorBorder}`,
-              backgroundColor: '#fcfff7',
+              backgroundColor: 'var(--c-layout)',
               height: '100%',
             }}
           >
@@ -200,7 +200,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             style={{
               borderRadius: 8,
               border: `1px solid ${token.colorBorder}`,
-              backgroundColor: '#fcfff7',
+              backgroundColor: 'var(--c-layout)',
               height: '100%',
             }}
           >

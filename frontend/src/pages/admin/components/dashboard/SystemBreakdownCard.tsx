@@ -24,8 +24,8 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
       <Card
         style={{
           borderRadius: 8,
-          border: '1px solid #262626',
-          boxShadow: '2px 2px 0px 0px #262626',
+          border: '1px solid var(--c-text)',
+          boxShadow: '2px 2px 0px 0px var(--c-shadow)',
           height: '100%',
         }}
       >
@@ -83,8 +83,8 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         height: '100%',
       }}
       styles={{ body: { padding: 20 } }}
