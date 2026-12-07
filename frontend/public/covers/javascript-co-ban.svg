@@ -2,8 +2,8 @@
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7df1e"/><stop offset="1" stop-color="#e5c800"/></linearGradient></defs>
   <rect width="600" height="400" fill="url(#g)"/>
   <g opacity="0.12" fill="#14161f"><circle cx="540" cy="40" r="120"/><circle cx="40" cy="380" r="90"/></g>
-  <g transform="translate(360 28)" opacity="0.9"><g fill="none" stroke="#14161f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M70 30 L30 70 L70 110"/><path d="M130 30 L170 70 L130 110"/><path d="M112 20 L88 120"/></g></g>
-  <rect x="48" y="226" width="56" height="8" rx="4" fill="#14161f"/>
-  <text x="48" y="294.36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-2" fill="#14161f">JavaScript</text>
-  <text x="50" y="340.36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="600" fill="#14161f" opacity="0.82">Cơ bản</text>
+  <g transform="translate(370 96)" opacity="0.9"><g fill="none" stroke="#14161f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M70 30 L30 70 L70 110"/><path d="M130 30 L170 70 L130 110"/><path d="M112 20 L88 120"/></g></g>
+  <rect x="48" y="140" width="56" height="8" rx="4" fill="#14161f"/>
+  <text x="48" y="208.36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-2" fill="#14161f">JavaScript</text>
+  <text x="50" y="254.36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="600" fill="#14161f" opacity="0.82">Cơ bản</text>
 </svg>

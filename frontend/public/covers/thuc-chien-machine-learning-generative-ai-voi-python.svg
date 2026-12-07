@@ -2,8 +2,8 @@
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b0f6e"/><stop offset="1" stop-color="#8b2fc9"/></linearGradient></defs>
   <rect width="600" height="400" fill="url(#g)"/>
   <g opacity="0.12" fill="#ffffff"><circle cx="540" cy="40" r="120"/><circle cx="40" cy="380" r="90"/></g>
-  <g transform="translate(360 28)" opacity="0.9"><g fill="none" stroke="#f0c4ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="40" r="16"/><circle cx="155" cy="40" r="16"/><circle cx="100" cy="115" r="16"/><path d="M58 50 L88 102"/><path d="M142 50 L112 102"/><path d="M61 40 H139"/></g></g>
-  <rect x="48" y="226" width="56" height="8" rx="4" fill="#f0c4ff"/>
-  <text x="48" y="286.56" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="52" font-weight="800" letter-spacing="-2" fill="#ffffff">ML &amp; Generative AI</text>
-  <text x="50" y="332.56" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="600" fill="#ffffff" opacity="0.82">Thực chiến với Python</text>
+  <g transform="translate(370 96)" opacity="0.9"><g fill="none" stroke="#f0c4ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="40" r="16"/><circle cx="155" cy="40" r="16"/><circle cx="100" cy="115" r="16"/><path d="M58 50 L88 102"/><path d="M142 50 L112 102"/><path d="M61 40 H139"/></g></g>
+  <rect x="48" y="140" width="56" height="8" rx="4" fill="#f0c4ff"/>
+  <text x="48" y="200.56" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="52" font-weight="800" letter-spacing="-2" fill="#ffffff">ML &amp; Generative AI</text>
+  <text x="50" y="246.56" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="600" fill="#ffffff" opacity="0.82">Thực chiến với Python</text>
 </svg>
