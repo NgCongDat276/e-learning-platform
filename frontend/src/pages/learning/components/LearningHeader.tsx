@@ -61,7 +61,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           minWidth: 0,
         }}
       >
-        <Tooltip title="Back to dashboard">
+        <Tooltip title="Về trang chủ">
           <Link to={`/`}>
             <Button
               type="default"
@@ -157,10 +157,10 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
                   fontWeight: 700,
                 }}
               >
-                {completedLessons}/{totalLessons} Lessons ({progressPercent}%)
+                {completedLessons}/{totalLessons} bài học ({progressPercent}%)
               </Text>
               <Text type="secondary" style={{ fontSize: 11 }}>
-                {progressPercent === 100 ? "Completed" : "In Progress"}
+                {progressPercent === 100 ? "Hoàn thành" : "Đang học"}
               </Text>
             </div>
           )}
@@ -175,7 +175,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           />
 
           {progressPercent === 100 && (
-            <Tooltip title="Congratulations! You have completed all lessons.">
+            <Tooltip title="Chúc mừng! Bạn đã hoàn thành tất cả bài học.">
               <TrophyOutlined style={{ color: "#059669", fontSize: 18 }} />
             </Tooltip>
           )}
@@ -191,7 +191,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
         {/* Sidebar Toggle Button */}
         <Tooltip
           title={
-            sidebarCollapsed ? "Expand Curriculum Sidebar" : "Collapse Sidebar"
+            sidebarCollapsed ? "Mở danh sách nội dung" : "Thu gọn thanh bên"
           }
         >
           <Button

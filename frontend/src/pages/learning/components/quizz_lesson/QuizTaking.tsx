@@ -62,7 +62,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
         {/* Left: Progress info */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <Text strong style={{ fontSize: 16 }}>
-            Question {currentQuestionIndex + 1} of {questions.length}
+            Câu hỏi {currentQuestionIndex + 1}/{questions.length}
           </Text>
           <Tag
             style={{
@@ -73,7 +73,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
               border: 'none',
             }}
           >
-            {answeredCount}/{questions.length} Answered
+            Đã trả lời {answeredCount}/{questions.length}
           </Tag>
         </div>
 
@@ -102,10 +102,10 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
               border: `1px solid ${isSingle ? '#bfdbfe' : '#e9d5ff'}`,
             }}
           >
-            {isSingle ? 'Single Choice' : 'Multiple Choice (Select all that apply)'}
+            {isSingle ? 'Một đáp án' : 'Nhiều đáp án (chọn tất cả đáp án đúng)'}
           </Tag>
           <Tag style={{ borderRadius: 9999, fontWeight: 700 }}>
-            {currentQ.points} {currentQ.points > 1 ? 'Points' : 'Point'}
+            {currentQ.points} điểm
           </Tag>
         </Space>
 
@@ -181,7 +181,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
             onClick={() => onQuestionIndexChange((prev) => prev - 1)}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Previous
+            Trước
           </Button>
 
           <Space size="middle">
@@ -194,21 +194,21 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   fontWeight: 700,
                 }}
               >
-                Next <ArrowRightOutlined />
+                Tiếp theo <ArrowRightOutlined />
               </Button>
             ) : null}
 
             {/* Submit Quiz with Confirmation */}
             <Popconfirm
-              title="Submit Quiz Assessment"
+              title="Nộp bài kiểm tra"
               description={
                 answeredCount < questions.length
-                  ? `You have answered ${answeredCount}/${questions.length} questions. Submit now?`
-                  : 'Are you sure you want to finalize and submit your assessment?'
+                  ? `Bạn mới trả lời ${answeredCount}/${questions.length} câu hỏi. Nộp bài ngay?`
+                  : 'Bạn có chắc chắn muốn nộp bài kiểm tra không?'
               }
               onConfirm={() => void onSubmitQuiz()}
-              okText="Yes, Submit"
-              cancelText="Keep Reviewing"
+              okText="Nộp bài"
+              cancelText="Tiếp tục làm bài"
               okButtonProps={{
                 style: {
                   backgroundColor: token.colorPrimary,
@@ -230,7 +230,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   boxShadow: 'var(--shadow-hard)',
                 }}
               >
-                Submit Assessment
+                Nộp bài
               </Button>
             </Popconfirm>
           </Space>

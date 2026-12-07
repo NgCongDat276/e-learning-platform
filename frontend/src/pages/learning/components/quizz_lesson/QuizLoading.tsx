@@ -18,7 +18,7 @@ export const QuizLoading: React.FC = () => {
     >
       <Spin size="large" />
       <Paragraph type="secondary" style={{ marginTop: 16 }}>
-        Loading assessment diagnostic suite...
+        Đang tải bài kiểm tra...
       </Paragraph>
     </div>
   );

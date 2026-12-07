@@ -19,18 +19,18 @@ const LEVEL_COLORS: Record<number, string> = {
 };
 
 const MONTH_NAMES = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
+  'Th1',
+  'Th2',
+  'Th3',
+  'Th4',
+  'Th5',
+  'Th6',
+  'Th7',
+  'Th8',
+  'Th9',
+  'Th10',
+  'Th11',
+  'Th12',
 ];
 
 export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
@@ -86,7 +86,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
 
   const formatDateTooltip = (item: HeatmapDayItem) => {
     const d = new Date(item.date);
-    const dateFormatted = d.toLocaleDateString('en-US', {
+    const dateFormatted = d.toLocaleDateString('vi-VN', {
       weekday: 'short',
       month: 'short',
       day: 'numeric',
@@ -94,20 +94,18 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
     });
 
     if (item.count === 0) {
-      return `${dateFormatted}: No study activity recorded`;
+      return `${dateFormatted}: Không có hoạt động học tập`;
     }
 
     const parts: string[] = [];
     if (item.lessonCount > 0) {
-      parts.push(`${item.lessonCount} ${item.lessonCount === 1 ? 'lesson' : 'lessons'}`);
+      parts.push(`${item.lessonCount} bài học`);
     }
     if (item.quizCount > 0) {
-      parts.push(`${item.quizCount} ${item.quizCount === 1 ? 'quiz' : 'quizzes'}`);
+      parts.push(`${item.quizCount} bài kiểm tra`);
     }
 
-    return `${dateFormatted}: ${item.count} ${
-      item.count === 1 ? 'activity' : 'activities'
-    } (${parts.join(', ')})`;
+    return `${dateFormatted}: ${item.count} hoạt động (${parts.join(', ')})`;
   };
 
   if (loading || !heatmap) {
@@ -155,10 +153,10 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
           <CalendarOutlined style={{ fontSize: 18, color: '#15803d' }} />
           <div>
             <Title level={5} style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
-              Learning Activity Heatmap
+              Biểu đồ hoạt động học tập
             </Title>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Track your daily study consistency over the past 4 months
+              Theo dõi mức độ học tập đều đặn mỗi ngày trong 4 tháng qua
             </Text>
           </div>
         </div>
@@ -177,7 +175,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
           >
             <FireOutlined style={{ color: '#16a34a' }} />
             <Text style={{ fontSize: 12, fontWeight: 600, color: '#166534' }}>
-              {heatmap.totalActiveDays} {heatmap.totalActiveDays === 1 ? 'active day' : 'active days'}
+              {heatmap.totalActiveDays} ngày học
             </Text>
           </div>
           <div
@@ -192,7 +190,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
             }}
           >
             <Text style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>
-              {heatmap.totalActivities} {heatmap.totalActivities === 1 ? 'activity' : 'activities'}
+              {heatmap.totalActivities} hoạt động
             </Text>
           </div>
         </Space>
@@ -257,11 +255,11 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               }}
             >
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>Mon</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>T2</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>Wed</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>T4</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>Fri</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>T6</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
             </div>
 
@@ -342,12 +340,12 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         <Space size={6}>
           <InfoCircleOutlined style={{ fontSize: 12 }} />
           <span>
-            Activities count toward completed video lectures, reading lessons, and quiz submissions
+            Hoạt động được tính khi hoàn thành bài giảng video, bài đọc và nộp bài kiểm tra
           </span>
         </Space>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span>Less</span>
+          <span>Ít</span>
           {[0, 1, 2, 3, 4].map((lvl) => (
             <div
               key={lvl}
@@ -360,7 +358,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               }}
             />
           ))}
-          <span>More</span>
+          <span>Nhiều</span>
         </div>
       </div>
     </Card>

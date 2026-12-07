@@ -88,9 +88,9 @@ export const MyCoursesPage: React.FC = () => {
       })
       .catch((err: unknown) => {
         if (isAxiosError(err)) {
-          message.error(err.response?.data?.message || 'Failed to load your enrolled courses');
+          message.error(err.response?.data?.message || 'Không thể tải danh sách khóa học đã đăng ký');
         } else {
-          message.error('An unexpected error occurred while loading your courses');
+          message.error('Đã xảy ra lỗi không mong muốn khi tải khóa học của bạn');
         }
       })
       .finally(() => setLoading(false));
@@ -172,9 +172,9 @@ export const MyCoursesPage: React.FC = () => {
   // Render course level badge
   const renderLevelBadge = (level?: string | null) => {
     const config: Record<string, { label: string; bg: string; color: string; border: string }> = {
-      beginner: { label: 'Beginner', bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' },
-      intermediate: { label: 'Intermediate', bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
-      advanced: { label: 'Advanced', bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' },
+      beginner: { label: 'Cơ bản', bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' },
+      intermediate: { label: 'Trung cấp', bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
+      advanced: { label: 'Nâng cao', bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' },
     };
 
     const cur = config[level || 'beginner'] || config.beginner;
@@ -236,21 +236,21 @@ export const MyCoursesPage: React.FC = () => {
                   border: '1px solid #7ee2b8',
                 }}
               >
-                STUDENT WORKSPACE
+                KHÔNG GIAN HỌC VIÊN
               </Tag>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Continuous Learning Portal
+                Cổng học tập liên tục
               </Text>
             </div>
             <Title level={2} style={{ margin: 0, fontSize: 28, letterSpacing: -0.6 }}>
-              My Enrolled Courses
+              Khóa học của tôi
             </Title>
             <Paragraph
               type="secondary"
               style={{ margin: '6px 0 0 0', fontSize: 14, maxWidth: 640 }}
             >
-              Resume your active coursework, monitor your completion metrics, and revisit completed
-              materials at your own pace.
+              Tiếp tục các khóa học đang học, theo dõi tiến độ hoàn thành và ôn lại các bài đã học
+              theo tốc độ của riêng bạn.
             </Paragraph>
           </div>
 
@@ -264,7 +264,7 @@ export const MyCoursesPage: React.FC = () => {
                 borderColor: token.colorBorder,
               }}
             >
-              Browse Catalog
+              Khám phá khóa học
             </Button>
             <Button
               icon={<ReloadOutlined />}
@@ -314,9 +314,9 @@ export const MyCoursesPage: React.FC = () => {
             value={statusFilter}
             onChange={(val) => setStatusFilter(val as 'all' | 'in_progress' | 'completed')}
             options={[
-              { label: `All Courses (${stats.total})`, value: 'all' },
-              { label: `In Progress (${stats.inProgress})`, value: 'in_progress' },
-              { label: `Completed (${stats.completed})`, value: 'completed' },
+              { label: `Tất cả khóa học (${stats.total})`, value: 'all' },
+              { label: `Đang học (${stats.inProgress})`, value: 'in_progress' },
+              { label: `Hoàn thành (${stats.completed})`, value: 'completed' },
             ]}
             style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
           />
@@ -325,7 +325,7 @@ export const MyCoursesPage: React.FC = () => {
           <Space size="middle" wrap>
             <Input
               prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
-              placeholder="Search enrolled courses..."
+              placeholder="Tìm khóa học đã đăng ký..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               allowClear
@@ -337,9 +337,9 @@ export const MyCoursesPage: React.FC = () => {
               onChange={(val) => setSortBy(val)}
               style={{ width: 180 }}
               options={[
-                { label: 'Recently Enrolled', value: 'recent' },
-                { label: 'Highest Progress', value: 'progress_desc' },
-                { label: 'Alphabetical', value: 'alphabetical' },
+                { label: 'Đăng ký gần đây', value: 'recent' },
+                { label: 'Tiến độ cao nhất', value: 'progress_desc' },
+                { label: 'Theo bảng chữ cái', value: 'alphabetical' },
               ]}
             />
           </Space>
@@ -380,11 +380,11 @@ export const MyCoursesPage: React.FC = () => {
                 description={
                   <Space direction="vertical" size={6} style={{ maxWidth: 440 }}>
                     <Text strong style={{ fontSize: 17 }}>
-                      You haven't enrolled in any courses yet
+                      Bạn chưa đăng ký khóa học nào
                     </Text>
                     <Text type="secondary" style={{ fontSize: 14 }}>
-                      Start your learning path by exploring our library of web development, AI, and
-                      software architecture courses.
+                      Hãy bắt đầu lộ trình học tập bằng cách khám phá thư viện khóa học về lập trình
+                      web, AI và kiến trúc phần mềm.
                     </Text>
                   </Space>
                 }
@@ -403,7 +403,7 @@ export const MyCoursesPage: React.FC = () => {
                     boxShadow: 'var(--shadow-hard)',
                   }}
                 >
-                  Browse Course Catalog
+                  Xem danh mục khóa học
                 </Button>
               </Empty>
             ) : (
@@ -411,10 +411,10 @@ export const MyCoursesPage: React.FC = () => {
                 description={
                   <Space direction="vertical" size={6}>
                     <Text strong style={{ fontSize: 16 }}>
-                      No enrolled courses match your search or filter
+                      Không có khóa học nào khớp với tìm kiếm hoặc bộ lọc
                     </Text>
                     <Text type="secondary">
-                      Try searching with different keywords or switch the filter tab.
+                      Hãy thử từ khóa khác hoặc chuyển sang tab lọc khác.
                     </Text>
                   </Space>
                 }
@@ -426,7 +426,7 @@ export const MyCoursesPage: React.FC = () => {
                   }}
                   style={{ borderRadius: 4, marginTop: 8 }}
                 >
-                  Reset Filters
+                  Đặt lại bộ lọc
                 </Button>
               </Empty>
             )}
@@ -521,7 +521,7 @@ export const MyCoursesPage: React.FC = () => {
                                 margin: 0,
                               }}
                             >
-                              Completed
+                              Hoàn thành
                             </Tag>
                           ) : (
                             <Tag
@@ -536,7 +536,7 @@ export const MyCoursesPage: React.FC = () => {
                                 margin: 0,
                               }}
                             >
-                              In Progress
+                              Đang học
                             </Tag>
                           )}
                         </div>
@@ -576,7 +576,7 @@ export const MyCoursesPage: React.FC = () => {
                           style={{ backgroundColor: '#e5e7eb', color: '#4b5563' }}
                         />
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          {course.instructor?.full_name || 'Verified Lecturer'}
+                          {course.instructor?.full_name || 'Giảng viên đã xác minh'}
                         </Text>
                       </div>
 
@@ -600,7 +600,7 @@ export const MyCoursesPage: React.FC = () => {
                           }}
                         >
                           <Text type="secondary">
-                            {completedLessons}/{totalLessons} Lessons Done
+                            Đã hoàn thành {completedLessons}/{totalLessons} bài học
                           </Text>
                           <Text strong style={{ color: isCompleted ? '#059669' : token.colorText }}>
                             {progressPercent}%
@@ -644,11 +644,11 @@ export const MyCoursesPage: React.FC = () => {
                           gap: 6,
                         }}
                       >
-                        {isCompleted ? 'Review Course' : 'Continue Learning'}
+                        {isCompleted ? 'Ôn lại khóa học' : 'Tiếp tục học'}
                         <ArrowRightOutlined style={{ fontSize: 12 }} />
                       </Button>
 
-                      <Tooltip title="View Course Overview">
+                      <Tooltip title="Xem tổng quan khóa học">
                         <Link to={`/courses/${course.slug}`}>
                           <Button
                             icon={<InfoCircleOutlined />}

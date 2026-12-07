@@ -16,17 +16,17 @@ interface StudentMetricCardsProps {
 }
 
 const formatWatchTime = (totalSeconds: number): string => {
-  if (!totalSeconds || totalSeconds <= 0) return '0h';
+  if (!totalSeconds || totalSeconds <= 0) return '0 giờ';
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
 
   if (hours === 0) {
-    return `${minutes}m`;
+    return `${minutes} phút`;
   }
   if (minutes === 0) {
-    return `${hours}h`;
+    return `${hours} giờ`;
   }
-  return `${hours}h ${minutes}m`;
+  return `${hours} giờ ${minutes} phút`;
 };
 
 export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
@@ -93,7 +93,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Current Streak
+                Chuỗi ngày học
               </Text>
               <Title
                 level={3}
@@ -107,7 +107,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               >
                 {streakDays}{' '}
                 <span style={{ fontSize: 13, fontWeight: 500 }}>
-                  {streakDays === 1 ? 'day' : 'days'} 🔥
+                  ngày 🔥
                 </span>
               </Title>
               <Text
@@ -115,7 +115,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                {streakDays > 0 ? 'Keep the momentum going!' : 'Start learning today!'}
+                {streakDays > 0 ? 'Hãy giữ vững phong độ!' : 'Bắt đầu học ngay hôm nay!'}
               </Text>
             </div>
           </div>
@@ -154,7 +154,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Study Time
+                Thời gian học
               </Text>
               <Title
                 level={3}
@@ -173,7 +173,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Lectures & quizzes
+                Bài giảng và bài kiểm tra
               </Text>
             </div>
           </div>
@@ -212,7 +212,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Lessons Mastered
+                Bài học đã hoàn thành
               </Text>
               <Title
                 level={3}
@@ -234,7 +234,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                {metrics.completionRate}% overall completion
+                Hoàn thành {metrics.completionRate}% tổng thể
               </Text>
             </div>
           </div>
@@ -273,7 +273,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Average Quiz Score
+                Điểm kiểm tra trung bình
               </Text>
               <Title
                 level={3}
@@ -293,7 +293,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 style={{ fontSize: 11, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Passed {metrics.quizzesPassed} of {metrics.totalQuizzesAttempted} quizzes
+                Đạt {metrics.quizzesPassed}/{metrics.totalQuizzesAttempted} bài kiểm tra
               </Text>
             </div>
           </div>

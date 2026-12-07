@@ -75,10 +75,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           style={{ fontSize: 52, color: "#525252", marginBottom: 16 }}
         />
         <Title level={4} style={{ color: "#d4d4d4", margin: "0 0 8px 0" }}>
-          Video Media Not Attached
+          Chưa có video
         </Title>
         <Text style={{ color: "#737373", fontSize: 13 }}>
-          The instructor has not uploaded a video file for this lesson yet.
+          Giảng viên chưa tải video lên cho bài học này.
         </Text>
       </div>
     );
@@ -118,7 +118,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         }}
       >
         <source src={lesson.content_url} />
-        Your browser does not support the video tag.
+        Trình duyệt của bạn không hỗ trợ phát video.
       </video>
     </div>
   );

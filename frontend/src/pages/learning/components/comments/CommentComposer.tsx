@@ -22,9 +22,9 @@ export interface CommentComposerProps {
 export const CommentComposer: React.FC<CommentComposerProps> = ({
   userAvatar,
   userName,
-  placeholder = 'Ask a question or share your thoughts on this lesson...',
+  placeholder = 'Đặt câu hỏi hoặc chia sẻ suy nghĩ của bạn về bài học này...',
   initialValue = '',
-  submitLabel = 'Post Comment',
+  submitLabel = 'Đăng bình luận',
   submitting = false,
   autoFocus = false,
   showCancel = false,
@@ -113,7 +113,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
           }}
         >
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Press <Text keyboard>Ctrl</Text> + <Text keyboard>Enter</Text> to submit
+            Nhấn <Text keyboard>Ctrl</Text> + <Text keyboard>Enter</Text> để gửi
           </Text>
 
           <Space size={8}>
@@ -129,7 +129,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
                   color: token.colorTextSecondary,
                 }}
               >
-                Cancel
+                Hủy
               </Button>
             )}
 
