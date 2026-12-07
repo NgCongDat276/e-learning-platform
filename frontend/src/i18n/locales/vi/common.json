@@ -1,0 +1,47 @@
+{
+  "language": { "label": "Ngôn ngữ" },
+  "actions": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Chỉnh sửa",
+    "create": "Tạo",
+    "add": "Thêm",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "previous": "Trước",
+    "submit": "Gửi",
+    "confirm": "Xác nhận",
+    "close": "Đóng",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "loading": "Đang tải...",
+    "exportCsv": "Xuất CSV"
+  },
+  "level": {
+    "beginner": "Cơ bản",
+    "intermediate": "Trung cấp",
+    "advanced": "Nâng cao"
+  },
+  "courseStatus": {
+    "draft": "Bản nháp",
+    "published": "Đã xuất bản",
+    "hidden": "Đã ẩn"
+  },
+  "lessonType": {
+    "video": "Video",
+    "text": "Văn bản",
+    "quiz": "Bài kiểm tra"
+  },
+  "role": {
+    "admin": "Quản trị viên",
+    "lecturer": "Giảng viên",
+    "student": "Học viên"
+  },
+  "time": {
+    "justNow": "Vừa xong",
+    "minutesAgo_other": "{{count}} phút trước",
+    "hoursAgo_other": "{{count}} giờ trước",
+    "daysAgo_other": "{{count}} ngày trước"
+  }
+}
