@@ -1,6 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Typography, Space, Tag, Dropdown, Avatar, theme } from "antd";
+import {
+  Button,
+  Typography,
+  Space,
+  Tag,
+  Dropdown,
+  Avatar,
+  Drawer,
+  theme,
+} from "antd";
 import type { MenuProps } from "antd";
 import {
   BookOutlined,
@@ -12,16 +21,56 @@ import {
   CreditCardOutlined,
   WalletOutlined,
   DollarOutlined,
+  MenuOutlined,
 } from "@ant-design/icons";
 import { useAuth } from "../../../context/useAuth";
+import { useIsMobile } from "../../../hooks/useIsMobile";
 import { NotificationBell } from "../../../components/NotificationBell";
 
 const { Text } = Typography;
+
+const NAV_LINKS = [
+  { label: "Courses", to: "/courses" },
+  { label: "Methodology", href: "#methodology" },
+  { label: "Interactive Canvas", href: "#interactive-demo" },
+  { label: "Teach with Us", href: "#teach-with-us" },
+  { label: "FAQ", href: "#faq" },
+];
+
+interface NavLinkProps {
+  item: (typeof NAV_LINKS)[number];
+  color: string;
+  onClick?: () => void;
+}
+
+const NavLink: React.FC<NavLinkProps> = ({ item, color, onClick }) => {
+  const style = {
+    color,
+    textDecoration: "none",
+    fontWeight: 500,
+    fontSize: 14,
+  };
+
+  return item.to ? (
+    <Link to={item.to} style={style} onClick={onClick}>
+      {item.label}
+    </Link>
+  ) : (
+    <a href={item.href} style={style} onClick={onClick}>
+      {item.label}
+    </a>
+  );
+};
 
 export const HomeHeader: React.FC = () => {
   const { token } = theme.useToken();
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const openMenu = () => setMenuOpen(true);
+  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
     logout();
@@ -138,7 +187,7 @@ export const HomeHeader: React.FC = () => {
         style={{
           maxWidth: 1200,
           margin: "0 auto",
-          padding: "16px 24px",
+          padding: isMobile ? "12px 16px" : "16px 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -153,6 +202,7 @@ export const HomeHeader: React.FC = () => {
             alignItems: "center",
             gap: 10,
             textDecoration: "none",
+            whiteSpace: "nowrap",
           }}
         >
           <div
@@ -197,101 +247,46 @@ export const HomeHeader: React.FC = () => {
         </Link>
 
         {/* Editorial Navigation Links */}
-        <nav
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 28,
-          }}
-          className="hidden-mobile"
-        >
-          <Link
-            to="/courses"
-            style={{
-              color: token.colorText,
-              textDecoration: "none",
-              fontWeight: 500,
-              fontSize: 14,
-            }}
-          >
-            Courses
-          </Link>
-          <a
-            href="#methodology"
-            style={{
-              color: token.colorText,
-              textDecoration: "none",
-              fontWeight: 500,
-              fontSize: 14,
-            }}
-          >
-            Methodology
-          </a>
-          <a
-            href="#interactive-demo"
-            style={{
-              color: token.colorText,
-              textDecoration: "none",
-              fontWeight: 500,
-              fontSize: 14,
-            }}
-          >
-            Interactive Canvas
-          </a>
-          <a
-            href="#teach-with-us"
-            style={{
-              color: token.colorText,
-              textDecoration: "none",
-              fontWeight: 500,
-              fontSize: 14,
-            }}
-          >
-            Teach with Us
-          </a>
-          <a
-            href="#faq"
-            style={{
-              color: token.colorText,
-              textDecoration: "none",
-              fontWeight: 500,
-              fontSize: 14,
-            }}
-          >
-            FAQ
-          </a>
-        </nav>
+        {!isMobile && (
+          <nav style={{ display: "flex", alignItems: "center", gap: 28 }}>
+            {NAV_LINKS.map((item) => (
+              <NavLink key={item.label} item={item} color={token.colorText} />
+            ))}
+          </nav>
+        )}
 
         {/* Right Action / Auth Buttons */}
         <div>
           {isAuthenticated && user ? (
-            <Space size="middle" align="center">
-              <Tag
-                style={{
-                  textTransform: "uppercase",
-                  fontWeight: 700,
-                  fontSize: 11,
-                  borderRadius: 9999,
-                  backgroundColor: isAdmin
-                    ? "#fef08a"
-                    : isLecturer
-                      ? "#e0e7ff"
-                      : token.colorBgLayout,
-                  borderColor: isAdmin
-                    ? "#ca8a04"
-                    : isLecturer
-                      ? "#a5b4fc"
-                      : token.colorBorder,
-                  color: isAdmin
-                    ? "#713f12"
-                    : isLecturer
-                      ? "#3730a3"
-                      : token.colorText,
-                  padding: "2px 10px",
-                }}
-              >
-                {user.role}
-              </Tag>
+            <Space size={isMobile ? "small" : "middle"} align="center">
+              {!isMobile && (
+                <Tag
+                  style={{
+                    textTransform: "uppercase",
+                    fontWeight: 700,
+                    fontSize: 11,
+                    borderRadius: 9999,
+                    backgroundColor: isAdmin
+                      ? "#fef08a"
+                      : isLecturer
+                        ? "#e0e7ff"
+                        : token.colorBgLayout,
+                    borderColor: isAdmin
+                      ? "#ca8a04"
+                      : isLecturer
+                        ? "#a5b4fc"
+                        : token.colorBorder,
+                    color: isAdmin
+                      ? "#713f12"
+                      : isLecturer
+                        ? "#3730a3"
+                        : token.colorText,
+                    padding: "2px 10px",
+                  }}
+                >
+                  {user.role}
+                </Tag>
+              )}
 
               <NotificationBell />
 
@@ -324,12 +319,29 @@ export const HomeHeader: React.FC = () => {
                   >
                     {user.full_name?.charAt(0).toUpperCase() || "U"}
                   </Avatar>
-                  <Text strong style={{ fontSize: 14 }}>
-                    {user.full_name}
-                  </Text>
+                  {!isMobile && (
+                    <Text strong style={{ fontSize: 14 }}>
+                      {user.full_name}
+                    </Text>
+                  )}
                 </div>
               </Dropdown>
+              {isMobile && (
+                <Button
+                  type="text"
+                  aria-label="Menu"
+                  icon={<MenuOutlined />}
+                  onClick={openMenu}
+                />
+              )}
             </Space>
+          ) : isMobile ? (
+            <Button
+              type="text"
+              aria-label="Menu"
+              icon={<MenuOutlined />}
+              onClick={openMenu}
+            />
           ) : (
             <Space size="small">
               <Link to="/login">
@@ -361,6 +373,44 @@ export const HomeHeader: React.FC = () => {
           )}
         </div>
       </div>
+
+      <Drawer
+        open={menuOpen}
+        onClose={closeMenu}
+        placement="right"
+        size={280}
+        title="EDUTECH LMS"
+      >
+        <nav style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.label}
+              item={item}
+              color={token.colorText}
+              onClick={closeMenu}
+            />
+          ))}
+        </nav>
+        {!isAuthenticated && (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              marginTop: 24,
+            }}
+          >
+            <Link to="/login" onClick={closeMenu}>
+              <Button block>Sign In</Button>
+            </Link>
+            <Link to="/register" onClick={closeMenu}>
+              <Button type="primary" block icon={<UserAddOutlined />}>
+                Get Started Free
+              </Button>
+            </Link>
+          </div>
+        )}
+      </Drawer>
     </header>
   );
 };

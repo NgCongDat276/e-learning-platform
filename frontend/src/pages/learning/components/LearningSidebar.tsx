@@ -1,10 +1,11 @@
 import React from "react";
-import { Typography, Collapse, Tag, theme } from "antd";
+import { Typography, Collapse, Tag, Drawer, theme } from "antd";
 import { CheckCircleFilled } from "@ant-design/icons";
 import type {
   ClassroomLesson,
   ClassroomChapter,
 } from "../../../types/enrollment.types";
+import { useIsMobile } from "../../../hooks/useIsMobile";
 
 const { Title, Text } = Typography;
 
@@ -14,6 +15,7 @@ interface LearningSidebarProps {
   totalLessons: number;
   collapsed: boolean;
   onSelectLesson: (lesson: ClassroomLesson) => void;
+  onClose: () => void;
   formatDuration: (seconds?: number | null) => string;
 }
 
@@ -23,26 +25,14 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
   totalLessons,
   collapsed,
   onSelectLesson,
+  onClose,
   formatDuration,
 }) => {
   const { token } = theme.useToken();
+  const isMobile = useIsMobile();
 
-  if (collapsed) return null;
-
-  return (
-    <aside
-      style={{
-        width: "23%",
-        minWidth: 360,
-        flexShrink: 0,
-        backgroundColor: token.colorBgContainer, // #ffffff
-        borderLeft: `1px solid ${token.colorBorder}`, // #e5e5e5
-        overflowY: "auto",
-        display: "flex",
-        flexDirection: "column",
-        boxShadow: "-1px 0 3px 0 rgba(0, 0, 0, 0.02)",
-      }}
-    >
+  const body = (
+    <>
       {/* Sidebar Header */}
       <div
         style={{
@@ -204,6 +194,40 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
           })}
         />
       </div>
+    </>
+  );
+
+  if (isMobile) {
+    return (
+      <Drawer
+        open={!collapsed}
+        onClose={onClose}
+        placement="right"
+        size="85%"
+        styles={{ body: { padding: 0 } }}
+      >
+        {body}
+      </Drawer>
+    );
+  }
+
+  if (collapsed) return null;
+
+  return (
+    <aside
+      style={{
+        width: "23%",
+        minWidth: 360,
+        flexShrink: 0,
+        backgroundColor: token.colorBgContainer, // #ffffff
+        borderLeft: `1px solid ${token.colorBorder}`, // #e5e5e5
+        overflowY: "auto",
+        display: "flex",
+        flexDirection: "column",
+        boxShadow: "-1px 0 3px 0 rgba(0, 0, 0, 0.02)",
+      }}
+    >
+      {body}
     </aside>
   );
 };

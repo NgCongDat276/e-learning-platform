@@ -202,6 +202,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
       <div
         style={{
           width: '100%',
+          position: 'relative',
           overflowX: 'auto',
           paddingBottom: 4,
         }}

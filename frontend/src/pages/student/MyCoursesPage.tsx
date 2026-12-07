@@ -316,7 +316,7 @@ export const MyCoursesPage: React.FC = () => {
               { label: `In Progress (${stats.inProgress})`, value: 'in_progress' },
               { label: `Completed (${stats.completed})`, value: 'completed' },
             ]}
-            style={{ fontWeight: 600 }}
+            style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
           />
 
           {/* Search & Sort inputs */}
