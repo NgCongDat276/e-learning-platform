@@ -910,7 +910,7 @@ export const CourseStudentsPage: React.FC = () => {
 
         {/* 2. Top 4 KPI Metric Cards */}
         <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
@@ -961,7 +961,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
@@ -1013,7 +1013,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
@@ -1070,7 +1070,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
@@ -1126,6 +1126,7 @@ export const CourseStudentsPage: React.FC = () => {
         <div
           style={{
             display: "flex",
+            flexWrap: "wrap",
             gap: 12,
             marginBottom: 20,
             borderBottom: `2px solid ${token.colorBorder}`,
@@ -1219,7 +1220,7 @@ export const CourseStudentsPage: React.FC = () => {
                     value: "quiz",
                   },
                 ]}
-                style={{ fontWeight: 600 }}
+                style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
               />
 
               <Text type="secondary" style={{ fontSize: 13 }}>
@@ -1338,7 +1339,7 @@ export const CourseStudentsPage: React.FC = () => {
                     value: "completed",
                   },
                 ]}
-                style={{ fontWeight: 600 }}
+                style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
               />
 
               <Space size="middle">

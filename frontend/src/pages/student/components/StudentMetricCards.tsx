@@ -47,7 +47,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
     return (
       <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
         {[1, 2, 3, 4].map((i) => (
-          <Col xs={12} sm={6} key={i}>
+          <Col xs={24} sm={12} md={6} key={i}>
             <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
               <Skeleton active paragraph={{ rows: 1 }} />
             </Card>
@@ -62,7 +62,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
   return (
     <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
       {/* 1. Learning Streak */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -123,7 +123,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
       </Col>
 
       {/* 2. Total Study Time */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -181,7 +181,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
       </Col>
 
       {/* 3. Lessons Completed */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -242,7 +242,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
       </Col>
 
       {/* 4. Average Quiz Score */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div

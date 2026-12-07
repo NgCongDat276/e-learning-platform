@@ -30,6 +30,8 @@ export const HeroSection: React.FC = () => {
             borderColor: '#7ee2b8',
             color: '#262626',
             padding: '4px 14px',
+            maxWidth: '100%',
+            whiteSpace: 'normal',
             fontSize: 12,
             fontWeight: 600,
             letterSpacing: 0.5,

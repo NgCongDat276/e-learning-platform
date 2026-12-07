@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
 import {
   Layout,
@@ -10,6 +10,7 @@ import {
   theme,
   Menu,
   Button,
+  Drawer,
 } from "antd";
 import type { MenuProps } from "antd";
 import {
@@ -23,8 +24,10 @@ import {
   CreditCardOutlined,
   WalletOutlined,
   DollarOutlined,
+  MenuOutlined,
 } from "@ant-design/icons";
 import { useAuth } from "../context/useAuth";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
 
 const { Header, Content, Footer } = Layout;
@@ -35,6 +38,11 @@ export const MainLayout: React.FC = () => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const isMobile = useIsMobile();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const openMenu = () => setMenuOpen(true);
+  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
     logout();
@@ -210,7 +218,7 @@ export const MainLayout: React.FC = () => {
           zIndex: 100,
           backgroundColor: token.colorBgContainer,
           borderBottom: `1px solid ${token.colorBorder}`,
-          padding: "0 28px",
+          padding: isMobile ? "0 16px" : "0 28px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -221,7 +229,7 @@ export const MainLayout: React.FC = () => {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 28,
+            gap: isMobile ? 12 : 28,
             flex: 1,
             minWidth: 0,
           }}
@@ -262,35 +270,39 @@ export const MainLayout: React.FC = () => {
             </Space>
           </Link>
 
-          <Menu
-            mode="horizontal"
-            disabledOverflow={true}
-            selectedKeys={[location.pathname]}
-            items={navMenuItems}
-            style={{
-              borderBottom: "none",
-              backgroundColor: "transparent",
-              flex: 1,
-              minWidth: 0,
-            }}
-          />
+          {!isMobile && (
+            <Menu
+              mode="horizontal"
+              disabledOverflow={true}
+              selectedKeys={[location.pathname]}
+              items={navMenuItems}
+              style={{
+                borderBottom: "none",
+                backgroundColor: "transparent",
+                flex: 1,
+                minWidth: 0,
+              }}
+            />
+          )}
         </div>
 
         {/* User Dropdown or Guest Auth Buttons */}
         {isAuthenticated && user ? (
-          <Space size="middle" align="center">
-            <Tag
-              style={{
-                textTransform: "uppercase",
-                fontWeight: 600,
-                fontSize: 11,
-                borderRadius: 9999,
-                backgroundColor: token.colorBgLayout,
-                borderColor: token.colorBorder,
-              }}
-            >
-              {user.role}
-            </Tag>
+          <Space size={isMobile ? "small" : "middle"} align="center">
+            {!isMobile && (
+              <Tag
+                style={{
+                  textTransform: "uppercase",
+                  fontWeight: 600,
+                  fontSize: 11,
+                  borderRadius: 9999,
+                  backgroundColor: token.colorBgLayout,
+                  borderColor: token.colorBorder,
+                }}
+              >
+                {user.role}
+              </Tag>
+            )}
 
             <NotificationBell />
 
@@ -323,12 +335,30 @@ export const MainLayout: React.FC = () => {
                 >
                   {user.full_name?.charAt(0).toUpperCase() || "U"}
                 </Avatar>
-                <Text strong style={{ fontSize: 13 }}>
-                  {user.full_name}
-                </Text>
+                {!isMobile && (
+                  <Text strong style={{ fontSize: 13 }}>
+                    {user.full_name}
+                  </Text>
+                )}
               </div>
             </Dropdown>
+
+            {isMobile && (
+              <Button
+                type="text"
+                aria-label="Menu"
+                icon={<MenuOutlined />}
+                onClick={openMenu}
+              />
+            )}
           </Space>
+        ) : isMobile ? (
+          <Button
+            type="text"
+            aria-label="Menu"
+            icon={<MenuOutlined />}
+            onClick={openMenu}
+          />
         ) : (
           <Space size="small">
             <Link to="/login">
@@ -355,13 +385,50 @@ export const MainLayout: React.FC = () => {
         )}
       </Header>
 
+      {/* Mobile navigation drawer */}
+      <Drawer
+        open={menuOpen}
+        onClose={closeMenu}
+        placement="right"
+        size={280}
+        title="EDUTECH LMS"
+        styles={{ body: { padding: 0 } }}
+      >
+        <Menu
+          mode="inline"
+          selectedKeys={[location.pathname]}
+          items={navMenuItems}
+          onClick={closeMenu}
+          style={{ borderInlineEnd: "none" }}
+        />
+        {!isAuthenticated && (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              padding: 16,
+            }}
+          >
+            <Link to="/login" onClick={closeMenu}>
+              <Button block>Sign In</Button>
+            </Link>
+            <Link to="/register" onClick={closeMenu}>
+              <Button type="primary" block>
+                Get Started
+              </Button>
+            </Link>
+          </div>
+        )}
+      </Drawer>
+
       {/* Main Body */}
       <Content
         style={{
           maxWidth: 1160,
           width: "100%",
           margin: "0 auto",
-          padding: "32px 24px",
+          padding: isMobile ? "16px" : "32px 24px",
           flex: 1,
         }}
       >

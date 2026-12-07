@@ -8,6 +8,7 @@ import {
   TrophyOutlined,
 } from "@ant-design/icons";
 import { Link } from "react-router-dom";
+import { useIsMobile } from "../../../hooks/useIsMobile";
 
 const { Text } = Typography;
 
@@ -33,6 +34,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
   onToggleSidebar,
 }) => {
   const { token } = theme.useToken();
+  const isMobile = useIsMobile();
 
   return (
     <header
@@ -43,7 +45,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "0 24px",
+        padding: isMobile ? "0 12px" : "0 24px",
         position: "sticky",
         top: 0,
         zIndex: 100,
@@ -52,7 +54,12 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
     >
       {/* Left: Back button & Course / Lesson Title */}
       <div
-        style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: isMobile ? 10 : 14,
+          minWidth: 0,
+        }}
       >
         <Tooltip title="Back to dashboard">
           <Link to={`/`}>
@@ -78,25 +85,29 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           </Link>
         </Tooltip>
 
-        <Divider
-          type="vertical"
-          style={{ borderColor: token.colorBorder, height: 26 }}
-        />
+        {!isMobile && (
+          <Divider
+            type="vertical"
+            style={{ borderColor: token.colorBorder, height: 26 }}
+          />
+        )}
 
         <div style={{ minWidth: 0 }}>
-          <Text
-            type="secondary"
-            style={{
-              fontSize: 12,
-              fontWeight: 500,
-              display: "block",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {courseTitle}
-          </Text>
+          {!isMobile && (
+            <Text
+              type="secondary"
+              style={{
+                fontSize: 12,
+                fontWeight: 500,
+                display: "block",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {courseTitle}
+            </Text>
+          )}
           <Text
             strong
             style={{
@@ -115,32 +126,51 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
       </div>
 
       {/* Right: Progress Tracker & Sidebar Toggle */}
-      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: isMobile ? 10 : 18,
+          flexShrink: 0,
+        }}
+      >
         {/* Progress Indicator */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-            }}
-          >
+          {isMobile ? (
             <Text
-              style={{ color: token.colorText, fontSize: 13, fontWeight: 700 }}
+              style={{ color: token.colorText, fontSize: 12, fontWeight: 700 }}
             >
-              {completedLessons}/{totalLessons} Lessons ({progressPercent}%)
+              {progressPercent}%
             </Text>
-            <Text type="secondary" style={{ fontSize: 11 }}>
-              {progressPercent === 100 ? "Completed" : "In Progress"}
-            </Text>
-          </div>
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end",
+              }}
+            >
+              <Text
+                style={{
+                  color: token.colorText,
+                  fontSize: 13,
+                  fontWeight: 700,
+                }}
+              >
+                {completedLessons}/{totalLessons} Lessons ({progressPercent}%)
+              </Text>
+              <Text type="secondary" style={{ fontSize: 11 }}>
+                {progressPercent === 100 ? "Completed" : "In Progress"}
+              </Text>
+            </div>
+          )}
 
           <Progress
             percent={progressPercent}
             size="small"
             strokeColor="#059669"
             trailColor="#e5e5e5"
-            style={{ width: 100, margin: 0 }}
+            style={{ width: isMobile ? 48 : 100, margin: 0 }}
             showInfo={false}
           />
 
@@ -151,10 +181,12 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           )}
         </div>
 
-        <Divider
-          type="vertical"
-          style={{ borderColor: token.colorBorder, height: 26 }}
-        />
+        {!isMobile && (
+          <Divider
+            type="vertical"
+            style={{ borderColor: token.colorBorder, height: 26 }}
+          />
+        )}
 
         {/* Sidebar Toggle Button */}
         <Tooltip

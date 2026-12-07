@@ -19,6 +19,7 @@ import { VideoPlayer } from './components/VideoPlayer';
 import { LessonContent } from './components/LessonContent';
 import { LearningSidebar } from './components/LearningSidebar';
 import { LearningFooter } from './components/LearningFooter';
+import { useIsMobile } from '../../hooks/useIsMobile';
 
 export const LearningPage: React.FC = () => {
   const { token } = theme.useToken();
@@ -31,7 +32,9 @@ export const LearningPage: React.FC = () => {
   const [classroomData, setClassroomData] = useState<ClassroomData | null>(null);
   const [activeLesson, setActiveLesson] = useState<ClassroomLesson | null>(null);
   const [activeChapter, setActiveChapter] = useState<ClassroomChapter | null>(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const isMobile = useIsMobile();
+  // On phones the curriculum is a drawer, so it starts closed.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(isMobile);
   const [togglingCompletion, setTogglingCompletion] = useState<boolean>(false);
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
 
@@ -235,6 +238,13 @@ export const LearningPage: React.FC = () => {
     navigate(`/courses/${slug}/learn/${lesson.id}`);
   };
 
+  const closeSidebar = () => setSidebarCollapsed(true);
+
+  const handleSidebarSelectLesson = (lesson: ClassroomLesson) => {
+    if (isMobile) closeSidebar();
+    handleSelectLesson(lesson);
+  };
+
   // Helper format duration
   const formatDuration = (totalSeconds: number | null | undefined) => {
     if (!totalSeconds || totalSeconds <= 0) return 'Self-paced';
@@ -421,7 +431,7 @@ export const LearningPage: React.FC = () => {
               <div
                 style={{
                   flex: 1,
-                  padding: '28px 40px 48px 40px',
+                  padding: isMobile ? '20px 16px 32px 16px' : '28px 40px 48px 40px',
                   maxWidth: 1040,
                   width: '100%',
                   margin: '0 auto',
@@ -452,7 +462,8 @@ export const LearningPage: React.FC = () => {
           activeLessonId={activeLesson?.id}
           totalLessons={totalLessons}
           collapsed={sidebarCollapsed}
-          onSelectLesson={handleSelectLesson}
+          onSelectLesson={handleSidebarSelectLesson}
+          onClose={closeSidebar}
           formatDuration={formatDuration}
         />
       </div>
