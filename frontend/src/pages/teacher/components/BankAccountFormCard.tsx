@@ -144,11 +144,11 @@ export const BankAccountFormCard: React.FC<BankAccountFormCardProps> = ({
           icon={<SaveOutlined />}
           style={{
             backgroundColor: '#a3e635',
-            borderColor: '#262626',
-            color: '#262626',
+            borderColor: 'var(--c-ink-fixed)',
+            color: 'var(--c-ink-fixed)',
             fontWeight: 700,
             borderRadius: 4,
-            boxShadow: '2px 2px 0 0 #262626',
+            boxShadow: '2px 2px 0 0 var(--c-shadow)',
           }}
         >
           {t('bank.save')}

@@ -197,8 +197,8 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               width: 32,
               height: 32,
               borderRadius: 4,
-              backgroundColor: "#eff6ff",
-              border: "1px solid #bfdbfe",
+              backgroundColor: "var(--c-info-bg)",
+              border: "1px solid var(--c-info-border)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -233,8 +233,8 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             borderRadius: 4,
             fontWeight: 700,
             backgroundColor: token.colorPrimary,
-            color: "#262626",
-            borderColor: "#262626",
+            color: "var(--c-ink-fixed)",
+            borderColor: "var(--c-ink-fixed)",
             boxShadow: "var(--shadow-hard)",
           }}
         >
@@ -439,15 +439,15 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               style={{
                 padding: "20px",
                 textAlign: "center",
-                backgroundColor: "#fffbeb",
-                border: "1px solid #fde68a",
+                backgroundColor: "var(--c-warning-bg)",
+                border: "1px solid var(--c-warning-border)",
                 borderRadius: 6,
                 marginBottom: 16,
               }}
             >
               <Text
                 style={{
-                  color: "#92400e",
+                  color: "var(--c-warning-text)",
                   fontSize: 13,
                   display: "block",
                   marginBottom: 6,

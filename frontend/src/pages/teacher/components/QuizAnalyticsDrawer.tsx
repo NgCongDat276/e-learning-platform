@@ -149,7 +149,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             src={record.user.avatar_url || undefined}
             icon={!record.user.avatar_url ? <UserOutlined /> : undefined}
             style={{
-              backgroundColor: '#fef9c3',
+              backgroundColor: 'var(--c-warning-bg)',
               color: token.colorText,
               border: `1px solid ${token.colorText}`,
               fontWeight: 700,
@@ -182,7 +182,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             margin: 0,
             borderRadius: 9999,
             fontWeight: 600,
-            backgroundColor: '#f5f5f4',
+            backgroundColor: 'var(--c-surface-alt)',
             borderColor: token.colorBorder,
             color: token.colorText,
           }}
@@ -201,9 +201,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Tag
               style={{
                 borderRadius: 9999,
-                backgroundColor: '#fef3c7',
-                borderColor: '#fde68a',
-                color: '#b45309',
+                backgroundColor: 'var(--c-warning-bg)',
+                borderColor: 'var(--c-warning-border)',
+                color: 'var(--c-warning-text)',
                 fontWeight: 600,
               }}
             >
@@ -236,9 +236,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 borderRadius: 9999,
                 fontWeight: 600,
                 fontSize: 11,
-                backgroundColor: record.is_passed ? '#dcfff1' : '#fef2f2',
-                borderColor: record.is_passed ? '#7ee2b8' : '#fecaca',
-                color: record.is_passed ? '#065f46' : '#b91c1c',
+                backgroundColor: record.is_passed ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
+                borderColor: record.is_passed ? 'var(--c-success-border)' : 'var(--c-danger-border)',
+                color: record.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
               }}
             >
               {record.is_passed ? t('passed') : t('failed')}
@@ -254,7 +254,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       render: (_, record) => (
         <div>
           <Text style={{ display: 'block', fontSize: 12.5 }}>
-            <ClockCircleOutlined style={{ marginRight: 5, color: '#737373' }} />
+            <ClockCircleOutlined style={{ marginRight: 5, color: 'var(--c-text-subtle)' }} />
             {formatDurationSecs(record.duration_seconds)}
           </Text>
           <Text type="secondary" style={{ fontSize: 11.5 }}>
@@ -279,7 +279,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               borderRadius: 4,
               fontWeight: 600,
               borderColor: token.colorText,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             }}
           >
             {t('answers')}
@@ -338,7 +338,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
@@ -374,7 +374,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
@@ -411,7 +411,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
@@ -439,7 +439,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
@@ -480,7 +480,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorBorder}`,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
               {hardestQuestions.length === 0 ? (
@@ -500,7 +500,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       style={{
                         padding: '12px 14px',
                         borderRadius: 6,
-                        backgroundColor: '#fcfff7',
+                        backgroundColor: 'var(--c-layout)',
                         border: `1px solid ${token.colorBorder}`,
                       }}
                     >
@@ -522,11 +522,11 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             borderRadius: 9999,
                             fontWeight: 700,
                             backgroundColor:
-                              q.incorrect_rate >= 50 ? '#fef2f2' : '#dcfff1',
+                              q.incorrect_rate >= 50 ? 'var(--c-danger-bg)' : 'var(--c-success-bg)',
                             borderColor:
-                              q.incorrect_rate >= 50 ? '#fecaca' : '#7ee2b8',
+                              q.incorrect_rate >= 50 ? 'var(--c-danger-border)' : 'var(--c-success-border)',
                             color:
-                              q.incorrect_rate >= 50 ? '#b91c1c' : '#065f46',
+                              q.incorrect_rate >= 50 ? 'var(--c-danger-text)' : 'var(--c-success-text)',
                           }}
                         >
                           {t('hardest.incorrect', { rate: q.incorrect_rate })}
@@ -601,7 +601,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorBorder}`,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                 overflow: 'hidden',
               }}
             >
@@ -679,9 +679,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     padding: '14px 16px',
                     borderRadius: 8,
                     border: `1px solid ${
-                      q.is_correct ? '#7ee2b8' : '#fecaca'
+                      q.is_correct ? 'var(--c-success-border)' : 'var(--c-danger-border)'
                     }`,
-                    backgroundColor: q.is_correct ? '#f0fdf4' : '#fef2f2',
+                    backgroundColor: q.is_correct ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
                   }}
                 >
                   <div
@@ -700,9 +700,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                         margin: 0,
                         borderRadius: 9999,
                         fontWeight: 700,
-                        backgroundColor: q.is_correct ? '#dcfff1' : '#fee2e2',
-                        borderColor: q.is_correct ? '#7ee2b8' : '#fca5a5',
-                        color: q.is_correct ? '#065f46' : '#991b1b',
+                        backgroundColor: q.is_correct ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
+                        borderColor: q.is_correct ? 'var(--c-success-border)' : 'var(--c-danger-border)',
+                        color: q.is_correct ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                       }}
                     >
                       {t('review.points', {
@@ -723,7 +723,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                         style={{
                           padding: '6px 10px',
                           borderRadius: 4,
-                          backgroundColor: '#ffffff',
+                          backgroundColor: 'var(--c-surface)',
                           border: `1px solid ${
                             opt.is_correct
                               ? '#059669'
@@ -755,12 +755,12 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                                 fontSize: 11,
                                 borderRadius: 9999,
                                 backgroundColor: opt.is_correct
-                                  ? '#dcfff1'
-                                  : '#fee2e2',
-                                color: opt.is_correct ? '#065f46' : '#991b1b',
+                                  ? 'var(--c-success-bg)'
+                                  : 'var(--c-danger-bg)',
+                                color: opt.is_correct ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                                 borderColor: opt.is_correct
-                                  ? '#7ee2b8'
-                                  : '#fca5a5',
+                                  ? 'var(--c-success-border)'
+                                  : 'var(--c-danger-border)',
                               }}
                             >
                               {t('review.selected')}
@@ -773,9 +773,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                                 margin: 0,
                                 fontSize: 11,
                                 borderRadius: 9999,
-                                backgroundColor: '#dcfff1',
-                                color: '#065f46',
-                                borderColor: '#7ee2b8',
+                                backgroundColor: 'var(--c-success-bg)',
+                                color: 'var(--c-success-text)',
+                                borderColor: 'var(--c-success-border)',
                               }}
                             >
                               {t('review.correctAnswer')}
