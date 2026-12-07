@@ -1,5 +1,5 @@
 import prisma from "../../prisma";
-import { user_role } from "@prisma/client";
+import { enrollment_status, user_role } from "@prisma/client";
 import {
   NotFoundError,
   ForbiddenError,
@@ -152,13 +152,36 @@ export class LessonsService {
       throw new NotFoundError("Lesson not found");
     }
 
+    const isAuthor = lesson.chapters.courses.lecturer_id === userId;
+    const isAdmin = userRole === user_role.admin;
+    if (isAuthor || isAdmin) {
+      return lesson;
+    }
+
     // Nếu bài học thuộc khóa học chưa xuất bản (draft/hidden), chỉ tác giả hoặc admin mới được xem
     if (lesson.chapters.courses.status !== "published") {
-      const isAuthor = lesson.chapters.courses.lecturer_id === userId;
-      const isAdmin = userRole === user_role.admin;
-      if (!isAuthor && !isAdmin) {
-        throw new NotFoundError("Lesson not found");
-      }
+      throw new NotFoundError("Lesson not found");
+    }
+
+    // Học viên phải đã ghi danh (hoặc đã mua) khóa học mới được xem nội dung bài
+    const enrollment = await prisma.enrollments.findUnique({
+      where: {
+        user_id_course_id: {
+          user_id: userId,
+          course_id: lesson.chapters.course_id,
+        },
+      },
+      select: { status: true },
+    });
+
+    if (
+      !enrollment ||
+      (enrollment.status !== enrollment_status.active &&
+        enrollment.status !== enrollment_status.completed)
+    ) {
+      throw new ForbiddenError(
+        "You must enroll in this course to view this lesson",
+      );
     }
 
     return lesson;

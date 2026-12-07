@@ -810,37 +810,27 @@ export class PaymentsService {
       const lecturerNetAmount = Number(order.lecturer_net_amount);
 
       if (lecturerNetAmount > 0) {
-        let wallet = await tx.lecturer_wallets.findUnique({
+        // Cộng dồn nguyên tử ở DB để các đơn thanh toán đồng thời không ghi đè số dư của nhau
+        const wallet = await tx.lecturer_wallets.upsert({
           where: { lecturer_id: order.lecturer_id },
-        });
-
-        if (!wallet) {
-          wallet = await tx.lecturer_wallets.create({
-            data: {
-              lecturer_id: order.lecturer_id,
-            },
-          });
-        }
-
-        const balanceBefore = Number(wallet.available_balance);
-        const balanceAfter = balanceBefore + lecturerNetAmount;
-
-        await tx.lecturer_wallets.update({
-          where: { id: wallet.id },
-          data: {
-            total_gross_revenue: new Prisma.Decimal(
-              Number(wallet.total_gross_revenue) + grossAmount,
-            ),
-            total_platform_fee: new Prisma.Decimal(
-              Number(wallet.total_platform_fee) + platformFeeAmount,
-            ),
-            total_net_earned: new Prisma.Decimal(
-              Number(wallet.total_net_earned) + lecturerNetAmount,
-            ),
-            available_balance: new Prisma.Decimal(balanceAfter),
+          create: {
+            lecturer_id: order.lecturer_id,
+            total_gross_revenue: new Prisma.Decimal(grossAmount),
+            total_platform_fee: new Prisma.Decimal(platformFeeAmount),
+            total_net_earned: new Prisma.Decimal(lecturerNetAmount),
+            available_balance: new Prisma.Decimal(lecturerNetAmount),
+          },
+          update: {
+            total_gross_revenue: { increment: grossAmount },
+            total_platform_fee: { increment: platformFeeAmount },
+            total_net_earned: { increment: lecturerNetAmount },
+            available_balance: { increment: lecturerNetAmount },
             updated_at: now,
           },
         });
+
+        const balanceAfter = Number(wallet.available_balance);
+        const balanceBefore = balanceAfter - lecturerNetAmount;
 
         await tx.wallet_transactions.create({
           data: {
