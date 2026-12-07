@@ -38,7 +38,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
       >
         <Title level={5} style={{ margin: 0 }}>
           <SolutionOutlined style={{ marginRight: 8 }} />
-          Pending Lecturer Applications
+          Đơn đăng ký giảng viên đang chờ duyệt
         </Title>
         <Button
           type="primary"
@@ -52,7 +52,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
             boxShadow: '2px 2px 0px 0px #262626',
           }}
         >
-          Review Now
+          Xét duyệt ngay
         </Button>
       </div>
 
@@ -61,7 +61,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
       ) : requests.length === 0 ? (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description="No pending lecturer applications"
+          description="Không có đơn đăng ký giảng viên nào đang chờ duyệt"
         />
       ) : (
         <List
@@ -94,7 +94,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
                       color: '#92400e',
                     }}
                   >
-                    {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : 'N/A'}
+                    {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : 'Không có'}
                   </Tag>
                 </div>
                 <Text type="secondary" style={{ fontSize: 12, display: 'block' }}>

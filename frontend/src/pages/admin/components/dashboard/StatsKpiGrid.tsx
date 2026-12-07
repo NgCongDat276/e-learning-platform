@@ -72,7 +72,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <TeamOutlined style={{ marginRight: 6 }} />
-              Users
+              Người dùng
             </Text>
             {renderGrowthTag(kpis.users.growthPercent)}
           </div>
@@ -80,8 +80,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatNumber(kpis.users.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            +{formatNumber(kpis.users.newInPeriod)} new in period · {kpis.users.byRole.student} Students /{' '}
-            {kpis.users.byRole.lecturer} Lecturers
+            +{formatNumber(kpis.users.newInPeriod)} mới trong kỳ · {kpis.users.byRole.student} học viên /{' '}
+            {kpis.users.byRole.lecturer} giảng viên
           </Text>
         </Card>
       </Col>
@@ -92,7 +92,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <BookOutlined style={{ marginRight: 6 }} />
-              Courses
+              Khóa học
             </Text>
             <Tag
               style={{
@@ -104,15 +104,15 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 color: token.colorSuccess,
               }}
             >
-              +{kpis.courses.newInPeriod} new
+              +{kpis.courses.newInPeriod} mới
             </Tag>
           </div>
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 8, color: token.colorText }}>
             {formatNumber(kpis.courses.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {kpis.courses.byStatus.published} Published · {kpis.courses.byStatus.draft} Draft ·{' '}
-            {kpis.courses.byStatus.hidden} Hidden
+            {kpis.courses.byStatus.published} đã xuất bản · {kpis.courses.byStatus.draft} bản nháp ·{' '}
+            {kpis.courses.byStatus.hidden} đã ẩn
           </Text>
         </Card>
       </Col>
@@ -123,7 +123,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <UserAddOutlined style={{ marginRight: 6 }} />
-              Enrollments
+              Lượt đăng ký học
             </Text>
             {renderGrowthTag(kpis.enrollments.growthPercent)}
           </div>
@@ -131,7 +131,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatNumber(kpis.enrollments.totalInPeriod)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Total {formatNumber(kpis.enrollments.totalAllTime)} · Completion:{' '}
+            Tổng {formatNumber(kpis.enrollments.totalAllTime)} · Hoàn thành:{' '}
             <strong>{kpis.enrollments.completionRate}%</strong>
           </Text>
         </Card>
@@ -143,7 +143,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <DollarOutlined style={{ marginRight: 6 }} />
-              Est. Revenue
+              Doanh thu ước tính
             </Text>
             {renderGrowthTag(kpis.estimatedRevenue.growthPercent)}
           </div>
@@ -151,7 +151,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatVnd(kpis.estimatedRevenue.inPeriod)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            From {formatNumber(kpis.estimatedRevenue.paidEnrollmentsInPeriod)} paid enrollments
+            Từ {formatNumber(kpis.estimatedRevenue.paidEnrollmentsInPeriod)} lượt đăng ký học có phí
           </Text>
         </Card>
       </Col>
@@ -171,7 +171,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
               <ClockCircleOutlined style={{ marginRight: 6 }} />
-              Pending Actions
+              Việc cần xử lý
             </Text>
             <Tag
               style={{
@@ -183,14 +183,14 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 color: kpis.pendingActions.total > 0 ? '#ffffff' : '#262626',
               }}
             >
-              Pending
+              Chờ xử lý
             </Tag>
           </div>
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 8, color: token.colorText }}>
             {formatNumber(kpis.pendingActions.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {kpis.pendingActions.lecturerRequests} lecturer requests · {kpis.pendingActions.comments} comments
+            {kpis.pendingActions.lecturerRequests} đơn đăng ký giảng viên · {kpis.pendingActions.comments} bình luận
           </Text>
         </Card>
       </Col>

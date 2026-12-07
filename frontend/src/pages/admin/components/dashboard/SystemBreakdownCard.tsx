@@ -34,9 +34,9 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
 
   const totalUsers = Math.max(kpis.users.total, 1);
   const roleItems = [
-    { label: 'Student', value: kpis.users.byRole.student, color: token.colorInfo },
-    { label: 'Lecturer', value: kpis.users.byRole.lecturer, color: token.colorSuccess },
-    { label: 'Admin', value: kpis.users.byRole.admin, color: token.colorWarning },
+    { label: 'Học viên', value: kpis.users.byRole.student, color: token.colorInfo },
+    { label: 'Giảng viên', value: kpis.users.byRole.lecturer, color: token.colorSuccess },
+    { label: 'Quản trị viên', value: kpis.users.byRole.admin, color: token.colorWarning },
   ];
 
   // SVG Donut calculation
@@ -61,17 +61,17 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
   const totalCourses = Math.max(kpis.courses.total, 1);
   const levels = [
     {
-      label: 'Beginner',
+      label: 'Cơ bản',
       count: kpis.courses.byLevel.beginner,
       color: token.colorSuccess,
     },
     {
-      label: 'Intermediate',
+      label: 'Trung cấp',
       count: kpis.courses.byLevel.intermediate,
       color: token.colorInfo,
     },
     {
-      label: 'Advanced',
+      label: 'Nâng cao',
       count: kpis.courses.byLevel.advanced,
       color: token.colorWarning,
     },
@@ -90,12 +90,12 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
       <Space size={8} style={{ marginBottom: 4 }}>
         <PieChartOutlined style={{ fontSize: 16 }} />
         <Title level={5} style={{ margin: 0 }}>
-          System Breakdown
+          Phân bổ hệ thống
         </Title>
       </Space>
       <div>
         <Text type="secondary" style={{ fontSize: 12 }}>
-          User role distribution &amp; course levels
+          Phân bổ vai trò người dùng &amp; trình độ khóa học
         </Text>
       </div>
 
@@ -184,7 +184,7 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
         }}
       >
         <Text type="secondary" style={{ fontSize: 12, fontWeight: 600 }}>
-          Courses by Level
+          Khóa học theo trình độ
         </Text>
         {levels.map((lv) => {
           const pct = Math.round((lv.count / totalCourses) * 100);
@@ -200,7 +200,7 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
               >
                 <Text>{lv.label}</Text>
                 <Text strong>
-                  {lv.count} courses ({pct}%)
+                  {lv.count} khóa học ({pct}%)
                 </Text>
               </div>
               <Progress

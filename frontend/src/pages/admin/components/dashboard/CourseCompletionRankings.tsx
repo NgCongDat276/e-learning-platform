@@ -72,7 +72,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
       ) : items.length === 0 ? (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description={`No published courses with at least ${minEnrollments} enrollments`}
+          description={`Chưa có khóa học đã xuất bản nào có ít nhất ${minEnrollments} lượt đăng ký học`}
         />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -135,7 +135,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
                       {item.title}
                     </Link>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      {formatNumber(item.completedEnrollments)}/{formatNumber(item.totalEnrollments)} completed ·{' '}
+                      {formatNumber(item.completedEnrollments)}/{formatNumber(item.totalEnrollments)} đã hoàn thành ·{' '}
                       {item.lecturerName}
                     </Text>
                   </div>
@@ -180,8 +180,8 @@ export const CourseCompletionRankings: React.FC<
     <Row gutter={[16, 16]}>
       <Col xs={24} lg={12}>
         <RankListCard
-          title="Top Completion Rate"
-          subtitle={`Top ${limit} published courses (≥ ${minEnrollments} enrollments)`}
+          title="Tỷ lệ hoàn thành cao nhất"
+          subtitle={`Top ${limit} khóa học đã xuất bản (≥ ${minEnrollments} lượt đăng ký học)`}
           variant="highest"
           items={rankings?.highest ?? []}
           loading={isLoading}
@@ -190,8 +190,8 @@ export const CourseCompletionRankings: React.FC<
       </Col>
       <Col xs={24} lg={12}>
         <RankListCard
-          title="Needs Improvement"
-          subtitle={`Lowest ${limit} completion rates (≥ ${minEnrollments} enrollments)`}
+          title="Cần cải thiện"
+          subtitle={`${limit} khóa học có tỷ lệ hoàn thành thấp nhất (≥ ${minEnrollments} lượt đăng ký học)`}
           variant="lowest"
           items={rankings?.lowest ?? []}
           loading={isLoading}

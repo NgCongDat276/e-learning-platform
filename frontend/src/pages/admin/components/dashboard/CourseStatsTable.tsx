@@ -19,9 +19,9 @@ interface CourseStatsTableProps {
 }
 
 const STATUS_COLOR: Record<string, { bg: string; text: string; label: string }> = {
-  published: { bg: '#ecfdf5', text: '#059669', label: 'Published' },
-  draft: { bg: '#fef3c7', text: '#b45309', label: 'Draft' },
-  hidden: { bg: '#f5f5f5', text: '#525252', label: 'Hidden' },
+  published: { bg: '#ecfdf5', text: '#059669', label: 'Đã xuất bản' },
+  draft: { bg: '#fef3c7', text: '#b45309', label: 'Bản nháp' },
+  hidden: { bg: '#f5f5f5', text: '#525252', label: 'Đã ẩn' },
 };
 
 export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
@@ -76,7 +76,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
 
   const columns: ColumnsType<CourseStatsItem> = [
     {
-      title: 'Course',
+      title: 'Khóa học',
       dataIndex: 'title',
       key: 'title',
       render: (_, record) => (
@@ -85,13 +85,13 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             {record.title}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Instructor: {record.lecturerName}
+            Giảng viên: {record.lecturerName}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Status',
+      title: 'Trạng thái',
       dataIndex: 'status',
       key: 'status',
       width: 115,
@@ -113,16 +113,16 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       },
     },
     {
-      title: 'Price',
+      title: 'Giá',
       dataIndex: 'price',
       key: 'price',
       sorter: true,
       align: 'right',
       width: 120,
-      render: (val: number) => (val > 0 ? formatVnd(val) : 'Free'),
+      render: (val: number) => (val > 0 ? formatVnd(val) : 'Miễn phí'),
     },
     {
-      title: 'Enrollments (Period)',
+      title: 'Lượt đăng ký học (trong kỳ)',
       dataIndex: 'enrollmentsInPeriod',
       key: 'enrollmentsInPeriod',
       sorter: true,
@@ -132,7 +132,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Total Students',
+      title: 'Tổng học viên',
       dataIndex: 'totalEnrollments',
       key: 'totalEnrollments',
       sorter: true,
@@ -141,7 +141,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => formatNumber(val),
     },
     {
-      title: 'Est. Revenue',
+      title: 'Doanh thu ước tính',
       dataIndex: 'estimatedRevenue',
       key: 'estimatedRevenue',
       sorter: true,
@@ -150,7 +150,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => formatVnd(val),
     },
     {
-      title: 'Completion',
+      title: 'Hoàn thành',
       dataIndex: 'completionRate',
       key: 'completionRate',
       sorter: true,
@@ -163,7 +163,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       ),
     },
     {
-      title: 'Comments',
+      title: 'Bình luận',
       dataIndex: 'commentsCount',
       key: 'commentsCount',
       sorter: true,
@@ -178,7 +178,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
         <Space wrap>
           <Input.Search
-            placeholder="Search course or instructor..."
+            placeholder="Tìm khóa học hoặc giảng viên..."
             allowClear
             value={searchInput}
             onChange={(e) => {
@@ -196,7 +196,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             style={{ width: 260 }}
           />
           <Select
-            placeholder="Status"
+            placeholder="Trạng thái"
             allowClear
             value={status}
             onChange={(val) => {
@@ -205,13 +205,13 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             }}
             style={{ width: 140 }}
             options={[
-              { label: 'Published', value: 'published' },
-              { label: 'Draft', value: 'draft' },
-              { label: 'Hidden', value: 'hidden' },
+              { label: 'Đã xuất bản', value: 'published' },
+              { label: 'Bản nháp', value: 'draft' },
+              { label: 'Đã ẩn', value: 'hidden' },
             ]}
           />
           <Select
-            placeholder="Level"
+            placeholder="Trình độ"
             allowClear
             value={level}
             onChange={(val) => {
@@ -220,9 +220,9 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             }}
             style={{ width: 145 }}
             options={[
-              { label: 'Beginner', value: 'beginner' },
-              { label: 'Intermediate', value: 'intermediate' },
-              { label: 'Advanced', value: 'advanced' },
+              { label: 'Cơ bản', value: 'beginner' },
+              { label: 'Trung cấp', value: 'intermediate' },
+              { label: 'Nâng cao', value: 'advanced' },
             ]}
           />
         </Space>
@@ -241,7 +241,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Total ${total} courses`,
+          showTotal: (total) => `Tổng ${total} khóa học`,
         }}
       />
     </div>

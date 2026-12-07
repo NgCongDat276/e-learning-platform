@@ -66,7 +66,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
 
   const columns: ColumnsType<LecturerStatsItem> = [
     {
-      title: 'Lecturer',
+      title: 'Giảng viên',
       dataIndex: 'fullName',
       key: 'fullName',
       render: (_, record) => (
@@ -81,18 +81,18 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       ),
     },
     {
-      title: 'Expertise',
+      title: 'Chuyên môn',
       dataIndex: 'expertise',
       key: 'expertise',
       render: (val: string | null) =>
         val ? (
           <Tag style={{ borderRadius: 9999 }}>{val}</Tag>
         ) : (
-          <Text type="secondary">Not updated</Text>
+          <Text type="secondary">Chưa cập nhật</Text>
         ),
     },
     {
-      title: 'Published Courses',
+      title: 'Khóa học đã xuất bản',
       dataIndex: 'publishedCourses',
       key: 'publishedCourses',
       sorter: true,
@@ -105,7 +105,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       ),
     },
     {
-      title: 'Enrollments (Period)',
+      title: 'Lượt đăng ký học (trong kỳ)',
       dataIndex: 'enrollmentsInPeriod',
       key: 'enrollmentsInPeriod',
       sorter: true,
@@ -115,7 +115,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Total Students',
+      title: 'Tổng học viên',
       dataIndex: 'totalStudents',
       key: 'totalStudents',
       sorter: true,
@@ -124,7 +124,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => formatNumber(val),
     },
     {
-      title: 'Est. Revenue',
+      title: 'Doanh thu ước tính',
       dataIndex: 'estimatedRevenue',
       key: 'estimatedRevenue',
       sorter: true,
@@ -133,7 +133,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => formatVnd(val),
     },
     {
-      title: 'Avg. Completion',
+      title: 'Tỷ lệ hoàn thành trung bình',
       dataIndex: 'completionRate',
       key: 'completionRate',
       sorter: true,
@@ -151,7 +151,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Space wrap>
         <Input.Search
-          placeholder="Search by name, email, or expertise..."
+          placeholder="Tìm theo tên, email hoặc chuyên môn..."
           allowClear
           value={searchInput}
           onChange={(e) => {
@@ -183,7 +183,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Total ${total} lecturers`,
+          showTotal: (total) => `Tổng ${total} giảng viên`,
         }}
       />
     </div>

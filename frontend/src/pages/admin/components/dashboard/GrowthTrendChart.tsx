@@ -16,10 +16,10 @@ interface GrowthTrendChartProps {
 }
 
 const GRANULARITY_LABEL: Record<StatsGranularity, string> = {
-  hour: 'Hourly',
-  day: 'Daily',
-  week: 'Weekly',
-  month: 'Monthly',
+  hour: 'Theo giờ',
+  day: 'Theo ngày',
+  week: 'Theo tuần',
+  month: 'Theo tháng',
 };
 
 export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
@@ -84,7 +84,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
           <Space size={8}>
             <LineChartOutlined style={{ fontSize: 16, color: token.colorText }} />
             <Title level={5} style={{ margin: 0 }}>
-              Growth Trend
+              Xu hướng tăng trưởng
             </Title>
             <Tag
               style={{
@@ -100,7 +100,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
           </Space>
           <div>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              New enrollments vs. new users over time
+              Lượt đăng ký học mới so với người dùng mới theo thời gian
             </Text>
           </div>
         </div>
@@ -116,7 +116,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 backgroundColor: token.colorInfo,
               }}
             />
-            <Text style={{ fontSize: 12 }}>New Enrollments</Text>
+            <Text style={{ fontSize: 12 }}>Lượt đăng ký học mới</Text>
           </Space>
           <Space size={6}>
             <span
@@ -128,7 +128,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 backgroundColor: token.colorSuccess,
               }}
             />
-            <Text style={{ fontSize: 12 }}>New Users</Text>
+            <Text style={{ fontSize: 12 }}>Người dùng mới</Text>
           </Space>
         </Space>
       </div>
@@ -136,7 +136,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : trend.length === 0 ? (
-        <Empty description="No data available for the selected range" />
+        <Empty description="Không có dữ liệu trong khoảng thời gian đã chọn" />
       ) : (
         <div style={{ position: 'relative' }}>
           <svg
@@ -259,13 +259,13 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
             >
               <Text strong>{hovered.label}</Text>
               <Text style={{ color: token.colorInfo }}>
-                Enrollments: <strong>{formatNumber(hovered.newEnrollments)}</strong>
+                Lượt đăng ký học: <strong>{formatNumber(hovered.newEnrollments)}</strong>
               </Text>
               <Text style={{ color: token.colorSuccess }}>
-                New Users: <strong>{formatNumber(hovered.newUsers)}</strong>
+                Người dùng mới: <strong>{formatNumber(hovered.newUsers)}</strong>
               </Text>
               <Text>
-                Est. Revenue: <strong>{formatVnd(hovered.estimatedRevenue)}</strong>
+                Doanh thu ước tính: <strong>{formatVnd(hovered.estimatedRevenue)}</strong>
               </Text>
             </div>
           )}

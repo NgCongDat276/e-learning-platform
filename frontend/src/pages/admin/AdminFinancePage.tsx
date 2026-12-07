@@ -43,7 +43,7 @@ export const AdminFinancePage: React.FC = () => {
         setSummary(res.data);
       }
     } catch {
-      message.error('Failed to load finance summary');
+      message.error('Không thể tải tổng quan tài chính');
     } finally {
       setLoading(false);
     }
@@ -58,7 +58,7 @@ export const AdminFinancePage: React.FC = () => {
           setSummary(res.data);
         }
       } catch {
-        if (!ignore) message.error('Failed to load finance summary');
+        if (!ignore) message.error('Không thể tải tổng quan tài chính');
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -101,10 +101,10 @@ export const AdminFinancePage: React.FC = () => {
           <DollarOutlined style={{ fontSize: 26 }} />
           <div>
             <Title level={3} style={{ margin: 0 }}>
-              Finance & Settlement Management
+              Quản lý tài chính & đối soát
             </Title>
             <Text type="secondary">
-              PayOS revenue, Admin / Lecturer profit sharing settings, and payout approvals
+              Doanh thu PayOS, cấu hình chia sẻ lợi nhuận giữa Quản trị viên / Giảng viên và duyệt chi trả
             </Text>
           </div>
         </Space>
@@ -114,7 +114,7 @@ export const AdminFinancePage: React.FC = () => {
           onClick={() => void fetchSummary()}
           style={{ borderRadius: 4 }}
         >
-          Refresh Data
+          Làm mới dữ liệu
         </Button>
       </div>
 
@@ -123,14 +123,14 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <RiseOutlined /> Total Platform GMV
+                <RiseOutlined /> Tổng doanh số nền tảng (GMV)
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(summary?.allTime.grossRevenue || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Last 30 days: {formatVnd(summary?.period.grossRevenue || 0)} (
-                {summary?.period.paidOrdersCount || 0} orders)
+                30 ngày qua: {formatVnd(summary?.period.grossRevenue || 0)} (
+                {summary?.period.paidOrdersCount || 0} đơn hàng)
               </Text>
             </Space>
           </Card>
@@ -140,13 +140,13 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <DollarOutlined /> Admin Net Profit
+                <DollarOutlined /> Lợi nhuận ròng của Quản trị viên
               </Text>
               <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
                 {formatVnd(summary?.allTime.adminProfit || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Last 30 days: {formatVnd(summary?.period.adminProfit || 0)}
+                30 ngày qua: {formatVnd(summary?.period.adminProfit || 0)}
               </Text>
             </Space>
           </Card>
@@ -156,13 +156,13 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <WalletOutlined /> Lecturer Earnings
+                <WalletOutlined /> Thu nhập của giảng viên
               </Text>
               <Title level={3} style={{ margin: 0, color: '#059669' }}>
                 {formatVnd(summary?.allTime.lecturerNet || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Last 30 days: {formatVnd(summary?.period.lecturerNet || 0)}
+                30 ngày qua: {formatVnd(summary?.period.lecturerNet || 0)}
               </Text>
             </Space>
           </Card>
@@ -172,13 +172,13 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> Pending Payout Requests
+                <BankOutlined /> Yêu cầu chi trả đang chờ xử lý
               </Text>
               <Title level={3} style={{ margin: 0, color: '#f59e0b' }}>
                 {formatVnd(summary?.pendingPayouts.totalAmount || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {summary?.pendingPayouts.count || 0} requests awaiting transfer
+                {summary?.pendingPayouts.count || 0} yêu cầu đang chờ chuyển khoản
               </Text>
             </Space>
           </Card>
@@ -193,7 +193,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'orders',
               label: (
                 <span>
-                  <ShoppingCartOutlined /> All Orders
+                  <ShoppingCartOutlined /> Tất cả đơn hàng
                 </span>
               ),
               children: <AdminOrdersTab onOrderSynced={() => void fetchSummary()} />,
@@ -203,7 +203,7 @@ export const AdminFinancePage: React.FC = () => {
               label: (
                 <Space size={6}>
                   <BankOutlined />
-                  <span>Payout Approvals (VietQR)</span>
+                  <span>Duyệt chi trả (VietQR)</span>
                   {(summary?.pendingPayouts.count || 0) > 0 && (
                     <Badge count={summary?.pendingPayouts.count} />
                   )}
@@ -215,7 +215,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'commission',
               label: (
                 <span>
-                  <PercentageOutlined /> Commission Settings
+                  <PercentageOutlined /> Cấu hình hoa hồng
                 </span>
               ),
               children: <CommissionSettingsTab />,

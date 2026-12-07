@@ -11,7 +11,7 @@ export function formatNumber(value: number): string {
 }
 
 export function formatGrowthLabel(growthPercent: number | null): string {
-  if (growthPercent === null) return 'New';
+  if (growthPercent === null) return 'Mới';
   const sign = growthPercent > 0 ? '+' : '';
   return `${sign}${growthPercent}%`;
 }

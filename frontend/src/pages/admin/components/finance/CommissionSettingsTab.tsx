@@ -71,7 +71,7 @@ export const CommissionSettingsTab: React.FC = () => {
           setCourseDrafts(cMap);
         }
       } catch {
-        if (!ignore) message.error('Failed to load commission settings');
+        if (!ignore) message.error('Không thể tải cấu hình hoa hồng');
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -91,14 +91,14 @@ export const CommissionSettingsTab: React.FC = () => {
         orderExpiryMinutes: expiryMinutes,
       });
       if (res.success && res.data) {
-        message.success('Platform financial settings updated');
+        message.success('Đã cập nhật cấu hình tài chính nền tảng');
         setData((prev) => (prev ? { ...prev, settings: res.data! } : prev));
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to update platform settings');
+        message.error('Không thể cập nhật cấu hình nền tảng');
       }
     } finally {
       setSavingGlobal(false);
@@ -115,8 +115,8 @@ export const CommissionSettingsTab: React.FC = () => {
       if (res.success) {
         message.success(
           rate === null
-            ? 'Reset lecturer to global default rate'
-            : `Set platform fee to ${rate}% for lecturer`
+            ? 'Đã đặt lại giảng viên về tỷ lệ mặc định chung'
+            : `Đã đặt phí nền tảng ${rate}% cho giảng viên`
         );
         setLecturerDrafts((prev) => ({ ...prev, [lecturerId]: rate }));
         setData((prev) =>
@@ -131,7 +131,7 @@ export const CommissionSettingsTab: React.FC = () => {
         );
       }
     } catch {
-      message.error('Failed to update lecturer commission rate');
+      message.error('Không thể cập nhật tỷ lệ hoa hồng của giảng viên');
     } finally {
       setSavingRowId(null);
     }
@@ -147,8 +147,8 @@ export const CommissionSettingsTab: React.FC = () => {
       if (res.success) {
         message.success(
           rate === null
-            ? 'Reset course to inherit Lecturer / Global rate'
-            : `Set platform fee to ${rate}% for course`
+            ? 'Đã đặt lại khóa học về tỷ lệ kế thừa từ Giảng viên / Mặc định chung'
+            : `Đã đặt phí nền tảng ${rate}% cho khóa học`
         );
         setCourseDrafts((prev) => ({ ...prev, [courseId]: rate }));
         setData((prev) =>
@@ -163,7 +163,7 @@ export const CommissionSettingsTab: React.FC = () => {
         );
       }
     } catch {
-      message.error('Failed to update course commission rate');
+      message.error('Không thể cập nhật tỷ lệ hoa hồng của khóa học');
     } finally {
       setSavingRowId(null);
     }
@@ -179,7 +179,7 @@ export const CommissionSettingsTab: React.FC = () => {
 
   const lecturerColumns: ColumnsType<AdminCommissionSettingsResponse['lecturers'][0]> = [
     {
-      title: 'Lecturer',
+      title: 'Giảng viên',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.fullName}</Text>
@@ -190,26 +190,26 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Applied Rule',
+      title: 'Quy tắc áp dụng',
       render: (_, r) =>
         r.platformFeeRate !== null ? (
           <Tag color="blue" style={{ borderRadius: 9999 }}>
-            Custom: Admin {r.platformFeeRate}% / Lecturer {100 - r.platformFeeRate}%
+            Tùy chỉnh: Quản trị viên {r.platformFeeRate}% / Giảng viên {100 - r.platformFeeRate}%
           </Tag>
         ) : (
           <Tag style={{ borderRadius: 9999 }}>
-            Inherits Global ({data?.settings.defaultPlatformFeeRate}%)
+            Kế thừa mặc định chung ({data?.settings.defaultPlatformFeeRate}%)
           </Tag>
         ),
     },
     {
-      title: 'Custom Admin Fee %',
+      title: 'Phí tùy chỉnh của Quản trị viên (%)',
       render: (_, r) => (
         <InputNumber
           min={0}
           max={100}
           value={lecturerDrafts[r.id] ?? undefined}
-          placeholder={`Default (${data?.settings.defaultPlatformFeeRate}%)`}
+          placeholder={`Mặc định (${data?.settings.defaultPlatformFeeRate}%)`}
           onChange={(val) =>
             setLecturerDrafts((prev) => ({
               ...prev,
@@ -222,7 +222,7 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Actions',
+      title: 'Thao tác',
       align: 'right',
       render: (_, r) => (
         <Space>
@@ -242,7 +242,7 @@ export const CommissionSettingsTab: React.FC = () => {
               borderRadius: 4,
             }}
           >
-            Save
+            Lưu
           </Button>
           {r.platformFeeRate !== null && (
             <Button
@@ -252,7 +252,7 @@ export const CommissionSettingsTab: React.FC = () => {
               onClick={() => void handleSaveLecturerRate(r.id, null)}
               style={{ borderRadius: 4 }}
             >
-              Reset
+              Đặt lại
             </Button>
           )}
         </Space>
@@ -262,35 +262,35 @@ export const CommissionSettingsTab: React.FC = () => {
 
   const courseColumns: ColumnsType<AdminCommissionSettingsResponse['courses'][0]> = [
     {
-      title: 'Paid Course',
+      title: 'Khóa học có phí',
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.title}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Lecturer: {r.lecturer.fullName} · Price: {r.price.toLocaleString('vi-VN')} ₫
+            Giảng viên: {r.lecturer.fullName} · Giá: {r.price.toLocaleString('vi-VN')} ₫
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Applied Rule',
+      title: 'Quy tắc áp dụng',
       render: (_, r) =>
         r.platformFeeRate !== null ? (
           <Tag color="purple" style={{ borderRadius: 9999 }}>
-            Course Override: Admin {r.platformFeeRate}% / Lecturer {100 - r.platformFeeRate}%
+            Ghi đè theo khóa học: Quản trị viên {r.platformFeeRate}% / Giảng viên {100 - r.platformFeeRate}%
           </Tag>
         ) : (
-          <Tag style={{ borderRadius: 9999 }}>Inherits Lecturer / Global</Tag>
+          <Tag style={{ borderRadius: 9999 }}>Kế thừa Giảng viên / Mặc định chung</Tag>
         ),
     },
     {
-      title: 'Custom Admin Fee %',
+      title: 'Phí tùy chỉnh của Quản trị viên (%)',
       render: (_, r) => (
         <InputNumber
           min={0}
           max={100}
           value={courseDrafts[r.id] ?? undefined}
-          placeholder="Inherit"
+          placeholder="Kế thừa"
           onChange={(val) =>
             setCourseDrafts((prev) => ({
               ...prev,
@@ -303,7 +303,7 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Actions',
+      title: 'Thao tác',
       align: 'right',
       render: (_, r) => (
         <Space>
@@ -323,7 +323,7 @@ export const CommissionSettingsTab: React.FC = () => {
               borderRadius: 4,
             }}
           >
-            Save
+            Lưu
           </Button>
           {r.platformFeeRate !== null && (
             <Button
@@ -333,7 +333,7 @@ export const CommissionSettingsTab: React.FC = () => {
               onClick={() => void handleSaveCourseRate(r.id, null)}
               style={{ borderRadius: 4 }}
             >
-              Reset
+              Đặt lại
             </Button>
           )}
         </Space>
@@ -346,7 +346,7 @@ export const CommissionSettingsTab: React.FC = () => {
       <Alert
         type="info"
         showIcon
-        message="Commission Priority Hierarchy: Course Override > Lecturer Override > Global Default. Changes apply to newly created orders only (existing paid orders preserve their snapshot)."
+        message="Thứ tự ưu tiên hoa hồng: Ghi đè theo khóa học > Ghi đè theo giảng viên > Mặc định chung. Thay đổi chỉ áp dụng cho đơn hàng mới tạo (các đơn đã thanh toán giữ nguyên tỷ lệ tại thời điểm đó)."
         style={{ borderRadius: 6 }}
       />
 
@@ -354,7 +354,7 @@ export const CommissionSettingsTab: React.FC = () => {
         title={
           <Space>
             <PercentageOutlined />
-            <span>Global Commission & System Limits</span>
+            <span>Hoa hồng chung & Giới hạn hệ thống</span>
           </Space>
         }
         style={{ borderRadius: 8, border: '1.5px solid #262626' }}
@@ -364,7 +364,7 @@ export const CommissionSettingsTab: React.FC = () => {
             <Space direction="vertical" size="middle" style={{ width: '100%' }}>
               <div>
                 <Text strong>
-                  Default Platform Fee (Admin): {defaultRate}% · Lecturer Share:{' '}
+                  Phí nền tảng mặc định (Quản trị viên): {defaultRate}% · Phần của giảng viên:{' '}
                   {100 - defaultRate}%
                 </Text>
                 <Row gutter={16} align="middle" style={{ marginTop: 8 }}>
@@ -391,7 +391,7 @@ export const CommissionSettingsTab: React.FC = () => {
               <Row gutter={16}>
                 <Col xs={24} sm={12}>
                   <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                    Minimum Payout Amount (VND)
+                    Số tiền chi trả tối thiểu (VND)
                   </Text>
                   <InputNumber
                     style={{ width: '100%' }}
@@ -400,15 +400,15 @@ export const CommissionSettingsTab: React.FC = () => {
                     value={minPayout}
                     onChange={(val) => setMinPayout(Number(val ?? 0))}
                     formatter={(value) =>
-                      `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+                      `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
                     }
-                    parser={(value) => Number((value || '').replace(/,/g, ''))}
+                    parser={(value) => Number((value || '').replace(/\./g, ''))}
                     addonAfter="₫"
                   />
                 </Col>
                 <Col xs={24} sm={12}>
                   <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                    VietQR Order Expiry (Minutes)
+                    Thời gian hết hạn đơn VietQR (phút)
                   </Text>
                   <InputNumber
                     style={{ width: '100%' }}
@@ -416,7 +416,7 @@ export const CommissionSettingsTab: React.FC = () => {
                     max={1440}
                     value={expiryMinutes}
                     onChange={(val) => setExpiryMinutes(Number(val ?? 15))}
-                    addonAfter="min"
+                    addonAfter="phút"
                   />
                 </Col>
               </Row>
@@ -435,7 +435,7 @@ export const CommissionSettingsTab: React.FC = () => {
                   boxShadow: '2px 2px 0 0 #262626',
                 }}
               >
-                Save Global Settings
+                Lưu cấu hình chung
               </Button>
             </Space>
           </Col>
@@ -450,22 +450,22 @@ export const CommissionSettingsTab: React.FC = () => {
               }}
             >
               <Title level={5} style={{ marginTop: 0 }}>
-                Revenue Split Simulator (1,000,000 ₫ Course)
+                Mô phỏng chia doanh thu (khóa học 1.000.000 ₫)
               </Title>
               <Space direction="vertical" size="small" style={{ width: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text type="secondary">Student Pays:</Text>
+                  <Text type="secondary">Học viên thanh toán:</Text>
                   <Text strong>1.000.000 ₫</Text>
                 </div>
                 <Divider style={{ margin: '6px 0' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text>Admin Profit ({defaultRate}%):</Text>
+                  <Text>Lợi nhuận Quản trị viên ({defaultRate}%):</Text>
                   <Text strong style={{ color: '#2563eb' }}>
                     {simAdmin.toLocaleString('vi-VN')} ₫
                   </Text>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text>Lecturer Earnings ({100 - defaultRate}%):</Text>
+                  <Text>Thu nhập giảng viên ({100 - defaultRate}%):</Text>
                   <Text strong style={{ color: '#059669' }}>
                     {simLecturer.toLocaleString('vi-VN')} ₫
                   </Text>
@@ -477,7 +477,7 @@ export const CommissionSettingsTab: React.FC = () => {
       </Card>
 
       <Card
-        title="Custom Commission Rate by Lecturer"
+        title="Tỷ lệ hoa hồng tùy chỉnh theo giảng viên"
         style={{ borderRadius: 8 }}
       >
         <Table
@@ -490,7 +490,7 @@ export const CommissionSettingsTab: React.FC = () => {
       </Card>
 
       <Card
-        title="Custom Commission Rate by Course"
+        title="Tỷ lệ hoa hồng tùy chỉnh theo khóa học"
         style={{ borderRadius: 8 }}
       >
         <Table
