@@ -31,7 +31,7 @@
   },
   "approveConfirm": {
     "title": "Duyệt đơn đăng ký này?",
-    "listDescription": "Người dùng sẽ được nâng lên vai trò giảng viên và có đầy đủ quyền giảng dạy.",
+    "listDescription": "Người dùng sẽ trở thành giảng viên và có đầy đủ quyền giảng dạy.",
     "drawerDescription": "Ứng viên sẽ được cấp quyền giảng viên ngay lập tức.",
     "ok": "Duyệt"
   },
@@ -50,9 +50,9 @@
   "rejectModal": {
     "title": "Từ chối đơn đăng ký giảng viên",
     "confirm": "Xác nhận từ chối",
-    "confirmText": "Bạn có chắc muốn từ chối đơn đăng ký giảng viên của <candidate>{{name}}</candidate>? Ứng viên sẽ vẫn là học viên.",
+    "confirmText": "Từ chối đơn giảng viên của <candidate>{{name}}</candidate>? Họ vẫn là học viên.",
     "noteLabel": "Ghi chú phản hồi khi từ chối (không bắt buộc):",
-    "notePlaceholder": "Ví dụ: Không truy cập được tài liệu CV, hoặc bằng cấp chưa đáp ứng tiêu chuẩn chuyên môn hiện tại."
+    "notePlaceholder": "Ví dụ: Không mở được CV, hoặc bằng cấp chưa đáp ứng tiêu chuẩn."
   },
   "drawer": {
     "title": "Chi tiết đơn đăng ký giảng viên",

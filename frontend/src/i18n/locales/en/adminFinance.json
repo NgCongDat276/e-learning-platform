@@ -2,7 +2,7 @@
   "page": {
     "loadError": "Failed to load finance summary",
     "title": "Finance & Settlement Management",
-    "subtitle": "PayOS revenue, Admin / Lecturer profit sharing settings, and payout approvals",
+    "subtitle": "PayOS revenue, revenue share settings and payout approvals",
     "refresh": "Refresh Data"
   },
   "cards": {
@@ -87,13 +87,13 @@
     "statusFilterPlaceholder": "Filter by status",
     "runCycle": {
       "confirmTitle": "Run Monthly Payout Cycle now?",
-      "confirmDescription": "All lecturers with available balance >= minimum threshold and valid bank account will be queued for payout.",
+      "confirmDescription": "Lecturers with a balance at or above the minimum and a valid bank account will be queued for payout.",
       "ok": "Run Cycle",
       "button": "Run Payout Cycle (10th)"
     },
     "completeModal": {
       "title": "Scan VietQR to Pay Lecturer",
-      "instructions": "Scan the VietQR code below with your banking app to transfer the exact amount, then enter the bank transaction reference to complete.",
+      "instructions": "Scan the VietQR code with your banking app to transfer the exact amount, then enter the transaction reference to finish.",
       "qrAlt": "VietQR Payout",
       "transactionReference": "Bank Transaction Reference",
       "transactionReferenceRequired": "Please enter the bank transaction reference",
@@ -136,7 +136,7 @@
       "cardTitle": "Custom Commission Rate by Lecturer"
     },
     "course": {
-      "resetSuccess": "Reset course to inherit Lecturer / Global rate",
+      "resetSuccess": "Course reset to the lecturer or global rate",
       "setSuccess": "Set platform fee to {{rate}}% for course",
       "updateError": "Failed to update course commission rate",
       "column": "Paid Course",
@@ -147,7 +147,7 @@
       "cardTitle": "Custom Commission Rate by Course"
     },
     "reset": "Reset",
-    "priorityNotice": "Commission Priority Hierarchy: Course Override > Lecturer Override > Global Default. Changes apply to newly created orders only (existing paid orders preserve their snapshot).",
+    "priorityNotice": "Priority: per course > per lecturer > global default. Applies to new orders only; paid orders keep their original rate.",
     "appliedRule": "Applied Rule",
     "customAdminFee": "Custom Admin Fee %",
     "actions": "Actions",

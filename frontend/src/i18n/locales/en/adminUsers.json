@@ -2,7 +2,7 @@
   "page": {
     "eyebrow": "Admin Console • User Management",
     "title": "User Management & Applications",
-    "subtitle": "Manage platform user accounts, control activation status, and review applications from educators applying to become lecturers.",
+    "subtitle": "Manage accounts, activation status and lecturer applications.",
     "tabs": {
       "users": "All Users",
       "lecturerRequests": "Lecturer Applications"

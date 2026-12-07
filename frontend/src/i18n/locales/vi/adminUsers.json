@@ -2,7 +2,7 @@
   "page": {
     "eyebrow": "Bảng quản trị • Quản lý người dùng",
     "title": "Quản lý người dùng & đơn đăng ký",
-    "subtitle": "Quản lý tài khoản người dùng trên nền tảng, kiểm soát trạng thái hoạt động và xét duyệt đơn đăng ký của những người muốn trở thành giảng viên.",
+    "subtitle": "Quản lý tài khoản, trạng thái hoạt động và xét duyệt đơn đăng ký giảng viên.",
     "tabs": {
       "users": "Tất cả người dùng",
       "lecturerRequests": "Đơn đăng ký giảng viên"

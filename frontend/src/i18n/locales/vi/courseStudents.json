@@ -96,7 +96,7 @@
     "badge": "PHÂN TÍCH KHÓA HỌC",
     "loadingTitle": "Đang tải phân tích khóa học...",
     "title": "Phân tích khóa học",
-    "subtitle": "Theo dõi lượt xem từng bài học, xem điểm trung bình và các câu hỏi khó nhất của bài kiểm tra, đồng thời theo dõi tiến độ từng học viên.",
+    "subtitle": "Xem lượt xem từng bài học, điểm trung bình và câu hỏi khó nhất của bài kiểm tra, cùng tiến độ từng học viên.",
     "builder": "Trình xây dựng nội dung"
   },
   "kpi": {
@@ -119,7 +119,7 @@
     "videoLessons": "Bài học video ({{total}})",
     "textLessons": "Văn bản / PDF ({{total}})",
     "quizzes": "Bài kiểm tra ({{total}})",
-    "quizHint": "Nhấn <b>Phân tích bài kiểm tra</b> ở hàng bài kiểm tra bất kỳ để xem điểm trung bình, tỷ lệ đạt và các câu hỏi sai nhiều nhất.",
+    "quizHint": "Bấm <b>Phân tích bài kiểm tra</b> ở hàng bài kiểm tra để xem điểm trung bình, tỷ lệ đạt và các câu sai nhiều nhất.",
     "allStudents": "Tất cả học viên ({{total}})",
     "inProgress": "Đang học ({{total}})",
     "completed": "Hoàn thành ({{total}})",
@@ -129,7 +129,7 @@
     "noLessons": "Không có bài học nào khớp với bộ lọc đã chọn.",
     "noStudentsFiltered": "Không có học viên nào khớp với bộ lọc.",
     "noStudents": "Chưa có học viên nào đăng ký",
-    "noStudentsHint": "Khi học viên đăng ký khóa học này, tiến độ học tập và điểm kiểm tra của họ sẽ hiển thị tại đây."
+    "noStudentsHint": "Khi có học viên đăng ký, tiến độ và điểm kiểm tra của họ sẽ hiện ở đây."
   },
   "chapter": {
     "label": "CHƯƠNG {{number}}",
