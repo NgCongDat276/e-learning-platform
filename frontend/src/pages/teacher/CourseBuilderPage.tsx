@@ -319,7 +319,7 @@ export const CourseBuilderPage: React.FC = () => {
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 11,
+                  fontSize: 12,
                   textTransform: 'uppercase',
                   backgroundColor:
                     course?.status === 'published' ? 'var(--c-success-bg)' : 'var(--c-warning-bg)',
@@ -678,11 +678,11 @@ export const CourseBuilderPage: React.FC = () => {
                                   {lesson.title}
                                 </Text>
                                 <Space size="small" style={{ marginTop: 2 }}>
-                                  <Tag style={{ fontSize: 10, borderRadius: 9999, textTransform: 'uppercase' }}>
+                                  <Tag style={{ fontSize: 12, borderRadius: 9999, textTransform: 'uppercase' }}>
                                     {t(`lessonTypes.${lesson.lesson_type}`, { defaultValue: lesson.lesson_type })}
                                   </Tag>
                                   {durationMinutes > 0 && (
-                                    <Text type="secondary" style={{ fontSize: 11 }}>
+                                    <Text type="secondary" style={{ fontSize: 12 }}>
                                       <ClockIcon style={{ marginRight: 3 }} />
                                       {t('lesson.minutes', { minutes: durationMinutes })}
                                     </Text>
@@ -691,7 +691,7 @@ export const CourseBuilderPage: React.FC = () => {
                                     <Tag
                                       icon={<CircleCheckIcon />}
                                       style={{
-                                        fontSize: 10,
+                                        fontSize: 12,
                                         borderRadius: 9999,
                                         backgroundColor: 'var(--c-success-bg)',
                                         color: 'var(--c-success-text)',

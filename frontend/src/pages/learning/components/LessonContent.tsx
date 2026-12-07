@@ -62,7 +62,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: "uppercase",
                 backgroundColor:
                   lesson.lesson_type === "video"

@@ -110,7 +110,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
                 {streakDays > 0 ? t('metricCards.streakKeepGoing') : t('metricCards.streakStartToday')}
@@ -168,7 +168,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
                 {t('metricCards.studyTimeHint')}
@@ -229,7 +229,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
                 {t('metricCards.overallCompletion', { rate: metrics.completionRate })}
@@ -288,7 +288,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
                 {t('metricCards.quizzesPassed', { passed: metrics.quizzesPassed, total: metrics.totalQuizzesAttempted })}

@@ -17,7 +17,7 @@ export const FaqSection: React.FC = () => {
           style={{
             borderRadius: 9999,
             fontWeight: 600,
-            fontSize: 11,
+            fontSize: 12,
             textTransform: 'uppercase',
             backgroundColor: token.colorBgLayout,
             borderColor: token.colorBorder,

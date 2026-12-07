@@ -275,7 +275,7 @@ export const NotificationBell: React.FC = () => {
                 </Text>
                 <Text
                   type="secondary"
-                  style={{ fontSize: 11, display: 'block', marginTop: 4 }}
+                  style={{ fontSize: 12, display: 'block', marginTop: 4 }}
                 >
                   {formatRelativeTime(item.created_at)}
                 </Text>

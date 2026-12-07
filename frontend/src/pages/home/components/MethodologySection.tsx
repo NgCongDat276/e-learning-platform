@@ -26,7 +26,7 @@ export const MethodologySection: React.FC = () => {
             style={{
               borderRadius: 9999,
               fontWeight: 600,
-              fontSize: 11,
+              fontSize: 12,
               textTransform: 'uppercase',
               backgroundColor: 'var(--c-success-bg)',
               borderColor: 'var(--c-success-border)',

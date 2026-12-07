@@ -174,7 +174,7 @@ export const MyCoursesPage: React.FC = () => {
         style={{
           borderRadius: 9999,
           fontWeight: 600,
-          fontSize: 11,
+          fontSize: 12,
           textTransform: 'uppercase',
           letterSpacing: 0.5,
           backgroundColor: cur.bg,
@@ -219,7 +219,7 @@ export const MyCoursesPage: React.FC = () => {
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 0.6,
                   textTransform: 'uppercase',
                   backgroundColor: 'var(--c-success-bg)',
@@ -505,7 +505,7 @@ export const MyCoursesPage: React.FC = () => {
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 700,
-                                fontSize: 11,
+                                fontSize: 12,
                                 backgroundColor: 'var(--c-success-bg)',
                                 color: 'var(--c-success-text)',
                                 border: '1px solid var(--c-success-border)',
@@ -520,7 +520,7 @@ export const MyCoursesPage: React.FC = () => {
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 700,
-                                fontSize: 11,
+                                fontSize: 12,
                                 backgroundColor: 'color-mix(in srgb, var(--c-surface) 95%, transparent)',
                                 color: token.colorText,
                                 border: `1px solid ${token.colorBorder}`,

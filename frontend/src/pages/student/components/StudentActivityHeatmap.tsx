@@ -228,7 +228,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
                   style={{
                     position: 'absolute',
                     left: `${leftPercent}%`,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 600,
                     color: token.colorTextSecondary,
                   }}
@@ -249,7 +249,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
                 justifyContent: 'space-between',
                 width: 24,
                 height: 105,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: 600,
                 color: 'var(--c-text-subtle)',
                 userSelect: 'none',
@@ -336,7 +336,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
           marginTop: 14,
           paddingTop: 10,
           borderTop: `1px solid ${token.colorBorderSecondary}`,
-          fontSize: 11,
+          fontSize: 12,
           color: token.colorTextSecondary,
         }}
       >

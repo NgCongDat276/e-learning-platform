@@ -182,7 +182,7 @@ export const CourseCatalogPage: React.FC = () => {
               border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
             }}
           >
             {t('common:level.advanced')}
@@ -197,7 +197,7 @@ export const CourseCatalogPage: React.FC = () => {
               border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
             }}
           >
             {t('common:level.intermediate')}
@@ -213,7 +213,7 @@ export const CourseCatalogPage: React.FC = () => {
               border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
             }}
           >
             {t('common:level.beginner')}
@@ -243,7 +243,7 @@ export const CourseCatalogPage: React.FC = () => {
               borderColor: token.colorBorder,
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
               textTransform: 'uppercase',
               letterSpacing: 0.5,
               padding: '2px 10px',
@@ -576,7 +576,7 @@ export const CourseCatalogPage: React.FC = () => {
                         <Text strong style={{ fontSize: 13, display: 'block', lineHeight: 1.2 }}>
                           {instructorName}
                         </Text>
-                        <Text type="secondary" style={{ fontSize: 11 }}>
+                        <Text type="secondary" style={{ fontSize: 12 }}>
                           {(course.users?.teacher_profile?.degree &&
                             getDegreeLabel(course.users.teacher_profile.degree)) ||
                             t('catalog.courseAuthor')}

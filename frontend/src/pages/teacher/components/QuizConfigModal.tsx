@@ -301,7 +301,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                 </Text>
               }
               extra={
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("timeLimitHint")}
                 </Text>
               }
@@ -318,7 +318,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               name="max_attempts"
               label={<Text strong>{t("allowedAttempts")}</Text>}
               extra={
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("attemptsHint")}
                 </Text>
               }
@@ -556,7 +556,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                                     </Text>
                                     <Text
                                       type="secondary"
-                                      style={{ fontSize: 11 }}
+                                      style={{ fontSize: 12 }}
                                     >
                                       {t("optional")}
                                     </Text>

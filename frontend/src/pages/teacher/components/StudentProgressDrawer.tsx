@@ -131,7 +131,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               <Text
                 type="secondary"
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   textTransform: 'uppercase',
                 }}
@@ -151,7 +151,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                     : token.colorPrimary
                 }
               />
-              <Text type="secondary" style={{ fontSize: 11.5 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {t('drawer.lessonsCompleted', {
                   completed: studentItem.completedLessons,
                   total: studentItem.totalLessons,
@@ -172,7 +172,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               <Text
                 type="secondary"
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   textTransform: 'uppercase',
                 }}
@@ -195,7 +195,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   ? `${studentItem.avgQuizScore}%`
                   : '—'}
               </Title>
-              <Text type="secondary" style={{ fontSize: 11.5 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {t('studentColumns.passedOf', {
                   passed: studentItem.passedQuizzesCount ?? 0,
                   total: studentItem.totalQuizzesCount ?? 0,
@@ -216,7 +216,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               <Text
                 type="secondary"
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   textTransform: 'uppercase',
                 }}
@@ -226,7 +226,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                 {studentItem.totalQuizAttempts ?? 0}
               </Title>
-              <Text type="secondary" style={{ fontSize: 11.5 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {t('drawer.totalGraded')}
               </Text>
             </Card>

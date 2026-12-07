@@ -164,13 +164,13 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                         {/* Duration or Type Badge */}
                         <div style={{ flexShrink: 0, marginLeft: 8 }}>
                           {lesson.lesson_type === "video" ? (
-                            <Text type="secondary" style={{ fontSize: 11 }}>
+                            <Text type="secondary" style={{ fontSize: 12 }}>
                               {formatDuration(lesson.duration_seconds)}
                             </Text>
                           ) : lesson.lesson_type === "quiz" ? (
                             <Tag
                               style={{
-                                fontSize: 10,
+                                fontSize: 12,
                                 borderRadius: 4,
                                 margin: 0,
                                 backgroundColor: "var(--c-warning-bg)",
@@ -182,7 +182,7 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                               {t("sidebar.quiz")}
                             </Tag>
                           ) : (
-                            <Text type="secondary" style={{ fontSize: 11 }}>
+                            <Text type="secondary" style={{ fontSize: 12 }}>
                               {t("sidebar.read")}
                             </Text>
                           )}

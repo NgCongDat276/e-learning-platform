@@ -226,3 +226,9 @@ body {
   outline: 2px solid var(--c-text);
   outline-offset: 2px;
 }
+
+/* Breadcrumb links are 22px tall by default; pad them to a 24px+ hit area. */
+.ant-breadcrumb a {
+  display: inline-block;
+  padding: 2px 0;
+}

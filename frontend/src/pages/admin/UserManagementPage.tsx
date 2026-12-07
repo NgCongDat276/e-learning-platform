@@ -5,13 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { UsersDirectoryTab } from './components/UsersDirectoryTab';
 import { LecturerRequestsTab } from './components/LecturerRequestsTab';
 import { getLecturerRequestsStatsApi } from '../../api/lecturer-request.api';
-import { useIsMobile } from '../../hooks/useIsMobile';
 
 const { Title, Paragraph, Text } = Typography;
 
 export const UserManagementPage: React.FC = () => {
   const { t } = useTranslation('adminUsers');
-  const isMobile = useIsMobile();
   const { token } = theme.useToken();
   const [activeTab, setActiveTab] = useState<string>('users');
   const [pendingCount, setPendingCount] = useState<number>(0);
@@ -78,7 +76,7 @@ export const UserManagementPage: React.FC = () => {
   ];
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: isMobile ? '8px 0 48px' : '16px 24px 48px' }}>
+    <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 40 }}>
       {/* Editorial Header */}
       <div style={{ marginBottom: 24 }}>
         <Space direction="horizontal" size="small" style={{ marginBottom: 6 }}>

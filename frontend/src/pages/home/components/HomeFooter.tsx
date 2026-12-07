@@ -72,16 +72,16 @@ export const HomeFooter: React.FC = () => {
               {t('footer.curricula.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
-              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.curricula.webArchitecture')}
               </a>
-              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.curricula.cloud')}
               </a>
-              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.curricula.algorithms')}
               </a>
-              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#curricula" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.curricula.security')}
               </a>
             </div>
@@ -101,16 +101,16 @@ export const HomeFooter: React.FC = () => {
               {t('footer.platform.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
-              <a href="#methodology" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#methodology" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.platform.methodology')}
               </a>
-              <a href="#interactive-demo" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#interactive-demo" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.platform.simulator')}
               </a>
-              <a href="#faq" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#faq" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.platform.faq')}
               </a>
-              <Link to="/profile" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <Link to="/profile" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.platform.accountSettings')}
               </Link>
             </div>
@@ -130,16 +130,16 @@ export const HomeFooter: React.FC = () => {
               {t('footer.instructors.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
-              <a href="#teach-with-us" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#teach-with-us" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.instructors.apply')}
               </a>
-              <a href="#teach-with-us" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <a href="#teach-with-us" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.instructors.standards')}
               </a>
-              <Link to="/teacher/courses" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <Link to="/teacher/courses" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.instructors.studio')}
               </Link>
-              <Link to="/admin/users" style={{ color: token.colorTextSecondary, textDecoration: 'none' }}>
+              <Link to="/admin/users" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.instructors.governance')}
               </Link>
             </div>

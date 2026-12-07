@@ -90,7 +90,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
                     style={{
                       borderRadius: 9999,
                       margin: 0,
-                      fontSize: 11,
+                      fontSize: 12,
                       border: 'none',
                       backgroundColor: 'var(--c-warning-bg)',
                       color: 'var(--c-warning-text)',
