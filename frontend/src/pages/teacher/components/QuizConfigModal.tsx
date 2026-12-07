@@ -103,7 +103,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           form.setFieldsValue({
             title: lessonTitle,
             description:
-              "Reinforce chapter concepts with this assessment check.",
+              "Củng cố kiến thức của chương bằng bài kiểm tra này.",
             passing_score: 60,
             time_limit_minutes: 15,
             max_attempts: 1,
@@ -116,7 +116,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       })
       .catch(() => {
         if (isMounted)
-          message.error("Failed to load quiz settings or question banks");
+          message.error("Không thể tải cấu hình bài kiểm tra hoặc ngân hàng câu hỏi");
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -139,7 +139,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
         const key = `${r.bank_id}_${r.difficulty || "any"}_${r.topic || "all"}`;
         if (seen.has(key)) {
           message.error(
-            "Duplicate rules detected! Please merge or use distinct topic/difficulty for the same bank.",
+            "Phát hiện quy tắc trùng lặp! Vui lòng gộp lại hoặc dùng chủ đề/độ khó khác nhau cho cùng một ngân hàng.",
           );
           return;
         }
@@ -168,11 +168,11 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
 
       const res = await upsertLessonQuizApi(lessonId, payload);
       if (res.success) {
-        message.success("Quiz assessment configuration saved successfully!");
+        message.success("Đã lưu cấu hình bài kiểm tra thành công!");
         if (onSuccess) onSuccess();
         onClose();
       } else {
-        message.error(res.message || "Failed to save quiz configuration");
+        message.error(res.message || "Không thể lưu cấu hình bài kiểm tra");
       }
     } catch (err: any) {
       if (err && typeof err === "object" && "errorFields" in err) {
@@ -181,7 +181,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       const apiMessage =
         err?.response?.data?.message ||
         err?.message ||
-        "Error saving quiz settings";
+        "Lỗi khi lưu cấu hình bài kiểm tra";
       message.error(apiMessage);
     } finally {
       setSaving(false);
@@ -208,7 +208,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           </div>
           <div>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-              Configure Quiz Assessment
+              Cấu hình bài kiểm tra
             </Title>
             <Text type="secondary" style={{ fontSize: 12 }}>
               {lessonTitle}
@@ -221,7 +221,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       width={720}
       footer={[
         <Button key="cancel" onClick={onClose} style={{ borderRadius: 4 }}>
-          Cancel
+          Hủy
         </Button>,
         <Button
           key="save"
@@ -238,7 +238,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             boxShadow: "var(--shadow-hard)",
           }}
         >
-          Save Assessment Rules
+          Lưu quy tắc bài kiểm tra
         </Button>,
       ]}
       destroyOnClose
@@ -247,7 +247,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
         <div style={{ textAlign: "center", padding: "40px 0" }}>
           <Spin size="large" />
           <Paragraph type="secondary" style={{ marginTop: 12 }}>
-            Loading quiz configuration & banks...
+            Đang tải cấu hình bài kiểm tra và ngân hàng câu hỏi...
           </Paragraph>
         </div>
       ) : (
@@ -255,24 +255,24 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           {/* General Metadata */}
           <Form.Item
             name="title"
-            label={<Text strong>Assessment Title</Text>}
+            label={<Text strong>Tên bài kiểm tra</Text>}
             rules={[
-              { required: true, message: "Please enter assessment title" },
+              { required: true, message: "Vui lòng nhập tên bài kiểm tra" },
             ]}
           >
             <Input
-              placeholder="e.g. Diagnostic JavaScript Mastery Check"
+              placeholder="VD: Kiểm tra mức độ thành thạo JavaScript"
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
 
           <Form.Item
             name="description"
-            label={<Text strong>Assessment Instructions / Overview</Text>}
+            label={<Text strong>Hướng dẫn / Tổng quan bài kiểm tra</Text>}
           >
             <Input.TextArea
               rows={2}
-              placeholder="Instructions shown to students before beginning..."
+              placeholder="Hướng dẫn hiển thị cho học viên trước khi bắt đầu..."
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
@@ -288,8 +288,8 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           >
             <Form.Item
               name="passing_score"
-              label={<Text strong>Passing Score (%)</Text>}
-              rules={[{ required: true, message: "Required" }]}
+              label={<Text strong>Điểm đạt (%)</Text>}
+              rules={[{ required: true, message: "Bắt buộc" }]}
             >
               <InputNumber
                 min={1}
@@ -303,13 +303,13 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               name="time_limit_minutes"
               label={
                 <Text strong>
-                  <ClockCircleOutlined style={{ marginRight: 4 }} /> Time Limit
-                  (Min)
+                  <ClockCircleOutlined style={{ marginRight: 4 }} /> Thời gian làm bài
+                  (phút)
                 </Text>
               }
               extra={
                 <Text type="secondary" style={{ fontSize: 11 }}>
-                  0 = Untimed
+                  0 = Không giới hạn thời gian
                 </Text>
               }
             >
@@ -317,16 +317,16 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                 min={0}
                 max={300}
                 style={{ width: "100%", borderRadius: 4 }}
-                addonAfter="min"
+                addonAfter="phút"
               />
             </Form.Item>
 
             <Form.Item
               name="max_attempts"
-              label={<Text strong>Allowed Attempts</Text>}
+              label={<Text strong>Số lượt làm cho phép</Text>}
               extra={
                 <Text type="secondary" style={{ fontSize: 11 }}>
-                  0 = Unlimited
+                  0 = Không giới hạn
                 </Text>
               }
             >
@@ -360,11 +360,11 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             >
               <div>
                 <Text strong style={{ display: "block", fontSize: 14 }}>
-                  Randomize Question Sequence
+                  Xáo trộn thứ tự câu hỏi
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Shuffle the order of questions for each student attempt to
-                  minimize plagiarism
+                  Xáo trộn thứ tự câu hỏi cho mỗi lượt làm của học viên để
+                  hạn chế sao chép bài
                 </Text>
               </div>
               <Form.Item
@@ -387,10 +387,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             >
               <div>
                 <Text strong style={{ display: "block", fontSize: 14 }}>
-                  Randomize Choice Options
+                  Xáo trộn thứ tự đáp án
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Shuffle multiple-choice option items per question
+                  Xáo trộn thứ tự các lựa chọn trắc nghiệm trong từng câu hỏi
                 </Text>
               </div>
               <Form.Item name="shuffle_options" valuePropName="checked" noStyle>
@@ -409,11 +409,11 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             >
               <div>
                 <Text strong style={{ display: "block", fontSize: 14 }}>
-                  Reveal Correct Answers on Completion
+                  Hiển thị đáp án đúng sau khi hoàn thành
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Allow students to review correct options and concept keys
-                  after submission
+                  Cho phép học viên xem lại đáp án đúng và các ý chính
+                  sau khi nộp bài
                 </Text>
               </div>
               <Form.Item
@@ -431,7 +431,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             <Space size="small">
               <BookOutlined style={{ color: token.colorPrimary }} />
               <Text strong style={{ fontSize: 14 }}>
-                Question Sourcing Rules (from Question Banks)
+                Quy tắc lấy câu hỏi (từ Ngân hàng câu hỏi)
               </Text>
             </Space>
           </Divider>
@@ -455,11 +455,11 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                   marginBottom: 6,
                 }}
               >
-                ⚠️ No Question Banks created for this course yet!
+                ⚠️ Khóa học này chưa có Ngân hàng câu hỏi nào!
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Please create a Question Bank from the "Question Banks" button
-                in the Curriculum Builder header before binding specific rules.
+                Vui lòng tạo Ngân hàng câu hỏi từ nút "Ngân hàng câu hỏi"
+                ở phần đầu Trình xây dựng nội dung trước khi thiết lập quy tắc.
               </Text>
             </div>
           ) : null}
@@ -486,12 +486,12 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                         onClick={() => remove(name)}
                         size="small"
                       >
-                        Remove Rule
+                        Xóa quy tắc
                       </Button>
                     }
                     title={
                       <Text strong style={{ fontSize: 13 }}>
-                        Rule #{name + 1}
+                        Quy tắc #{name + 1}
                       </Text>
                     }
                   >
@@ -514,13 +514,13 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "bank_id"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Target Bank</Text>
+                            <Text style={{ fontSize: 12 }}>Ngân hàng nguồn</Text>
                           }
-                          rules={[{ required: true, message: "Bank required" }]}
+                          rules={[{ required: true, message: "Vui lòng chọn ngân hàng" }]}
                           style={{ marginBottom: 0 }}
                         >
                           <Select
-                            placeholder="Select bank"
+                            placeholder="Chọn ngân hàng"
                             style={{ borderRadius: 4 }}
                             onChange={() => {
                               form.setFieldValue(
@@ -531,7 +531,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           >
                             {banks.map((b) => (
                               <Option key={b.id} value={b.id}>
-                                {b.title} ({b.questions_count || 0} Qs)
+                                {b.title} ({b.questions_count || 0} câu)
                               </Option>
                             ))}
                           </Select>
@@ -562,13 +562,13 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                                 label={
                                   <Space size={4}>
                                     <Text style={{ fontSize: 12 }}>
-                                      Topic / Category
+                                      Chủ đề / Danh mục
                                     </Text>
                                     <Text
                                       type="secondary"
                                       style={{ fontSize: 11 }}
                                     >
-                                      (Optional)
+                                      (Không bắt buộc)
                                     </Text>
                                   </Space>
                                 }
@@ -577,10 +577,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                                 <Select
                                   placeholder={
                                     !currentBankId
-                                      ? "Select bank first"
+                                      ? "Chọn ngân hàng trước"
                                       : bankTopics.length === 0
-                                        ? "All Topics (No tags in bank)"
-                                        : "All Topics (or select topic)"
+                                        ? "Tất cả chủ đề (ngân hàng chưa có thẻ)"
+                                        : "Tất cả chủ đề (hoặc chọn một chủ đề)"
                                   }
                                   allowClear
                                   showSearch
@@ -611,18 +611,18 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "difficulty"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Difficulty</Text>
+                            <Text style={{ fontSize: 12 }}>Độ khó</Text>
                           }
                           style={{ marginBottom: 0 }}
                         >
                           <Select
-                            placeholder="Any Level"
+                            placeholder="Mọi mức độ"
                             allowClear
                             style={{ borderRadius: 4 }}
                           >
-                            <Option value="easy">Easy</Option>
-                            <Option value="medium">Medium</Option>
-                            <Option value="hard">Hard</Option>
+                            <Option value="easy">Dễ</Option>
+                            <Option value="medium">Trung bình</Option>
+                            <Option value="hard">Khó</Option>
                           </Select>
                         </Form.Item>
 
@@ -630,10 +630,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "question_count"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Question Count</Text>
+                            <Text style={{ fontSize: 12 }}>Số câu hỏi</Text>
                           }
                           rules={[
-                            { required: true, message: "Count required" },
+                            { required: true, message: "Vui lòng nhập số câu" },
                           ]}
                           style={{ marginBottom: 0 }}
                         >
@@ -648,7 +648,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "points_per_question"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Pts / Question</Text>
+                            <Text style={{ fontSize: 12 }}>Điểm / câu</Text>
                           }
                           style={{ marginBottom: 0 }}
                         >
@@ -681,7 +681,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                     fontWeight: 600,
                   }}
                 >
-                  Add Question Bank Sourcing Rule
+                  Thêm quy tắc lấy câu hỏi từ ngân hàng
                 </Button>
               </div>
             )}

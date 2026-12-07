@@ -47,17 +47,23 @@ export interface QuizAnalyticsDrawerProps {
   onClose: () => void;
 }
 
+const DIFFICULTY_LABELS: Record<string, string> = {
+  easy: 'Dễ',
+  medium: 'Trung bình',
+  hard: 'Khó',
+};
+
 const formatDurationSecs = (seconds?: number | null): string => {
   if (!seconds || seconds <= 0) return '—';
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  if (mins === 0) return `${secs}s`;
-  return `${mins}m ${secs}s`;
+  if (mins === 0) return `${secs} giây`;
+  return `${mins} phút ${secs} giây`;
 };
 
 const formatDateTime = (iso?: string | null): string => {
   if (!iso) return '—';
-  return new Date(iso).toLocaleString('en-US', {
+  return new Date(iso).toLocaleString('vi-VN', {
     month: 'short',
     day: '2-digit',
     year: 'numeric',
@@ -101,7 +107,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       })
       .catch(() => {
         if (!ignore) {
-          message.error('Failed to load quiz analytics');
+          message.error('Không thể tải phân tích bài kiểm tra');
         }
       })
       .finally(() => {
@@ -125,7 +131,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         setReviewModalOpen(true);
       }
     } catch {
-      message.error('Could not load student attempt answers');
+      message.error('Không thể tải đáp án bài làm của học viên');
     } finally {
       setLoadingReviewId(null);
     }
@@ -137,7 +143,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
 
   const columns: ColumnsType<TeacherAttemptItem> = [
     {
-      title: 'Learner',
+      title: 'Học viên',
       key: 'learner',
       render: (_, record) => (
         <Space size={10}>
@@ -168,7 +174,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Attempt',
+      title: 'Lượt làm',
       dataIndex: 'attempt_number',
       key: 'attempt_number',
       width: 90,
@@ -189,7 +195,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Score & Outcome',
+      title: 'Điểm & Kết quả',
       key: 'score',
       width: 165,
       render: (_, record) => {
@@ -204,7 +210,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 fontWeight: 600,
               }}
             >
-              In Progress
+              Đang làm
             </Tag>
           );
         }
@@ -238,14 +244,14 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 color: record.is_passed ? '#065f46' : '#b91c1c',
               }}
             >
-              {record.is_passed ? 'Passed' : 'Failed'}
+              {record.is_passed ? 'Đạt' : 'Không đạt'}
             </Tag>
           </Space>
         );
       },
     },
     {
-      title: 'Duration & Submitted',
+      title: 'Thời lượng & Thời điểm nộp',
       key: 'submitted_at',
       width: 175,
       render: (_, record) => (
@@ -261,7 +267,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Action',
+      title: 'Thao tác',
       key: 'action',
       width: 110,
       align: 'right',
@@ -279,7 +285,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               boxShadow: '1px 1px 0px 0px #262626',
             }}
           >
-            Answers
+            Đáp án
           </Button>
         ) : null,
     },
@@ -300,7 +306,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 display: 'block',
               }}
             >
-              Quiz Assessment Analytics
+              Phân tích bài kiểm tra
             </Text>
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
               {lessonTitle}
@@ -324,7 +330,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         {loading ? (
           <Skeleton active paragraph={{ rows: 10 }} />
         ) : !analytics || !summary ? (
-          <Empty description="This quiz has not been configured yet." />
+          <Empty description="Bài kiểm tra này chưa được cấu hình." />
         ) : (
           <Space direction="vertical" size={24} style={{ width: '100%' }}>
             {/* 1. KPI Summary Row */}
@@ -346,7 +352,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Avg. Score
+                    Điểm trung bình
                   </Text>
                   <Title
                     level={3}
@@ -355,10 +361,10 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     {summary.avg_score !== null ? `${summary.avg_score}%` : '—'}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Range:{' '}
+                    Khoảng điểm:{' '}
                     {summary.lowest_score !== null
                       ? `${summary.lowest_score}% – ${summary.highest_score}%`
-                      : 'No data'}
+                      : 'Chưa có dữ liệu'}
                   </Text>
                 </Card>
               </Col>
@@ -380,7 +386,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Pass Rate
+                    Tỷ lệ đạt
                   </Text>
                   <Title
                     level={3}
@@ -392,8 +398,8 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     {summary.pass_rate !== null ? `${summary.pass_rate}%` : '—'}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    {summary.passed_students} / {summary.unique_students} students
-                    passed
+                    {summary.passed_students} / {summary.unique_students} học viên
+                    đạt
                   </Text>
                 </Card>
               </Col>
@@ -415,13 +421,13 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Total Attempts
+                    Tổng số lượt làm
                   </Text>
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {summary.submitted_attempts}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Pass threshold: {summary.passing_score}%
+                    Điểm đạt: {summary.passing_score}%
                   </Text>
                 </Card>
               </Col>
@@ -443,16 +449,16 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Avg. Duration
+                    Thời lượng trung bình
                   </Text>
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {formatDurationSecs(summary.avg_duration_seconds)}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Limit:{' '}
+                    Giới hạn:{' '}
                     {summary.time_limit_minutes
-                      ? `${summary.time_limit_minutes} mins`
-                      : 'No limit'}
+                      ? `${summary.time_limit_minutes} phút`
+                      : 'Không giới hạn'}
                   </Text>
                 </Card>
               </Col>
@@ -464,7 +470,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 <Space size={8}>
                   <WarningOutlined style={{ color: '#f59e0b' }} />
                   <Text strong style={{ fontSize: 15 }}>
-                    Most Missed Questions (Item Difficulty Analysis)
+                    Câu hỏi sai nhiều nhất (phân tích độ khó câu hỏi)
                   </Text>
                 </Space>
               }
@@ -478,7 +484,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               {hardestQuestions.length === 0 ? (
                 <Empty
                   image={Empty.PRESENTED_IMAGE_SIMPLE}
-                  description="No submitted answers yet to analyze question difficulty."
+                  description="Chưa có bài nộp nào để phân tích độ khó câu hỏi."
                 />
               ) : (
                 <Space
@@ -521,7 +527,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               q.incorrect_rate >= 50 ? '#b91c1c' : '#065f46',
                           }}
                         >
-                          {q.incorrect_rate}% Incorrect
+                          {q.incorrect_rate}% trả lời sai
                         </Tag>
                       </div>
 
@@ -542,7 +548,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               borderRadius: 9999,
                             }}
                           >
-                            Topic: {q.topic}
+                            Chủ đề: {q.topic}
                           </Tag>
                           <Tag
                             style={{
@@ -552,10 +558,10 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               textTransform: 'capitalize',
                             }}
                           >
-                            {q.difficulty}
+                            {DIFFICULTY_LABELS[q.difficulty] ?? q.difficulty}
                           </Tag>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Correct: {q.correct_count}/{q.total_answered} responses
+                            Đúng: {q.correct_count}/{q.total_answered} lượt trả lời
                           </Text>
                         </Space>
 
@@ -566,7 +572,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             strokeColor={
                               q.correct_rate >= 60 ? '#059669' : '#f59e0b'
                             }
-                            format={(p) => `${p}% Correct`}
+                            format={(p) => `${p}% đúng`}
                           />
                         </div>
                       </div>
@@ -582,7 +588,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 <Space size={8}>
                   <FileDoneOutlined />
                   <Text strong style={{ fontSize: 15 }}>
-                    Student Attempts History ({attempts.length})
+                    Lịch sử làm bài của học viên ({attempts.length})
                   </Text>
                 </Space>
               }
@@ -604,7 +610,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   emptyText: (
                     <Empty
                       image={Empty.PRESENTED_IMAGE_SIMPLE}
-                      description="No students have taken this quiz yet."
+                      description="Chưa có học viên nào làm bài kiểm tra này."
                     />
                   ),
                 }}
@@ -627,10 +633,10 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 display: 'block',
               }}
             >
-              Student Submission Review
+              Xem lại bài nộp của học viên
             </Text>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-              {reviewStudentName} — Attempt #{reviewDetail?.attempt_number} (
+              {reviewStudentName} — Lượt làm #{reviewDetail?.attempt_number} (
               {reviewDetail?.score}%)
             </Title>
           </div>
@@ -643,7 +649,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             onClick={() => setReviewModalOpen(false)}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Close
+            Đóng
           </Button>,
         ]}
         width={680}
@@ -679,7 +685,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     }}
                   >
                     <Text strong style={{ fontSize: 14 }}>
-                      Question {index + 1}: {q.content}
+                      Câu {index + 1}: {q.content}
                     </Text>
                     <Tag
                       style={{
@@ -691,7 +697,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                         color: q.is_correct ? '#065f46' : '#991b1b',
                       }}
                     >
-                      {q.points_earned} / {q.points_snapshot} pt
+                      {q.points_earned} / {q.points_snapshot} điểm
                     </Tag>
                   </div>
 
@@ -746,7 +752,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                                   : '#fca5a5',
                               }}
                             >
-                              Selected
+                              Đã chọn
                             </Tag>
                           )}
                           {opt.is_correct && (
@@ -761,7 +767,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                                 borderColor: '#7ee2b8',
                               }}
                             >
-                              Correct Answer
+                              Đáp án đúng
                             </Tag>
                           )}
                         </Space>

@@ -36,11 +36,11 @@ export interface StudentProgressDrawerProps {
 }
 
 const formatWatchTime = (seconds: number): string => {
-  if (!seconds || seconds <= 0) return '0m';
+  if (!seconds || seconds <= 0) return '0 phút';
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  if (mins === 0) return `${secs}s`;
-  return `${mins}m ${secs}s`;
+  if (mins === 0) return `${secs} giây`;
+  return `${mins} phút ${secs} giây`;
 };
 
 export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
@@ -79,7 +79,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
   const { student } = studentItem;
   const initial = student.full_name
     ? student.full_name.charAt(0).toUpperCase()
-    : 'S';
+    : 'H';
 
   return (
     <Drawer
@@ -142,7 +142,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Course Completion
+                Mức độ hoàn thành khóa học
               </Text>
               <Title level={3} style={{ margin: '4px 0 4px 0' }}>
                 {studentItem.progressPercent}%
@@ -158,8 +158,8 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                 }
               />
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                {studentItem.completedLessons} of {studentItem.totalLessons}{' '}
-                lessons completed
+                Đã hoàn thành {studentItem.completedLessons}/{studentItem.totalLessons}{' '}
+                bài học
               </Text>
             </Card>
           </Col>
@@ -181,7 +181,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Avg. Quiz Score
+                Điểm kiểm tra trung bình
               </Text>
               <Title
                 level={3}
@@ -200,8 +200,8 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   : '—'}
               </Title>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Passed {studentItem.passedQuizzesCount ?? 0} /{' '}
-                {studentItem.totalQuizzesCount ?? 0} quizzes
+                Đạt {studentItem.passedQuizzesCount ?? 0} /{' '}
+                {studentItem.totalQuizzesCount ?? 0} bài kiểm tra
               </Text>
             </Card>
           </Col>
@@ -223,13 +223,13 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Quiz Submissions
+                Số bài kiểm tra đã nộp
               </Text>
               <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                 {studentItem.totalQuizAttempts ?? 0}
               </Title>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Total graded attempts
+                Tổng số lượt đã chấm điểm
               </Text>
             </Card>
           </Col>
@@ -237,14 +237,14 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
 
         {/* 2. Lesson-by-Lesson Breakdown */}
         {groupedChapters.length === 0 ? (
-          <Empty description="No curriculum lessons found." />
+          <Empty description="Không tìm thấy bài học nào trong nội dung khóa học." />
         ) : (
           groupedChapters.map((ch, chIdx) => (
             <Card
               key={ch.chapterId}
               title={
                 <Text strong style={{ fontSize: 14.5 }}>
-                  Chapter {chIdx + 1}: {ch.chapterTitle}
+                  Chương {chIdx + 1}:{ch.chapterTitle}
                 </Text>
               }
               styles={{ body: { padding: '8px 18px' } }}
@@ -298,8 +298,8 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         {item.lessonType === 'video' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.lastWatchedPosition > 0
-                              ? `Watched up to ${formatWatchTime(item.lastWatchedPosition)}`
-                              : 'Not watched yet'}
+                              ? `Đã xem đến ${formatWatchTime(item.lastWatchedPosition)}`
+                              : 'Chưa xem'}
                             {item.durationSeconds > 0
                               ? ` / ${formatWatchTime(item.durationSeconds)}`
                               : ''}
@@ -309,14 +309,14 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         {item.lessonType === 'quiz' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.quizAttemptsCount > 0
-                              ? `${item.quizAttemptsCount} attempt(s) • Best Score: ${item.quizBestScore}%`
-                              : 'No quiz attempt submitted yet'}
+                              ? `${item.quizAttemptsCount} lượt làm • Điểm cao nhất: ${item.quizBestScore}%`
+                              : 'Chưa nộp bài kiểm tra nào'}
                           </Text>
                         )}
 
                         {item.lessonType === 'text' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Reading & Document Lesson
+                            Bài học văn bản / tài liệu
                           </Text>
                         )}
                       </div>
@@ -334,7 +334,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               color: token.colorTextSecondary,
                             }}
                           >
-                            Not Attempted
+                            Chưa làm
                           </Tag>
                         ) : item.quizPassed ? (
                           <Tag
@@ -348,7 +348,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               color: '#065f46',
                             }}
                           >
-                            Passed ({item.quizBestScore}%)
+                            Đạt ({item.quizBestScore}%)
                           </Tag>
                         ) : (
                           <Tag
@@ -362,7 +362,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               color: '#b91c1c',
                             }}
                           >
-                            Failed ({item.quizBestScore}%)
+                            Không đạt ({item.quizBestScore}%)
                           </Tag>
                         )
                       ) : item.isCompleted ? (
@@ -377,7 +377,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             color: '#065f46',
                           }}
                         >
-                          Completed
+                          Hoàn thành
                         </Tag>
                       ) : item.lastWatchedPosition > 0 ? (
                         <Tag
@@ -391,7 +391,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             color: '#854d0e',
                           }}
                         >
-                          In Progress
+                          Đang học
                         </Tag>
                       ) : (
                         <Tag
@@ -402,7 +402,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             color: token.colorTextSecondary,
                           }}
                         >
-                          Not Started
+                          Chưa bắt đầu
                         </Tag>
                       )}
                     </div>

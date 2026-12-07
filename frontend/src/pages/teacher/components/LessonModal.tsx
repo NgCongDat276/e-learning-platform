@@ -173,7 +173,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       console.log('3. [Presigned URL Result from Server]:', presignedRes);
 
       if (!presignedRes.success || !presignedRes.data) {
-        throw new Error('Failed to obtain presigned upload URL from server');
+        throw new Error('Không thể lấy URL tải lên từ máy chủ');
       }
 
       const { uploadUrl, fileUrl } = presignedRes.data;
@@ -193,7 +193,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
 
       // 3. Cập nhật URL vào form
       form.setFieldsValue({ content_url: fileUrl });
-      message.success(`File "${file.name}" uploaded successfully to Cloudflare R2!`);
+      message.success(`Đã tải tệp "${file.name}" lên Cloudflare R2 thành công!`);
 
       // 4. Nếu là video, tự động phát hiện độ dài (duration)
       if (isVideo) {
@@ -234,12 +234,12 @@ export const LessonModal: React.FC<LessonModalProps> = ({
         (error.code === 'ERR_NETWORK' || error.message === 'Network Error')
       ) {
         message.error(
-          'Network Error: Trình duyệt bị chặn khi tải file lên Cloudflare R2. Nguyên nhân thường do Bucket R2 chưa cấu hình CORS hoặc R2 Token bị từ chối (Xem F12 Console).'
+          'Lỗi mạng: Trình duyệt bị chặn khi tải file lên Cloudflare R2. Nguyên nhân thường do Bucket R2 chưa cấu hình CORS hoặc R2 Token bị từ chối (Xem F12 Console).'
         );
       } else if (error instanceof Error) {
         message.error(error.message);
       } else {
-        message.error('Failed to upload file to Cloudflare R2');
+        message.error('Không thể tải tệp lên Cloudflare R2');
       }
       setUploadedFileName('');
     } finally {
@@ -274,7 +274,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       if (isEditing && lessonToEdit) {
         const res = await updateLessonApi(lessonToEdit.id, payload);
         if (res.success) {
-          message.success('Lesson updated successfully');
+          message.success('Cập nhật bài học thành công');
           onSuccess();
           handleClose();
         }
@@ -284,7 +284,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
           ...payload,
         });
         if (res.success) {
-          message.success('Lesson created successfully');
+          message.success('Tạo bài học thành công');
           onSuccess();
           handleClose();
         }
@@ -295,7 +295,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       } else if (error instanceof Error && error.message.includes('validate')) {
         // Form validation error caught by AntD
       } else {
-        message.error(isEditing ? 'Failed to update lesson' : 'Failed to create lesson');
+        message.error(isEditing ? 'Không thể cập nhật bài học' : 'Không thể tạo bài học');
       }
     } finally {
       setSubmitting(false);
@@ -309,7 +309,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
         <Space align="center" size="small">
           <PlayCircleOutlined style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18 }}>
-            {isEditing ? 'Edit Lesson' : `Add Lesson to Chapter`}
+            {isEditing ? 'Chỉnh sửa bài học' : `Thêm bài học vào chương`}
           </Text>
         </Space>
       }
@@ -318,7 +318,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       width={680}
       footer={[
         <Button key="cancel" onClick={handleClose} style={{ borderRadius: 4 }}>
-          Cancel
+          Hủy
         </Button>,
         <Button
           key="submit"
@@ -335,36 +335,36 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             boxShadow: '1px 1px 0px 0px #262626',
           }}
         >
-          {isEditing ? 'Save Changes' : 'Create Lesson'}
+          {isEditing ? 'Lưu thay đổi' : 'Tạo bài học'}
         </Button>,
       ]}
     >
       <Paragraph type="secondary" style={{ fontSize: 13, marginBottom: 18 }}>
         {chapterTitle ? (
           <>
-            Belongs to chapter: <Text strong>{chapterTitle}</Text>
+            Thuộc chương: <Text strong>{chapterTitle}</Text>
           </>
         ) : (
-          'Configure lesson type, media assets on Cloudflare R2, and content.'
+          'Cấu hình loại bài học, tài nguyên đa phương tiện trên Cloudflare R2 và nội dung.'
         )}
       </Paragraph>
 
       <Form form={form} layout="vertical" initialValues={{ lesson_type: 'video', duration_minutes: 10 }}>
         {/* Title */}
         <Form.Item
-          label={<Text strong>Lesson Title</Text>}
+          label={<Text strong>Tên bài học</Text>}
           name="title"
           rules={[
-            { required: true, message: 'Please enter the lesson title' },
-            { min: 3, message: 'Title must be at least 3 characters' },
-            { max: 255, message: 'Title cannot exceed 255 characters' },
+            { required: true, message: 'Vui lòng nhập tên bài học' },
+            { min: 3, message: 'Tên bài học phải có ít nhất 3 ký tự' },
+            { max: 255, message: 'Tên bài học không được vượt quá 255 ký tự' },
           ]}
         >
-          <Input placeholder="e.g. Setting Up Prisma ORM & Database Schemas" style={{ borderRadius: 4 }} />
+          <Input placeholder="VD: Cài đặt Prisma ORM & lược đồ cơ sở dữ liệu" style={{ borderRadius: 4 }} />
         </Form.Item>
 
         {/* Lesson Type */}
-        <Form.Item label={<Text strong>Lesson Format</Text>} name="lesson_type">
+        <Form.Item label={<Text strong>Định dạng bài học</Text>} name="lesson_type">
           <Radio.Group
             style={{ width: '100%', display: 'flex', gap: 12 }}
           >
@@ -379,7 +379,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 fontWeight: 600,
               }}
             >
-              <PlayCircleOutlined style={{ marginRight: 6 }} /> Video Lecture
+              <PlayCircleOutlined style={{ marginRight: 6 }} /> Bài giảng video
             </Radio.Button>
             <Radio.Button
               value="text"
@@ -392,7 +392,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 fontWeight: 600,
               }}
             >
-              <FileTextOutlined style={{ marginRight: 6 }} /> Reading Article / PDF
+              <FileTextOutlined style={{ marginRight: 6 }} /> Bài đọc / PDF
             </Radio.Button>
             <Radio.Button
               value="quiz"
@@ -405,7 +405,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 fontWeight: 600,
               }}
             >
-              <QuestionCircleOutlined style={{ marginRight: 6 }} /> Quiz Assessment
+              <QuestionCircleOutlined style={{ marginRight: 6 }} /> Bài kiểm tra
             </Radio.Button>
           </Radio.Group>
         </Form.Item>
@@ -422,10 +422,10 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             }}
           >
             <Text strong style={{ fontSize: 14, display: 'block', marginBottom: 8 }}>
-              Video Media (Cloudflare R2 Direct Upload)
+              Video bài giảng (tải lên trực tiếp Cloudflare R2)
             </Text>
             <Paragraph type="secondary" style={{ fontSize: 12, marginBottom: 12 }}>
-              Upload video files (.mp4, .webm, .mov) directly to Cloudflare R2 bucket.
+              Tải tệp video (.mp4, .webm, .mov) trực tiếp lên bucket Cloudflare R2.
             </Paragraph>
 
             <Upload
@@ -445,7 +445,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                   backgroundColor: token.colorBgContainer,
                 }}
               >
-                {uploading ? 'Uploading to R2...' : 'Select Video File to Upload'}
+                {uploading ? 'Đang tải lên R2...' : 'Chọn tệp video để tải lên'}
               </Button>
             </Upload>
 
@@ -453,7 +453,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
               <div style={{ marginTop: 12 }}>
                 <Progress percent={uploadProgress} strokeColor={token.colorPrimary} />
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Uploading {uploadedFileName} ({uploadProgress}%)
+                  Đang tải lên {uploadedFileName} ({uploadProgress}%)
                 </Text>
               </div>
             )}
@@ -462,15 +462,15 @@ export const LessonModal: React.FC<LessonModalProps> = ({
               <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <CheckCircleFilled style={{ color: '#059669' }} />
                 <Text style={{ fontSize: 12 }}>
-                  {uploadedFileName ? `Ready: ${uploadedFileName}` : 'Linked Media File Available'}
+                  {uploadedFileName ? `Sẵn sàng: ${uploadedFileName}` : 'Đã liên kết tệp đa phương tiện'}
                 </Text>
               </div>
             )}
 
             <Form.Item
-              label={<Text strong style={{ marginTop: 12, display: 'block' }}>Video Content URL</Text>}
+              label={<Text strong style={{ marginTop: 12, display: 'block' }}>URL nội dung video</Text>}
               name="content_url"
-              tooltip="Direct URL to Cloudflare R2 video file or external video source."
+              tooltip="URL trực tiếp đến tệp video trên Cloudflare R2 hoặc nguồn video bên ngoài."
               style={{ marginTop: 12, marginBottom: 8 }}
             >
               <Input
@@ -508,10 +508,10 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                   }}
                 >
                   {detectedVideoSeconds
-                    ? `Duration: ${Math.floor(detectedVideoSeconds / 60)}m ${
+                    ? `Thời lượng: ${Math.floor(detectedVideoSeconds / 60)} phút ${
                         detectedVideoSeconds % 60
-                      }s (Auto-detected from video)`
-                    : 'Duration is automatically detected from the video file or URL.'}
+                      } giây (tự động nhận diện từ video)`
+                    : 'Thời lượng được tự động nhận diện từ tệp video hoặc URL.'}
                 </Text>
               </Space>
               {detectedVideoSeconds ? (
@@ -535,12 +535,12 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             }}
           >
             <Form.Item
-              label={<Text strong>Reading Article Content (Markdown / Text)</Text>}
+              label={<Text strong>Nội dung bài đọc (Markdown / văn bản)</Text>}
               name="lesson_content"
             >
               <TextArea
                 rows={6}
-                placeholder="Write lesson notes, architecture walkthrough, or code explanations..."
+                placeholder="Viết ghi chú bài học, hướng dẫn kiến trúc hoặc giải thích mã nguồn..."
                 style={{ borderRadius: 4 }}
               />
             </Form.Item>
@@ -548,7 +548,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             <Row gutter={16} style={{ marginBottom: 12 }}>
               <Col span={12}>
                 <Form.Item
-                  label={<Text strong>Estimated Reading Time (Minutes)</Text>}
+                  label={<Text strong>Thời gian đọc ước tính (phút)</Text>}
                   name="duration_minutes"
                   style={{ marginBottom: 0 }}
                 >
@@ -557,14 +557,14 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                     step={1}
                     prefix={<ClockCircleOutlined style={{ color: token.colorTextSecondary }} />}
                     style={{ width: '100%', borderRadius: 4 }}
-                    placeholder="e.g. 5"
+                    placeholder="VD: 5"
                   />
                 </Form.Item>
               </Col>
             </Row>
 
             <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 6 }}>
-              Optional PDF Attachment (Cloudflare R2)
+              Tệp PDF đính kèm (không bắt buộc, Cloudflare R2)
             </Text>
             <Upload
               showUploadList={false}
@@ -580,7 +580,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 size="small"
                 style={{ borderRadius: 4 }}
               >
-                Upload PDF Document
+                Tải lên tài liệu PDF
               </Button>
             </Upload>
 
@@ -591,7 +591,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             )}
 
             <Form.Item
-              label={<Text strong style={{ marginTop: 10, display: 'block' }}>Document Attachment URL</Text>}
+              label={<Text strong style={{ marginTop: 10, display: 'block' }}>URL tài liệu đính kèm</Text>}
               name="content_url"
               style={{ marginTop: 10, marginBottom: 0 }}
             >
@@ -611,8 +611,8 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             type="info"
             showIcon
             icon={<QuestionCircleOutlined />}
-            message="Quiz Assessment Linked"
-            description="This lesson acts as a diagnostic assessment. After creating it, click the settings icon on the lesson card in the Curriculum Builder to configure question sourcing rules, time limits, and passing benchmarks."
+            message="Đã liên kết bài kiểm tra"
+            description="Bài học này là một bài kiểm tra đánh giá. Sau khi tạo, hãy nhấn vào biểu tượng cài đặt trên thẻ bài học trong Trình xây dựng nội dung để cấu hình quy tắc lấy câu hỏi, thời gian làm bài và điểm đạt."
             style={{ marginBottom: 20, borderRadius: 6 }}
           />
         )}

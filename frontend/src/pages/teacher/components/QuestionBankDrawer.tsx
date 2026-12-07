@@ -52,6 +52,12 @@ import type {
 const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
 
+const DIFFICULTY_LABELS: Record<string, string> = {
+  easy: 'Dễ',
+  medium: 'Trung bình',
+  hard: 'Khó',
+};
+
 interface QuestionBankDrawerProps {
   open: boolean;
   onClose: () => void;
@@ -98,7 +104,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         setBanks(res.data);
       }
     } catch {
-      message.error('Failed to load question banks');
+      message.error('Không thể tải ngân hàng câu hỏi');
     } finally {
       setLoadingBanks(false);
     }
@@ -114,7 +120,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         }
       })
       .catch(() => {
-        if (isMounted) message.error('Failed to load question banks');
+        if (isMounted) message.error('Không thể tải ngân hàng câu hỏi');
       })
       .finally(() => {
         if (isMounted) setLoadingBanks(false);
@@ -134,7 +140,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         setSelectedBank(res.data);
       }
     } catch {
-      message.error('Failed to load bank questions');
+      message.error('Không thể tải câu hỏi của ngân hàng');
     } finally {
       setLoadingDetail(false);
     }
@@ -167,7 +173,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       if (bankToEdit) {
         const res = await updateQuestionBankApi(bankToEdit.id, values);
         if (res.success) {
-          message.success('Question bank updated successfully');
+          message.success('Cập nhật ngân hàng câu hỏi thành công');
           setBankModalOpen(false);
           await fetchBanks();
           if (selectedBank?.id === bankToEdit.id) {
@@ -177,14 +183,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       } else {
         const res = await createQuestionBankApi(courseId, values);
         if (res.success) {
-          message.success('Question bank created successfully');
+          message.success('Tạo ngân hàng câu hỏi thành công');
           setBankModalOpen(false);
           await fetchBanks();
         }
       }
     } catch (err: unknown) {
       if (err && typeof err === 'object' && 'errorFields' in err) return;
-      message.error('Error saving question bank');
+      message.error('Lỗi khi lưu ngân hàng câu hỏi');
     } finally {
       setSavingBank(false);
     }
@@ -195,14 +201,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
     try {
       const res = await deleteQuestionBankApi(bankId);
       if (res.success) {
-        message.success('Question bank deleted successfully');
+        message.success('Xóa ngân hàng câu hỏi thành công');
         if (selectedBank?.id === bankId) {
           setSelectedBank(null);
         }
         await fetchBanks();
       }
     } catch {
-      message.error('Failed to delete question bank');
+      message.error('Không thể xóa ngân hàng câu hỏi');
     }
   };
 
@@ -258,11 +264,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       ).length;
 
       if (values.question_type === 'single_choice' && correctCount !== 1) {
-        message.error('Single choice questions must have exactly 1 correct answer.');
+        message.error('Câu hỏi một đáp án phải có đúng 1 đáp án đúng.');
         return;
       }
       if (values.question_type === 'multiple_choice' && correctCount < 1) {
-        message.error('Multiple choice questions must have at least 1 correct answer.');
+        message.error('Câu hỏi nhiều đáp án phải có ít nhất 1 đáp án đúng.');
         return;
       }
 
@@ -286,7 +292,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
 
         const res = await updateBankQuestionApi(questionToEdit.id, payload);
         if (res.success) {
-          message.success('Question updated successfully');
+          message.success('Cập nhật câu hỏi thành công');
           setQuestionModalOpen(false);
           await fetchBankDetail(selectedBank.id);
           await fetchBanks();
@@ -309,7 +315,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
 
         const res = await createBankQuestionApi(selectedBank.id, payload);
         if (res.success) {
-          message.success('Question created successfully');
+          message.success('Tạo câu hỏi thành công');
           setQuestionModalOpen(false);
           await fetchBankDetail(selectedBank.id);
           await fetchBanks();
@@ -317,7 +323,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       }
     } catch (err: unknown) {
       if (err && typeof err === 'object' && 'errorFields' in err) return;
-      message.error('Error saving question');
+      message.error('Lỗi khi lưu câu hỏi');
     } finally {
       setSavingQuestion(false);
     }
@@ -328,12 +334,12 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
     try {
       const res = await deleteBankQuestionApi(questionId);
       if (res.success) {
-        message.success('Question deleted successfully');
+        message.success('Xóa câu hỏi thành công');
         await fetchBankDetail(selectedBank.id);
         await fetchBanks();
       }
     } catch {
-      message.error('Failed to delete question');
+      message.error('Không thể xóa câu hỏi');
     }
   };
 
@@ -345,7 +351,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
             <DatabaseOutlined style={{ fontSize: 20, color: token.colorPrimary }} />
             <div>
               <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-                Course Question Banks
+                Ngân hàng câu hỏi của khóa học
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
                 {courseTitle}
@@ -372,7 +378,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 boxShadow: 'var(--shadow-hard)',
               }}
             >
-              New Question Bank
+              Ngân hàng câu hỏi mới
             </Button>
           ) : (
             <Button
@@ -388,7 +394,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 boxShadow: 'var(--shadow-hard)',
               }}
             >
-              Add Question
+              Thêm câu hỏi
             </Button>
           )
         }
@@ -404,7 +410,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
               </div>
             ) : banks.length === 0 ? (
               <Empty
-                description="No Question Banks created for this course yet."
+                description="Khóa học này chưa có Ngân hàng câu hỏi nào."
                 style={{ margin: '60px 0' }}
               >
                 <Button
@@ -419,7 +425,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     borderColor: '#262626',
                   }}
                 >
-                  Create Your First Bank
+                  Tạo ngân hàng đầu tiên
                 </Button>
               </Empty>
             ) : (
@@ -471,7 +477,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                               border: 'none',
                             }}
                           >
-                            {bank.questions_count || 0} Questions
+                            {bank.questions_count || 0} câu hỏi
                           </Tag>
                         </div>
                         {bank.description && (
@@ -488,7 +494,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
 
                     {/* Actions */}
                     <Space size="small" onClick={(e) => e.stopPropagation()}>
-                      <Tooltip title="Edit Bank Info">
+                      <Tooltip title="Chỉnh sửa thông tin ngân hàng">
                         <Button
                           size="small"
                           icon={<EditOutlined />}
@@ -498,14 +504,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       </Tooltip>
 
                       <Popconfirm
-                        title="Delete question bank?"
-                        description="All questions in this bank will be permanently removed."
+                        title="Xóa ngân hàng câu hỏi?"
+                        description="Tất cả câu hỏi trong ngân hàng này sẽ bị xóa vĩnh viễn."
                         onConfirm={(e) => void handleDeleteBank(bank.id, e)}
-                        okText="Delete"
-                        cancelText="Cancel"
+                        okText="Xóa"
+                        cancelText="Hủy"
                         okButtonProps={{ danger: true }}
                       >
-                        <Tooltip title="Delete Bank">
+                        <Tooltip title="Xóa ngân hàng">
                           <Button
                             size="small"
                             danger
@@ -541,11 +547,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 onClick={() => setSelectedBank(null)}
                 style={{ borderRadius: 4, fontWeight: 600 }}
               >
-                Back to All Banks
+                Quay lại tất cả ngân hàng
               </Button>
 
               <Text strong style={{ fontSize: 16 }}>
-                {selectedBank.title} ({selectedBank.bank_questions?.length || 0} Questions)
+                {selectedBank.title} ({selectedBank.bank_questions?.length || 0} câu hỏi)
               </Text>
             </div>
 
@@ -555,7 +561,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
               </div>
             ) : !selectedBank.bank_questions || selectedBank.bank_questions.length === 0 ? (
               <Empty
-                description="This bank has no questions yet."
+                description="Ngân hàng này chưa có câu hỏi nào."
                 style={{ margin: '60px 0' }}
               >
                 <Button
@@ -570,7 +576,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     borderColor: '#262626',
                   }}
                 >
-                  Create First Question
+                  Tạo câu hỏi đầu tiên
                 </Button>
               </Empty>
             ) : (
@@ -596,7 +602,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       >
                         <Space size="small">
                           <Text strong style={{ fontSize: 13 }}>
-                            Q{idx + 1}.
+                            Câu {idx + 1}.
                           </Text>
                           <Tag
                             style={{
@@ -611,7 +617,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                               border: 'none',
                             }}
                           >
-                            {q.question_type === 'single_choice' ? 'Single Choice' : 'Multiple'}
+                            {q.question_type === 'single_choice' ? 'Một đáp án' : 'Nhiều đáp án'}
                           </Tag>
                           <Tag
                             color={
@@ -623,9 +629,9 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             }
                             style={{ borderRadius: 9999, fontWeight: 700, fontSize: 10 }}
                           >
-                            {q.difficulty}
+                            {DIFFICULTY_LABELS[q.difficulty] ?? q.difficulty}
                           </Tag>
-                          <Tag style={{ borderRadius: 9999, fontSize: 10 }}>{q.points} pt</Tag>
+                          <Tag style={{ borderRadius: 9999, fontSize: 10 }}>{q.points} điểm</Tag>
                         </Space>
 
                         <Space size="small">
@@ -636,11 +642,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             style={{ borderRadius: 4 }}
                           />
                           <Popconfirm
-                            title="Delete this question?"
-                            description="Are you sure you want to delete this question?"
+                            title="Xóa câu hỏi này?"
+                            description="Bạn có chắc chắn muốn xóa câu hỏi này không?"
                             onConfirm={() => void handleDeleteQuestion(q.id)}
-                            okText="Delete"
-                            cancelText="Cancel"
+                            okText="Xóa"
+                            cancelText="Hủy"
                             okButtonProps={{ danger: true }}
                           >
                             <Button
@@ -682,7 +688,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                               color="success"
                               style={{ borderRadius: 4, fontSize: 11 }}
                             >
-                              Correct
+                              Đúng
                             </Tag>
                           )}
                         </div>
@@ -700,12 +706,13 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       {/* MODAL 1: CREATE / EDIT QUESTION BANK */}
       {/* ========================================================= */}
       <Modal
-        title={bankToEdit ? 'Edit Question Bank' : 'Create New Question Bank'}
+        title={bankToEdit ? 'Chỉnh sửa ngân hàng câu hỏi' : 'Tạo ngân hàng câu hỏi mới'}
         open={bankModalOpen}
         onCancel={() => setBankModalOpen(false)}
         onOk={() => void handleSaveBank()}
         confirmLoading={savingBank}
-        okText="Save Bank"
+        okText="Lưu ngân hàng"
+        cancelText="Hủy"
         okButtonProps={{
           style: {
             backgroundColor: token.colorPrimary,
@@ -719,16 +726,16 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         <Form form={bankForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
             name="title"
-            label={<Text strong>Bank Title</Text>}
-            rules={[{ required: true, message: 'Please enter question bank title' }]}
+            label={<Text strong>Tên ngân hàng</Text>}
+            rules={[{ required: true, message: 'Vui lòng nhập tên ngân hàng câu hỏi' }]}
           >
-            <Input placeholder="e.g. JavaScript Async & Promises Pool" style={{ borderRadius: 4 }} />
+            <Input placeholder="VD: Ngân hàng câu hỏi JavaScript Async & Promise" style={{ borderRadius: 4 }} />
           </Form.Item>
 
-          <Form.Item name="description" label={<Text strong>Description</Text>}>
+          <Form.Item name="description" label={<Text strong>Mô tả</Text>}>
             <Input.TextArea
               rows={3}
-              placeholder="Topic focus, level overview..."
+              placeholder="Chủ đề trọng tâm, tổng quan cấp độ..."
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
@@ -739,13 +746,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       {/* MODAL 2: CREATE / EDIT QUESTION & OPTIONS */}
       {/* ========================================================= */}
       <Modal
-        title={questionToEdit ? 'Edit Bank Question' : 'Add New Question'}
+        title={questionToEdit ? 'Chỉnh sửa câu hỏi' : 'Thêm câu hỏi mới'}
         open={questionModalOpen}
         onCancel={() => setQuestionModalOpen(false)}
         onOk={() => void handleSaveQuestion()}
         confirmLoading={savingQuestion}
         width={720}
-        okText="Save Question"
+        okText="Lưu câu hỏi"
+        cancelText="Hủy"
         okButtonProps={{
           style: {
             backgroundColor: token.colorPrimary,
@@ -759,12 +767,12 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         <Form form={questionForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
             name="content"
-            label={<Text strong>Question Content</Text>}
-            rules={[{ required: true, message: 'Please enter question text' }]}
+            label={<Text strong>Nội dung câu hỏi</Text>}
+            rules={[{ required: true, message: 'Vui lòng nhập nội dung câu hỏi' }]}
           >
             <Input.TextArea
               rows={3}
-              placeholder="Enter the full question prompt..."
+              placeholder="Nhập đầy đủ nội dung câu hỏi..."
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
@@ -772,37 +780,37 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
             <Form.Item
               name="question_type"
-              label={<Text strong>Question Type</Text>}
+              label={<Text strong>Loại câu hỏi</Text>}
               rules={[{ required: true }]}
             >
               <Select
                 onChange={(val: QuestionType) => setSelectedQuestionType(val)}
                 style={{ borderRadius: 4 }}
               >
-                <Option value="single_choice">Single Choice</Option>
-                <Option value="multiple_choice">Multiple Choice</Option>
+                <Option value="single_choice">Một đáp án</Option>
+                <Option value="multiple_choice">Nhiều đáp án</Option>
               </Select>
             </Form.Item>
 
-            <Form.Item name="difficulty" label={<Text strong>Difficulty</Text>}>
+            <Form.Item name="difficulty" label={<Text strong>Độ khó</Text>}>
               <Select style={{ borderRadius: 4 }}>
-                <Option value="easy">Easy</Option>
-                <Option value="medium">Medium</Option>
-                <Option value="hard">Hard</Option>
+                <Option value="easy">Dễ</Option>
+                <Option value="medium">Trung bình</Option>
+                <Option value="hard">Khó</Option>
               </Select>
             </Form.Item>
 
-            <Form.Item name="points" label={<Text strong>Points</Text>}>
+            <Form.Item name="points" label={<Text strong>Điểm</Text>}>
               <InputNumber min={1} max={100} style={{ width: '100%', borderRadius: 4 }} />
             </Form.Item>
 
-            <Form.Item name="topic" label={<Text strong>Topic Tag</Text>}>
+            <Form.Item name="topic" label={<Text strong>Thẻ chủ đề</Text>}>
               <Input placeholder="General" style={{ borderRadius: 4 }} />
             </Form.Item>
           </div>
 
           <Title level={5} style={{ marginTop: 12, marginBottom: 8, fontSize: 14 }}>
-            Choice Options ({selectedQuestionType === 'single_choice' ? 'Pick 1 correct answer' : 'Select all correct answers'})
+            Các lựa chọn ({selectedQuestionType === 'single_choice' ? 'Chọn 1 đáp án đúng' : 'Chọn tất cả đáp án đúng'})
           </Title>
 
           <Form.List name="options">
@@ -855,10 +863,10 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     <Form.Item
                       {...restField}
                       name={[name, 'content']}
-                      rules={[{ required: true, message: 'Option content required' }]}
+                      rules={[{ required: true, message: 'Vui lòng nhập nội dung đáp án' }]}
                       style={{ flex: 1, marginBottom: 0 }}
                     >
-                      <Input placeholder={`Option ${idx + 1} content...`} style={{ borderRadius: 4 }} />
+                      <Input placeholder={`Nội dung đáp án ${idx + 1}...`} style={{ borderRadius: 4 }} />
                     </Form.Item>
 
                     {fields.length > 2 && (
@@ -880,7 +888,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     icon={<PlusOutlined />}
                     style={{ borderRadius: 4 }}
                   >
-                    Add Option Choice
+                    Thêm lựa chọn
                   </Button>
                 )}
               </div>

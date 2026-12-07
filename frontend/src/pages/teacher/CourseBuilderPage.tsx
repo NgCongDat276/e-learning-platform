@@ -53,6 +53,24 @@ import { QuestionBankDrawer } from './components/QuestionBankDrawer';
 
 const { Title, Text, Paragraph } = Typography;
 
+const COURSE_STATUS_LABELS: Record<string, string> = {
+  draft: 'Bản nháp',
+  published: 'Đã xuất bản',
+  hidden: 'Đã ẩn',
+};
+
+const COURSE_LEVEL_LABELS: Record<string, string> = {
+  beginner: 'Cơ bản',
+  intermediate: 'Trung cấp',
+  advanced: 'Nâng cao',
+};
+
+const LESSON_TYPE_LABELS: Record<string, string> = {
+  video: 'Video',
+  text: 'Văn bản',
+  quiz: 'Kiểm tra',
+};
+
 export const CourseBuilderPage: React.FC = () => {
   const { token } = theme.useToken();
   const { message } = App.useApp();
@@ -102,7 +120,7 @@ export const CourseBuilderPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to load course curriculum data');
+        message.error('Không thể tải nội dung khóa học');
       }
     } finally {
       setLoading(false);
@@ -140,14 +158,14 @@ export const CourseBuilderPage: React.FC = () => {
     try {
       const res = await deleteChapterApi(chId);
       if (res.success) {
-        message.success('Chapter deleted successfully');
+        message.success('Xóa chương thành công');
         void fetchData();
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to delete chapter');
+        message.error('Không thể xóa chương');
       }
     }
   };
@@ -179,7 +197,7 @@ export const CourseBuilderPage: React.FC = () => {
         setChapters(res.data);
       }
     } catch {
-      message.error('Failed to update chapter order');
+      message.error('Không thể cập nhật thứ tự chương');
       void fetchData();
     }
   };
@@ -205,14 +223,14 @@ export const CourseBuilderPage: React.FC = () => {
     try {
       const res = await deleteLessonApi(lessonId);
       if (res.success) {
-        message.success('Lesson deleted successfully');
+        message.success('Xóa bài học thành công');
         void fetchData();
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to delete lesson');
+        message.error('Không thể xóa bài học');
       }
     }
   };
@@ -251,7 +269,7 @@ export const CourseBuilderPage: React.FC = () => {
         );
       }
     } catch {
-      message.error('Failed to update lesson order');
+      message.error('Không thể cập nhật thứ tự bài học');
       void fetchData();
     }
   };
@@ -268,11 +286,11 @@ export const CourseBuilderPage: React.FC = () => {
   }, 0);
 
   const formatTotalDuration = (seconds: number) => {
-    if (seconds <= 0) return '0 minutes';
+    if (seconds <= 0) return '0 phút';
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
-    if (h > 0) return `${h}h ${m}m`;
-    return `${m}m`;
+    if (h > 0) return `${h} giờ ${m} phút`;
+    return `${m} phút`;
   };
 
   if (loading) {
@@ -290,10 +308,10 @@ export const CourseBuilderPage: React.FC = () => {
       <Breadcrumb
         style={{ marginBottom: 16 }}
         items={[
-          { title: <Link to="/">Home</Link> },
-          { title: <Link to="/teacher/courses">Teaching Workspace</Link> },
-          { title: course?.title || 'Course Details' },
-          { title: 'Curriculum Builder' },
+          { title: <Link to="/">Trang chủ</Link> },
+          { title: <Link to="/teacher/courses">Không gian giảng dạy</Link> },
+          { title: course?.title || 'Chi tiết khóa học' },
+          { title: 'Trình xây dựng nội dung' },
         ]}
       />
 
@@ -325,7 +343,7 @@ export const CourseBuilderPage: React.FC = () => {
                   icon={<ArrowLeftOutlined />}
                   style={{ borderRadius: 4 }}
                 >
-                  Back to Courses
+                  Quay lại danh sách khóa học
                 </Button>
               </Link>
               <Tag
@@ -342,11 +360,11 @@ export const CourseBuilderPage: React.FC = () => {
                   }`,
                 }}
               >
-                {course?.status || 'Draft'}
+                {COURSE_STATUS_LABELS[course?.status || 'draft'] ?? course?.status}
               </Tag>
               {course?.level && (
                 <Tag style={{ borderRadius: 9999, textTransform: 'capitalize' }}>
-                  {course.level}
+                  {COURSE_LEVEL_LABELS[course.level] ?? course.level}
                 </Tag>
               )}
             </Space>
@@ -355,14 +373,14 @@ export const CourseBuilderPage: React.FC = () => {
               level={2}
               style={{ margin: 0, fontSize: 26, letterSpacing: -0.6 }}
             >
-              Curriculum Builder: {course?.title}
+              Trình xây dựng nội dung: {course?.title}
             </Title>
             <Paragraph
               type="secondary"
               style={{ fontSize: 13, margin: '6px 0 0 0' }}
             >
-              Organize sequential chapters, craft multimedia lessons, and attach
-              assets hosted directly on Cloudflare R2.
+              Sắp xếp các chương theo trình tự, soạn bài học đa phương tiện và đính kèm
+              tài nguyên lưu trữ trực tiếp trên Cloudflare R2.
             </Paragraph>
           </div>
 
@@ -381,7 +399,7 @@ export const CourseBuilderPage: React.FC = () => {
                 boxShadow: '1px 1px 0px 0px #262626',
               }}
             >
-              Question Banks
+              Ngân hàng câu hỏi
             </Button>
 
             <Button
@@ -398,7 +416,7 @@ export const CourseBuilderPage: React.FC = () => {
                 boxShadow: '2px 2px 0px 0px #262626',
               }}
             >
-              Add Chapter
+              Thêm chương
             </Button>
           </Space>
         </div>
@@ -409,25 +427,25 @@ export const CourseBuilderPage: React.FC = () => {
           <Space size="small">
             <BookOutlined style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              Total Chapters: <Text strong>{chapters.length}</Text>
+              Tổng số chương: <Text strong>{chapters.length}</Text>
             </Text>
           </Space>
           <Space size="small">
             <PlayCircleOutlined style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              Total Lessons: <Text strong>{totalLessons}</Text>
+              Tổng số bài học: <Text strong>{totalLessons}</Text>
             </Text>
           </Space>
           <Space size="small">
             <ClockCircleOutlined style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              Total Duration: <Text strong>{formatTotalDuration(totalDurationSeconds)}</Text>
+              Tổng thời lượng: <Text strong>{formatTotalDuration(totalDurationSeconds)}</Text>
             </Text>
           </Space>
           <Space size="small">
             <CloudUploadOutlined style={{ color: '#059669' }} />
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Cloudflare R2 Storage: Active
+              Lưu trữ Cloudflare R2: Đang hoạt động
             </Text>
           </Space>
         </Space>
@@ -448,10 +466,10 @@ export const CourseBuilderPage: React.FC = () => {
             description={
               <Space direction="vertical" size="small">
                 <Text strong style={{ fontSize: 16 }}>
-                  No chapters created yet
+                  Chưa có chương nào được tạo
                 </Text>
                 <Text type="secondary">
-                  Start building this course curriculum by adding your first chapter.
+                  Hãy bắt đầu xây dựng nội dung khóa học bằng cách thêm chương đầu tiên.
                 </Text>
               </Space>
             }
@@ -468,7 +486,7 @@ export const CourseBuilderPage: React.FC = () => {
                 marginTop: 12,
               }}
             >
-              Add First Chapter
+              Thêm chương đầu tiên
             </Button>
           </Empty>
         </div>
@@ -515,7 +533,7 @@ export const CourseBuilderPage: React.FC = () => {
                         border: 'none',
                       }}
                     >
-                      Chapter {chIdx + 1}
+                      Chương {chIdx + 1}
                     </Tag>
                     <div>
                       <Text strong style={{ fontSize: 17, color: token.colorText }}>
@@ -525,7 +543,7 @@ export const CourseBuilderPage: React.FC = () => {
                         type="secondary"
                         style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                       >
-                        {chapterLessons.length} lessons in this chapter
+                        {chapterLessons.length} bài học trong chương này
                       </Text>
                     </div>
                   </div>
@@ -533,7 +551,7 @@ export const CourseBuilderPage: React.FC = () => {
                   {/* Chapter Actions */}
                   <Space size="small">
                     {/* Move Up */}
-                    <Tooltip title="Move Chapter Up">
+                    <Tooltip title="Di chuyển chương lên">
                       <Button
                         size="small"
                         icon={<ArrowUpOutlined />}
@@ -544,7 +562,7 @@ export const CourseBuilderPage: React.FC = () => {
                     </Tooltip>
 
                     {/* Move Down */}
-                    <Tooltip title="Move Chapter Down">
+                    <Tooltip title="Di chuyển chương xuống">
                       <Button
                         size="small"
                         icon={<ArrowDownOutlined />}
@@ -555,7 +573,7 @@ export const CourseBuilderPage: React.FC = () => {
                     </Tooltip>
 
                     {/* Edit Chapter */}
-                    <Tooltip title="Edit Chapter Title">
+                    <Tooltip title="Chỉnh sửa tên chương">
                       <Button
                         size="small"
                         icon={<EditOutlined />}
@@ -566,14 +584,14 @@ export const CourseBuilderPage: React.FC = () => {
 
                     {/* Delete Chapter */}
                     <Popconfirm
-                      title="Delete this chapter?"
-                      description="This will delete the chapter and all its lessons permanently."
-                      okText="Delete"
-                      cancelText="Cancel"
+                      title="Xóa chương này?"
+                      description="Chương và tất cả bài học trong chương sẽ bị xóa vĩnh viễn."
+                      okText="Xóa"
+                      cancelText="Hủy"
                       okButtonProps={{ danger: true }}
                       onConfirm={() => handleDeleteChapter(chapter.id)}
                     >
-                      <Tooltip title="Delete Chapter">
+                      <Tooltip title="Xóa chương">
                         <Button
                           size="small"
                           danger
@@ -598,7 +616,7 @@ export const CourseBuilderPage: React.FC = () => {
                         marginLeft: 6,
                       }}
                     >
-                      Add Lesson
+                      Thêm bài học
                     </Button>
                   </Space>
                 </div>
@@ -615,7 +633,7 @@ export const CourseBuilderPage: React.FC = () => {
                   {chapterLessons.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '16px 0' }}>
                       <Text type="secondary" style={{ fontSize: 13, fontStyle: 'italic' }}>
-                        No lessons added yet. Click "+ Add Lesson" to build this chapter.
+                        Chưa có bài học nào. Nhấn "+ Thêm bài học" để xây dựng chương này.
                       </Text>
                     </div>
                   ) : (
@@ -674,12 +692,12 @@ export const CourseBuilderPage: React.FC = () => {
                                 </Text>
                                 <Space size="small" style={{ marginTop: 2 }}>
                                   <Tag style={{ fontSize: 10, borderRadius: 9999, textTransform: 'uppercase' }}>
-                                    {lesson.lesson_type}
+                                    {LESSON_TYPE_LABELS[lesson.lesson_type] ?? lesson.lesson_type}
                                   </Tag>
                                   {durationMinutes > 0 && (
                                     <Text type="secondary" style={{ fontSize: 11 }}>
                                       <ClockCircleOutlined style={{ marginRight: 3 }} />
-                                      {durationMinutes} min
+                                      {durationMinutes} phút
                                     </Text>
                                   )}
                                   {lesson.content_url && (
@@ -693,7 +711,7 @@ export const CourseBuilderPage: React.FC = () => {
                                         borderColor: '#7ee2b8',
                                       }}
                                     >
-                                      Media Linked
+                                      Đã liên kết tệp
                                     </Tag>
                                   )}
                                 </Space>
@@ -702,7 +720,7 @@ export const CourseBuilderPage: React.FC = () => {
 
                             {/* Right action buttons */}
                             <Space size="small" style={{ flexShrink: 0 }}>
-                              <Tooltip title="Move Lesson Up">
+                              <Tooltip title="Di chuyển bài học lên">
                                 <Button
                                   size="small"
                                   icon={<ArrowUpOutlined />}
@@ -712,7 +730,7 @@ export const CourseBuilderPage: React.FC = () => {
                                 />
                               </Tooltip>
 
-                              <Tooltip title="Move Lesson Down">
+                              <Tooltip title="Di chuyển bài học xuống">
                                 <Button
                                   size="small"
                                   icon={<ArrowDownOutlined />}
@@ -723,7 +741,7 @@ export const CourseBuilderPage: React.FC = () => {
                               </Tooltip>
 
                               {lesson.lesson_type === 'quiz' && (
-                                <Tooltip title="Configure Quiz Rules & Time Limit">
+                                <Tooltip title="Cấu hình quy tắc & thời gian làm bài">
                                   <Button
                                     size="small"
                                     icon={<SettingOutlined />}
@@ -740,7 +758,7 @@ export const CourseBuilderPage: React.FC = () => {
                                 </Tooltip>
                               )}
 
-                              <Tooltip title="Edit Lesson Details">
+                              <Tooltip title="Chỉnh sửa thông tin bài học">
                                 <Button
                                   size="small"
                                   icon={<EditOutlined />}
@@ -752,14 +770,14 @@ export const CourseBuilderPage: React.FC = () => {
                               </Tooltip>
 
                               <Popconfirm
-                                title="Delete this lesson?"
-                                description="Are you sure you want to remove this lesson?"
-                                okText="Delete"
-                                cancelText="Cancel"
+                                title="Xóa bài học này?"
+                                description="Bạn có chắc chắn muốn xóa bài học này không?"
+                                okText="Xóa"
+                                cancelText="Hủy"
                                 okButtonProps={{ danger: true }}
                                 onConfirm={() => handleDeleteLesson(lesson.id)}
                               >
-                                <Tooltip title="Delete Lesson">
+                                <Tooltip title="Xóa bài học">
                                   <Button
                                     size="small"
                                     danger
