@@ -484,6 +484,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     <Space size="small" onClick={(e) => e.stopPropagation()}>
                       <Tooltip title={t('editBankInfo')}>
                         <Button
+                          aria-label={t('editBankInfo')}
                           size="small"
                           icon={<PencilIcon />}
                           onClick={(e) => handleOpenEditBank(bank, e)}
@@ -501,6 +502,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       >
                         <Tooltip title={t('deleteBank')}>
                           <Button
+                            aria-label={t('deleteBank')}
                             size="small"
                             danger
                             icon={<Trash2Icon />}
@@ -628,6 +630,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                         <Space size="small">
                           <Button
                             size="small"
+                            aria-label={t('common:actions.edit')}
                             icon={<PencilIcon />}
                             onClick={() => handleOpenEditQuestion(q)}
                             style={{ borderRadius: 4 }}
@@ -643,6 +646,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             <Button
                               size="small"
                               danger
+                              aria-label={t('common:actions.delete')}
                               icon={<Trash2Icon />}
                               style={{ borderRadius: 4 }}
                             />
@@ -869,6 +873,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       <Button
                         type="text"
                         danger
+                        aria-label={t('common:actions.delete')}
                         icon={<Trash2Icon />}
                         onClick={() => remove(name)}
                         size="small"

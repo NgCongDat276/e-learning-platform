@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Input, Select, Space, Table, Tag, Typography, theme } from 'antd';
+import { Button, Input, Select, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
 import { SearchIcon } from "../../../../components/icons";
@@ -180,6 +180,8 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
         <Space wrap>
           <Input.Search
+            enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+            aria-label={t('courseStats.searchPlaceholder')}
             placeholder={t('courseStats.searchPlaceholder')}
             allowClear
             value={searchInput}
@@ -198,6 +200,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             style={{ width: 260 }}
           />
           <Select
+            aria-label={t('courseStats.columns.status')}
             placeholder={t('courseStats.columns.status')}
             allowClear
             value={status}
@@ -213,6 +216,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             ]}
           />
           <Select
+            aria-label={t('courseStats.levelPlaceholder')}
             placeholder={t('courseStats.levelPlaceholder')}
             allowClear
             value={level}

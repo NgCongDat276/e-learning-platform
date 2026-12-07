@@ -2,6 +2,13 @@
   "language": {
     "label": "Language"
   },
+  "filters": {
+    "level": "Level",
+    "price": "Price",
+    "sort": "Sort by",
+    "status": "Status",
+    "role": "Role"
+  },
   "actions": {
     "save": "Save",
     "cancel": "Cancel",
@@ -16,6 +23,7 @@
     "confirm": "Confirm",
     "close": "Close",
     "refresh": "Refresh",
+    "copy": "Copy",
     "search": "Search",
     "loading": "Loading...",
     "exportCsv": "Export CSV"

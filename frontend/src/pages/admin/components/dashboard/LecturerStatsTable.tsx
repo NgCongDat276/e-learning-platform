@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Input, Space, Table, Tag, Typography, theme } from 'antd';
+import { Button, Input, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
 import { SearchIcon } from "../../../../components/icons";
@@ -153,6 +153,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Space wrap>
         <Input.Search
+          enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
           placeholder={t('lecturerStats.searchPlaceholder')}
           allowClear
           value={searchInput}

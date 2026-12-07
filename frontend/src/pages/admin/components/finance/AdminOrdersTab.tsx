@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Table, Tag, Typography, Space, Input, Select, Button, App } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { RefreshCwIcon, RotateCwIcon } from "../../../../components/icons";
+import { RefreshCwIcon, RotateCwIcon, SearchIcon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../../i18n';
@@ -228,6 +228,8 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       >
         <Space wrap>
           <Input.Search
+            enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+            aria-label={t('orders.searchPlaceholder')}
             allowClear
             placeholder={t('orders.searchPlaceholder')}
             style={{ width: 280 }}
@@ -237,6 +239,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
             }}
           />
           <Select
+            aria-label={t('orders.statusFilterPlaceholder')}
             allowClear
             placeholder={t('orders.statusFilterPlaceholder')}
             style={{ width: 170 }}

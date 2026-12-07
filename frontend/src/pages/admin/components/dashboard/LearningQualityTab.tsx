@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, Col, Input, Progress, Row, Space, Table, Tag, Typography, theme } from 'antd';
+import { Button, Card, Col, Input, Progress, Row, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
 import { CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, FileTextIcon, SearchIcon } from "../../../../components/icons";
@@ -240,6 +240,8 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       {/* Search + Quiz Table */}
       <Space wrap>
         <Input.Search
+          enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+          aria-label={t('learningQuality.searchPlaceholder')}
           placeholder={t('learningQuality.searchPlaceholder')}
           allowClear
           value={searchInput}

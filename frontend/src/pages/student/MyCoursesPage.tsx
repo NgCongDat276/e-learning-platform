@@ -257,6 +257,7 @@ export const MyCoursesPage: React.FC = () => {
               {t('myCourses.browseCatalog')}
             </Button>
             <Button
+              aria-label={t('common:actions.refresh')}
               icon={<RotateCwIcon />}
               onClick={() => void fetchPageData()}
               loading={loading || statsLoading}
@@ -314,6 +315,7 @@ export const MyCoursesPage: React.FC = () => {
           {/* Search & Sort inputs */}
           <Space size="middle" wrap>
             <Input
+              aria-label={t('myCourses.searchPlaceholder')}
               prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
               placeholder={t('myCourses.searchPlaceholder')}
               value={searchTerm}
@@ -323,6 +325,7 @@ export const MyCoursesPage: React.FC = () => {
             />
 
             <Select
+              aria-label={t('common:filters.sort')}
               value={sortBy}
               onChange={(val) => setSortBy(val)}
               style={{ width: 180 }}
@@ -639,6 +642,7 @@ export const MyCoursesPage: React.FC = () => {
                       <Tooltip title={t('myCourses.viewOverview')}>
                         <Link to={`/courses/${course.slug}`}>
                           <Button
+                            aria-label={t('myCourses.viewOverview')}
                             icon={<InfoIcon />}
                             style={{
                               borderRadius: 4,

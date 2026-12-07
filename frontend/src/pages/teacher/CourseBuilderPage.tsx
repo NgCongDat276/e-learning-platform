@@ -536,6 +536,7 @@ export const CourseBuilderPage: React.FC = () => {
                     {/* Move Up */}
                     <Tooltip title={t('chapter.moveUp')}>
                       <Button
+                        aria-label={t('chapter.moveUp')}
                         size="small"
                         icon={<ArrowUpIcon />}
                         disabled={isFirstChapter}
@@ -547,6 +548,7 @@ export const CourseBuilderPage: React.FC = () => {
                     {/* Move Down */}
                     <Tooltip title={t('chapter.moveDown')}>
                       <Button
+                        aria-label={t('chapter.moveDown')}
                         size="small"
                         icon={<ArrowDownIcon />}
                         disabled={isLastChapter}
@@ -558,6 +560,7 @@ export const CourseBuilderPage: React.FC = () => {
                     {/* Edit Chapter */}
                     <Tooltip title={t('chapter.edit')}>
                       <Button
+                        aria-label={t('chapter.edit')}
                         size="small"
                         icon={<PencilIcon />}
                         onClick={() => handleOpenEditChapter(chapter)}
@@ -576,6 +579,7 @@ export const CourseBuilderPage: React.FC = () => {
                     >
                       <Tooltip title={t('chapter.delete')}>
                         <Button
+                          aria-label={t('chapter.delete')}
                           size="small"
                           danger
                           icon={<Trash2Icon />}
@@ -705,6 +709,7 @@ export const CourseBuilderPage: React.FC = () => {
                             <Space size="small" style={{ flexShrink: 0 }}>
                               <Tooltip title={t('lesson.moveUp')}>
                                 <Button
+                                  aria-label={t('lesson.moveUp')}
                                   size="small"
                                   icon={<ArrowUpIcon />}
                                   disabled={isFirstLesson}
@@ -715,6 +720,7 @@ export const CourseBuilderPage: React.FC = () => {
 
                               <Tooltip title={t('lesson.moveDown')}>
                                 <Button
+                                  aria-label={t('lesson.moveDown')}
                                   size="small"
                                   icon={<ArrowDownIcon />}
                                   disabled={isLastLesson}
@@ -726,6 +732,7 @@ export const CourseBuilderPage: React.FC = () => {
                               {lesson.lesson_type === 'quiz' && (
                                 <Tooltip title={t('lesson.configureQuiz')}>
                                   <Button
+                                    aria-label={t('lesson.configureQuiz')}
                                     size="small"
                                     icon={<SettingsIcon />}
                                     onClick={() =>
@@ -743,6 +750,7 @@ export const CourseBuilderPage: React.FC = () => {
 
                               <Tooltip title={t('lesson.edit')}>
                                 <Button
+                                  aria-label={t('lesson.edit')}
                                   size="small"
                                   icon={<PencilIcon />}
                                   onClick={() =>
@@ -762,6 +770,7 @@ export const CourseBuilderPage: React.FC = () => {
                               >
                                 <Tooltip title={t('lesson.delete')}>
                                   <Button
+                                    aria-label={t('lesson.delete')}
                                     size="small"
                                     danger
                                     icon={<Trash2Icon />}

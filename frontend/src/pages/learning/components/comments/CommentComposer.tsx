@@ -85,6 +85,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <TextArea
+          aria-label={placeholder ?? t('comments.composerPlaceholder')}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           onKeyDown={handleKeyDown}
