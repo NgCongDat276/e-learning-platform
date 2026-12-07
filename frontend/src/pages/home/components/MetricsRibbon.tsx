@@ -1,7 +1,7 @@
 import React from 'react';
 import { Row, Col, Typography, theme } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { getNumberLocale } from '../../../i18n';
+import { CountUp } from '../../../components/CountUp';
 import { IconTile } from '../../../components/IconTile';
 import type { IconTileTone } from '../../../components/IconTile';
 import { BookOpenIcon, CirclePlayIcon, GraduationCapIcon, UsersIcon } from '../../../components/icons';
@@ -16,9 +16,6 @@ interface MetricsRibbonProps {
 export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({ metrics }) => {
   const { token } = theme.useToken();
   const { t } = useTranslation('home');
-
-  const format = (value: number | undefined) =>
-    value === undefined ? '–' : value.toLocaleString(getNumberLocale());
 
   const items: { value: number | undefined; label: string; icon: React.ReactNode; tone: IconTileTone }[] = [
     { value: metrics?.publishedCourses, label: t('metrics.publishedCourses'), icon: <BookOpenIcon />, tone: 'lime' },
@@ -50,8 +47,8 @@ export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({ metrics }) => {
                 <div style={{ marginBottom: 12 }}>
                   <IconTile tone={item.tone} icon={item.icon} />
                 </div>
-                <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1 }}>
-                  {format(item.value)}
+                <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1, fontVariantNumeric: 'tabular-nums' }}>
+                  {item.value === undefined ? '–' : <CountUp value={item.value} />}
                 </Title>
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
                   {item.label}
