@@ -9,7 +9,7 @@
     "saveChanges": "Save Changes",
     "createChapter": "Create Chapter",
     "editHint": "Rename this chapter. All lessons inside this chapter will be preserved.",
-    "addHint": "Chapters organize your curriculum into sequential modules or topics.",
+    "addHint": "Chapters split a course into ordered sections.",
     "chapterTitle": "Chapter Title",
     "titleRequired": "Please enter a chapter title",
     "titleMin": "Chapter title must be at least 3 characters",
@@ -19,7 +19,7 @@
   "lessonModal": {
     "presignedFailed": "Failed to obtain presigned upload URL from server",
     "uploadSuccess": "File \"{{name}}\" uploaded successfully to Cloudflare R2!",
-    "networkError": "Network Error: The browser blocked the file upload to Cloudflare R2. This is usually caused by the R2 bucket missing CORS configuration or the R2 token being rejected (see the F12 Console).",
+    "networkError": "Network error: couldn't upload to Cloudflare R2. This is usually a missing CORS setup on the R2 bucket or a rejected token (check the F12 Console).",
     "uploadFailed": "Failed to upload file to Cloudflare R2",
     "updateSuccess": "Lesson updated successfully",
     "createSuccess": "Lesson created successfully",
@@ -30,7 +30,7 @@
     "saveChanges": "Save Changes",
     "createLesson": "Create Lesson",
     "belongsTo": "Belongs to chapter: <b>{{title}}</b>",
-    "configureHint": "Configure lesson type, media assets on Cloudflare R2, and content.",
+    "configureHint": "Choose the lesson type, media and content.",
     "lessonTitle": "Lesson Title",
     "titleRequired": "Please enter a lesson title",
     "titleMin": "Lesson title must be at least 3 characters",
@@ -41,7 +41,7 @@
     "formatText": "Reading Article / PDF",
     "formatQuiz": "Quiz Assessment",
     "videoMedia": "Video Media (Cloudflare R2 Direct Upload)",
-    "videoHint": "Upload video files (.mp4, .webm, .mov) directly to Cloudflare R2 bucket.",
+    "videoHint": "Upload a video file (.mp4, .webm, .mov).",
     "uploadingR2": "Uploading to R2...",
     "selectVideo": "Select Video File to Upload",
     "uploadingFile": "Uploading {{name}} ({{percent}}%)",
@@ -59,7 +59,7 @@
     "uploadPdf": "Upload PDF Document",
     "documentUrl": "Document Attachment URL",
     "quizLinkedTitle": "Quiz Assessment Linked",
-    "quizLinkedDesc": "This lesson acts as a diagnostic assessment. After creating it, click the settings icon on the lesson card in the Curriculum Builder to configure question sourcing rules, time limits, and passing benchmarks."
+    "quizLinkedDesc": "This is a quiz. After creating it, click the settings icon on the lesson card to set up how questions are drawn, the time limit and the passing score."
   },
   "loadFailed": "Failed to load course curriculum data",
   "deleteChapterSuccess": "Chapter deleted successfully",
@@ -82,7 +82,7 @@
   "header": {
     "backToCourses": "Back to Courses",
     "title": "Curriculum Builder: {{title}}",
-    "subtitle": "Organize sequential chapters, craft multimedia lessons, and attach assets hosted directly on Cloudflare R2.",
+    "subtitle": "Order chapters, write lessons and attach files stored on Cloudflare R2.",
     "questionBanks": "Question Banks",
     "addChapter": "Add Chapter"
   },
@@ -94,7 +94,7 @@
   },
   "empty": {
     "title": "No chapters created yet",
-    "description": "Start building this course curriculum by adding your first chapter.",
+    "description": "Add your first chapter to start building the course.",
     "addFirst": "Add First Chapter"
   },
   "chapter": {
@@ -120,7 +120,7 @@
     "mediaLinked": "Media Linked",
     "moveUp": "Move Lesson Up",
     "moveDown": "Move Lesson Down",
-    "configureQuiz": "Configure Quiz Rules & Time Limit",
+    "configureQuiz": "Quiz settings",
     "edit": "Edit Lesson Details",
     "deleteConfirmTitle": "Delete this lesson?",
     "deleteConfirmDesc": "Are you sure you want to remove this lesson?",

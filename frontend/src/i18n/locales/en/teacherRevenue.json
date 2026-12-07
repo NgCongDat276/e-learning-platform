@@ -4,8 +4,8 @@
     "updateSuccess": "Bank account updated successfully",
     "saveFailed": "Failed to save bank account details",
     "title": "Payout Bank Account (VietQR)",
-    "subtitle": "Admin will transfer payouts directly via VietQR to this account upon approval.",
-    "alert": "Please enter your exact account number and uppercase account holder name without accents (e.g. NGUYEN VAN A).",
+    "subtitle": "After approval, an administrator transfers your payout to this account via VietQR.",
+    "alert": "Enter the exact account number and the account holder name in capitals without accents (e.g. NGUYEN VAN A).",
     "bank": "Bank",
     "bankRequired": "Please select a bank",
     "bankPlaceholder": "Search and select a bank (VCB, MB, Techcombank...)",
@@ -61,16 +61,16 @@
   },
   "page": {
     "title": "Revenue & Lecturer Wallet",
-    "subtitle": "Track course sales earnings, revenue sharing rate, and monthly payouts"
+    "subtitle": "Track your earnings, revenue share and monthly payouts"
   },
   "overview": {
     "shareRate": "Your revenue share: Lecturer {{lecturerRate}}% · Platform Fee {{platformRate}}% ({{source}})",
     "sourceLecturer": "Custom lecturer rate",
     "sourceGlobal": "Global default rate",
-    "autoPayout": "<b>Automatic Monthly Payout:</b> Balances of at least <b>{{amount}}</b> are automatically settled on the <b>10th of every month</b> (Next payout cycle: <b>{{nextDate}}</b>).",
+    "autoPayout": "<b>Automatic monthly payout:</b> A balance of <b>{{amount}}</b> or more is paid out on the <b>10th of each month</b> (next payout: <b>{{nextDate}}</b>).",
     "nextPayoutFallback": "10th of next month",
     "noBankTitle": "Bank account not configured",
-    "noBankDesc": "Please configure your payout bank account so the platform can automatically transfer your earnings on the 10th.",
+    "noBankDesc": "Set up a payout bank account so the platform can transfer your earnings on the 10th.",
     "setupBank": "Setup Bank"
   },
   "stats": {
