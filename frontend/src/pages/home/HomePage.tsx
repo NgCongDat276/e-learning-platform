@@ -10,6 +10,7 @@ import { FaqSection } from './components/FaqSection';
 import { HomeFooter } from './components/HomeFooter';
 import { getCoursesListApi, getPublicMetricsApi } from '../../api/course.api';
 import type { Course, PublicMetrics } from '../../types/course.types';
+import { SkipLink } from '../../components/SkipLink';
 
 export const HomePage: React.FC = () => {
   const [backendCourses, setBackendCourses] = useState<Course[]>([]);
@@ -56,7 +57,9 @@ export const HomePage: React.FC = () => {
         width: '100%',
       }}
     >
+      <SkipLink />
       <HomeHeader />
+      <main id="main-content">
       <HeroSection />
       <MetricsRibbon metrics={metrics} />
       <FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} />
@@ -64,6 +67,7 @@ export const HomePage: React.FC = () => {
       <InteractiveDemoSection />
       <TeachWithUsSection />
       <FaqSection />
+      </main>
       <HomeFooter />
     </div>
   );

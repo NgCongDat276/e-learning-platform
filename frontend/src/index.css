@@ -197,3 +197,32 @@ body {
 .ant-badge .ant-scroll-number.ant-badge-count:not(.ant-badge-count-dot) {
   background: #dc2626;
 }
+
+/* Skip link: off-screen until it takes keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 8px 16px;
+  border: 1px solid var(--c-ink-fixed);
+  border-radius: 4px;
+  background: var(--c-lime);
+  color: var(--c-ink-fixed);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* One consistent keyboard focus ring across custom and antd controls. */
+:where(a[href], button, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}

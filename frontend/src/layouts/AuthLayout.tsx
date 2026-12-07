@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, Outlet } from 'react-router-dom';
+import { SkipLink } from '../components/SkipLink';
 import { Typography, Space, theme, Row, Col } from 'antd';
 import { ArrowLeftIcon, BookIcon } from "../components/icons";
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
@@ -21,6 +22,7 @@ export const AuthLayout: React.FC = () => {
         flexDirection: 'column',
       }}
     >
+      <SkipLink />
       {/* Top Header Bar */}
       <header
         style={{
@@ -93,7 +95,8 @@ export const AuthLayout: React.FC = () => {
 
           {/* Right Column: Dynamic Auth Form Container */}
           <Col xs={24} lg={13} xl={14}>
-            <div
+            <main
+              id="main-content"
               style={{
                 display: 'flex',
                 justifyContent: 'center',
@@ -101,7 +104,7 @@ export const AuthLayout: React.FC = () => {
               }}
             >
               <Outlet />
-            </div>
+            </main>
           </Col>
         </Row>
       </div>

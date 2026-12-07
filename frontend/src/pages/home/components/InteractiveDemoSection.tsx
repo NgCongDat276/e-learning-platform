@@ -81,7 +81,7 @@ export const InteractiveDemoSection: React.FC = () => {
               </Tag>
             </div>
 
-            <Title level={1} style={{ fontSize: 44, margin: '8px 0 4px', letterSpacing: -1 }}>
+            <Title level={2} style={{ fontSize: 44, margin: '8px 0 4px', letterSpacing: -1 }}>
               12{' '}
               <span style={{ fontSize: 18, fontWeight: 500, color: token.colorTextSecondary }}>
                 {t('demo.streak.daysInARow')}

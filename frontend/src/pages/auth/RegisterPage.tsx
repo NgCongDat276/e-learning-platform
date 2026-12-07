@@ -116,7 +116,7 @@ export const RegisterPage: React.FC = () => {
     >
       {/* Header Form */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
+        <Title level={1} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
           {t('register.title')}
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>

@@ -181,7 +181,7 @@ export const ProfilePage: React.FC = () => {
     <div>
       {/* Header Banner */}
       <div style={{ marginBottom: 28 }}>
-        <Title level={2} style={{ margin: '0 0 6px 0', letterSpacing: -0.5 }}>
+        <Title level={1} style={{ margin: '0 0 6px 0', letterSpacing: -0.5 }}>
           <SettingsIcon style={{ marginRight: 10 }} />
           {t('header.title')}
         </Title>

@@ -861,7 +861,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Space>
 
             <Title
-              level={2}
+              level={1}
               style={{
                 margin: "4px 0 6px 0",
                 fontSize: 26,

@@ -339,7 +339,7 @@ export const CourseBuilderPage: React.FC = () => {
             </Space>
 
             <Title
-              level={2}
+              level={1}
               style={{ margin: 0, fontSize: 26, letterSpacing: -0.6 }}
             >
               {t('header.title', { title: course?.title ?? '' })}

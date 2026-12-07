@@ -75,6 +75,7 @@ export const getThemeConfig = (mode: ThemeMode): ThemeConfig => {
       colorInfo: "#2563eb", // Instructor note, info
 
       // 3. Typography & Shapes
+      fontSizeHeading1: 30, // page titles are h1 but keep the h2 size the design uses
       fontFamily: `'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`,
       borderRadius: 4, // 4px for buttons, inputs
       controlHeight: 40, // 40px default height

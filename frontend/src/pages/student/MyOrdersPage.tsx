@@ -206,7 +206,7 @@ export const MyOrdersPage: React.FC = () => {
         <Space align="center">
           <CreditCardIcon style={{ fontSize: 24 }} />
           <div>
-            <Title level={3} style={{ margin: 0 }}>
+            <Title level={1} style={{ margin: 0, fontSize: 24 }}>
               {t('myOrders.title')}
             </Title>
             <Text type="secondary">

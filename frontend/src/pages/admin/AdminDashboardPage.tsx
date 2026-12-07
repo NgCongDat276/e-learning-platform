@@ -101,7 +101,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div>
           <Space size={10} align="center">
             <ChartColumnIcon style={{ fontSize: 24, color: token.colorText }} />
-            <Title level={2} style={{ margin: 0 }}>
+            <Title level={1} style={{ margin: 0 }}>
               {t('page.title')}
             </Title>
           </Space>
