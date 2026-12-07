@@ -3,9 +3,9 @@
     "selectValidBank": "Vui lòng chọn ngân hàng hợp lệ",
     "updateSuccess": "Cập nhật tài khoản ngân hàng thành công",
     "saveFailed": "Không thể lưu thông tin tài khoản ngân hàng",
-    "title": "Tài khoản ngân hàng nhận chi trả (VietQR)",
-    "subtitle": "Quản trị viên sẽ chuyển khoản chi trả trực tiếp qua VietQR vào tài khoản này sau khi duyệt.",
-    "alert": "Vui lòng nhập chính xác số tài khoản và tên chủ tài khoản viết hoa, không dấu (ví dụ: NGUYEN VAN A).",
+    "title": "Tài khoản nhận chi trả (VietQR)",
+    "subtitle": "Sau khi duyệt, quản trị viên sẽ chuyển khoản chi trả vào tài khoản này qua VietQR.",
+    "alert": "Nhập đúng số tài khoản và tên chủ tài khoản viết hoa, không dấu (ví dụ: NGUYEN VAN A).",
     "bank": "Ngân hàng",
     "bankRequired": "Vui lòng chọn ngân hàng",
     "bankPlaceholder": "Tìm và chọn ngân hàng (VCB, MB, Techcombank...)",
@@ -28,7 +28,7 @@
   },
   "txType": {
     "course_sale": "Bán khóa học",
-    "payout_hold": "Tạm giữ quyết toán hàng tháng",
+    "payout_hold": "Tạm giữ để quyết toán tháng",
     "payout_completed": "Chi trả hoàn tất",
     "payout_refund": "Hoàn lại số dư",
     "adjustment": "Điều chỉnh"
@@ -61,16 +61,16 @@
   },
   "page": {
     "title": "Doanh thu & Ví giảng viên",
-    "subtitle": "Theo dõi thu nhập từ bán khóa học, tỷ lệ chia sẻ doanh thu và các kỳ chi trả hàng tháng"
+    "subtitle": "Theo dõi thu nhập, tỷ lệ chia sẻ doanh thu và các kỳ chi trả hàng tháng"
   },
   "overview": {
     "shareRate": "Tỷ lệ chia sẻ doanh thu của bạn: Giảng viên {{lecturerRate}}% · Phí nền tảng {{platformRate}}% ({{source}})",
     "sourceLecturer": "Tỷ lệ riêng của giảng viên",
     "sourceGlobal": "Tỷ lệ mặc định chung",
-    "autoPayout": "<b>Chi trả tự động hàng tháng:</b> Số dư từ <b>{{amount}}</b> trở lên sẽ được tự động quyết toán vào <b>ngày 10 hàng tháng</b> (Kỳ chi trả tiếp theo: <b>{{nextDate}}</b>).",
+    "autoPayout": "<b>Chi trả tự động hàng tháng:</b> Số dư từ <b>{{amount}}</b> sẽ được chuyển vào <b>ngày 10 hàng tháng</b> (kỳ tiếp theo: <b>{{nextDate}}</b>).",
     "nextPayoutFallback": "ngày 10 tháng sau",
     "noBankTitle": "Chưa cấu hình tài khoản ngân hàng",
-    "noBankDesc": "Vui lòng cấu hình tài khoản ngân hàng nhận chi trả để nền tảng có thể tự động chuyển thu nhập của bạn vào ngày 10.",
+    "noBankDesc": "Hãy thiết lập tài khoản nhận chi trả để nền tảng chuyển thu nhập cho bạn vào ngày 10.",
     "setupBank": "Thiết lập ngân hàng"
   },
   "stats": {
