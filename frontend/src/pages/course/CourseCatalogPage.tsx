@@ -16,7 +16,7 @@ import {
   theme,
   App,
 } from 'antd';
-import { ArrowRightIcon, BookIcon, FilterIcon, RotateCwIcon, SearchIcon, UserIcon } from "../../components/icons";
+import { ArrowRightIcon, BookIcon, BookOpenIcon, FilterIcon, RotateCwIcon, SearchIcon, UserIcon } from "../../components/icons";
 import { Link, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -249,6 +249,7 @@ export const CourseCatalogPage: React.FC = () => {
               padding: '2px 10px',
             }}
           >
+            <BookOpenIcon style={{ marginRight: 4 }} />
             {t('catalog.kicker')}
           </Tag>
           <Title level={2} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>

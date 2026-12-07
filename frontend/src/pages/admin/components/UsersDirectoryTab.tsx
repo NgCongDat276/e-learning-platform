@@ -17,7 +17,7 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import { BanIcon, BookOpenIcon, CircleCheckIcon, CrownIcon, RotateCwIcon, SearchIcon, UserIcon } from "../../../components/icons";
+import { BanIcon, BookOpenIcon, CircleCheckIcon, CrownIcon, GraduationCapIcon, RotateCwIcon, SearchIcon, UserIcon, UsersIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../i18n';
@@ -448,6 +448,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <UsersIcon style={{ marginRight: 6 }} />
                 {t('directory.metrics.total')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
@@ -468,6 +469,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <CircleCheckIcon style={{ marginRight: 6 }} />
                 {t('directory.metrics.activeInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
@@ -488,6 +490,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <GraduationCapIcon style={{ marginRight: 6 }} />
                 {t('directory.metrics.lecturersInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
@@ -508,6 +511,7 @@ export const UsersDirectoryTab: React.FC = () => {
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+                <BookOpenIcon style={{ marginRight: 6 }} />
                 {t('directory.metrics.studentsInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
