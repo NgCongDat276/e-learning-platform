@@ -1,6 +1,6 @@
 import React from "react";
 import { Typography, Collapse, Tag, Drawer, theme } from "antd";
-import { CheckCircleFilled } from "@ant-design/icons";
+import { CircleCheckIcon } from "../../../components/icons";
 import { useTranslation } from "react-i18next";
 import type {
   ClassroomLesson,
@@ -119,7 +119,7 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
                         >
                           {/* Completion Checkmark */}
                           {lesson.is_completed ? (
-                            <CheckCircleFilled
+                            <CircleCheckIcon
                               style={{
                                 color: "#059669",
                                 fontSize: 16,

@@ -11,12 +11,7 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  CreditCardOutlined,
-  PlayCircleOutlined,
-  QrcodeOutlined,
-  ReloadOutlined,
-} from '@ant-design/icons';
+import { CirclePlayIcon, CreditCardIcon, QrCodeIcon, RotateCwIcon } from "../../components/icons";
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../i18n';
@@ -157,7 +152,7 @@ export const MyOrdersPage: React.FC = () => {
             <Button
               type="primary"
               size="small"
-              icon={<QrcodeOutlined />}
+              icon={<QrCodeIcon />}
               onClick={() => navigate(`/checkout/${record.orderCode}`)}
               style={{
                 backgroundColor: '#a3e635',
@@ -175,7 +170,7 @@ export const MyOrdersPage: React.FC = () => {
           return (
             <Button
               size="small"
-              icon={<PlayCircleOutlined />}
+              icon={<CirclePlayIcon />}
               onClick={() => navigate(`/courses/${record.course!.slug}/learn`)}
               style={{ borderRadius: 4 }}
             >
@@ -209,7 +204,7 @@ export const MyOrdersPage: React.FC = () => {
         }}
       >
         <Space align="center">
-          <CreditCardOutlined style={{ fontSize: 24 }} />
+          <CreditCardIcon style={{ fontSize: 24 }} />
           <div>
             <Title level={3} style={{ margin: 0 }}>
               {t('myOrders.title')}
@@ -238,7 +233,7 @@ export const MyOrdersPage: React.FC = () => {
             ]}
           />
           <Button
-            icon={<ReloadOutlined />}
+            icon={<RotateCwIcon />}
             onClick={() => void fetchOrders()}
             style={{ borderRadius: 4 }}
           >

@@ -17,16 +17,7 @@ import {
   Row,
   Col,
 } from 'antd';
-import {
-  PlayCircleOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  UploadOutlined,
-  CheckCircleFilled,
-  SaveOutlined,
-  LinkOutlined,
-  ClockCircleOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, FileTextIcon, Link2Icon, SaveIcon, UploadIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import { createLessonApi, updateLessonApi } from '../../../api/lesson.api';
@@ -307,7 +298,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       open={open}
       title={
         <Space align="center" size="small">
-          <PlayCircleOutlined style={{ color: token.colorText, fontSize: 18 }} />
+          <CirclePlayIcon style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18 }}>
             {isEditing ? t('lessonModal.editTitle') : t('lessonModal.addTitle')}
           </Text>
@@ -323,7 +314,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
         <Button
           key="submit"
           type="primary"
-          icon={<SaveOutlined />}
+          icon={<SaveIcon />}
           loading={submitting || uploading}
           onClick={handleSubmit}
           style={{
@@ -382,7 +373,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 fontWeight: 600,
               }}
             >
-              <PlayCircleOutlined style={{ marginRight: 6 }} /> {t('lessonModal.formatVideo')}
+              <CirclePlayIcon style={{ marginRight: 6 }} /> {t('lessonModal.formatVideo')}
             </Radio.Button>
             <Radio.Button
               value="text"
@@ -395,7 +386,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 fontWeight: 600,
               }}
             >
-              <FileTextOutlined style={{ marginRight: 6 }} /> {t('lessonModal.formatText')}
+              <FileTextIcon style={{ marginRight: 6 }} /> {t('lessonModal.formatText')}
             </Radio.Button>
             <Radio.Button
               value="quiz"
@@ -408,7 +399,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 fontWeight: 600,
               }}
             >
-              <QuestionCircleOutlined style={{ marginRight: 6 }} /> {t('lessonModal.formatQuiz')}
+              <CircleHelpIcon style={{ marginRight: 6 }} /> {t('lessonModal.formatQuiz')}
             </Radio.Button>
           </Radio.Group>
         </Form.Item>
@@ -440,7 +431,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
               accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
             >
               <Button
-                icon={<UploadOutlined />}
+                icon={<UploadIcon />}
                 loading={uploading}
                 style={{
                   borderRadius: 4,
@@ -463,7 +454,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
 
             {!!(uploadedFileName || contentUrl) && !uploading && (
               <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <CheckCircleFilled style={{ color: '#059669' }} />
+                <CircleCheckIcon style={{ color: '#059669' }} />
                 <Text style={{ fontSize: 12 }}>
                   {uploadedFileName
                     ? t('lessonModal.ready', { name: uploadedFileName })
@@ -479,7 +470,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
               style={{ marginTop: 12, marginBottom: 8 }}
             >
               <Input
-                prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
                 placeholder="https://pub-xxxxxx.r2.dev/lessons/videos/lesson.mp4"
                 style={{ borderRadius: 4 }}
                 allowClear
@@ -501,9 +492,9 @@ export const LessonModal: React.FC<LessonModalProps> = ({
             >
               <Space size={8}>
                 {detectedVideoSeconds ? (
-                  <CheckCircleFilled style={{ color: '#16a34a' }} />
+                  <CircleCheckIcon style={{ color: '#16a34a' }} />
                 ) : (
-                  <ClockCircleOutlined style={{ color: token.colorTextSecondary }} />
+                  <ClockIcon style={{ color: token.colorTextSecondary }} />
                 )}
                 <Text
                   style={{
@@ -561,7 +552,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                   <InputNumber
                     min={0}
                     step={1}
-                    prefix={<ClockCircleOutlined style={{ color: token.colorTextSecondary }} />}
+                    prefix={<ClockIcon style={{ color: token.colorTextSecondary }} />}
                     style={{ width: '100%', borderRadius: 4 }}
                     placeholder={t('lessonModal.readingTimePlaceholder')}
                   />
@@ -581,7 +572,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
               accept="application/pdf,.pdf"
             >
               <Button
-                icon={<UploadOutlined />}
+                icon={<UploadIcon />}
                 loading={uploading}
                 size="small"
                 style={{ borderRadius: 4 }}
@@ -602,7 +593,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
               style={{ marginTop: 10, marginBottom: 0 }}
             >
               <Input
-                prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
                 placeholder="https://pub-xxxxxx.r2.dev/lessons/documents/slide.pdf"
                 style={{ borderRadius: 4 }}
                 allowClear
@@ -616,7 +607,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
           <Alert
             type="info"
             showIcon
-            icon={<QuestionCircleOutlined />}
+            icon={<CircleHelpIcon />}
             message={t('lessonModal.quizLinkedTitle')}
             description={t('lessonModal.quizLinkedDesc')}
             style={{ marginBottom: 20, borderRadius: 6 }}

@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { Avatar, Button, Popconfirm, Space, Tag, Typography, theme } from 'antd';
-import {
-  DeleteOutlined,
-  EditOutlined,
-  MessageOutlined,
-  SafetyCertificateOutlined,
-  UserOutlined,
-} from '@ant-design/icons';
+import { MessageSquareIcon, PencilIcon, ShieldCheckIcon, Trash2Icon, UserIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import i18n, { getNumberLocale } from '../../../../i18n';
 import type { LessonCommentItem } from '../../../../types/comment.types';
@@ -142,7 +136,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
         <Avatar
           size={isReply ? 30 : 36}
           src={comment.user.avatar_url || undefined}
-          icon={!comment.user.avatar_url && !authorInitial ? <UserOutlined /> : undefined}
+          icon={!comment.user.avatar_url && !authorInitial ? <UserIcon /> : undefined}
           style={{
             backgroundColor: comment.user.is_course_lecturer ? 'var(--c-success-bg)' : 'var(--c-surface-alt)',
             color: comment.user.is_course_lecturer ? 'var(--c-success-text)' : token.colorText,
@@ -173,7 +167,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
 
             {comment.user.is_course_lecturer && (
               <Tag
-                icon={<SafetyCertificateOutlined />}
+                icon={<ShieldCheckIcon />}
                 style={{
                   margin: 0,
                   borderRadius: 9999,
@@ -249,7 +243,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               <Button
                 type="text"
                 size="small"
-                icon={<MessageOutlined style={{ fontSize: 12 }} />}
+                icon={<MessageSquareIcon style={{ fontSize: 12 }} />}
                 onClick={() => setIsReplying((prev) => !prev)}
                 style={{
                   fontSize: 12.5,
@@ -266,7 +260,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                 <Button
                   type="text"
                   size="small"
-                  icon={<EditOutlined style={{ fontSize: 12 }} />}
+                  icon={<PencilIcon style={{ fontSize: 12 }} />}
                   onClick={() => {
                     setIsEditing(true);
                     setIsReplying(false);
@@ -302,7 +296,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                     type="text"
                     size="small"
                     danger
-                    icon={<DeleteOutlined style={{ fontSize: 12 }} />}
+                    icon={<Trash2Icon style={{ fontSize: 12 }} />}
                     style={{
                       fontSize: 12.5,
                       padding: '0 6px',

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Row, Col, Typography, Tag, Button, theme } from 'antd';
-import { SolutionOutlined } from '@ant-design/icons';
+import { ClipboardListIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../context/useAuth';
 
@@ -66,7 +66,7 @@ export const TeachWithUsSection: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
-                  icon={<SolutionOutlined />}
+                  icon={<ClipboardListIcon />}
                   style={{
                     height: 'auto',
                     minHeight: 46,

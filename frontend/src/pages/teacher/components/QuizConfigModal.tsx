@@ -17,14 +17,7 @@ import {
 } from "antd";
 import { useTranslation } from "react-i18next";
 import i18n from "../../../i18n";
-import {
-  SettingOutlined,
-  PlusOutlined,
-  DeleteOutlined,
-  SaveOutlined,
-  BookOutlined,
-  ClockCircleOutlined,
-} from "@ant-design/icons";
+import { BookIcon, ClockIcon, PlusIcon, SaveIcon, SettingsIcon, Trash2Icon } from "../../../components/icons";
 import {
   getLessonQuizApi,
   upsertLessonQuizApi,
@@ -204,7 +197,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               justifyContent: "center",
             }}
           >
-            <SettingOutlined style={{ color: "#2563eb", fontSize: 16 }} />
+            <SettingsIcon style={{ color: "#2563eb", fontSize: 16 }} />
           </div>
           <div>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>
@@ -226,7 +219,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
         <Button
           key="save"
           type="primary"
-          icon={<SaveOutlined />}
+          icon={<SaveIcon />}
           loading={saving}
           onClick={() => void handleSave()}
           style={{
@@ -303,7 +296,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               name="time_limit_minutes"
               label={
                 <Text strong>
-                  <ClockCircleOutlined style={{ marginRight: 4 }} />{" "}
+                  <ClockIcon style={{ marginRight: 4 }} />{" "}
                   {t("timeLimit")}
                 </Text>
               }
@@ -427,7 +420,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           {/* Question Rules Section */}
           <Divider titlePlacement="start" style={{ margin: "16px 0 20px 0" }}>
             <Space size="small">
-              <BookOutlined style={{ color: token.colorPrimary }} />
+              <BookIcon style={{ color: token.colorPrimary }} />
               <Text strong style={{ fontSize: 14 }}>
                 {t("rulesTitle")}
               </Text>
@@ -479,7 +472,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                       <Button
                         type="text"
                         danger
-                        icon={<DeleteOutlined />}
+                        icon={<Trash2Icon />}
                         onClick={() => remove(name)}
                         size="small"
                       >
@@ -670,7 +663,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                       topic: undefined,
                     })
                   }
-                  icon={<PlusOutlined />}
+                  icon={<PlusIcon />}
                   disabled={banks.length === 0}
                   style={{
                     borderRadius: 4,

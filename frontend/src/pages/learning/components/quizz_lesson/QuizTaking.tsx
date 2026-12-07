@@ -9,10 +9,7 @@ import {
   Popconfirm,
   theme,
 } from 'antd';
-import {
-  ArrowLeftOutlined,
-  ArrowRightOutlined,
-} from '@ant-design/icons';
+import { ArrowLeftIcon, ArrowRightIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type { QuizTakingProps } from './types';
 import { QuizTimer } from './QuizTimer';
@@ -179,7 +176,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
         >
           <Button
             disabled={currentQuestionIndex === 0}
-            icon={<ArrowLeftOutlined />}
+            icon={<ArrowLeftIcon />}
             onClick={() => onQuestionIndexChange((prev) => prev - 1)}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
@@ -196,7 +193,7 @@ export const QuizTaking: React.FC<QuizTakingProps> = ({
                   fontWeight: 700,
                 }}
               >
-                {t('common:actions.next')} <ArrowRightOutlined />
+                {t('common:actions.next')} <ArrowRightIcon />
               </Button>
             ) : null}
 

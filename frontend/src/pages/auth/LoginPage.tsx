@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Form, Input, Button, Card, Typography, Alert, App, theme } from 'antd';
-import { MailOutlined, LockOutlined, ArrowRightOutlined, LoginOutlined } from '@ant-design/icons';
+import { ArrowRightIcon, LockIcon, LogInIcon, MailIcon } from "../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/useAuth';
@@ -77,7 +77,7 @@ export const LoginPage: React.FC = () => {
             marginBottom: 12,
           }}
         >
-          <LoginOutlined style={{ fontSize: 24, color: 'var(--c-ink-fixed)' }} />
+          <LogInIcon style={{ fontSize: 24, color: 'var(--c-ink-fixed)' }} />
         </div>
 
         <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
@@ -120,7 +120,7 @@ export const LoginPage: React.FC = () => {
         >
           <Input
             size="large"
-            prefix={<MailOutlined style={{ color: token.colorTextSecondary }} />}
+            prefix={<MailIcon style={{ color: token.colorTextSecondary }} />}
             placeholder="example@domain.com"
             autoComplete="email"
             style={{ borderRadius: token.borderRadius }}
@@ -134,7 +134,7 @@ export const LoginPage: React.FC = () => {
         >
           <Input.Password
             size="large"
-            prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
+            prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
             placeholder="••••••••"
             autoComplete="current-password"
             style={{ borderRadius: token.borderRadius }}
@@ -148,7 +148,7 @@ export const LoginPage: React.FC = () => {
             size="large"
             block
             loading={loading}
-            icon={<ArrowRightOutlined />}
+            icon={<ArrowRightIcon />}
             iconPosition="end"
             style={{
               height: 46,

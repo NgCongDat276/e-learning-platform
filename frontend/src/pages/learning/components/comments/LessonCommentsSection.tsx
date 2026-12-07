@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { App, Button, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
-import { CommentOutlined, DownOutlined } from '@ant-design/icons';
+import { ChevronDownIcon, MessageCircleIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../context/useAuth';
 import { useSocket } from '../../../../context/useSocket';
@@ -314,7 +314,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         }}
       >
         <Space size={10} align="center">
-          <CommentOutlined
+          <MessageCircleIcon
             style={{
               fontSize: 20,
               color: token.colorText,
@@ -407,7 +407,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
           {page < totalPages && (
             <div style={{ textAlign: 'center', marginTop: 20 }}>
               <Button
-                icon={<DownOutlined />}
+                icon={<ChevronDownIcon />}
                 loading={loadingMore}
                 onClick={() => void fetchComments(page + 1, true)}
                 style={{

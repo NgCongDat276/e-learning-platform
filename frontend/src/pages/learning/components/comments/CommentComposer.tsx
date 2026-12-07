@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Avatar, Button, Input, Space, Typography, theme } from 'antd';
-import { SendOutlined, UserOutlined } from '@ant-design/icons';
+import { SendIcon, UserIcon } from "../../../../components/icons";
 import { Trans, useTranslation } from 'react-i18next';
 
 const { TextArea } = Input;
@@ -69,7 +69,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
         <Avatar
           size={compact ? 32 : 38}
           src={userAvatar || undefined}
-          icon={!userAvatar && !userInitial ? <UserOutlined /> : undefined}
+          icon={!userAvatar && !userInitial ? <UserIcon /> : undefined}
           style={{
             backgroundColor: 'var(--c-warning-bg)',
             color: token.colorText,
@@ -142,7 +142,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
             <Button
               type="primary"
               size={compact ? 'small' : 'middle'}
-              icon={<SendOutlined />}
+              icon={<SendIcon />}
               loading={submitting}
               disabled={!trimmed}
               onClick={() => void handleSubmit()}

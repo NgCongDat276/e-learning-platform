@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton, Empty, theme } from 'antd';
-import { PlayCircleOutlined, BookOutlined, UserOutlined } from '@ant-design/icons';
+import { BookIcon, CirclePlayIcon, UserIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type { Course } from '../../../types/course.types';
 import { getDegreeLabel } from '../../../constants/degree-labels';
@@ -266,7 +266,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         <Avatar
                           size={28}
                           src={course.users?.avatar_url || undefined}
-                          icon={<UserOutlined />}
+                          icon={<UserIcon />}
                           style={{
                             backgroundColor: token.colorPrimary,
                             color: 'var(--c-ink-fixed)',
@@ -304,7 +304,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                           {formatPrice(course.price)}
                         </Text>
                         <Text type="secondary" style={{ fontSize: 11 }}>
-                          <BookOutlined style={{ marginRight: 4 }} />
+                          <BookIcon style={{ marginRight: 4 }} />
                           {t('featured.chapters', { count: chaptersCount })} {enrollmentsCount > 0 ? `· ${t('featured.enrolled', { count: enrollmentsCount })}` : ''}
                         </Text>
                       </div>
@@ -313,7 +313,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         <Button
                           type="primary"
                           size="small"
-                          icon={<PlayCircleOutlined />}
+                          icon={<CirclePlayIcon />}
                           style={{
                             fontWeight: 600,
                             borderRadius: token.borderRadius,
@@ -339,7 +339,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
         <Link to="/courses" style={{ display: 'inline-block', maxWidth: '100%' }}>
           <Button
             size="large"
-            icon={<BookOutlined />}
+            icon={<BookIcon />}
             style={{
               height: 'auto',
               minHeight: 48,

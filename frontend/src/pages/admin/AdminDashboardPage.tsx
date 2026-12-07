@@ -1,11 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Card, Col, Row, Space, Tabs, Typography, theme } from 'antd';
-import {
-  BarChartOutlined,
-  BookOutlined,
-  // CheckSquareOutlined,
-  TeamOutlined,
-} from '@ant-design/icons';
+import { BookIcon, ChartColumnIcon, UsersIcon } from "../../components/icons";
 import dayjs, { Dayjs } from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -105,7 +100,7 @@ export const AdminDashboardPage: React.FC = () => {
       >
         <div>
           <Space size={10} align="center">
-            <BarChartOutlined style={{ fontSize: 24, color: token.colorText }} />
+            <ChartColumnIcon style={{ fontSize: 24, color: token.colorText }} />
             <Title level={2} style={{ margin: 0 }}>
               {t('page.title')}
             </Title>
@@ -173,7 +168,7 @@ export const AdminDashboardPage: React.FC = () => {
               key: 'courses',
               label: (
                 <Space size={6}>
-                  <BookOutlined />
+                  <BookIcon />
                   <span>{t('page.tabs.courses')}</span>
                 </Space>
               ),
@@ -183,7 +178,7 @@ export const AdminDashboardPage: React.FC = () => {
               key: 'lecturers',
               label: (
                 <Space size={6}>
-                  <TeamOutlined />
+                  <UsersIcon />
                   <span>{t('page.tabs.lecturers')}</span>
                 </Space>
               ),
@@ -193,7 +188,7 @@ export const AdminDashboardPage: React.FC = () => {
             //   key: 'learning-quality',
             //   label: (
             //     <Space size={6}>
-            //       <CheckSquareOutlined />
+            //       <SquareCheckIcon />
             //       <span>Chất lượng Quiz &amp; Tiến độ</span>
             //     </Space>
             //   ),

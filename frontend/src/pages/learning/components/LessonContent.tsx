@@ -1,11 +1,6 @@
 import React, { useState } from "react";
 import { Typography, Space, Button, Tag, theme } from "antd";
-import {
-  CheckCircleFilled,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  FileTextOutlined,
-} from "@ant-design/icons";
+import { CircleCheckIcon, ClockIcon, FileTextIcon } from "../../../components/icons";
 import { useTranslation } from "react-i18next";
 import type {
   ClassroomLesson,
@@ -106,7 +101,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
 
             {lesson.duration_seconds ? (
               <Space size={4}>
-                <ClockCircleOutlined
+                <ClockIcon
                   style={{ color: token.colorTextSecondary, fontSize: 12 }}
                 />
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -141,7 +136,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 gap: 6,
               }}
             >
-              <CheckCircleFilled style={{ color: "#059669" }} />
+              <CircleCheckIcon style={{ color: "#059669" }} />
               {t("lessonContent.assessmentPassed")}
             </Tag>
           ) : null
@@ -151,9 +146,9 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             loading={togglingCompletion}
             icon={
               lesson.is_completed ? (
-                <CheckCircleFilled style={{ color: "#059669" }} />
+                <CircleCheckIcon style={{ color: "#059669" }} />
               ) : (
-                <CheckCircleOutlined />
+                <CircleCheckIcon />
               )
             }
             onClick={onToggleComplete}
@@ -238,7 +233,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 justifyContent: "center",
               }}
             >
-              <FileTextOutlined style={{ fontSize: 22, color: "var(--c-success-text)" }} />
+              <FileTextIcon style={{ fontSize: 22, color: "var(--c-success-text)" }} />
             </div>
             <div>
               <Text

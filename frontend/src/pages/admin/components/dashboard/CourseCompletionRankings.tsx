@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, Col, Empty, Row, Skeleton, Space, Typography, theme } from 'antd';
-import { FallOutlined, RiseOutlined } from '@ant-design/icons';
+import { TrendingDownIcon, TrendingUpIcon } from "../../../../components/icons";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -58,9 +58,9 @@ const RankListCard: React.FC<RankListCardProps> = ({
       <div style={{ marginBottom: 14 }}>
         <Space size={8} align="center">
           {isHighest ? (
-            <RiseOutlined style={{ fontSize: 16, color: token.colorSuccess }} />
+            <TrendingUpIcon style={{ fontSize: 16, color: token.colorSuccess }} />
           ) : (
-            <FallOutlined style={{ fontSize: 16, color: token.colorError }} />
+            <TrendingDownIcon style={{ fontSize: 16, color: token.colorError }} />
           )}
           <Title level={5} style={{ margin: 0 }}>
             {title}

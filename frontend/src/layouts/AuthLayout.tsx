@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { Typography, Space, theme, Row, Col } from 'antd';
-import { BookOutlined, ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftIcon, BookIcon } from "../components/icons";
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +37,7 @@ export const AuthLayout: React.FC = () => {
       >
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
           <Space size="small" align="center">
-            <BookOutlined style={{ fontSize: 22, color: token.colorText }} />
+            <BookIcon style={{ fontSize: 22, color: token.colorText }} />
             <Text strong style={{ fontSize: 17, letterSpacing: -0.5, color: token.colorText }}>
               EDUTECH{' '}
               <span
@@ -70,7 +70,7 @@ export const AuthLayout: React.FC = () => {
               textDecoration: 'none',
             }}
           >
-            <ArrowLeftOutlined /> {t('authLayout.backToHome')}
+            <ArrowLeftIcon /> {t('authLayout.backToHome')}
           </Link>
         </Space>
       </header>

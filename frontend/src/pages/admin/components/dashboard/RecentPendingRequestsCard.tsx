@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button, Card, Empty, List, Skeleton, Tag, Typography, theme } from 'antd';
-import { ArrowRightOutlined, SolutionOutlined } from '@ant-design/icons';
+import { ArrowRightIcon, ClipboardListIcon } from "../../../../components/icons";
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
@@ -39,13 +39,13 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
         }}
       >
         <Title level={5} style={{ margin: 0 }}>
-          <SolutionOutlined style={{ marginRight: 8 }} />
+          <ClipboardListIcon style={{ marginRight: 8 }} />
           {t('pendingRequests.title')}
         </Title>
         <Button
           type="primary"
           size="small"
-          icon={<ArrowRightOutlined />}
+          icon={<ArrowRightIcon />}
           onClick={() => navigate('/admin/users')}
           style={{
             borderRadius: 4,

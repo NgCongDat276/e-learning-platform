@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Skeleton, Result, Button, App, theme } from 'antd';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftIcon } from "../../components/icons";
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
@@ -314,7 +314,7 @@ export const LearningPage: React.FC = () => {
               <Button
                 type="primary"
                 size="large"
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 style={{
                   backgroundColor: token.colorPrimary,
                   color: 'var(--c-ink-fixed)',
@@ -355,7 +355,7 @@ export const LearningPage: React.FC = () => {
               <Button
                 type="primary"
                 size="large"
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 style={{
                   backgroundColor: token.colorPrimary,
                   color: 'var(--c-ink-fixed)',

@@ -2,11 +2,7 @@ import React from 'react';
 import { Button, Typography, Space, Tag, theme } from 'antd';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import {
-  RocketOutlined,
-  SolutionOutlined,
-  SafetyCertificateOutlined,
-} from '@ant-design/icons';
+import { ClipboardListIcon, RocketIcon, ShieldCheckIcon } from "../../../components/icons";
 
 const { Title, Paragraph } = Typography;
 
@@ -85,7 +81,7 @@ export const HeroSection: React.FC = () => {
           <Button
             type="primary"
             size="large"
-            icon={<RocketOutlined />}
+            icon={<RocketIcon />}
             style={{
               height: 48,
               padding: '0 32px',
@@ -100,7 +96,7 @@ export const HeroSection: React.FC = () => {
         <a href="#teach-with-us">
           <Button
             size="large"
-            icon={<SolutionOutlined />}
+            icon={<ClipboardListIcon />}
             style={{
               height: 48,
               padding: '0 28px',
@@ -131,7 +127,7 @@ export const HeroSection: React.FC = () => {
         }}
       >
         <Space size={8}>
-          <SafetyCertificateOutlined style={{ color: '#2563eb', fontSize: 16 }} />
+          <ShieldCheckIcon style={{ color: '#2563eb', fontSize: 16 }} />
           <span>
             <Trans i18nKey="hero.vetted" ns="home" components={{ strong: <strong /> }} />
           </span>

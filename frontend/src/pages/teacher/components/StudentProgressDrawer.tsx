@@ -14,16 +14,7 @@ import {
 } from 'antd';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
-import {
-  UserOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  PlayCircleOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  CloseCircleFilled,
-  MinusCircleOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, CircleHelpIcon, CircleMinusIcon, CirclePlayIcon, CircleXIcon, ClockIcon, FileTextIcon, UserIcon } from "../../../components/icons";
 import type {
   CourseStudentItem,
   StudentLessonBreakdownItem,
@@ -91,7 +82,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
           <Avatar
             size={42}
             src={student.avatar_url || undefined}
-            icon={!student.avatar_url ? <UserOutlined /> : undefined}
+            icon={!student.avatar_url ? <UserIcon /> : undefined}
             style={{
               backgroundColor: 'var(--c-warning-bg)',
               color: token.colorText,
@@ -265,11 +256,11 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                 const isLast = idx === ch.items.length - 1;
                 const typeIcon =
                   item.lessonType === 'video' ? (
-                    <PlayCircleOutlined style={{ color: '#2563eb' }} />
+                    <CirclePlayIcon style={{ color: '#2563eb' }} />
                   ) : item.lessonType === 'quiz' ? (
-                    <QuestionCircleOutlined style={{ color: '#d97706' }} />
+                    <CircleHelpIcon style={{ color: '#d97706' }} />
                   ) : (
-                    <FileTextOutlined style={{ color: '#059669' }} />
+                    <FileTextIcon style={{ color: '#059669' }} />
                   );
 
                 return (
@@ -339,7 +330,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                       {item.lessonType === 'quiz' ? (
                         item.quizAttemptsCount === 0 ? (
                           <Tag
-                            icon={<MinusCircleOutlined />}
+                            icon={<CircleMinusIcon />}
                             style={{
                               margin: 0,
                               borderRadius: 9999,
@@ -350,7 +341,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                           </Tag>
                         ) : item.quizPassed ? (
                           <Tag
-                            icon={<CheckCircleFilled />}
+                            icon={<CircleCheckIcon />}
                             style={{
                               margin: 0,
                               borderRadius: 9999,
@@ -364,7 +355,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                           </Tag>
                         ) : (
                           <Tag
-                            icon={<CloseCircleFilled />}
+                            icon={<CircleXIcon />}
                             style={{
                               margin: 0,
                               borderRadius: 9999,
@@ -379,7 +370,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         )
                       ) : item.isCompleted ? (
                         <Tag
-                          icon={<CheckCircleFilled />}
+                          icon={<CircleCheckIcon />}
                           style={{
                             margin: 0,
                             borderRadius: 9999,
@@ -393,7 +384,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         </Tag>
                       ) : item.lastWatchedPosition > 0 ? (
                         <Tag
-                          icon={<ClockCircleOutlined />}
+                          icon={<ClockIcon />}
                           style={{
                             margin: 0,
                             borderRadius: 9999,
@@ -407,7 +398,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         </Tag>
                       ) : (
                         <Tag
-                          icon={<MinusCircleOutlined />}
+                          icon={<CircleMinusIcon />}
                           style={{
                             margin: 0,
                             borderRadius: 9999,

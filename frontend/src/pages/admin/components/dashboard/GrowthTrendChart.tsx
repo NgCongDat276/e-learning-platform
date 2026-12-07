@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Card, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
-import { LineChartOutlined } from '@ant-design/icons';
+import { ChartLineIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 import type {
   AdminOverviewData,
@@ -84,7 +84,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
       >
         <div>
           <Space size={8}>
-            <LineChartOutlined style={{ fontSize: 16, color: token.colorText }} />
+            <ChartLineIcon style={{ fontSize: 16, color: token.colorText }} />
             <Title level={5} style={{ margin: 0 }}>
               {t('trend.title')}
             </Title>

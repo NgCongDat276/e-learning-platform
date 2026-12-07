@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button } from 'antd';
-import { MoonOutlined, SunOutlined } from '@ant-design/icons';
+import { MoonIcon, SunIcon } from "./icons";
 import { useTranslation } from 'react-i18next';
 import { useThemeMode } from '../theme/useThemeMode';
 
@@ -14,7 +14,7 @@ export const ThemeToggle: React.FC = () => {
       type="text"
       aria-label={t(isDark ? 'theme.switchToLight' : 'theme.switchToDark')}
       title={t(isDark ? 'theme.switchToLight' : 'theme.switchToDark')}
-      icon={isDark ? <SunOutlined /> : <MoonOutlined />}
+      icon={isDark ? <SunIcon /> : <MoonIcon />}
       onClick={toggleMode}
     />
   );

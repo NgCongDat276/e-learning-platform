@@ -16,11 +16,7 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  PercentageOutlined,
-  SaveOutlined,
-  UndoOutlined,
-} from '@ant-design/icons';
+import { PercentIcon, SaveIcon, Undo2Icon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../../i18n';
@@ -240,7 +236,7 @@ export const CommissionSettingsTab: React.FC = () => {
           <Button
             size="small"
             type="primary"
-            icon={<SaveOutlined />}
+            icon={<SaveIcon />}
             loading={savingRowId === r.id}
             onClick={() =>
               void handleSaveLecturerRate(r.id, lecturerDrafts[r.id] ?? null)
@@ -258,7 +254,7 @@ export const CommissionSettingsTab: React.FC = () => {
           {r.platformFeeRate !== null && (
             <Button
               size="small"
-              icon={<UndoOutlined />}
+              icon={<Undo2Icon />}
               loading={savingRowId === r.id}
               onClick={() => void handleSaveLecturerRate(r.id, null)}
               style={{ borderRadius: 4 }}
@@ -327,7 +323,7 @@ export const CommissionSettingsTab: React.FC = () => {
           <Button
             size="small"
             type="primary"
-            icon={<SaveOutlined />}
+            icon={<SaveIcon />}
             loading={savingRowId === r.id}
             onClick={() =>
               void handleSaveCourseRate(r.id, courseDrafts[r.id] ?? null)
@@ -345,7 +341,7 @@ export const CommissionSettingsTab: React.FC = () => {
           {r.platformFeeRate !== null && (
             <Button
               size="small"
-              icon={<UndoOutlined />}
+              icon={<Undo2Icon />}
               loading={savingRowId === r.id}
               onClick={() => void handleSaveCourseRate(r.id, null)}
               style={{ borderRadius: 4 }}
@@ -370,7 +366,7 @@ export const CommissionSettingsTab: React.FC = () => {
       <Card
         title={
           <Space>
-            <PercentageOutlined />
+            <PercentIcon />
             <span>{t('commission.global.title')}</span>
           </Space>
         }
@@ -442,7 +438,7 @@ export const CommissionSettingsTab: React.FC = () => {
 
               <Button
                 type="primary"
-                icon={<SaveOutlined />}
+                icon={<SaveIcon />}
                 loading={savingGlobal}
                 onClick={() => void handleSaveGlobal()}
                 style={{

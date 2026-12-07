@@ -17,21 +17,7 @@ import {
   theme,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import {
-  PlusOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  BookOutlined,
-  TeamOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  EyeOutlined,
-  GlobalOutlined,
-  StopOutlined,
-  UnorderedListOutlined,
-} from '@ant-design/icons';
+import { BanIcon, BookIcon, CircleCheckIcon, ClockIcon, EyeIcon, GlobeIcon, ListIcon, PencilIcon, PlusIcon, RotateCwIcon, SearchIcon, Trash2Icon, UsersIcon } from "../../components/icons";
 import { Link } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -252,7 +238,7 @@ export const TeacherCoursesPage: React.FC = () => {
       case 'published':
         return (
           <Tag
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             style={{
               backgroundColor: 'var(--c-success-bg)',
               color: '#059669',
@@ -268,7 +254,7 @@ export const TeacherCoursesPage: React.FC = () => {
       case 'hidden':
         return (
           <Tag
-            icon={<StopOutlined />}
+            icon={<BanIcon />}
             style={{
               backgroundColor: 'var(--c-surface-sunken)',
               color: token.colorTextSecondary,
@@ -285,7 +271,7 @@ export const TeacherCoursesPage: React.FC = () => {
       default:
         return (
           <Tag
-            icon={<ClockCircleOutlined />}
+            icon={<ClockIcon />}
             style={{
               backgroundColor: 'var(--c-warning-bg)',
               color: 'var(--c-warning-text)',
@@ -347,7 +333,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 flexShrink: 0,
               }}
             >
-              <BookOutlined style={{ fontSize: 24, color: token.colorTextSecondary }} />
+              <BookIcon style={{ fontSize: 24, color: token.colorTextSecondary }} />
             </div>
           )}
           <div>
@@ -395,7 +381,7 @@ export const TeacherCoursesPage: React.FC = () => {
       render: (_, record) => (
         <Space direction="vertical" size={2}>
           <Space size="small">
-            <BookOutlined style={{ color: token.colorTextSecondary }} />
+            <BookIcon style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
               <Trans
                 i18nKey="list.chapters"
@@ -416,7 +402,7 @@ export const TeacherCoursesPage: React.FC = () => {
                   color: token.colorText,
                 }}
               >
-                <TeamOutlined style={{ color: token.colorTextSecondary }} />
+                <UsersIcon style={{ color: token.colorTextSecondary }} />
                 <Text style={{ fontSize: 13, textDecoration: 'underline' }}>
                   <Trans
                     i18nKey="list.students"
@@ -451,14 +437,14 @@ export const TeacherCoursesPage: React.FC = () => {
             {/* View live/preview */}
             <Tooltip title={t('list.previewTooltip')}>
               <Link to={`/courses/${record.slug}`} target="_blank">  
-                <Button size="small" icon={<EyeOutlined />} style={{ borderRadius: 4 }} />
+                <Button size="small" icon={<EyeIcon />} style={{ borderRadius: 4 }} />
               </Link>
             </Tooltip>
 
             {/* Curriculum Builder */}
             <Tooltip title={t('list.builderTooltip')}>
               <Link to={`/teacher/courses/${record.id}/builder`}>
-                <Button size="small" icon={<UnorderedListOutlined />} style={{ borderRadius: 4 }} />
+                <Button size="small" icon={<ListIcon />} style={{ borderRadius: 4 }} />
               </Link>
             </Tooltip>
 
@@ -467,7 +453,7 @@ export const TeacherCoursesPage: React.FC = () => {
               <Link to={`/teacher/courses/${record.id}/students`}>
                 <Button
                   size="small"
-                  icon={<TeamOutlined />}
+                  icon={<UsersIcon />}
                   style={{
                     borderRadius: 4,
                     backgroundColor: 'var(--c-success-bg)',
@@ -482,7 +468,7 @@ export const TeacherCoursesPage: React.FC = () => {
             <Tooltip title={t('list.editTooltip')}>
               <Button
                 size="small"
-                icon={<EditOutlined />}
+                icon={<PencilIcon />}
                 onClick={() => handleOpenEditModal(record)}
                 style={{ borderRadius: 4 }}
               />
@@ -513,7 +499,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 <Button
                   size="small"
                   loading={isActionLoading}
-                  icon={willPublish ? <GlobalOutlined /> : <ClockCircleOutlined />}
+                  icon={willPublish ? <GlobeIcon /> : <ClockIcon />}
                   style={{
                     borderRadius: 4,
                     borderColor: willPublish ? '#059669' : undefined,
@@ -537,7 +523,7 @@ export const TeacherCoursesPage: React.FC = () => {
                   size="small"
                   danger
                   loading={isActionLoading}
-                  icon={<DeleteOutlined />}
+                  icon={<Trash2Icon />}
                   style={{ borderRadius: 4 }}
                 />
               </Tooltip>
@@ -565,7 +551,7 @@ export const TeacherCoursesPage: React.FC = () => {
             border: `1px solid ${token.colorBorder}`,
           }}
         >
-          <BookOutlined style={{ fontSize: 28, color: token.colorTextSecondary }} />
+          <BookIcon style={{ fontSize: 28, color: token.colorTextSecondary }} />
         </div>
         <Title level={4} style={{ margin: '0 0 8px', color: token.colorText }}>
           {isFiltered ? t('list.emptyFilteredTitle') : t('list.emptyTitle')}
@@ -582,7 +568,7 @@ export const TeacherCoursesPage: React.FC = () => {
         ) : (
           <Button
             type="primary"
-            icon={<PlusOutlined />}
+            icon={<PlusIcon />}
             onClick={handleOpenCreateModal}
             style={{
               backgroundColor: token.colorPrimary,
@@ -615,7 +601,7 @@ export const TeacherCoursesPage: React.FC = () => {
       >
         <div>
           <Space direction="horizontal" size="small" style={{ marginBottom: 6 }}>
-            <BookOutlined style={{ color: token.colorPrimary, fontSize: 18 }} />
+            <BookIcon style={{ color: token.colorPrimary, fontSize: 18 }} />
             <Text
               strong
               style={{
@@ -655,7 +641,7 @@ export const TeacherCoursesPage: React.FC = () => {
         {/* Primary CTA: Create Course */}
         <Button
           type="primary"
-          icon={<PlusOutlined />}
+          icon={<PlusIcon />}
           size="large"
           onClick={handleOpenCreateModal}
           style={{
@@ -782,7 +768,7 @@ export const TeacherCoursesPage: React.FC = () => {
             <Space wrap size="middle">
               <Input
                 placeholder={t('list.searchPlaceholder')}
-                prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+                prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onPressEnter={handleSearch}
@@ -829,7 +815,7 @@ export const TeacherCoursesPage: React.FC = () => {
 
               {(searchKeyword || levelFilter !== 'all' || statusFilter !== 'all') && (
                 <Button
-                  icon={<ReloadOutlined />}
+                  icon={<RotateCwIcon />}
                   onClick={handleResetFilters}
                   style={{ borderRadius: 4 }}
                 >

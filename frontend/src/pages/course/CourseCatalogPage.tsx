@@ -16,14 +16,7 @@ import {
   theme,
   App,
 } from 'antd';
-import {
-  SearchOutlined,
-  BookOutlined,
-  UserOutlined,
-  ArrowRightOutlined,
-  ReloadOutlined,
-  FilterOutlined,
-} from '@ant-design/icons';
+import { ArrowRightIcon, BookIcon, FilterIcon, RotateCwIcon, SearchIcon, UserIcon } from "../../components/icons";
 import { Link, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -285,7 +278,7 @@ export const CourseCatalogPage: React.FC = () => {
           <Col xs={24} md={10} lg={8}>
             <Input
               size="middle"
-              prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+              prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
               placeholder={t('catalog.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -347,7 +340,7 @@ export const CourseCatalogPage: React.FC = () => {
             <Space size="small">
               {/* <Button
                 type="primary"
-                icon={<SearchOutlined />}
+                icon={<SearchIcon />}
                 onClick={() => triggerSearch(1, searchTerm, selectedLevel, selectedSort)}
                 style={{
                   backgroundColor: token.colorPrimary,
@@ -361,7 +354,7 @@ export const CourseCatalogPage: React.FC = () => {
                 Search
               </Button> */}
               <Button
-                icon={<ReloadOutlined />}
+                icon={<RotateCwIcon />}
                 onClick={handleResetFilters}
                 title={t('catalog.resetFilters')}
                 style={{ borderRadius: 4 }}
@@ -392,7 +385,7 @@ export const CourseCatalogPage: React.FC = () => {
           </Text>
           {(searchTerm || selectedLevel !== 'all' || priceType !== 'all') && (
             <Tag
-              icon={<FilterOutlined />}
+              icon={<FilterIcon />}
               closable
               onClose={handleResetFilters}
               style={{ borderRadius: 9999, margin: 0 }}
@@ -565,7 +558,7 @@ export const CourseCatalogPage: React.FC = () => {
                       <Avatar
                         size={28}
                         src={course.users?.avatar_url || undefined}
-                        icon={<UserOutlined />}
+                        icon={<UserIcon />}
                         style={{
                           backgroundColor: token.colorPrimary,
                           color: 'var(--c-ink-fixed)',
@@ -603,7 +596,7 @@ export const CourseCatalogPage: React.FC = () => {
                         {formatPrice(course.price)}
                       </Text>
                       <Text type="secondary" style={{ fontSize: 12 }}>
-                        <BookOutlined style={{ marginRight: 4 }} />
+                        <BookIcon style={{ marginRight: 4 }} />
                         {t('chapters', { count: chaptersCount })}
                         {studentsCount > 0 ? ` · ${t('enrolled', { count: studentsCount })}` : ''}
                       </Text>
@@ -613,7 +606,7 @@ export const CourseCatalogPage: React.FC = () => {
                       <Button
                         type="primary"
                         size="small"
-                        icon={<ArrowRightOutlined />}
+                        icon={<ArrowRightIcon />}
                         style={{
                           fontWeight: 600,
                           borderRadius: 4,

@@ -14,19 +14,7 @@ import {
   Drawer,
 } from "antd";
 import type { MenuProps } from "antd";
-import {
-  BookOutlined,
-  UserOutlined,
-  LogoutOutlined,
-  DashboardOutlined,
-  AppstoreOutlined,
-  TeamOutlined,
-  ReadOutlined,
-  CreditCardOutlined,
-  WalletOutlined,
-  DollarOutlined,
-  MenuOutlined,
-} from "@ant-design/icons";
+import { BookIcon, BookOpenIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LayoutGridIcon, LogOutIcon, MenuIcon, UserIcon, UsersIcon, WalletIcon } from "../components/icons";
 import { useAuth } from "../context/useAuth";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
@@ -102,34 +90,34 @@ export const MainLayout: React.FC = () => {
     { type: "divider" },
     {
       key: "profile",
-      icon: <UserOutlined />,
+      icon: <UserIcon />,
       label: <Link to="/profile">{t("userMenu.profile")}</Link>,
     },
     {
       key: "my-courses",
-      icon: <ReadOutlined />,
+      icon: <BookOpenIcon />,
       label: <Link to="/my-courses">{t("nav.myCourses")}</Link>,
     },
     {
       key: "my-orders",
-      icon: <CreditCardOutlined />,
+      icon: <CreditCardIcon />,
       label: <Link to="/my-orders">{t("userMenu.myOrders")}</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
-            icon: <DashboardOutlined />,
+            icon: <LayoutDashboardIcon />,
             label: <Link to="/admin/dashboard">{t("userMenu.adminDashboard")}</Link>,
           },
           {
             key: "admin-users",
-            icon: <TeamOutlined />,
+            icon: <UsersIcon />,
             label: <Link to="/admin/users">{t("nav.userManagement")}</Link>,
           },
           {
             key: "admin-finance",
-            icon: <DollarOutlined />,
+            icon: <DollarSignIcon />,
             label: <Link to="/admin/finance">{t("nav.financePayouts")}</Link>,
           },
         ]
@@ -138,12 +126,12 @@ export const MainLayout: React.FC = () => {
       ? [
           {
             key: "teacher-courses",
-            icon: <DashboardOutlined />,
+            icon: <LayoutDashboardIcon />,
             label: <Link to="/teacher/courses">{t("nav.teachingWorkspace")}</Link>,
           },
           {
             key: "teacher-revenue",
-            icon: <WalletOutlined />,
+            icon: <WalletIcon />,
             label: <Link to="/teacher/revenue">{t("nav.revenueWallet")}</Link>,
           },
         ]
@@ -152,7 +140,7 @@ export const MainLayout: React.FC = () => {
     {
       key: "logout",
       danger: true,
-      icon: <LogoutOutlined />,
+      icon: <LogOutIcon />,
       label: t("userMenu.signOut"),
       onClick: handleLogout,
     },
@@ -161,19 +149,19 @@ export const MainLayout: React.FC = () => {
   const navMenuItems: MenuProps["items"] = [
     {
       key: "/",
-      icon: <AppstoreOutlined />,
+      icon: <LayoutGridIcon />,
       label: <Link to="/">{t("nav.home")}</Link>,
     },
     {
       key: "/courses",
-      icon: <BookOutlined />,
+      icon: <BookIcon />,
       label: <Link to="/courses">{t("nav.courses")}</Link>,
     },
     ...(isAuthenticated
       ? [
           {
             key: "/my-courses",
-            icon: <ReadOutlined />,
+            icon: <BookOpenIcon />,
             label: <Link to="/my-courses">{t("nav.myCourses")}</Link>,
           },
         ]
@@ -182,12 +170,12 @@ export const MainLayout: React.FC = () => {
       ? [
           {
             key: "/teacher/courses",
-            icon: <DashboardOutlined />,
+            icon: <LayoutDashboardIcon />,
             label: <Link to="/teacher/courses">{t("nav.teachingWorkspace")}</Link>,
           },
           {
             key: "/teacher/revenue",
-            icon: <WalletOutlined />,
+            icon: <WalletIcon />,
             label: <Link to="/teacher/revenue">{t("nav.revenueWallet")}</Link>,
           },
         ]
@@ -196,17 +184,17 @@ export const MainLayout: React.FC = () => {
       ? [
           {
             key: "/admin/dashboard",
-            icon: <DashboardOutlined />,
+            icon: <LayoutDashboardIcon />,
             label: <Link to="/admin/dashboard">{t("nav.dashboard")}</Link>,
           },
           {
             key: "/admin/users",
-            icon: <TeamOutlined />,
+            icon: <UsersIcon />,
             label: <Link to="/admin/users">{t("nav.userManagement")}</Link>,
           },
           {
             key: "/admin/finance",
-            icon: <DollarOutlined />,
+            icon: <DollarSignIcon />,
             label: <Link to="/admin/finance">{t("nav.financePayouts")}</Link>,
           },
         ]
@@ -251,7 +239,7 @@ export const MainLayout: React.FC = () => {
             }}
           >
             <Space size="small" align="center">
-              <BookOutlined style={{ fontSize: 22, color: token.colorText }} />
+              <BookIcon style={{ fontSize: 22, color: token.colorText }} />
               <Text
                 strong
                 style={{
@@ -356,7 +344,7 @@ export const MainLayout: React.FC = () => {
               <Button
                 type="text"
                 aria-label={t("menu")}
-                icon={<MenuOutlined />}
+                icon={<MenuIcon />}
                 onClick={openMenu}
               />
             )}
@@ -365,7 +353,7 @@ export const MainLayout: React.FC = () => {
           <Button
             type="text"
             aria-label={t("menu")}
-            icon={<MenuOutlined />}
+            icon={<MenuIcon />}
             onClick={openMenu}
           />
         ) : (

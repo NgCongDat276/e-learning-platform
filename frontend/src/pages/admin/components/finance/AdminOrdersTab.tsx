@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Table, Tag, Typography, Space, Input, Select, Button, App } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { ReloadOutlined, SyncOutlined } from '@ant-design/icons';
+import { RefreshCwIcon, RotateCwIcon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { getNumberLocale } from '../../../../i18n';
@@ -200,7 +200,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
         r.status === 'pending' || r.status === 'expired' ? (
           <Button
             size="small"
-            icon={<SyncOutlined spin={syncingCode === r.orderCode} />}
+            icon={<RefreshCwIcon spin={syncingCode === r.orderCode} />}
             loading={syncingCode === r.orderCode}
             onClick={() => void handleSync(r.orderCode)}
             style={{ borderRadius: 4 }}
@@ -254,7 +254,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           />
         </Space>
         <Button
-          icon={<ReloadOutlined />}
+          icon={<RotateCwIcon />}
           onClick={() => void fetchOrders()}
           style={{ borderRadius: 4 }}
         >

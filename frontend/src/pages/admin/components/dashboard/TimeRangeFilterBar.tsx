@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button, DatePicker, Space, Typography, theme } from 'antd';
-import { CalendarOutlined, ReloadOutlined } from '@ant-design/icons';
+import { CalendarIcon, RotateCwIcon } from "../../../../components/icons";
 import dayjs, { Dayjs } from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
@@ -71,7 +71,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
         value={range}
         allowClear={false}
         format="DD/MM/YYYY"
-        suffixIcon={<CalendarOutlined />}
+        suffixIcon={<CalendarIcon />}
         disabledDate={(current) => current && current > dayjs().endOf('day')}
         onChange={(dates) => {
           if (dates && dates[0] && dates[1]) {
@@ -85,7 +85,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
       />
 
       <Button
-        icon={<ReloadOutlined spin={loading} />}
+        icon={<RotateCwIcon spin={loading} />}
         onClick={onRefresh}
         style={{
           borderRadius: 4,

@@ -13,15 +13,7 @@ import {
   App,
 } from 'antd';
 import { useTranslation } from 'react-i18next';
-import {
-  DollarOutlined,
-  PercentageOutlined,
-  BankOutlined,
-  RiseOutlined,
-  ReloadOutlined,
-  ShoppingCartOutlined,
-  WalletOutlined,
-} from '@ant-design/icons';
+import { DollarSignIcon, LandmarkIcon, PercentIcon, RotateCwIcon, ShoppingCartIcon, TrendingUpIcon, WalletIcon } from "../../components/icons";
 import { getNumberLocale } from '../../i18n';
 import { getAdminFinanceSummaryApi } from '../../api/revenue.api';
 import type { AdminFinanceSummary } from '../../types/revenue.types';
@@ -101,7 +93,7 @@ export const AdminFinancePage: React.FC = () => {
         }}
       >
         <Space align="center">
-          <DollarOutlined style={{ fontSize: 26 }} />
+          <DollarSignIcon style={{ fontSize: 26 }} />
           <div>
             <Title level={3} style={{ margin: 0 }}>
               {t('page.title')}
@@ -113,7 +105,7 @@ export const AdminFinancePage: React.FC = () => {
         </Space>
 
         <Button
-          icon={<ReloadOutlined />}
+          icon={<RotateCwIcon />}
           onClick={() => void fetchSummary()}
           style={{ borderRadius: 4 }}
         >
@@ -126,7 +118,7 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <RiseOutlined /> {t('cards.gmv')}
+                <TrendingUpIcon /> {t('cards.gmv')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(summary?.allTime.grossRevenue || 0)}
@@ -145,7 +137,7 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <DollarOutlined /> {t('cards.adminProfit')}
+                <DollarSignIcon /> {t('cards.adminProfit')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
                 {formatVnd(summary?.allTime.adminProfit || 0)}
@@ -161,7 +153,7 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <WalletOutlined /> {t('cards.lecturerEarnings')}
+                <WalletIcon /> {t('cards.lecturerEarnings')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#059669' }}>
                 {formatVnd(summary?.allTime.lecturerNet || 0)}
@@ -177,7 +169,7 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> {t('cards.pendingPayouts')}
+                <LandmarkIcon /> {t('cards.pendingPayouts')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#f59e0b' }}>
                 {formatVnd(summary?.pendingPayouts.totalAmount || 0)}
@@ -198,7 +190,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'orders',
               label: (
                 <span>
-                  <ShoppingCartOutlined /> {t('tabs.orders')}
+                  <ShoppingCartIcon /> {t('tabs.orders')}
                 </span>
               ),
               children: <AdminOrdersTab onOrderSynced={() => void fetchSummary()} />,
@@ -207,7 +199,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'payouts',
               label: (
                 <Space size={6}>
-                  <BankOutlined />
+                  <LandmarkIcon />
                   <span>{t('tabs.payouts')}</span>
                   {(summary?.pendingPayouts.count || 0) > 0 && (
                     <Badge count={summary?.pendingPayouts.count} />
@@ -220,7 +212,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'commission',
               label: (
                 <span>
-                  <PercentageOutlined /> {t('tabs.commission')}
+                  <PercentIcon /> {t('tabs.commission')}
                 </span>
               ),
               children: <CommissionSettingsTab />,

@@ -15,20 +15,7 @@ import {
   theme,
   App,
 } from 'antd';
-import {
-  ArrowLeftOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  CloseCircleOutlined,
-  CopyOutlined,
-  CreditCardOutlined,
-  ExportOutlined,
-  PlayCircleOutlined,
-  QrcodeOutlined,
-  ReloadOutlined,
-  SafetyCertificateOutlined,
-  SyncOutlined,
-} from '@ant-design/icons';
+import { ArrowLeftIcon, CircleCheckIcon, CirclePlayIcon, CircleXIcon, ClockIcon, CopyIcon, CreditCardIcon, ExternalLinkIcon, QrCodeIcon, RefreshCwIcon, RotateCwIcon, ShieldCheckIcon } from "../../components/icons";
 import { QRCodeSVG } from 'qrcode.react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -318,7 +305,7 @@ export const CheckoutPage: React.FC = () => {
             {t('checkout.orderNotFound')}
           </Title>
           <Button
-            icon={<ArrowLeftOutlined />}
+            icon={<ArrowLeftIcon />}
             onClick={() => navigate('/courses')}
             style={{ borderRadius: 4 }}
           >
@@ -341,7 +328,7 @@ export const CheckoutPage: React.FC = () => {
       <div style={{ marginBottom: 20 }}>
         <Space size="middle" align="center" wrap>
           <Button
-            icon={<ArrowLeftOutlined />}
+            icon={<ArrowLeftIcon />}
             onClick={() =>
               navigate(
                 order.course?.slug ? `/courses/${order.course.slug}` : '/courses'
@@ -392,7 +379,7 @@ export const CheckoutPage: React.FC = () => {
                       justifyContent: 'center',
                     }}
                   >
-                    <CreditCardOutlined style={{ fontSize: 28, color: 'var(--c-text-muted)' }} />
+                    <CreditCardIcon style={{ fontSize: 28, color: 'var(--c-text-muted)' }} />
                   </div>
                 )}
                 <div style={{ flex: 1 }}>
@@ -450,7 +437,7 @@ export const CheckoutPage: React.FC = () => {
             <Card
               title={
                 <Space>
-                  <QrcodeOutlined />
+                  <QrCodeIcon />
                   <span>{t('checkout.quickInstructions')}</span>
                 </Space>
               }
@@ -483,7 +470,7 @@ export const CheckoutPage: React.FC = () => {
           {order.status === 'paid' && (
             <Card style={cardStyle('#059669')}>
               <div style={{ textAlign: 'center', padding: '16px 8px' }}>
-                <CheckCircleOutlined
+                <CircleCheckIcon
                   style={{ fontSize: 56, color: '#059669', marginBottom: 12 }}
                 />
                 <Title level={3} style={{ margin: '0 0 8px 0' }}>
@@ -537,7 +524,7 @@ export const CheckoutPage: React.FC = () => {
                     type="primary"
                     size="large"
                     block
-                    icon={<PlayCircleOutlined />}
+                    icon={<CirclePlayIcon />}
                     onClick={() => navigate(learnUrl)}
                     style={{
                       backgroundColor: '#a3e635',
@@ -563,7 +550,7 @@ export const CheckoutPage: React.FC = () => {
           {(order.status === 'expired' || order.status === 'cancelled') && (
             <Card style={cardStyle('#ef4444')}>
               <div style={{ textAlign: 'center', padding: '20px 8px' }}>
-                <CloseCircleOutlined
+                <CircleXIcon
                   style={{ fontSize: 52, color: '#ef4444', marginBottom: 12 }}
                 />
                 <Title level={3} style={{ margin: '0 0 8px 0' }}>
@@ -580,7 +567,7 @@ export const CheckoutPage: React.FC = () => {
                     type="primary"
                     size="large"
                     block
-                    icon={<ReloadOutlined />}
+                    icon={<RotateCwIcon />}
                     loading={recreating}
                     onClick={handleRecreateOrder}
                     style={{
@@ -620,7 +607,7 @@ export const CheckoutPage: React.FC = () => {
               >
                 <Tag
                   color="warning"
-                  icon={<ClockCircleOutlined />}
+                  icon={<ClockIcon />}
                   style={{ borderRadius: 9999, padding: '2px 10px', fontWeight: 600 }}
                 >
                   {t('checkout.awaitingPayment')}
@@ -667,7 +654,7 @@ export const CheckoutPage: React.FC = () => {
                   />
                 )}
                 <Space style={{ marginTop: 12 }}>
-                  <SafetyCertificateOutlined style={{ color: '#059669' }} />
+                  <ShieldCheckIcon style={{ color: '#059669' }} />
                   <Text strong>VietQR · Napas 24/7</Text>
                 </Space>
               </div>
@@ -700,7 +687,7 @@ export const CheckoutPage: React.FC = () => {
                       </Text>
                       <Button
                         size="small"
-                        icon={<CopyOutlined />}
+                        icon={<CopyIcon />}
                         onClick={() => handleCopy(order.payos.accountNumber, t('checkout.copyAccountNumber'))}
                         style={{ borderRadius: 4 }}
                       />
@@ -714,7 +701,7 @@ export const CheckoutPage: React.FC = () => {
                       </Text>
                       <Button
                         size="small"
-                        icon={<CopyOutlined />}
+                        icon={<CopyIcon />}
                         onClick={() => handleCopy(String(order.grossAmount), t('checkout.copyAmount'))}
                         style={{ borderRadius: 4 }}
                       />
@@ -728,7 +715,7 @@ export const CheckoutPage: React.FC = () => {
                       </Text>
                       <Button
                         size="small"
-                        icon={<CopyOutlined />}
+                        icon={<CopyIcon />}
                         onClick={() =>
                           handleCopy(
                             order.payos.description || `KH ${order.orderCode}`,
@@ -745,7 +732,7 @@ export const CheckoutPage: React.FC = () => {
               <Alert
                 type="info"
                 showIcon
-                icon={<SyncOutlined spin />}
+                icon={<RefreshCwIcon spin />}
                 message={t('checkout.waitingTitle')}
                 description={t('checkout.waitingDescription')}
                 style={{ marginBottom: 16, borderRadius: 6 }}
@@ -756,7 +743,7 @@ export const CheckoutPage: React.FC = () => {
                   type="primary"
                   size="large"
                   block
-                  icon={<SyncOutlined />}
+                  icon={<RefreshCwIcon />}
                   loading={syncing}
                   onClick={handleSyncPayment}
                   style={{
@@ -776,7 +763,7 @@ export const CheckoutPage: React.FC = () => {
                     <Col span={12}>
                       <Button
                         block
-                        icon={<ExportOutlined />}
+                        icon={<ExternalLinkIcon />}
                         href={order.payos.checkoutUrl}
                         target="_blank"
                         rel="noopener noreferrer"

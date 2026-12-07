@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, theme } from 'antd';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import { CircleHelpIcon } from "../../../../components/icons";
 import { useTranslation } from 'react-i18next';
 
 const { Title, Paragraph } = Typography;
@@ -21,7 +21,7 @@ export const QuizNotConfigured: React.FC = () => {
         marginBottom: 24,
       }}
     >
-      <QuestionCircleOutlined
+      <CircleHelpIcon
         style={{
           fontSize: 44,
           color: '#f59e0b',

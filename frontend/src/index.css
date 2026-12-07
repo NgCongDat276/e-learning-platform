@@ -142,3 +142,13 @@ body {
   box-shadow: var(--shadow-hard) !important;
   border-color: var(--c-text) !important;
 }
+
+.icon-spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
