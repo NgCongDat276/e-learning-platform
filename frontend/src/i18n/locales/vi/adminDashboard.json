@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Phân tích & Tổng quan nền tảng",
-    "subtitle": "Theo dõi tăng trưởng người dùng, hiệu quả khóa học, lượt đăng ký học và chất lượng học tập",
+    "subtitle": "Theo dõi người dùng, khóa học, lượt đăng ký và chất lượng học tập",
     "tabs": {
       "courses": "Thống kê khóa học",
       "lecturers": "Thống kê giảng viên"
@@ -72,15 +72,15 @@
     "estimatedRevenue": "Doanh thu ước tính"
   },
   "rankings": {
-    "empty": "Chưa có khóa học đã xuất bản nào có ít nhất {{min}} lượt đăng ký học",
+    "empty": "Chưa có khóa học xuất bản nào đạt {{min}} lượt đăng ký",
     "completed": "đã hoàn thành",
     "highest": {
       "title": "Tỷ lệ hoàn thành cao nhất",
-      "subtitle": "Top {{limit}} khóa học đã xuất bản (≥ {{min}} lượt đăng ký học)"
+      "subtitle": "Top {{limit}} khóa học xuất bản (từ {{min}} lượt đăng ký)"
     },
     "lowest": {
       "title": "Cần cải thiện",
-      "subtitle": "{{limit}} khóa học có tỷ lệ hoàn thành thấp nhất (≥ {{min}} lượt đăng ký học)"
+      "subtitle": "{{limit}} khóa học hoàn thành thấp nhất (từ {{min}} lượt đăng ký)"
     }
   },
   "courseStats": {

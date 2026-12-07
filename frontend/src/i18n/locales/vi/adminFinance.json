@@ -2,7 +2,7 @@
   "page": {
     "loadError": "Không thể tải tổng quan tài chính",
     "title": "Quản lý tài chính & đối soát",
-    "subtitle": "Doanh thu PayOS, cấu hình chia sẻ lợi nhuận giữa Quản trị viên / Giảng viên và duyệt chi trả",
+    "subtitle": "Doanh thu PayOS, tỷ lệ chia sẻ doanh thu và duyệt chi trả",
     "refresh": "Làm mới dữ liệu"
   },
   "cards": {
@@ -83,13 +83,13 @@
     "statusFilterPlaceholder": "Lọc theo trạng thái",
     "runCycle": {
       "confirmTitle": "Chạy kỳ chi trả hằng tháng ngay bây giờ?",
-      "confirmDescription": "Tất cả giảng viên có số dư khả dụng từ mức tối thiểu trở lên và có tài khoản ngân hàng hợp lệ sẽ được đưa vào danh sách chi trả.",
+      "confirmDescription": "Giảng viên có số dư từ mức tối thiểu trở lên và tài khoản ngân hàng hợp lệ sẽ được đưa vào danh sách chi trả.",
       "ok": "Chạy kỳ chi trả",
       "button": "Chạy kỳ chi trả (ngày 10)"
     },
     "completeModal": {
       "title": "Quét VietQR để chi trả cho giảng viên",
-      "instructions": "Quét mã VietQR bên dưới bằng ứng dụng ngân hàng để chuyển đúng số tiền, sau đó nhập mã giao dịch ngân hàng để hoàn tất.",
+      "instructions": "Quét mã VietQR bằng ứng dụng ngân hàng để chuyển đúng số tiền, rồi nhập mã giao dịch để hoàn tất.",
       "qrAlt": "VietQR chi trả",
       "transactionReference": "Mã giao dịch ngân hàng",
       "transactionReferenceRequired": "Vui lòng nhập mã giao dịch ngân hàng",
@@ -132,7 +132,7 @@
       "cardTitle": "Tỷ lệ hoa hồng tùy chỉnh theo giảng viên"
     },
     "course": {
-      "resetSuccess": "Đã đặt lại khóa học về tỷ lệ kế thừa từ Giảng viên / Mặc định chung",
+      "resetSuccess": "Đã đặt lại khóa học về tỷ lệ của giảng viên hoặc mặc định chung",
       "setSuccess": "Đã đặt phí nền tảng {{rate}}% cho khóa học",
       "updateError": "Không thể cập nhật tỷ lệ hoa hồng của khóa học",
       "column": "Khóa học có phí",
@@ -143,7 +143,7 @@
       "cardTitle": "Tỷ lệ hoa hồng tùy chỉnh theo khóa học"
     },
     "reset": "Đặt lại",
-    "priorityNotice": "Thứ tự ưu tiên hoa hồng: Ghi đè theo khóa học > Ghi đè theo giảng viên > Mặc định chung. Thay đổi chỉ áp dụng cho đơn hàng mới tạo (các đơn đã thanh toán giữ nguyên tỷ lệ tại thời điểm đó).",
+    "priorityNotice": "Thứ tự ưu tiên: theo khóa học > theo giảng viên > mặc định chung. Chỉ áp dụng cho đơn mới; đơn đã thanh toán giữ nguyên tỷ lệ cũ.",
     "appliedRule": "Quy tắc áp dụng",
     "customAdminFee": "Phí tùy chỉnh của Quản trị viên (%)",
     "actions": "Thao tác",

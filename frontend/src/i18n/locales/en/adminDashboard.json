@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Platform Analytics & Overview",
-    "subtitle": "Track user growth, course performance, enrollments, and learning quality",
+    "subtitle": "Track users, courses, enrollments and learning quality",
     "tabs": {
       "courses": "Course Statistics",
       "lecturers": "Lecturer Statistics"
@@ -74,15 +74,15 @@
     "estimatedRevenue": "Est. Revenue"
   },
   "rankings": {
-    "empty": "No published courses with at least {{min}} enrollments",
+    "empty": "No published courses have reached {{min}} enrollments yet",
     "completed": "completed",
     "highest": {
       "title": "Top Completion Rate",
-      "subtitle": "Top {{limit}} published courses (≥ {{min}} enrollments)"
+      "subtitle": "Top {{limit}} published courses ({{min}}+ enrollments)"
     },
     "lowest": {
       "title": "Needs Improvement",
-      "subtitle": "Lowest {{limit}} completion rates (≥ {{min}} enrollments)"
+      "subtitle": "Lowest {{limit}} completion rates ({{min}}+ enrollments)"
     }
   },
   "courseStats": {

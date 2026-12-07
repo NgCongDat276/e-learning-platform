@@ -31,7 +31,7 @@
   },
   "approveConfirm": {
     "title": "Approve this application?",
-    "listDescription": "The user will be promoted to Lecturer and granted full teaching access.",
+    "listDescription": "The user will become a lecturer with full teaching access.",
     "drawerDescription": "Candidate will be given Lecturer privileges immediately.",
     "ok": "Approve"
   },
@@ -51,9 +51,9 @@
   "rejectModal": {
     "title": "Reject Lecturer Application",
     "confirm": "Confirm Rejection",
-    "confirmText": "Are you sure you want to decline the lecturer application for <candidate>{{name}}</candidate>? The candidate will remain a Student.",
+    "confirmText": "Decline the lecturer application from <candidate>{{name}}</candidate>? They will remain a student.",
     "noteLabel": "Rejection Feedback Note (Optional):",
-    "notePlaceholder": "e.g. CV document is inaccessible, or qualifications do not meet current subject standards."
+    "notePlaceholder": "e.g. The CV could not be opened, or the qualifications do not meet the standard."
   },
   "drawer": {
     "title": "Lecturer Application Details",

@@ -101,7 +101,7 @@
     "badge": "COURSE ANALYTICS",
     "loadingTitle": "Loading Course Analytics...",
     "title": "Course Analytics",
-    "subtitle": "Monitor lesson-by-lesson view counts, inspect quiz average scores and hardest questions, and track individual student progress.",
+    "subtitle": "See views per lesson, quiz average scores and hardest questions, plus each student’s progress.",
     "builder": "Curriculum Builder"
   },
   "kpi": {
@@ -125,7 +125,7 @@
     "videoLessons": "Video Lessons ({{total}})",
     "textLessons": "Text / PDF ({{total}})",
     "quizzes": "Quizzes ({{total}})",
-    "quizHint": "Click <b>Quiz Analytics</b> on any quiz row to view average scores, pass rates, and most-missed questions.",
+    "quizHint": "Click <b>Quiz Analytics</b> on a quiz row to see average scores, pass rates and the most-missed questions.",
     "allStudents": "All Students ({{total}})",
     "inProgress": "In Progress ({{total}})",
     "completed": "Completed ({{total}})",
@@ -135,7 +135,7 @@
     "noLessons": "No lessons match the selected filter.",
     "noStudentsFiltered": "No students match your filter criteria.",
     "noStudents": "No students enrolled yet",
-    "noStudentsHint": "When students enroll in this course, their progress metrics and quiz scores will appear here."
+    "noStudentsHint": "Once students enroll, their progress and quiz scores will appear here."
   },
   "chapter": {
     "label": "CHAPTER {{number}}",
