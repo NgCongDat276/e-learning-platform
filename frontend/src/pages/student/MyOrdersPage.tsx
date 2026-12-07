@@ -217,6 +217,7 @@ export const MyOrdersPage: React.FC = () => {
 
         <Space>
           <Select
+            aria-label={t('myOrders.filterPlaceholder')}
             allowClear
             placeholder={t('myOrders.filterPlaceholder')}
             style={{ width: 170 }}

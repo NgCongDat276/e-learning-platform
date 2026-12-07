@@ -451,6 +451,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             {/* View Full Profile */}
             <Tooltip title={t('actions.viewProfile')}>
               <Button
+                aria-label={t('actions.viewProfile')}
                 size="small"
                 icon={<EyeIcon />}
                 onClick={() => handleOpenDetail(record)}
@@ -479,6 +480,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 >
                   <Tooltip title={t('actions.approveAndGrant')}>
                     <Button
+                      aria-label={t('actions.approveAndGrant')}
                       size="small"
                       loading={isActionLoading}
                       icon={<CheckIcon />}
@@ -495,6 +497,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 {/* Reject */}
                 <Tooltip title={t('actions.reject')}>
                   <Button
+                    aria-label={t('actions.reject')}
                     size="small"
                     danger
                     icon={<BanIcon />}

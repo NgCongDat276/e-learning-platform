@@ -278,6 +278,7 @@ export const CourseCatalogPage: React.FC = () => {
           {/* Keyword Search */}
           <Col xs={24} md={10} lg={8}>
             <Input
+              aria-label={t('catalog.searchPlaceholder')}
               size="middle"
               prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
               placeholder={t('catalog.searchPlaceholder')}
@@ -292,6 +293,7 @@ export const CourseCatalogPage: React.FC = () => {
           {/* Level Filter */}
           <Col xs={12} sm={8} md={5} lg={4}>
             <Select
+              aria-label={t('common:filters.level')}
               style={{ width: '100%', borderRadius: 4 }}
               value={selectedLevel}
               onChange={(val) => {
@@ -309,6 +311,7 @@ export const CourseCatalogPage: React.FC = () => {
           {/* Price Filter */}
           <Col xs={12} sm={8} md={4} lg={4}>
             <Select
+              aria-label={t('common:filters.price')}
               style={{ width: '100%', borderRadius: 4 }}
               value={priceType}
               onChange={(val) => setPriceType(val)}
@@ -322,6 +325,7 @@ export const CourseCatalogPage: React.FC = () => {
           {/* Sort Selector */}
           <Col xs={16} sm={8} md={5} lg={5}>
             <Select
+              aria-label={t('common:filters.sort')}
               style={{ width: '100%', borderRadius: 4 }}
               value={selectedSort}
               onChange={(val) => {

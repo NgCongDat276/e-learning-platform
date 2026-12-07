@@ -66,6 +66,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           <Link to={`/`}>
             <Button
               type="default"
+              aria-label={t("header.backToHome")}
               icon={
                 <HomeIcon
                   style={{ color: token.colorText, fontSize: 15 }}
@@ -200,6 +201,7 @@ export const LearningHeader: React.FC<LearningHeaderProps> = ({
           }
         >
           <Button
+            aria-label={sidebarCollapsed ? t("header.expandSidebar") : t("header.collapseSidebar")}
             type="default"
             icon={
               sidebarCollapsed ? (

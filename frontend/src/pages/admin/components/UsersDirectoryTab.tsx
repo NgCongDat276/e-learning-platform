@@ -543,6 +543,7 @@ export const UsersDirectoryTab: React.FC = () => {
           <Col xs={24} md={16}>
             <Space wrap size="middle">
               <Input
+                aria-label={t('directory.searchPlaceholder')}
                 placeholder={t('directory.searchPlaceholder')}
                 prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
@@ -552,6 +553,7 @@ export const UsersDirectoryTab: React.FC = () => {
                 allowClear
               />
               <Select
+                aria-label={t('common:filters.role')}
                 value={roleFilter}
                 onChange={(val) => setRoleFilter(val)}
                 style={{ width: 160, borderRadius: 4 }}

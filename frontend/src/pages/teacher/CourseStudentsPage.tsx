@@ -905,6 +905,7 @@ export const CourseStudentsPage: React.FC = () => {
             </Button>
 
             <Button
+              aria-label={t("common:actions.refresh")}
               icon={<RotateCwIcon />}
               onClick={() => void fetchCourseAnalytics()}
               loading={loading}

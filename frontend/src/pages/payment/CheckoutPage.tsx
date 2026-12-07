@@ -687,6 +687,7 @@ export const CheckoutPage: React.FC = () => {
                       </Text>
                       <Button
                         size="small"
+                        aria-label={`${t('common:actions.copy')} ${t('checkout.copyAccountNumber')}`}
                         icon={<CopyIcon />}
                         onClick={() => handleCopy(order.payos.accountNumber, t('checkout.copyAccountNumber'))}
                         style={{ borderRadius: 4 }}
@@ -701,6 +702,7 @@ export const CheckoutPage: React.FC = () => {
                       </Text>
                       <Button
                         size="small"
+                        aria-label={`${t('common:actions.copy')} ${t('checkout.copyAmount')}`}
                         icon={<CopyIcon />}
                         onClick={() => handleCopy(String(order.grossAmount), t('checkout.copyAmount'))}
                         style={{ borderRadius: 4 }}
@@ -715,6 +717,7 @@ export const CheckoutPage: React.FC = () => {
                       </Text>
                       <Button
                         size="small"
+                        aria-label={`${t('common:actions.copy')} ${t('checkout.copyTransferContent')}`}
                         icon={<CopyIcon />}
                         onClick={() =>
                           handleCopy(

@@ -437,14 +437,24 @@ export const TeacherCoursesPage: React.FC = () => {
             {/* View live/preview */}
             <Tooltip title={t('list.previewTooltip')}>
               <Link to={`/courses/${record.slug}`} target="_blank">  
-                <Button size="small" icon={<EyeIcon />} style={{ borderRadius: 4 }} />
+                <Button
+                  size="small"
+                  aria-label={t('list.previewTooltip')}
+                  icon={<EyeIcon />}
+                  style={{ borderRadius: 4 }}
+                />
               </Link>
             </Tooltip>
 
             {/* Curriculum Builder */}
             <Tooltip title={t('list.builderTooltip')}>
               <Link to={`/teacher/courses/${record.id}/builder`}>
-                <Button size="small" icon={<ListIcon />} style={{ borderRadius: 4 }} />
+                <Button
+                  size="small"
+                  aria-label={t('list.builderTooltip')}
+                  icon={<ListIcon />}
+                  style={{ borderRadius: 4 }}
+                />
               </Link>
             </Tooltip>
 
@@ -453,6 +463,7 @@ export const TeacherCoursesPage: React.FC = () => {
               <Link to={`/teacher/courses/${record.id}/students`}>
                 <Button
                   size="small"
+                  aria-label={t('list.studentsTooltip')}
                   icon={<UsersIcon />}
                   style={{
                     borderRadius: 4,
@@ -467,6 +478,7 @@ export const TeacherCoursesPage: React.FC = () => {
             {/* Edit details */}
             <Tooltip title={t('list.editTooltip')}>
               <Button
+                aria-label={t('list.editTooltip')}
                 size="small"
                 icon={<PencilIcon />}
                 onClick={() => handleOpenEditModal(record)}
@@ -497,6 +509,7 @@ export const TeacherCoursesPage: React.FC = () => {
             >
               <Tooltip title={willPublish ? t('list.publishTooltip') : t('list.unpublishTooltip')}>
                 <Button
+                  aria-label={willPublish ? t('list.publishTooltip') : t('list.unpublishTooltip')}
                   size="small"
                   loading={isActionLoading}
                   icon={willPublish ? <GlobeIcon /> : <ClockIcon />}
@@ -520,6 +533,7 @@ export const TeacherCoursesPage: React.FC = () => {
             >
               <Tooltip title={t('list.deleteTooltip')}>
                 <Button
+                  aria-label={t('list.deleteTooltip')}
                   size="small"
                   danger
                   loading={isActionLoading}
@@ -771,6 +785,7 @@ export const TeacherCoursesPage: React.FC = () => {
           <Col xs={24} lg={18}>
             <Space wrap size="middle">
               <Input
+                aria-label={t('list.searchPlaceholder')}
                 placeholder={t('list.searchPlaceholder')}
                 prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
@@ -781,6 +796,7 @@ export const TeacherCoursesPage: React.FC = () => {
               />
 
               <Select
+                aria-label={t('common:filters.level')}
                 value={levelFilter}
                 onChange={(val) => setLevelFilter(val)}
                 style={{ width: 150, borderRadius: 4 }}
@@ -792,6 +808,7 @@ export const TeacherCoursesPage: React.FC = () => {
               </Select>
 
               <Select
+                aria-label={t('common:filters.status')}
                 value={statusFilter}
                 onChange={(val) => setStatusFilter(val)}
                 style={{ width: 140, borderRadius: 4 }}
