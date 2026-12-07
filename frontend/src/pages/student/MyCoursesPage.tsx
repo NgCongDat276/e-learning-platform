@@ -45,6 +45,7 @@ import {
   StudentActivityHeatmap,
   StudentQuickResumeBanner,
 } from './components';
+import { useIsMobile } from '../../hooks/useIsMobile';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -60,6 +61,7 @@ export const MyCoursesPage: React.FC = () => {
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   // Data states
   const [courses, setCourses] = useState<MyEnrolledCourse[]>([]);
@@ -200,7 +202,7 @@ export const MyCoursesPage: React.FC = () => {
       style={{
         minHeight: '100vh',
         backgroundColor: token.colorBgLayout, // #fcfff7 Cream
-        padding: '36px 24px 64px 24px',
+        padding: isMobile ? '16px 0 48px 0' : '36px 24px 64px 24px',
       }}
     >
       <div style={{ maxWidth: 1240, margin: '0 auto' }}>
@@ -210,7 +212,7 @@ export const MyCoursesPage: React.FC = () => {
             backgroundColor: token.colorBgContainer,
             border: `1px solid ${token.colorBorder}`,
             borderRadius: 8,
-            padding: '28px 32px',
+            padding: isMobile ? '20px 16px' : '28px 32px',
             boxShadow: '1px 1px 0px 0px #262626',
             marginBottom: 28,
             display: 'flex',
@@ -221,7 +223,7 @@ export const MyCoursesPage: React.FC = () => {
           }}
         >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
               <Tag
                 style={{
                   borderRadius: 9999,

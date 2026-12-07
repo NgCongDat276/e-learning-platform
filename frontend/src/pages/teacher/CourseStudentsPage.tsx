@@ -50,6 +50,7 @@ import type {
 } from "../../types/enrollment.types";
 import { QuizAnalyticsDrawer } from "./components/QuizAnalyticsDrawer";
 import { StudentProgressDrawer } from "./components/StudentProgressDrawer";
+import { useIsMobile } from "../../hooks/useIsMobile";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -83,6 +84,7 @@ export const CourseStudentsPage: React.FC = () => {
   const { message } = App.useApp();
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const [data, setData] = useState<CourseStudentsResult | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -786,7 +788,7 @@ export const CourseStudentsPage: React.FC = () => {
       style={{
         minHeight: "100vh",
         backgroundColor: token.colorBgLayout, // #fcfff7 Cream
-        padding: "28px 24px 64px 24px",
+        padding: isMobile ? "12px 0 48px 0" : "28px 24px 64px 24px",
       }}
     >
       <div style={{ maxWidth: 1240, margin: "0 auto" }}>
@@ -819,7 +821,7 @@ export const CourseStudentsPage: React.FC = () => {
             backgroundColor: token.colorBgContainer,
             border: `1px solid ${token.colorBorder}`,
             borderRadius: 8,
-            padding: "24px 32px",
+            padding: isMobile ? "20px 16px" : "24px 32px",
             boxShadow: "1px 1px 0px 0px #262626",
             marginBottom: 24,
             display: "flex",
@@ -829,8 +831,8 @@ export const CourseStudentsPage: React.FC = () => {
             gap: 16,
           }}
         >
-          <div>
-            <Space size="middle" align="center" style={{ marginBottom: 8 }}>
+          <div style={{ minWidth: 0 }}>
+            <Space size="middle" align="center" wrap style={{ marginBottom: 8 }}>
               <Button
                 icon={<ArrowLeftOutlined />}
                 onClick={() => navigate("/teacher/courses")}
