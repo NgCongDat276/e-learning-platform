@@ -1,16 +1,15 @@
 import { BrowserRouter } from 'react-router-dom';
 import { ConfigProvider, App as AntdApp } from 'antd';
 import viVN from 'antd/locale/vi_VN';
-import dayjs from 'dayjs';
-import 'dayjs/locale/vi';
+import enUS from 'antd/locale/en_US';
+import { useTranslation } from 'react-i18next';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppRoutes } from './routes/AppRoutes';
 import { lmsThemeConfig } from './theme/themeConfig';
 import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { RealtimeListener } from './components/RealtimeListener';
-
-dayjs.locale('vi');
+import './i18n';
 
 // Khởi tạo QueryClient cho toàn bộ ứng dụng
 const queryClient = new QueryClient({
@@ -23,9 +22,11 @@ const queryClient = new QueryClient({
 });
 
 function App() {
+  const { i18n } = useTranslation();
+
   return (
     <QueryClientProvider client={queryClient}>
-      <ConfigProvider theme={lmsThemeConfig} locale={viVN}>
+      <ConfigProvider theme={lmsThemeConfig} locale={i18n.language === 'en' ? enUS : viVN}>
         <AntdApp>
           <BrowserRouter>
             <AuthProvider>
