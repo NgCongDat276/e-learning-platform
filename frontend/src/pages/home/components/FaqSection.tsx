@@ -21,10 +21,10 @@ export const FaqSection: React.FC = () => {
             marginBottom: 8,
           }}
         >
-          Clear Inquiries
+          Giải đáp thắc mắc
         </Tag>
         <Title level={2} style={{ fontSize: 32, letterSpacing: -0.8, margin: 0 }}>
-          Frequently Asked Questions
+          Câu hỏi thường gặp
         </Title>
       </div>
 

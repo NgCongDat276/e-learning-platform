@@ -39,13 +39,13 @@ const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
 
 function formatRelativeTime(isoDate: string): string {
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
-  if (diffSec < 60) return 'Just now';
+  if (diffSec < 60) return 'Vừa xong';
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffMin < 60) return `${diffMin} phút trước`;
   const diffHours = Math.floor(diffMin / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return `${diffHours} giờ trước`;
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays < 7) return `${diffDays} ngày trước`;
   return new Date(isoDate).toLocaleDateString('vi-VN');
 }
 
@@ -173,7 +173,7 @@ export const NotificationBell: React.FC = () => {
         }}
       >
         <Text strong style={{ fontSize: 14 }}>
-          Notifications {unreadCount > 0 ? `(${unreadCount})` : ''}
+          Thông báo {unreadCount > 0 ? `(${unreadCount})` : ''}
         </Text>
         <Button
           type="text"
@@ -183,7 +183,7 @@ export const NotificationBell: React.FC = () => {
           onClick={handleMarkAllRead}
           style={{ fontSize: 12 }}
         >
-          Mark all as read
+          Đánh dấu đã đọc tất cả
         </Button>
       </div>
 
@@ -196,7 +196,7 @@ export const NotificationBell: React.FC = () => {
           <div style={{ padding: '28px 16px' }}>
             <Empty
               image={Empty.PRESENTED_IMAGE_SIMPLE}
-              description="No notifications yet"
+              description="Chưa có thông báo nào"
             />
           </div>
         ) : (
@@ -316,7 +316,7 @@ export const NotificationBell: React.FC = () => {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Notifications"
+          aria-label="Thông báo"
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();

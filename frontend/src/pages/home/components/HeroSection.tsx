@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
             textTransform: 'uppercase',
           }}
         >
-          ✦ The Editorial Broadsheet System · 2026 Edition
+          ✦ Hệ thống Editorial Broadsheet · Phiên bản 2026
         </Tag>
       </div>
 
@@ -55,11 +55,11 @@ export const HeroSection: React.FC = () => {
           margin: '0 auto 20px',
         }}
       >
-        A Practical & Focused{' '}
+        Nền tảng{' '}
         <span className="font-editorial" style={{ fontStyle: 'italic', fontWeight: 600 }}>
-          Learning Platform
+          học tập
         </span>{' '}
-        for Students
+        thực tiễn & tập trung dành cho học viên
       </Title>
 
       {/* Subtitle */}
@@ -72,8 +72,8 @@ export const HeroSection: React.FC = () => {
           lineHeight: 1.6,
         }}
       >
-        Built for engineers who demand depth over trivia. Complete end-to-end production systems,
-        interactive chapter diagnostic assessments, and verified instructor masterclasses.
+        Dành cho các kỹ sư đề cao chiều sâu hơn kiến thức vụn vặt. Hệ thống sản phẩm hoàn chỉnh từ đầu đến cuối,
+        bài đánh giá chẩn đoán tương tác theo từng chương và các khóa học chuyên sâu từ giảng viên đã được xác minh.
       </Paragraph>
 
       {/* Action Buttons */}
@@ -91,7 +91,7 @@ export const HeroSection: React.FC = () => {
               boxShadow: 'var(--shadow-hard)',
             }}
           >
-            Explore Course Catalog
+            Khám phá danh mục khóa học
           </Button>
         </Link>
         <a href="#teach-with-us">
@@ -106,7 +106,7 @@ export const HeroSection: React.FC = () => {
               backgroundColor: token.colorBgContainer,
             }}
           >
-            Teach on Edutech
+            Giảng dạy trên Edutech
           </Button>
         </a>
       </div>
@@ -130,7 +130,7 @@ export const HeroSection: React.FC = () => {
         <Space size={8}>
           <SafetyCertificateOutlined style={{ color: '#2563eb', fontSize: 16 }} />
           <span>
-            <strong>100%</strong> Vetted & Verified Instructors
+            <strong>100%</strong> giảng viên được kiểm duyệt & xác minh
           </span>
         </Space>
       </div>

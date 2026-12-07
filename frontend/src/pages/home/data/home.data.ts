@@ -12,31 +12,31 @@ export interface QuizQuestionData {
 
 export const QUIZ_DEMO_DATA: QuizQuestionData = {
   prompt:
-    'In a high-throughput video streaming platform, why is direct presigned URL upload preferred over routing large video files through your primary API server?',
+    'Trong một nền tảng phát video có lưu lượng lớn, vì sao nên tải lên trực tiếp bằng presigned URL thay vì đưa các tệp video lớn đi qua máy chủ API chính?',
   options: [
     {
       id: 0,
-      text: 'It completely eliminates application server memory & bandwidth bottlenecks by offloading ingestion directly to cloud storage.',
+      text: 'Loại bỏ hoàn toàn nút thắt về bộ nhớ và băng thông của máy chủ ứng dụng bằng cách chuyển việc tiếp nhận dữ liệu trực tiếp lên kho lưu trữ đám mây.',
       isCorrect: true,
     },
     {
       id: 1,
-      text: 'It automatically encrypts the developer workstation using local hardware security keys.',
+      text: 'Tự động mã hóa máy trạm của lập trình viên bằng khóa bảo mật phần cứng cục bộ.',
       isCorrect: false,
     },
     {
       id: 2,
-      text: 'It converts video frames into JPEG thumbnails directly inside the PostgreSQL database engine.',
+      text: 'Chuyển các khung hình video thành ảnh thu nhỏ JPEG ngay bên trong công cụ cơ sở dữ liệu PostgreSQL.',
       isCorrect: false,
     },
     {
       id: 3,
-      text: 'It prevents web browsers from establishing any HTTPS connections with the server.',
+      text: 'Ngăn trình duyệt web thiết lập bất kỳ kết nối HTTPS nào với máy chủ.',
       isCorrect: false,
     },
   ],
   explanation:
-    'Correct! Presigned URLs grant time-limited upload permissions directly to cloud object storage (S3/R2), preventing the Node.js API server from suffering memory exhaustion or thread saturation while transferring gigabytes of media.',
+    'Chính xác! Presigned URL cấp quyền tải lên có thời hạn trực tiếp tới kho lưu trữ đối tượng trên đám mây (S3/R2), giúp máy chủ API Node.js không bị cạn kiệt bộ nhớ hay quá tải luồng khi truyền hàng gigabyte dữ liệu media.',
 };
 
 export interface FaqItem {
@@ -48,26 +48,26 @@ export interface FaqItem {
 export const FAQ_DATA: FaqItem[] = [
   {
     key: '1',
-    question: 'How does Edutech differ from general online video libraries?',
+    question: 'Edutech khác gì so với các thư viện video trực tuyến thông thường?',
     answer:
-      'Traditional video platforms focus on superficial copy-along coding without architectural context. Edutech organizes curricula around full vertical slices, where each lesson connects directly to schema design, error handling, security validations, and chapter-by-chapter automated diagnostic testing.',
+      'Các nền tảng video truyền thống chỉ tập trung vào việc gõ code theo mẫu một cách bề mặt, thiếu bối cảnh kiến trúc. Edutech tổ chức nội dung khóa học theo các lát cắt dọc hoàn chỉnh, trong đó mỗi bài học gắn trực tiếp với thiết kế lược đồ, xử lý lỗi, kiểm tra bảo mật và các bài kiểm tra chẩn đoán tự động theo từng chương.',
   },
   {
     key: '2',
-    question: 'Are course completion certificates accredited and verifiable?',
+    question: 'Chứng chỉ hoàn thành khóa học có được công nhận và xác minh được không?',
     answer:
-      'Yes. Once you complete 100% of the lessons in a published curriculum and score at least 80% on all chapter quizzes, a cryptographically signed completion certificate is issued with a permanent public verification URL.',
+      'Có. Khi bạn hoàn thành 100% bài học trong một khóa học đã xuất bản và đạt tối thiểu 80% ở tất cả bài kiểm tra chương, hệ thống sẽ cấp chứng chỉ hoàn thành có chữ ký mật mã cùng đường dẫn xác minh công khai vĩnh viễn.',
   },
   {
     key: '3',
-    question: 'What are the criteria for becoming an approved Lecturer?',
+    question: 'Tiêu chí để trở thành giảng viên được duyệt là gì?',
     answer:
-      "Applicants must submit their academic qualifications (e.g. Bachelor's, Master's, Doctorate, or Industry Expert credentials) and a valid CV or portfolio. Our platform administrators review each application to ensure instructors possess authentic industry or teaching experience. If rejected, candidates can update their qualifications and re-apply from their profile.",
+      'Ứng viên cần nộp trình độ học vấn (ví dụ: Cử nhân, Thạc sĩ, Tiến sĩ hoặc chứng nhận chuyên gia trong ngành) cùng CV hoặc hồ sơ năng lực hợp lệ. Quản trị viên của nền tảng sẽ xem xét từng đơn để đảm bảo giảng viên có kinh nghiệm thực tế trong ngành hoặc kinh nghiệm giảng dạy. Nếu bị từ chối, ứng viên có thể cập nhật trình độ và đăng ký lại từ trang hồ sơ của mình.',
   },
   {
     key: '4',
-    question: 'Can I access courses across desktop and mobile devices?',
+    question: 'Tôi có thể học trên cả máy tính và thiết bị di động không?',
     answer:
-      'Yes. The entire platform is built with responsive Ant Design layout primitives and modern CSS, allowing you to watch lessons, review code samples, and take quizzes seamlessly across desktop browsers, tablets, and mobile screens.',
+      'Có. Toàn bộ nền tảng được xây dựng với các thành phần bố cục responsive của Ant Design và CSS hiện đại, cho phép bạn xem bài học, xem lại mã mẫu và làm bài kiểm tra mượt mà trên trình duyệt máy tính, máy tính bảng và màn hình điện thoại.',
   },
 ];

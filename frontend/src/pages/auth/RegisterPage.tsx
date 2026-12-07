@@ -89,12 +89,12 @@ export const RegisterPage: React.FC = () => {
       await register(payload);
       message.success(
         role === 'lecturer'
-          ? 'Lecturer application submitted successfully! Your profile has been sent for review.'
-          : 'Student account created successfully! Welcome to EDUTECH.'
+          ? 'Gửi đơn đăng ký giảng viên thành công! Hồ sơ của bạn đã được gửi để xét duyệt.'
+          : 'Tạo tài khoản học viên thành công! Chào mừng bạn đến với EDUTECH.'
       );
       navigate('/');
     } catch (error: unknown) {
-      let msg = 'Registration failed. Please check the information provided.';
+      let msg = 'Đăng ký thất bại. Vui lòng kiểm tra lại thông tin đã nhập.';
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -125,17 +125,17 @@ export const RegisterPage: React.FC = () => {
       {/* Header Form */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
         <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
-          Create New Account
+          Tạo tài khoản mới
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>
-          Join our high-quality practical learning and teaching community
+          Tham gia cộng đồng học tập và giảng dạy thực tiễn, chất lượng cao của chúng tôi
         </Paragraph>
       </div>
 
       {/* Role Selection Switcher */}
       <div style={{ marginBottom: 28 }}>
         <Text strong style={{ display: 'block', marginBottom: 8, fontSize: 13 }}>
-          Which role describes you best?
+          Vai trò nào mô tả đúng nhất về bạn?
         </Text>
         <Segmented
           block
@@ -147,7 +147,7 @@ export const RegisterPage: React.FC = () => {
               label: (
                 <div style={{ padding: '6px 0' }}>
                   <ReadOutlined style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
-                  <span style={{ fontWeight: role === 'student' ? 600 : 400 }}>Student</span>
+                  <span style={{ fontWeight: role === 'student' ? 600 : 400 }}>Học viên</span>
                 </div>
               ),
               value: 'student',
@@ -156,7 +156,7 @@ export const RegisterPage: React.FC = () => {
               label: (
                 <div style={{ padding: '6px 0' }}>
                   <SolutionOutlined style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
-                  <span style={{ fontWeight: role === 'lecturer' ? 600 : 400 }}>Lecturer</span>
+                  <span style={{ fontWeight: role === 'lecturer' ? 600 : 400 }}>Giảng viên</span>
                 </div>
               ),
               value: 'lecturer',
@@ -206,27 +206,27 @@ export const RegisterPage: React.FC = () => {
             }}
           >
             <Text strong style={{ fontSize: 14, color: token.colorText }}>
-              1. Account Information
+              1. Thông tin tài khoản
             </Text>
             <Tag style={{ borderRadius: 9999, border: `1px solid ${token.colorBorder}` }}>
-              Required
+              Bắt buộc
             </Tag>
           </div>
 
           <Row gutter={[16, 0]}>
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Full Name</Text>}
+                label={<Text strong>Họ và tên</Text>}
                 name="full_name"
                 rules={[
-                  { required: true, message: 'Please enter your full name' },
-                  { min: 2, message: 'Full name must be at least 2 characters' },
+                  { required: true, message: 'Vui lòng nhập họ và tên' },
+                  { min: 2, message: 'Họ và tên phải có ít nhất 2 ký tự' },
                 ]}
               >
                 <Input
                   size="large"
                   prefix={<UserOutlined style={{ color: token.colorTextSecondary }} />}
-                  placeholder="John Doe"
+                  placeholder="Nguyễn Văn A"
                   style={{ borderRadius: token.borderRadius }}
                 />
               </Form.Item>
@@ -234,11 +234,11 @@ export const RegisterPage: React.FC = () => {
 
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Email Address</Text>}
+                label={<Text strong>Địa chỉ email</Text>}
                 name="email"
                 rules={[
-                  { required: true, message: 'Please enter your email address' },
-                  { type: 'email', message: 'Please enter a valid email address' },
+                  { required: true, message: 'Vui lòng nhập địa chỉ email' },
+                  { type: 'email', message: 'Vui lòng nhập địa chỉ email hợp lệ' },
                 ]}
               >
                 <Input
@@ -255,17 +255,17 @@ export const RegisterPage: React.FC = () => {
           <Row gutter={[16, 0]}>
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Password</Text>}
+                label={<Text strong>Mật khẩu</Text>}
                 name="password"
                 rules={[
-                  { required: true, message: 'Please enter your password' },
-                  { min: 8, message: 'Password must be at least 8 characters' },
+                  { required: true, message: 'Vui lòng nhập mật khẩu' },
+                  { min: 8, message: 'Mật khẩu phải có ít nhất 8 ký tự' },
                 ]}
               >
                 <Input.Password
                   size="large"
                   prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
-                  placeholder="At least 8 characters"
+                  placeholder="Ít nhất 8 ký tự"
                   autoComplete="new-password"
                   style={{ borderRadius: token.borderRadius }}
                 />
@@ -274,17 +274,17 @@ export const RegisterPage: React.FC = () => {
 
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Confirm Password</Text>}
+                label={<Text strong>Xác nhận mật khẩu</Text>}
                 name="confirmPassword"
                 dependencies={['password']}
                 rules={[
-                  { required: true, message: 'Please confirm your password' },
+                  { required: true, message: 'Vui lòng xác nhận mật khẩu' },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
                       if (!value || getFieldValue('password') === value) {
                         return Promise.resolve();
                       }
-                      return Promise.reject(new Error('Passwords do not match!'));
+                      return Promise.reject(new Error('Mật khẩu không khớp!'));
                     },
                   }),
                 ]}
@@ -292,7 +292,7 @@ export const RegisterPage: React.FC = () => {
                 <Input.Password
                   size="large"
                   prefix={<SafetyCertificateOutlined style={{ color: token.colorTextSecondary }} />}
-                  placeholder="Re-enter password"
+                  placeholder="Nhập lại mật khẩu"
                   autoComplete="new-password"
                   style={{ borderRadius: token.borderRadius }}
                 />
@@ -324,7 +324,7 @@ export const RegisterPage: React.FC = () => {
               }}
             >
               <Text strong style={{ fontSize: 14, color: token.colorText }}>
-                2. Professional Profile & Teaching Expertise
+                2. Hồ sơ nghề nghiệp & chuyên môn giảng dạy
               </Text>
               <Tag
                 style={{
@@ -336,41 +336,41 @@ export const RegisterPage: React.FC = () => {
                   fontSize: 11,
                 }}
               >
-                For Lecturers
+                Dành cho giảng viên
               </Tag>
             </div>
 
             <Row gutter={[16, 0]}>
               <Col xs={24} md={12}>
                 <Form.Item
-                  label={<Text strong>Highest Degree / Qualification</Text>}
+                  label={<Text strong>Học vị / Trình độ cao nhất</Text>}
                   name="degree"
-                  rules={[{ required: true, message: 'Please select your qualification' }]}
+                  rules={[{ required: true, message: 'Vui lòng chọn trình độ của bạn' }]}
                 >
                   <Select
                     size="large"
-                    placeholder="Select qualification"
+                    placeholder="Chọn trình độ"
                     style={{ width: '100%', borderRadius: token.borderRadius }}
                   >
-                    <Option value="Bachelor's Degree">Bachelor's Degree</Option>
-                    <Option value="Engineer's Degree">Engineer's Degree</Option>
-                    <Option value="Master's Degree">Master's Degree</Option>
-                    <Option value="Ph.D. / Doctorate">Ph.D. / Doctorate</Option>
-                    <Option value="Professor / Associate Professor">Professor / Associate Professor</Option>
-                    <Option value="Industry Expert">Industry Expert</Option>
+                    <Option value="Bachelor's Degree">Cử nhân</Option>
+                    <Option value="Engineer's Degree">Kỹ sư</Option>
+                    <Option value="Master's Degree">Thạc sĩ</Option>
+                    <Option value="Ph.D. / Doctorate">Tiến sĩ</Option>
+                    <Option value="Professor / Associate Professor">Giáo sư / Phó giáo sư</Option>
+                    <Option value="Industry Expert">Chuyên gia trong ngành</Option>
                   </Select>
                 </Form.Item>
               </Col>
 
               <Col xs={24} md={12}>
                 <Form.Item
-                  label={<Text strong>Primary Expertise</Text>}
+                  label={<Text strong>Chuyên môn chính</Text>}
                   name="expertise"
-                  rules={[{ required: true, message: 'Please specify your primary expertise' }]}
+                  rules={[{ required: true, message: 'Vui lòng nhập chuyên môn chính của bạn' }]}
                 >
                   <Input
                     size="large"
-                    placeholder="e.g., Fullstack Web Development, AI, Cloud Computing..."
+                    placeholder="VD: Phát triển web Fullstack, AI, Điện toán đám mây..."
                     style={{ borderRadius: token.borderRadius }}
                   />
                 </Form.Item>
@@ -380,17 +380,17 @@ export const RegisterPage: React.FC = () => {
             <Form.Item
               label={
                 <Space size={4}>
-                  <Text strong>CV / Portfolio / LinkedIn URL</Text>
-                  <Text type="secondary" style={{ fontSize: 12 }}>(Optional)</Text>
+                  <Text strong>CV / Hồ sơ năng lực / Liên kết LinkedIn</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>(Tùy chọn)</Text>
                 </Space>
               }
               name="cv_url"
-              rules={[{ type: 'url', message: 'Invalid URL format (must start with http:// or https://)' }]}
+              rules={[{ type: 'url', message: 'Định dạng liên kết không hợp lệ (phải bắt đầu bằng http:// hoặc https://)' }]}
             >
               <Input
                 size="large"
                 prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
-                placeholder="https://linkedin.com/in/... or Google Drive resume link"
+                placeholder="https://linkedin.com/in/... hoặc liên kết CV trên Google Drive"
                 style={{ borderRadius: token.borderRadius }}
               />
             </Form.Item>
@@ -398,15 +398,15 @@ export const RegisterPage: React.FC = () => {
             <Form.Item
               label={
                 <Space size={4}>
-                  <Text strong>Professional Certifications</Text>
-                  <Text type="secondary" style={{ fontSize: 12 }}>(Optional)</Text>
+                  <Text strong>Chứng chỉ nghề nghiệp</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>(Tùy chọn)</Text>
                 </Space>
               }
               name="certificates"
             >
               <Input
                 size="large"
-                placeholder="e.g., AWS Solutions Architect, PMP, Google Cloud Professional..."
+                placeholder="VD: AWS Solutions Architect, PMP, Google Cloud Professional..."
                 style={{ borderRadius: token.borderRadius }}
               />
             </Form.Item>
@@ -414,15 +414,15 @@ export const RegisterPage: React.FC = () => {
             <Form.Item
               label={
                 <Space size={4}>
-                  <Text strong>Bio & Teaching Experience</Text>
-                  <Text type="secondary" style={{ fontSize: 12 }}>(Optional)</Text>
+                  <Text strong>Giới thiệu bản thân & kinh nghiệm giảng dạy</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>(Tùy chọn)</Text>
                 </Space>
               }
               name="bio"
             >
               <Input.TextArea
                 rows={3}
-                placeholder="Briefly summarize your years of experience, teaching methodology, and notable projects..."
+                placeholder="Tóm tắt ngắn gọn số năm kinh nghiệm, phương pháp giảng dạy và các dự án nổi bật của bạn..."
                 style={{ borderRadius: token.borderRadius }}
               />
             </Form.Item>
@@ -440,9 +440,9 @@ export const RegisterPage: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                 <CheckCircleFilled style={{ color: token.colorSuccess, marginTop: 2, fontSize: 16 }} />
                 <div style={{ fontSize: 13, color: '#262626', lineHeight: 1.5 }}>
-                  <strong>Application Review Process:</strong> After registration, your profile will be
-                  verified by the academic board within <strong>24 business hours</strong> to enable course
-                  publishing permissions. You can still sign in immediately to explore the course creation workspace.
+                  <strong>Quy trình xét duyệt đơn:</strong> Sau khi đăng ký, hồ sơ của bạn sẽ được
+                  hội đồng chuyên môn xác minh trong vòng <strong>24 giờ làm việc</strong> để cấp quyền
+                  xuất bản khóa học. Bạn vẫn có thể đăng nhập ngay để khám phá không gian tạo khóa học.
                 </div>
               </div>
             </div>
@@ -458,7 +458,7 @@ export const RegisterPage: React.FC = () => {
               validator: (_, value) =>
                 value
                   ? Promise.resolve()
-                  : Promise.reject(new Error('Please accept the Terms of Service to continue')),
+                  : Promise.reject(new Error('Vui lòng chấp nhận Điều khoản dịch vụ để tiếp tục')),
             },
           ]}
           style={{ marginBottom: 24 }}
@@ -492,7 +492,7 @@ export const RegisterPage: React.FC = () => {
               fontWeight: 600,
             }}
           >
-            {role === 'lecturer' ? 'Submit Lecturer Application' : 'Create Student Account'}
+            {role === 'lecturer' ? 'Gửi đơn đăng ký giảng viên' : 'Tạo tài khoản học viên'}
           </Button>
         </Form.Item>
       </Form>
@@ -506,7 +506,7 @@ export const RegisterPage: React.FC = () => {
           fontSize: 14,
         }}
       >
-        <Text type="secondary">Already have an account? </Text>
+        <Text type="secondary">Đã có tài khoản? </Text>
         <Link
           to="/login"
           style={{
@@ -515,7 +515,7 @@ export const RegisterPage: React.FC = () => {
             textDecoration: 'underline',
           }}
         >
-          Sign in here
+          Đăng nhập tại đây
         </Link>
       </div>
     </Card>

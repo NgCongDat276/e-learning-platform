@@ -15,10 +15,10 @@ export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({ metrics }) => {
     value === undefined ? '–' : value.toLocaleString('vi-VN');
 
   const items = [
-    { value: metrics?.publishedCourses, label: 'Published Courses' },
-    { value: metrics?.totalLessons, label: 'Lessons' },
-    { value: metrics?.totalUsers, label: 'Registered Users' },
-    { value: metrics?.approvedLecturers, label: 'Approved Instructors' },
+    { value: metrics?.publishedCourses, label: 'Khóa học đã xuất bản' },
+    { value: metrics?.totalLessons, label: 'Bài học' },
+    { value: metrics?.totalUsers, label: 'Người dùng đã đăng ký' },
+    { value: metrics?.approvedLecturers, label: 'Giảng viên đã duyệt' },
   ];
 
   return (

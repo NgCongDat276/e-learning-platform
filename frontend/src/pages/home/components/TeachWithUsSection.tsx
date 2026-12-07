@@ -36,7 +36,7 @@ export const TeachWithUsSection: React.FC = () => {
                 textTransform: 'uppercase',
               }}
             >
-              Instructor Partnership Program
+              Chương trình đối tác giảng viên
             </Tag>
             <Title
               level={2}
@@ -47,14 +47,14 @@ export const TeachWithUsSection: React.FC = () => {
                 margin: '0 0 16px 0',
               }}
             >
-              Are You a Senior Engineer or Educator?{' '}
+              Bạn là kỹ sư cao cấp hay nhà giáo dục?{' '}
               <span className="font-editorial" style={{ fontStyle: 'italic', color: token.colorPrimary }}>
-                Share Your Craft.
+                Hãy chia sẻ nghề của bạn.
               </span>
             </Title>
             <Paragraph style={{ color: '#d4d4d4', fontSize: 16, lineHeight: 1.6, marginBottom: 28 }}>
-              We maintain the highest pedagogical standard in engineering education. Apply to become an instructor,
-              get your credentials reviewed by our team, and gain access to our unified course authoring studio and video pipelines.
+              Chúng tôi duy trì tiêu chuẩn sư phạm cao nhất trong giáo dục kỹ thuật. Đăng ký trở thành giảng viên,
+              để đội ngũ của chúng tôi xem xét hồ sơ năng lực và sử dụng không gian soạn khóa học cùng quy trình xử lý video thống nhất.
             </Paragraph>
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
@@ -73,7 +73,7 @@ export const TeachWithUsSection: React.FC = () => {
                     boxShadow: '2px 2px 0 0 #ffffff',
                   }}
                 >
-                  Apply to Teach on Edutech
+                  Đăng ký giảng dạy trên Edutech
                 </Button>
               </Link>
               <a href="#faq">
@@ -88,7 +88,7 @@ export const TeachWithUsSection: React.FC = () => {
                     fontWeight: 500,
                   }}
                 >
-                  Review Guidelines
+                  Xem hướng dẫn
                 </Button>
               </a>
             </div>
@@ -104,7 +104,7 @@ export const TeachWithUsSection: React.FC = () => {
               }}
             >
               <Title level={4} style={{ color: '#ffffff', fontSize: 16, marginBottom: 20 }}>
-                Three-Step Educator Onboarding
+                Quy trình trở thành giảng viên gồm ba bước
               </Title>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -128,10 +128,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Register & Submit Portfolio
+                      Đăng ký & nộp hồ sơ năng lực
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Select Lecturer at signup and provide your degree, industry CV, and expertise domain.
+                      Chọn Giảng viên khi đăng ký và cung cấp bằng cấp, CV chuyên môn cùng lĩnh vực chuyên sâu của bạn.
                     </Text>
                   </div>
                 </div>
@@ -156,10 +156,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Admin Verification & Review
+                      Quản trị viên xác minh & xét duyệt
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Our administration team audits candidate credentials to guarantee authentic industry depth.
+                      Đội ngũ quản trị kiểm tra hồ sơ ứng viên để đảm bảo chiều sâu thực tiễn trong ngành.
                     </Text>
                   </div>
                 </div>
@@ -184,10 +184,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Publish & Earn Revenue
+                      Xuất bản & tạo doanh thu
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Access the Instructor Studio, draft courses, organize video chapters, and mentor students.
+                      Truy cập không gian giảng dạy, soạn khóa học, sắp xếp các chương video và hướng dẫn học viên.
                     </Text>
                   </div>
                 </div>
