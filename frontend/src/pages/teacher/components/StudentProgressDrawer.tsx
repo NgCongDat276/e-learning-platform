@@ -12,6 +12,8 @@ import {
   Empty,
   theme,
 } from 'antd';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../i18n';
 import {
   UserOutlined,
   CheckCircleFilled,
@@ -36,11 +38,11 @@ export interface StudentProgressDrawerProps {
 }
 
 const formatWatchTime = (seconds: number): string => {
-  if (!seconds || seconds <= 0) return '0 phút';
+  if (!seconds || seconds <= 0) return i18n.t('courseStudents:watchTime.zero');
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  if (mins === 0) return `${secs} giây`;
-  return `${mins} phút ${secs} giây`;
+  if (mins === 0) return i18n.t('courseStudents:watchTime.seconds', { secs });
+  return i18n.t('courseStudents:watchTime.minutesSeconds', { mins, secs });
 };
 
 export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
@@ -48,6 +50,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
   studentItem,
   onClose,
 }) => {
+  const { t } = useTranslation('courseStudents');
   const { token } = theme.useToken();
 
   // Gom các bài học theo Chương
@@ -79,7 +82,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
   const { student } = studentItem;
   const initial = student.full_name
     ? student.full_name.charAt(0).toUpperCase()
-    : 'H';
+    : t('drawer.initialFallback');
 
   return (
     <Drawer
@@ -142,7 +145,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Mức độ hoàn thành khóa học
+                {t('drawer.courseCompletion')}
               </Text>
               <Title level={3} style={{ margin: '4px 0 4px 0' }}>
                 {studentItem.progressPercent}%
@@ -158,8 +161,10 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                 }
               />
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Đã hoàn thành {studentItem.completedLessons}/{studentItem.totalLessons}{' '}
-                bài học
+                {t('drawer.lessonsCompleted', {
+                  completed: studentItem.completedLessons,
+                  total: studentItem.totalLessons,
+                })}
               </Text>
             </Card>
           </Col>
@@ -181,7 +186,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Điểm kiểm tra trung bình
+                {t('drawer.avgQuizScore')}
               </Text>
               <Title
                 level={3}
@@ -200,8 +205,10 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   : '—'}
               </Title>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Đạt {studentItem.passedQuizzesCount ?? 0} /{' '}
-                {studentItem.totalQuizzesCount ?? 0} bài kiểm tra
+                {t('studentColumns.passedOf', {
+                  passed: studentItem.passedQuizzesCount ?? 0,
+                  total: studentItem.totalQuizzesCount ?? 0,
+                })}
               </Text>
             </Card>
           </Col>
@@ -223,13 +230,13 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Số bài kiểm tra đã nộp
+                {t('drawer.quizSubmissions')}
               </Text>
               <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                 {studentItem.totalQuizAttempts ?? 0}
               </Title>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Tổng số lượt đã chấm điểm
+                {t('drawer.totalGraded')}
               </Text>
             </Card>
           </Col>
@@ -237,14 +244,14 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
 
         {/* 2. Lesson-by-Lesson Breakdown */}
         {groupedChapters.length === 0 ? (
-          <Empty description="Không tìm thấy bài học nào trong nội dung khóa học." />
+          <Empty description={t('drawer.noLessons')} />
         ) : (
           groupedChapters.map((ch, chIdx) => (
             <Card
               key={ch.chapterId}
               title={
                 <Text strong style={{ fontSize: 14.5 }}>
-                  Chương {chIdx + 1}:{ch.chapterTitle}
+                  {t('drawer.chapterTitle', { number: chIdx + 1, title: ch.chapterTitle })}
                 </Text>
               }
               styles={{ body: { padding: '8px 18px' } }}
@@ -298,8 +305,10 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         {item.lessonType === 'video' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.lastWatchedPosition > 0
-                              ? `Đã xem đến ${formatWatchTime(item.lastWatchedPosition)}`
-                              : 'Chưa xem'}
+                              ? t('drawer.watchedUpTo', {
+                                  value: formatWatchTime(item.lastWatchedPosition),
+                                })
+                              : t('drawer.notWatched')}
                             {item.durationSeconds > 0
                               ? ` / ${formatWatchTime(item.durationSeconds)}`
                               : ''}
@@ -309,14 +318,17 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         {item.lessonType === 'quiz' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.quizAttemptsCount > 0
-                              ? `${item.quizAttemptsCount} lượt làm • Điểm cao nhất: ${item.quizBestScore}%`
-                              : 'Chưa nộp bài kiểm tra nào'}
+                              ? t('drawer.quizAttempts', {
+                                  count: item.quizAttemptsCount,
+                                  score: item.quizBestScore,
+                                })
+                              : t('drawer.noQuizAttempt')}
                           </Text>
                         )}
 
                         {item.lessonType === 'text' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Bài học văn bản / tài liệu
+                            {t('drawer.textLesson')}
                           </Text>
                         )}
                       </div>
@@ -334,7 +346,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               color: token.colorTextSecondary,
                             }}
                           >
-                            Chưa làm
+                            {t('drawer.notAttempted')}
                           </Tag>
                         ) : item.quizPassed ? (
                           <Tag
@@ -348,7 +360,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               color: '#065f46',
                             }}
                           >
-                            Đạt ({item.quizBestScore}%)
+                            {t('drawer.passed', { score: item.quizBestScore })}
                           </Tag>
                         ) : (
                           <Tag
@@ -362,7 +374,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                               color: '#b91c1c',
                             }}
                           >
-                            Không đạt ({item.quizBestScore}%)
+                            {t('drawer.failed', { score: item.quizBestScore })}
                           </Tag>
                         )
                       ) : item.isCompleted ? (
@@ -377,7 +389,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             color: '#065f46',
                           }}
                         >
-                          Hoàn thành
+                          {t('status.completed')}
                         </Tag>
                       ) : item.lastWatchedPosition > 0 ? (
                         <Tag
@@ -391,7 +403,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             color: '#854d0e',
                           }}
                         >
-                          Đang học
+                          {t('status.inProgress')}
                         </Tag>
                       ) : (
                         <Tag
@@ -402,7 +414,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                             color: token.colorTextSecondary,
                           }}
                         >
-                          Chưa bắt đầu
+                          {t('status.notStarted')}
                         </Tag>
                       )}
                     </div>

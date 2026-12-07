@@ -18,6 +18,8 @@ import {
   theme,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { useTranslation } from 'react-i18next';
+import i18n, { getNumberLocale } from '../../../i18n';
 import {
   TrophyOutlined,
   CheckCircleFilled,
@@ -47,23 +49,17 @@ export interface QuizAnalyticsDrawerProps {
   onClose: () => void;
 }
 
-const DIFFICULTY_LABELS: Record<string, string> = {
-  easy: 'Dễ',
-  medium: 'Trung bình',
-  hard: 'Khó',
-};
-
 const formatDurationSecs = (seconds?: number | null): string => {
   if (!seconds || seconds <= 0) return '—';
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  if (mins === 0) return `${secs} giây`;
-  return `${mins} phút ${secs} giây`;
+  if (mins === 0) return i18n.t('quizAnalytics:duration.seconds', { secs });
+  return i18n.t('quizAnalytics:duration.minutesSeconds', { mins, secs });
 };
 
 const formatDateTime = (iso?: string | null): string => {
   if (!iso) return '—';
-  return new Date(iso).toLocaleString('vi-VN', {
+  return new Date(iso).toLocaleString(getNumberLocale(), {
     month: 'short',
     day: '2-digit',
     year: 'numeric',
@@ -78,6 +74,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
   lessonTitle,
   onClose,
 }) => {
+  const { t } = useTranslation('quizAnalytics');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -107,7 +104,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       })
       .catch(() => {
         if (!ignore) {
-          message.error('Không thể tải phân tích bài kiểm tra');
+          message.error(i18n.t('quizAnalytics:loadFailed'));
         }
       })
       .finally(() => {
@@ -131,7 +128,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         setReviewModalOpen(true);
       }
     } catch {
-      message.error('Không thể tải đáp án bài làm của học viên');
+      message.error(t('loadAttemptFailed'));
     } finally {
       setLoadingReviewId(null);
     }
@@ -143,7 +140,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
 
   const columns: ColumnsType<TeacherAttemptItem> = [
     {
-      title: 'Học viên',
+      title: t('columns.learner'),
       key: 'learner',
       render: (_, record) => (
         <Space size={10}>
@@ -174,7 +171,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Lượt làm',
+      title: t('columns.attempt'),
       dataIndex: 'attempt_number',
       key: 'attempt_number',
       width: 90,
@@ -195,7 +192,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Điểm & Kết quả',
+      title: t('columns.scoreOutcome'),
       key: 'score',
       width: 165,
       render: (_, record) => {
@@ -210,7 +207,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 fontWeight: 600,
               }}
             >
-              Đang làm
+              {t('inProgress')}
             </Tag>
           );
         }
@@ -244,14 +241,14 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 color: record.is_passed ? '#065f46' : '#b91c1c',
               }}
             >
-              {record.is_passed ? 'Đạt' : 'Không đạt'}
+              {record.is_passed ? t('passed') : t('failed')}
             </Tag>
           </Space>
         );
       },
     },
     {
-      title: 'Thời lượng & Thời điểm nộp',
+      title: t('columns.durationSubmitted'),
       key: 'submitted_at',
       width: 175,
       render: (_, record) => (
@@ -267,7 +264,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Thao tác',
+      title: t('columns.action'),
       key: 'action',
       width: 110,
       align: 'right',
@@ -285,7 +282,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               boxShadow: '1px 1px 0px 0px #262626',
             }}
           >
-            Đáp án
+            {t('answers')}
           </Button>
         ) : null,
     },
@@ -306,7 +303,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 display: 'block',
               }}
             >
-              Phân tích bài kiểm tra
+              {t('title')}
             </Text>
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
               {lessonTitle}
@@ -330,7 +327,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         {loading ? (
           <Skeleton active paragraph={{ rows: 10 }} />
         ) : !analytics || !summary ? (
-          <Empty description="Bài kiểm tra này chưa được cấu hình." />
+          <Empty description={t('notConfigured')} />
         ) : (
           <Space direction="vertical" size={24} style={{ width: '100%' }}>
             {/* 1. KPI Summary Row */}
@@ -352,7 +349,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Điểm trung bình
+                    {t('kpi.avgScore')}
                   </Text>
                   <Title
                     level={3}
@@ -361,10 +358,12 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     {summary.avg_score !== null ? `${summary.avg_score}%` : '—'}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Khoảng điểm:{' '}
-                    {summary.lowest_score !== null
-                      ? `${summary.lowest_score}% – ${summary.highest_score}%`
-                      : 'Chưa có dữ liệu'}
+                    {t('kpi.range', {
+                      value:
+                        summary.lowest_score !== null
+                          ? `${summary.lowest_score}% – ${summary.highest_score}%`
+                          : t('kpi.noData'),
+                    })}
                   </Text>
                 </Card>
               </Col>
@@ -386,7 +385,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Tỷ lệ đạt
+                    {t('kpi.passRate')}
                   </Text>
                   <Title
                     level={3}
@@ -398,8 +397,10 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     {summary.pass_rate !== null ? `${summary.pass_rate}%` : '—'}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    {summary.passed_students} / {summary.unique_students} học viên
-                    đạt
+                    {t('kpi.passedStudents', {
+                      passed: summary.passed_students,
+                      total: summary.unique_students,
+                    })}
                   </Text>
                 </Card>
               </Col>
@@ -421,13 +422,13 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Tổng số lượt làm
+                    {t('kpi.totalAttempts')}
                   </Text>
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {summary.submitted_attempts}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Điểm đạt: {summary.passing_score}%
+                    {t('kpi.passThreshold', { score: summary.passing_score })}
                   </Text>
                 </Card>
               </Col>
@@ -449,16 +450,17 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    Thời lượng trung bình
+                    {t('kpi.avgDuration')}
                   </Text>
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {formatDurationSecs(summary.avg_duration_seconds)}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Giới hạn:{' '}
-                    {summary.time_limit_minutes
-                      ? `${summary.time_limit_minutes} phút`
-                      : 'Không giới hạn'}
+                    {t('kpi.limit', {
+                      value: summary.time_limit_minutes
+                        ? t('kpi.limitMinutes', { minutes: summary.time_limit_minutes })
+                        : t('kpi.noLimit'),
+                    })}
                   </Text>
                 </Card>
               </Col>
@@ -470,7 +472,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 <Space size={8}>
                   <WarningOutlined style={{ color: '#f59e0b' }} />
                   <Text strong style={{ fontSize: 15 }}>
-                    Câu hỏi sai nhiều nhất (phân tích độ khó câu hỏi)
+                    {t('hardest.title')}
                   </Text>
                 </Space>
               }
@@ -484,7 +486,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               {hardestQuestions.length === 0 ? (
                 <Empty
                   image={Empty.PRESENTED_IMAGE_SIMPLE}
-                  description="Chưa có bài nộp nào để phân tích độ khó câu hỏi."
+                  description={t('hardest.empty')}
                 />
               ) : (
                 <Space
@@ -527,7 +529,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               q.incorrect_rate >= 50 ? '#b91c1c' : '#065f46',
                           }}
                         >
-                          {q.incorrect_rate}% trả lời sai
+                          {t('hardest.incorrect', { rate: q.incorrect_rate })}
                         </Tag>
                       </div>
 
@@ -548,7 +550,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               borderRadius: 9999,
                             }}
                           >
-                            Chủ đề: {q.topic}
+                            {t('hardest.topic', { topic: q.topic })}
                           </Tag>
                           <Tag
                             style={{
@@ -558,10 +560,13 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                               textTransform: 'capitalize',
                             }}
                           >
-                            {DIFFICULTY_LABELS[q.difficulty] ?? q.difficulty}
+                            {t(`difficulty.${q.difficulty}`, { defaultValue: q.difficulty })}
                           </Tag>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Đúng: {q.correct_count}/{q.total_answered} lượt trả lời
+                            {t('hardest.correct', {
+                              correct: q.correct_count,
+                              total: q.total_answered,
+                            })}
                           </Text>
                         </Space>
 
@@ -572,7 +577,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             strokeColor={
                               q.correct_rate >= 60 ? '#059669' : '#f59e0b'
                             }
-                            format={(p) => `${p}% đúng`}
+                            format={(p) => t('hardest.correctPercent', { percent: p })}
                           />
                         </div>
                       </div>
@@ -588,7 +593,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 <Space size={8}>
                   <FileDoneOutlined />
                   <Text strong style={{ fontSize: 15 }}>
-                    Lịch sử làm bài của học viên ({attempts.length})
+                    {t('history.title', { total: attempts.length })}
                   </Text>
                 </Space>
               }
@@ -610,7 +615,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   emptyText: (
                     <Empty
                       image={Empty.PRESENTED_IMAGE_SIMPLE}
-                      description="Chưa có học viên nào làm bài kiểm tra này."
+                      description={t('history.empty')}
                     />
                   ),
                 }}
@@ -633,11 +638,14 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 display: 'block',
               }}
             >
-              Xem lại bài nộp của học viên
+              {t('review.title')}
             </Text>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-              {reviewStudentName} — Lượt làm #{reviewDetail?.attempt_number} (
-              {reviewDetail?.score}%)
+              {t('review.heading', {
+                name: reviewStudentName,
+                number: reviewDetail?.attempt_number ?? '',
+                score: reviewDetail?.score ?? '',
+              })}
             </Title>
           </div>
         }
@@ -649,7 +657,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             onClick={() => setReviewModalOpen(false)}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Đóng
+            {t('common:actions.close')}
           </Button>,
         ]}
         width={680}
@@ -685,7 +693,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     }}
                   >
                     <Text strong style={{ fontSize: 14 }}>
-                      Câu {index + 1}: {q.content}
+                      {t('review.question', { number: index + 1, content: q.content })}
                     </Text>
                     <Tag
                       style={{
@@ -697,7 +705,10 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                         color: q.is_correct ? '#065f46' : '#991b1b',
                       }}
                     >
-                      {q.points_earned} / {q.points_snapshot} điểm
+                      {t('review.points', {
+                        earned: q.points_earned,
+                        total: q.points_snapshot,
+                      })}
                     </Tag>
                   </div>
 
@@ -752,7 +763,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                                   : '#fca5a5',
                               }}
                             >
-                              Đã chọn
+                              {t('review.selected')}
                             </Tag>
                           )}
                           {opt.is_correct && (
@@ -767,7 +778,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                                 borderColor: '#7ee2b8',
                               }}
                             >
-                              Đáp án đúng
+                              {t('review.correctAnswer')}
                             </Tag>
                           )}
                         </Space>

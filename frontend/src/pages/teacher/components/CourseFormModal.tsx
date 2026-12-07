@@ -22,6 +22,7 @@ import {
   SaveOutlined,
 } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
 import { createCourseApi, updateCourseApi } from '../../../api/course.api';
 import type {
   Course,
@@ -55,6 +56,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
   onSuccess,
   courseToEdit,
 }) => {
+  const { t } = useTranslation('teacherCourses');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const [form] = Form.useForm<CourseFormValues>();
@@ -101,7 +103,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         const res = await updateCourseApi(courseToEdit.id, updatePayload);
         if (res.success && res.data) {
-          message.success('Cập nhật khóa học thành công!');
+          message.success(t('courseForm.updateSuccess'));
           onSuccess(res.data);
           onClose();
         }
@@ -117,7 +119,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         const res = await createCourseApi(createPayload);
         if (res.success && res.data) {
-          message.success('Tạo khóa học thành công (bản nháp)!');
+          message.success(t('courseForm.createSuccess'));
           onSuccess(res.data);
           onClose();
         }
@@ -128,7 +130,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
       } else if (error instanceof Error && error.message.includes('validate')) {
         // Form validation error caught by AntD, no toast needed
       } else {
-        message.error(isEditing ? 'Không thể cập nhật khóa học' : 'Không thể tạo khóa học');
+        message.error(isEditing ? t('courseForm.updateFailed') : t('courseForm.createFailed'));
       }
     } finally {
       setSubmitting(false);
@@ -142,7 +144,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
         <Space align="center" size="small">
           <BookOutlined style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18, letterSpacing: -0.3 }}>
-            {isEditing ? 'Chỉnh sửa thông tin khóa học' : 'Tạo khóa học mới'}
+            {isEditing ? t('courseForm.editTitle') : t('courseForm.createTitle')}
           </Text>
         </Space>
       }
@@ -150,7 +152,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
       width={680}
       footer={[
         <Button key="cancel" onClick={onClose} style={{ borderRadius: 4 }}>
-          Hủy
+          {t('common:actions.cancel')}
         </Button>,
         <Button
           key="submit"
@@ -167,31 +169,31 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             boxShadow: '1px 1px 0 0 #262626',
           }}
         >
-          {isEditing ? 'Lưu thay đổi' : 'Tạo khóa học'}
+          {isEditing ? t('courseForm.saveChanges') : t('courseForm.createCourse')}
         </Button>,
       ]}
       destroyOnClose
     >
       <Paragraph type="secondary" style={{ fontSize: 14, marginBottom: 20 }}>
         {isEditing
-          ? 'Cập nhật thông tin khóa học. Đường dẫn (slug) của khóa học sẽ được cập nhật nếu bạn đổi tên.'
-          : 'Nhập thông tin ban đầu cho khóa học mới. Khóa học sẽ được lưu dưới dạng bản nháp cho đến khi bạn xuất bản.'}
+          ? t('courseForm.editHint')
+          : t('courseForm.createHint')}
       </Paragraph>
 
       <Form form={form} layout="vertical" initialValues={{ level: 'beginner', price: 0 }}>
         {/* Title */}
         <Form.Item
-          label={<Text strong>Tên khóa học</Text>}
+          label={<Text strong>{t('courseForm.courseTitle')}</Text>}
           name="title"
           rules={[
-            { required: true, message: 'Vui lòng nhập tên khóa học' },
-            { min: 5, message: 'Tên khóa học phải có ít nhất 5 ký tự' },
-            { max: 255, message: 'Tên khóa học không được vượt quá 255 ký tự' },
+            { required: true, message: t('courseForm.titleRequired') },
+            { min: 5, message: t('courseForm.titleMin') },
+            { max: 255, message: t('courseForm.titleMax') },
           ]}
-          tooltip="Một tên ngắn gọn và hấp dẫn cho khóa học của bạn."
+          tooltip={t('courseForm.titleTooltip')}
         >
           <Input
-            placeholder="VD: Làm chủ kiến trúc Fullstack với React & Node.js"
+            placeholder={t('courseForm.titlePlaceholder')}
             style={{ borderRadius: 4 }}
           />
         </Form.Item>
@@ -200,31 +202,31 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
         <Row gutter={16}>
           <Col xs={24} sm={12}>
             <Form.Item
-              label={<Text strong>Cấp độ khóa học</Text>}
+              label={<Text strong>{t('courseForm.level')}</Text>}
               name="level"
-              rules={[{ required: true, message: 'Vui lòng chọn cấp độ' }]}
+              rules={[{ required: true, message: t('courseForm.levelRequired') }]}
             >
               <Select style={{ borderRadius: 4 }}>
-                <Option value="beginner">Cơ bản</Option>
-                <Option value="intermediate">Trung cấp</Option>
-                <Option value="advanced">Nâng cao</Option>
+                <Option value="beginner">{t('common:level.beginner')}</Option>
+                <Option value="intermediate">{t('common:level.intermediate')}</Option>
+                <Option value="advanced">{t('common:level.advanced')}</Option>
               </Select>
             </Form.Item>
           </Col>
 
           <Col xs={24} sm={12}>
             <Form.Item
-              label={<Text strong>Giá (VND)</Text>}
+              label={<Text strong>{t('courseForm.price')}</Text>}
               name="price"
               rules={[
-                { required: true, message: 'Vui lòng nhập giá' },
+                { required: true, message: t('courseForm.priceRequired') },
                 {
                   type: 'number',
                   min: 0,
-                  message: 'Giá phải lớn hơn hoặc bằng 0',
+                  message: t('courseForm.priceMin'),
                 },
               ]}
-              tooltip="Đặt bằng 0 nếu là khóa học miễn phí."
+              tooltip={t('courseForm.priceTooltip')}
             >
               <InputNumber<number>
                 style={{ width: '100%', borderRadius: 4 }}
@@ -240,10 +242,10 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         {/* Thumbnail URL & Live Preview */}
         <Form.Item
-          label={<Text strong>URL ảnh bìa</Text>}
+          label={<Text strong>{t('courseForm.thumbnailUrl')}</Text>}
           name="thumbnail_url"
-          rules={[{ type: 'url', warningOnly: true, message: 'Vui lòng nhập URL hợp lệ' }]}
-          tooltip="Liên kết trực tiếp đến ảnh bìa khóa học (JPEG, PNG, WebP)."
+          rules={[{ type: 'url', warningOnly: true, message: t('courseForm.urlInvalid') }]}
+          tooltip={t('courseForm.thumbnailTooltip')}
         >
           <Input
             prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
@@ -269,18 +271,18 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
           >
             <Image
               src={thumbnailPreview}
-              alt="Xem trước ảnh bìa"
+              alt={t('courseForm.thumbnailPreview')}
               width={120}
               height={70}
               style={{ objectFit: 'cover', borderRadius: 4 }}
-              fallback="https://placehold.co/120x70?text=Anh+khong+hop+le"
+              fallback={`https://placehold.co/120x70?text=${t('courseForm.invalidImageText')}`}
             />
             <div>
               <Text strong style={{ fontSize: 13, display: 'block' }}>
-                Xem trước ảnh bìa
+                {t('courseForm.thumbnailPreview')}
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Đây là cách ảnh bìa khóa học hiển thị trong danh mục.
+                {t('courseForm.thumbnailPreviewHint')}
               </Text>
             </div>
           </div>
@@ -297,7 +299,7 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
             <Space size="small">
               <PictureOutlined style={{ color: token.colorTextSecondary }} />
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Nhập URL ảnh ở trên để xem trước ảnh bìa khóa học.
+                {t('courseForm.thumbnailEmptyHint')}
               </Text>
             </Space>
           </div>
@@ -305,13 +307,13 @@ export const CourseFormModal: React.FC<CourseFormModalProps> = ({
 
         {/* Description */}
         <Form.Item
-          label={<Text strong>Tổng quan & mô tả khóa học</Text>}
+          label={<Text strong>{t('courseForm.description')}</Text>}
           name="description"
-          rules={[{ max: 5000, message: 'Mô tả không được vượt quá 5000 ký tự' }]}
+          rules={[{ max: 5000, message: t('courseForm.descriptionMax') }]}
         >
           <TextArea
             rows={4}
-            placeholder="Tóm tắt đầy đủ những gì học viên sẽ học, yêu cầu đầu vào và đối tượng phù hợp..."
+            placeholder={t('courseForm.descriptionPlaceholder')}
             style={{ borderRadius: 4 }}
             showCount
             maxLength={5000}

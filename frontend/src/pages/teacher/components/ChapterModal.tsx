@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Modal, Form, Input, Button, Space, Typography, App, theme } from 'antd';
 import { FolderOutlined, SaveOutlined } from '@ant-design/icons';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
 import { createChapterApi, updateChapterApi } from '../../../api/chapter.api';
 import type { Chapter } from '../../../types/chapter.types';
 
@@ -26,6 +27,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
   courseId,
   chapterToEdit,
 }) => {
+  const { t } = useTranslation('courseBuilder');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const [form] = Form.useForm<ChapterFormValues>();
@@ -55,7 +57,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
           title: values.title.trim(),
         });
         if (res.success) {
-          message.success('Cập nhật chương thành công');
+          message.success(t('chapterModal.updateSuccess'));
           onSuccess();
           onClose();
         }
@@ -65,7 +67,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
           title: values.title.trim(),
         });
         if (res.success) {
-          message.success('Tạo chương thành công');
+          message.success(t('chapterModal.createSuccess'));
           onSuccess();
           onClose();
         }
@@ -76,7 +78,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
       } else if (error instanceof Error && error.message.includes('validate')) {
         // Form validation error caught by AntD
       } else {
-        message.error(isEditing ? 'Không thể cập nhật chương' : 'Không thể tạo chương');
+        message.error(isEditing ? t('chapterModal.updateFailed') : t('chapterModal.createFailed'));
       }
     } finally {
       setSubmitting(false);
@@ -90,7 +92,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
         <Space align="center" size="small">
           <FolderOutlined style={{ color: token.colorText, fontSize: 18 }} />
           <Text strong style={{ fontSize: 18 }}>
-            {isEditing ? 'Chỉnh sửa tên chương' : 'Thêm chương mới'}
+            {isEditing ? t('chapterModal.editTitle') : t('chapterModal.addTitle')}
           </Text>
         </Space>
       }
@@ -98,7 +100,7 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
       destroyOnClose
       footer={[
         <Button key="cancel" onClick={onClose} style={{ borderRadius: 4 }}>
-          Hủy
+          {t('common:actions.cancel')}
         </Button>,
         <Button
           key="submit"
@@ -115,28 +117,28 @@ export const ChapterModal: React.FC<ChapterModalProps> = ({
             boxShadow: '1px 1px 0px 0px #262626',
           }}
         >
-          {isEditing ? 'Lưu thay đổi' : 'Tạo chương'}
+          {isEditing ? t('chapterModal.saveChanges') : t('chapterModal.createChapter')}
         </Button>,
       ]}
     >
       <Paragraph type="secondary" style={{ fontSize: 14, marginBottom: 20 }}>
         {isEditing
-          ? 'Đổi tên chương này. Tất cả bài học trong chương sẽ được giữ nguyên.'
-          : 'Chương giúp tổ chức nội dung khóa học thành các phần hoặc chủ đề theo trình tự.'}
+          ? t('chapterModal.editHint')
+          : t('chapterModal.addHint')}
       </Paragraph>
 
       <Form form={form} layout="vertical">
         <Form.Item
-          label={<Text strong>Tên chương</Text>}
+          label={<Text strong>{t('chapterModal.chapterTitle')}</Text>}
           name="title"
           rules={[
-            { required: true, message: 'Vui lòng nhập tên chương' },
-            { min: 3, message: 'Tên chương phải có ít nhất 3 ký tự' },
-            { max: 255, message: 'Tên chương không được vượt quá 255 ký tự' },
+            { required: true, message: t('chapterModal.titleRequired') },
+            { min: 3, message: t('chapterModal.titleMin') },
+            { max: 255, message: t('chapterModal.titleMax') },
           ]}
         >
           <Input
-            placeholder="VD: Chương 1: Giới thiệu về kiến trúc hệ thống"
+            placeholder={t('chapterModal.titlePlaceholder')}
             style={{ borderRadius: 4 }}
             autoFocus
           />

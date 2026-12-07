@@ -14,6 +14,8 @@ import {
   theme,
   App,
 } from 'antd';
+import { Trans, useTranslation } from 'react-i18next';
+import i18n, { getNumberLocale } from '../../i18n';
 import type { ColumnsType } from 'antd/es/table';
 import {
   DollarOutlined,
@@ -44,22 +46,23 @@ import { BankAccountFormCard } from './components/BankAccountFormCard';
 
 const { Title, Text } = Typography;
 
-const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; label: string }> = {
-  pending: { color: 'warning', label: 'Chờ chuyển khoản' },
-  completed: { color: 'success', label: 'Đã chi trả' },
-  rejected: { color: 'error', label: 'Đã từ chối' },
-  cancelled: { color: 'default', label: 'Đã hủy' },
+const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; labelKey: string }> = {
+  pending: { color: 'warning', labelKey: 'payoutStatus.pending' },
+  completed: { color: 'success', labelKey: 'payoutStatus.completed' },
+  rejected: { color: 'error', labelKey: 'payoutStatus.rejected' },
+  cancelled: { color: 'default', labelKey: 'payoutStatus.cancelled' },
 };
 
-const TX_TYPE_TAG: Record<WalletTxType, { color: string; label: string }> = {
-  course_sale: { color: 'success', label: 'Bán khóa học' },
-  payout_hold: { color: 'warning', label: 'Tạm giữ quyết toán hàng tháng' },
-  payout_completed: { color: 'blue', label: 'Chi trả hoàn tất' },
-  payout_refund: { color: 'cyan', label: 'Hoàn lại số dư' },
-  adjustment: { color: 'purple', label: 'Điều chỉnh' },
+const TX_TYPE_TAG: Record<WalletTxType, { color: string; labelKey: string }> = {
+  course_sale: { color: 'success', labelKey: 'txType.course_sale' },
+  payout_hold: { color: 'warning', labelKey: 'txType.payout_hold' },
+  payout_completed: { color: 'blue', labelKey: 'txType.payout_completed' },
+  payout_refund: { color: 'cyan', labelKey: 'txType.payout_refund' },
+  adjustment: { color: 'purple', labelKey: 'txType.adjustment' },
 };
 
 export const TeacherRevenuePage: React.FC = () => {
+  const { t } = useTranslation('teacherRevenue');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -103,12 +106,12 @@ export const TeacherRevenuePage: React.FC = () => {
           setTxTotal(txRes.pagination?.total || txRes.data.length);
         }
       } catch {
-        message.error('Không thể tải dữ liệu doanh thu giảng viên');
+        message.error(t('loadFailedLecturer'));
       } finally {
         setLoading(false);
       }
     },
-    [ordersPage, payoutsPage, txPage, message]
+    [ordersPage, payoutsPage, txPage, message, t]
   );
 
   useEffect(() => {
@@ -136,7 +139,7 @@ export const TeacherRevenuePage: React.FC = () => {
           setTxTotal(txRes.pagination?.total || txRes.data.length);
         }
       } catch {
-        if (!ignore) message.error('Không thể tải dữ liệu doanh thu');
+        if (!ignore) message.error(i18n.t('teacherRevenue:loadFailed'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -147,7 +150,7 @@ export const TeacherRevenuePage: React.FC = () => {
     };
   }, [message]);
 
-  const formatVnd = (val: number) => `${val.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (val: number) => `${val.toLocaleString(getNumberLocale())} ₫`;
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
@@ -157,16 +160,16 @@ export const TeacherRevenuePage: React.FC = () => {
 
   const orderColumns: ColumnsType<LecturerPaidOrderItem> = [
     {
-      title: 'Mã đơn hàng',
+      title: t('orderColumns.orderId'),
       dataIndex: 'orderCode',
       render: (c: number) => <Text strong>#{c}</Text>,
     },
     {
-      title: 'Khóa học',
+      title: t('orderColumns.course'),
       render: (_, r) => <Text strong>{r.course.title}</Text>,
     },
     {
-      title: 'Học viên',
+      title: t('orderColumns.student'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text>{r.buyer.fullName}</Text>
@@ -177,13 +180,13 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Giá bán',
+      title: t('orderColumns.salePrice'),
       dataIndex: 'grossAmount',
       align: 'right',
       render: (v: number) => formatVnd(v),
     },
     {
-      title: 'Phí nền tảng',
+      title: t('orderColumns.platformFee'),
       align: 'right',
       render: (_, r) => (
         <Text type="secondary">
@@ -192,7 +195,7 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Thu nhập ròng',
+      title: t('orderColumns.netEarnings'),
       dataIndex: 'lecturerNetAmount',
       align: 'right',
       render: (v: number) => (
@@ -202,16 +205,16 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Thời điểm thanh toán',
+      title: t('orderColumns.paidAt'),
       dataIndex: 'paidAt',
       render: (d: string | null) =>
-        d ? new Date(d).toLocaleString('vi-VN') : '-',
+        d ? new Date(d).toLocaleString(getNumberLocale()) : '-',
     },
   ];
 
   const payoutColumns: ColumnsType<PayoutRequestItem> = [
     {
-      title: 'Kỳ chi trả',
+      title: t('payoutColumns.cycle'),
       dataIndex: 'cycleMonth',
       render: (cycle: string | null | undefined) =>
         cycle ? (
@@ -219,22 +222,22 @@ export const TeacherRevenuePage: React.FC = () => {
             {cycle}
           </Tag>
         ) : (
-          <Text type="secondary">Thủ công</Text>
+          <Text type="secondary">{t('payoutColumns.manual')}</Text>
         ),
     },
     {
-      title: 'Ngày quyết toán',
+      title: t('payoutColumns.settlementDate'),
       dataIndex: 'createdAt',
-      render: (d: string) => new Date(d).toLocaleString('vi-VN'),
+      render: (d: string) => new Date(d).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Số tiền',
+      title: t('payoutColumns.amount'),
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => <Text strong>{formatVnd(v)}</Text>,
     },
     {
-      title: 'Ngân hàng nhận tiền',
+      title: t('payoutColumns.destinationBank'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>
@@ -247,25 +250,25 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Trạng thái',
+      title: t('payoutColumns.status'),
       dataIndex: 'status',
       render: (status: PayoutStatus) => {
         const cfg = PAYOUT_STATUS_TAG[status];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Mã tham chiếu / Ghi chú',
+      title: t('payoutColumns.referenceNote'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           {r.transactionReference && <Text code>{r.transactionReference}</Text>}
           {r.adminNote && (
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Quản trị viên: {r.adminNote}
+              {t('payoutColumns.adminNote', { note: r.adminNote })}
             </Text>
           )}
           {!r.transactionReference && !r.adminNote && <Text type="secondary">-</Text>}
@@ -276,24 +279,24 @@ export const TeacherRevenuePage: React.FC = () => {
 
   const txColumns: ColumnsType<WalletTransactionItem> = [
     {
-      title: 'Thời gian',
+      title: t('txColumns.timestamp'),
       dataIndex: 'createdAt',
-      render: (d: string) => new Date(d).toLocaleString('vi-VN'),
+      render: (d: string) => new Date(d).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Loại giao dịch',
+      title: t('txColumns.type'),
       dataIndex: 'type',
       render: (type: WalletTxType) => {
         const cfg = TX_TYPE_TAG[type];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Biến động',
+      title: t('txColumns.change'),
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => (
@@ -306,13 +309,13 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Số dư sau giao dịch',
+      title: t('txColumns.balanceAfter'),
       dataIndex: 'balanceAfter',
       align: 'right',
       render: (v: number) => formatVnd(v),
     },
     {
-      title: 'Mô tả',
+      title: t('txColumns.description'),
       dataIndex: 'description',
     },
   ];
@@ -343,10 +346,10 @@ export const TeacherRevenuePage: React.FC = () => {
           <WalletOutlined style={{ fontSize: 26 }} />
           <div>
             <Title level={3} style={{ margin: 0 }}>
-              Doanh thu & Ví giảng viên
+              {t('page.title')}
             </Title>
             <Text type="secondary">
-              Theo dõi thu nhập từ bán khóa học, tỷ lệ chia sẻ doanh thu và các kỳ chi trả hàng tháng
+              {t('page.subtitle')}
             </Text>
           </div>
         </Space>
@@ -356,7 +359,7 @@ export const TeacherRevenuePage: React.FC = () => {
           onClick={() => void loadAll()}
           style={{ borderRadius: 4 }}
         >
-          Làm mới
+          {t('common:actions.refresh')}
         </Button>
       </div>
 
@@ -368,12 +371,14 @@ export const TeacherRevenuePage: React.FC = () => {
             icon={<CheckCircleOutlined />}
             message={
               <Text strong>
-                Tỷ lệ chia sẻ doanh thu của bạn: Giảng viên {overview.commission.lecturerShareRate}% · Phí nền tảng{' '}
-                {overview.commission.platformFeeRate}% (
-                {overview.commission.source === 'lecturer'
-                  ? 'Tỷ lệ riêng của giảng viên'
-                  : 'Tỷ lệ mặc định chung'}
-                )
+                {t('overview.shareRate', {
+                  lecturerRate: overview.commission.lecturerShareRate,
+                  platformRate: overview.commission.platformFeeRate,
+                  source:
+                    overview.commission.source === 'lecturer'
+                      ? t('overview.sourceLecturer')
+                      : t('overview.sourceGlobal'),
+                })}
               </Text>
             }
             style={{ borderRadius: 8 }}
@@ -385,10 +390,15 @@ export const TeacherRevenuePage: React.FC = () => {
             icon={<CalendarOutlined />}
             message={
               <Text>
-                <Text strong>Chi trả tự động hàng tháng:</Text> Số dư từ{' '}
-                <Text strong>{formatVnd(overview.minPayoutAmount)}</Text> trở lên sẽ được tự động quyết toán vào{' '}
-                <Text strong>ngày 10 hàng tháng</Text> (Kỳ chi trả tiếp theo:{' '}
-                <Text strong>{overview.payoutSchedule?.nextPayoutDate || 'ngày 10 tháng sau'}</Text>).
+                <Trans
+                  i18nKey="overview.autoPayout"
+                  ns="teacherRevenue"
+                  values={{
+                    amount: formatVnd(overview.minPayoutAmount),
+                    nextDate: overview.payoutSchedule?.nextPayoutDate || t('overview.nextPayoutFallback'),
+                  }}
+                  components={{ b: <Text strong /> }}
+                />
               </Text>
             }
             style={{ borderRadius: 8 }}
@@ -398,8 +408,8 @@ export const TeacherRevenuePage: React.FC = () => {
             <Alert
               type="warning"
               showIcon
-              message="Chưa cấu hình tài khoản ngân hàng"
-              description="Vui lòng cấu hình tài khoản ngân hàng nhận chi trả để nền tảng có thể tự động chuyển thu nhập của bạn vào ngày 10."
+              message={t('overview.noBankTitle')}
+              description={t('overview.noBankDesc')}
               action={
                 <Button
                   size="small"
@@ -413,7 +423,7 @@ export const TeacherRevenuePage: React.FC = () => {
                     borderRadius: 4,
                   }}
                 >
-                  Thiết lập ngân hàng
+                  {t('overview.setupBank')}
                 </Button>
               }
               style={{ borderRadius: 8 }}
@@ -427,13 +437,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <RiseOutlined /> Tổng doanh số (GMV)
+                <RiseOutlined /> {t('stats.gmv')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.totalGrossRevenue || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {overview?.paidOrdersCount || 0} đơn hàng đã thanh toán
+                {t('stats.paidOrders', { count: overview?.paidOrdersCount || 0 })}
               </Text>
             </Space>
           </Card>
@@ -442,13 +452,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <DollarOutlined /> Tổng thu nhập ròng
+                <DollarOutlined /> {t('stats.totalNet')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
                 {formatVnd(wallet?.totalNetEarned || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Phí nền tảng đã trừ:{formatVnd(wallet?.totalPlatformFee || 0)}
+                {t('stats.platformFeeDeducted', { amount: formatVnd(wallet?.totalPlatformFee || 0) })}
               </Text>
             </Space>
           </Card>
@@ -457,13 +467,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <WalletOutlined /> Số dư khả dụng
+                <WalletOutlined /> {t('stats.available')}
               </Text>
               <Title level={3} style={{ margin: 0, color: '#059669' }}>
                 {formatVnd(wallet?.availableBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Đang chờ chuyển khoản:{formatVnd(wallet?.pendingPayoutBalance || 0)}
+                {t('stats.pendingTransfer', { amount: formatVnd(wallet?.pendingPayoutBalance || 0) })}
               </Text>
             </Space>
           </Card>
@@ -472,13 +482,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> Tổng đã chi trả
+                <BankOutlined /> {t('stats.totalPaidOut')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.withdrawnBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Ngưỡng tối thiểu:{formatVnd(overview?.minPayoutAmount || 100000)}
+                {t('stats.minThreshold', { amount: formatVnd(overview?.minPayoutAmount || 100000) })}
               </Text>
             </Space>
           </Card>
@@ -494,7 +504,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'orders',
               label: (
                 <span>
-                  <DollarOutlined /> Đơn hàng đã thanh toán ({ordersTotal})
+                  <DollarOutlined /> {t('tabs.orders', { total: ordersTotal })}
                 </span>
               ),
               children: (
@@ -519,7 +529,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'payouts',
               label: (
                 <span>
-                  <WalletOutlined /> Lịch sử chi trả ({payoutsTotal})
+                  <WalletOutlined /> {t('tabs.payouts', { total: payoutsTotal })}
                 </span>
               ),
               children: (
@@ -544,7 +554,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'ledger',
               label: (
                 <span>
-                  <HistoryOutlined /> Sổ biến động số dư
+                  <HistoryOutlined /> {t('tabs.ledger')}
                 </span>
               ),
               children: (
@@ -569,7 +579,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'bank',
               label: (
                 <span>
-                  <BankOutlined /> Tài khoản ngân hàng
+                  <BankOutlined /> {t('tabs.bank')}
                 </span>
               ),
               children: (
