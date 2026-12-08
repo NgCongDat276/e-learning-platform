@@ -51,6 +51,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <div
+      className="paper-bg"
       style={{
         backgroundColor: 'var(--c-layout)',
         color: 'var(--c-text)',
