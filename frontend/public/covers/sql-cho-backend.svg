@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="SQL">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173a5e"/><stop offset="1" stop-color="#336791"/></linearGradient></defs>
-  <rect width="600" height="400" fill="url(#g)"/>
-  <g opacity="0.12" fill="#ffffff"><circle cx="540" cy="40" r="120"/><circle cx="40" cy="380" r="90"/></g>
-  <g transform="translate(370 96)" opacity="0.9"><g fill="none" stroke="#9fd0ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="35" rx="70" ry="22"/><path d="M30 35 V100 C30 112 62 122 100 122 C138 122 170 112 170 100 V35"/><path d="M30 68 C30 80 62 90 100 90 C138 90 170 80 170 68"/></g></g>
-  <rect x="48" y="140" width="56" height="8" rx="4" fill="#9fd0ff"/>
-  <text x="48" y="219.28" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="76" font-weight="800" letter-spacing="-2" fill="#ffffff">SQL</text>
-  <text x="50" y="265.28" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="600" fill="#ffffff" opacity="0.82">Cho backend</text>
-</svg>
