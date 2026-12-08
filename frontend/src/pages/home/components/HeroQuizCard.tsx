@@ -97,21 +97,21 @@ export const HeroQuizCard: React.FC = () => {
         </p>
       </div>
 
-      <div className="laptop">
+      <div className="monitor">
         <div
           id={HERO_QUIZ_ID}
-          className="laptop-screen"
+          className="monitor-screen"
           tabIndex={0}
           role="group"
           aria-label={t('heroQuiz.title')}
           onKeyDown={handleKeyDown}
         >
-          <div className="laptop-bar" aria-hidden>
+          <div className="monitor-bar" aria-hidden>
             <span />
             <span />
             <span />
           </div>
-          <div className="laptop-content">
+          <div className="monitor-content">
             <div className="notebook-head">
               <span className="notebook-head-icon" aria-hidden>
                 <ListIcon />
@@ -185,8 +185,9 @@ export const HeroQuizCard: React.FC = () => {
           </div>
         {HOME_ART.accent && <img className="notebook-accent" src={HOME_ART.accent} alt="" width={72} height={72} />}
         </div>
-        <div className="laptop-base" aria-hidden>
-          <span />
+        <div className="monitor-stand" aria-hidden>
+          <span className="monitor-neck" />
+          <span className="monitor-foot" />
         </div>
       </div>
 

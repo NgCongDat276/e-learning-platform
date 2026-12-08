@@ -659,22 +659,23 @@ span.notebook-chip {
   object-fit: contain;
   pointer-events: none;
 }
-.laptop {
+.monitor {
   position: relative;
   margin-right: 24px;
 }
-.laptop-screen {
+.monitor-screen {
   position: relative;
   border: 10px solid var(--c-ink-fixed);
-  border-radius: 20px 20px 6px 6px;
+  border-bottom-width: 22px;
+  border-radius: 16px;
   background: var(--c-surface);
   box-shadow: 0 0 0 1px var(--c-border), 7px 7px 0 0 var(--c-lime);
   outline: none;
 }
-.laptop-screen:focus-visible {
+.monitor-screen:focus-visible {
   box-shadow: 0 0 0 1px var(--c-border), 7px 7px 0 0 var(--c-lime), 0 0 0 4px var(--hl-soft);
 }
-.laptop-bar {
+.monitor-bar {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -684,51 +685,57 @@ span.notebook-chip {
   border-bottom: 1px solid var(--c-border);
   border-radius: 10px 10px 0 0;
 }
-.laptop-bar span {
+.monitor-bar span {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--c-border);
 }
-.laptop-bar span:first-child {
+.monitor-bar span:first-child {
   background: #f87171;
 }
-.laptop-bar span:nth-child(2) {
+.monitor-bar span:nth-child(2) {
   background: #fbbf24;
 }
-.laptop-bar span:nth-child(3) {
+.monitor-bar span:nth-child(3) {
   background: var(--c-lime);
 }
-.laptop-content {
+.monitor-content {
   padding: 18px 20px 16px;
   background-image: radial-gradient(var(--nb-line) 1px, transparent 1px);
   background-size: 16px 16px;
 }
-.laptop-base {
-  position: relative;
-  height: 16px;
-  margin: 0 -26px;
+.monitor-stand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.monitor-neck {
+  width: 84px;
+  height: 36px;
+  margin-top: -2px;
+  background: linear-gradient(to right, #9aa1ab, #e5e7eb 45%, #9aa1ab);
+  border: 1.5px solid var(--c-ink-fixed);
+  border-top: 0;
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+.monitor-foot {
+  width: 190px;
+  height: 14px;
   background: linear-gradient(to bottom, #e5e7eb, #b8bec6);
   border: 1.5px solid var(--c-ink-fixed);
-  border-radius: 0 0 22px 22px;
-  box-shadow: 7px 7px 0 0 var(--c-lime), 7px 7px 0 1.5px var(--c-ink-fixed);
-}
-.laptop-base span {
-  position: absolute;
-  top: -1.5px;
-  left: 50%;
-  width: 96px;
-  height: 7px;
-  transform: translateX(-50%);
-  background: #9aa1ab;
-  border-radius: 0 0 10px 10px;
+  border-radius: 8px 8px 12px 12px;
+  box-shadow: 4px 4px 0 0 var(--c-lime);
 }
 @media (max-width: 479px) {
-  .laptop {
+  .monitor {
     margin-right: 10px;
   }
-  .laptop-base {
-    margin: 0 -12px;
+  .monitor-neck {
+    height: 26px;
+  }
+  .monitor-foot {
+    width: 140px;
   }
 }
 
@@ -809,7 +816,7 @@ span.notebook-chip {
   }
 }
 @media (max-width: 479px) {
-  .laptop-content {
+  .monitor-content {
     padding: 14px 12px 12px;
   }
   .hero-quiz-wrap {
