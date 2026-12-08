@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Row, Col, Typography, theme } from 'antd';
 import { BookIcon } from "../../../components/icons";
 import { useTranslation } from 'react-i18next';
+import { ThesisBadge } from '../../../components/ThesisBadge';
 
 const { Text, Paragraph } = Typography;
 
@@ -90,18 +91,13 @@ export const HomeFooter: React.FC = () => {
         </Row>
 
         <div
-          style={{
-            marginTop: 40,
-            paddingTop: 20,
-            borderTop: `1px solid ${token.colorBorder}`,
-          }}
+          className="footer-bottom"
+          style={{ borderTop: `1px solid ${token.colorBorder}` }}
         >
-          <Text type="secondary" style={{ fontSize: 13, display: 'block' }}>
-            {t('footer.thesis')}
-          </Text>
-          <Text type="secondary" style={{ fontSize: 13, display: 'block', marginTop: 4 }}>
+          <Text type="secondary" style={{ fontSize: 13 }}>
             {t('footer.copyright')}
           </Text>
+          <ThesisBadge />
         </div>
       </div>
     </footer>

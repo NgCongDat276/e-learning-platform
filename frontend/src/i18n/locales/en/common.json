@@ -61,5 +61,10 @@
   "theme": {
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme"
+  },
+  "thesis": {
+    "title": "Graduation thesis project",
+    "author": "Nguyễn Công Đạt · ID 20226022",
+    "university": "Hanoi University of Science and Technology"
   }
 }

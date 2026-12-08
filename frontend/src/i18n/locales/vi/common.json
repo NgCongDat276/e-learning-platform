@@ -58,5 +58,10 @@
   "theme": {
     "switchToLight": "Chuyển sang giao diện sáng",
     "switchToDark": "Chuyển sang giao diện tối"
+  },
+  "thesis": {
+    "title": "Đồ án tốt nghiệp",
+    "author": "Nguyễn Công Đạt · MSSV 20226022",
+    "university": "Đại học Bách khoa Hà Nội"
   }
 }
