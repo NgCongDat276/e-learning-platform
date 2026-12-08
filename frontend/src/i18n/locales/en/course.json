@@ -33,7 +33,7 @@
     "verifiedLecturer": "Verified Lecturer",
     "defaultDescription": "A course with hands-on exercises and a complete project.",
     "courseAuthor": "Course Author",
-    "details": "Details"
+    "details": "View course"
   },
   "detail": {
     "loadFailed": "Failed to load course details",

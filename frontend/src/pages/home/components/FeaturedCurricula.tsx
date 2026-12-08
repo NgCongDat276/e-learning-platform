@@ -186,7 +186,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               return (
                 <Col xs={24} md={12} lg={8} key={course.id} className={idx >= MOBILE_VISIBLE_COUNT ? 'stagger-item hide-on-mobile' : 'stagger-item'} style={staggerStyle(idx)}>
                   <Card
-                    className="card-hard-shadow"
+                    className="course-card"
                     style={{
                       backgroundColor: token.colorBgContainer,
                       borderColor: token.colorBorder,
@@ -225,7 +225,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
-                            filter: 'brightness(0.92)',
+                            filter: 'brightness(1)',
                             transition: 'transform 0.3s ease',
                           }}
                         />
