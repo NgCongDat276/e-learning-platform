@@ -61,7 +61,7 @@
     "title": "Khóa học của tôi",
     "description": "Tiếp tục khóa đang học, xem tiến độ và ôn lại bài theo tốc độ của bạn.",
     "browseCatalog": "Khám phá khóa học",
-    "filterAll": "Tất cả khóa học ({{count}})",
+    "filterAll": "Tất cả ({{count}})",
     "filterInProgress": "Đang học ({{count}})",
     "filterCompleted": "Hoàn thành ({{count}})",
     "searchPlaceholder": "Tìm khóa học đã đăng ký...",
