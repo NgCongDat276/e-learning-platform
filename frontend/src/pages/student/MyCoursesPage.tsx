@@ -535,7 +535,7 @@ export const MyCoursesPage: React.FC = () => {
                       </div>
 
                       {/* Course Title */}
-                      <Link to={classroomLink}>
+                      <Link to={classroomLink} className="card-link">
                         <Title
                           level={4}
                           ellipsis={{ rows: 2 }}
@@ -618,6 +618,7 @@ export const MyCoursesPage: React.FC = () => {
                       }}
                     >
                       <Button
+                        className="card-link-above"
                         type="primary"
                         icon={isCompleted ? <TrophyIcon /> : <CirclePlayIcon />}
                         onClick={() => navigate(classroomLink)}
@@ -641,7 +642,7 @@ export const MyCoursesPage: React.FC = () => {
                       </Button>
 
                       <Tooltip title={t('myCourses.viewOverview')}>
-                        <Link to={`/courses/${course.slug}`}>
+                        <Link to={`/courses/${course.slug}`} className="card-link-above">
                           <Button
                             aria-label={t('myCourses.viewOverview')}
                             icon={<InfoIcon />}

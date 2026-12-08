@@ -274,7 +274,9 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         level={4}
                         style={{ fontSize: 18, lineHeight: 1.35, margin: '0 0 8px 0', letterSpacing: -0.4 }}
                       >
-                        {course.title}
+                        <Link to={`/courses/${course.slug}`} className="card-link" style={{ color: 'inherit' }}>
+                          {course.title}
+                        </Link>
                       </Title>
                       <Paragraph
                         type="secondary"
@@ -332,7 +334,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         </Text>
                       </div>
 
-                      <Link to={`/courses/${course.slug}`}>
+                      <Link to={`/courses/${course.slug}`} className="card-link-above">
                         <Button
                           type="primary"
                           size="small"
