@@ -533,6 +533,7 @@ export const CourseCatalogPage: React.FC = () => {
                     >
                       <Link
                         to={`/courses/${course.slug}`}
+                        className="card-link"
                         style={{ color: token.colorText, textDecoration: 'none' }}
                       >
                         {course.title}
@@ -604,7 +605,7 @@ export const CourseCatalogPage: React.FC = () => {
                       </Text>
                     </div>
 
-                    <Link to={`/courses/${course.slug}`}>
+                    <Link to={`/courses/${course.slug}`} className="card-link-above">
                       <Button
                         type="primary"
                         size="small"
