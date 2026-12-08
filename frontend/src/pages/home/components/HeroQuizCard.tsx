@@ -13,18 +13,6 @@ interface QuizQuestion {
   explain: string;
 }
 
-const Paperclip = () => (
-  <svg className="notebook-clip" viewBox="0 0 24 56" aria-hidden>
-    <path
-      d="M8 16v24a4 4 0 0 0 8 0V12a6 6 0 0 0-12 0v30a8 8 0 0 0 16 0V18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 const HandArrow = () => (
   <svg viewBox="0 0 48 32" width="44" height="30" aria-hidden>
     <path d="M44 26C30 28 14 22 8 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -109,92 +97,97 @@ export const HeroQuizCard: React.FC = () => {
         </p>
       </div>
 
-      <div
-        id={HERO_QUIZ_ID}
-        className="notebook"
-        tabIndex={0}
-        role="group"
-        aria-label={t('heroQuiz.title')}
-        onKeyDown={handleKeyDown}
-      >
-        <span className="notebook-rings" aria-hidden>
-          {Array.from({ length: 10 }, (_, i) => (
-            <span key={i} />
-          ))}
-        </span>
-        <Paperclip />
-
-        <div className="notebook-head">
-          <span className="notebook-head-icon" aria-hidden>
-            <ListIcon />
-          </span>
-          <div>
-            <strong>{t('heroQuiz.title')}</strong>
-            <span>{t('heroQuiz.subtitle', { count: total })}</span>
+      <div className="laptop">
+        <div
+          id={HERO_QUIZ_ID}
+          className="laptop-screen"
+          tabIndex={0}
+          role="group"
+          aria-label={t('heroQuiz.title')}
+          onKeyDown={handleKeyDown}
+        >
+          <div className="laptop-bar" aria-hidden>
+            <span />
+            <span />
+            <span />
           </div>
-        </div>
-        <div className="notebook-progress" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}>
-          <span style={{ width: `${progress}%` }} />
-        </div>
-
-        <div className="notebook-panel">
-          {done ? (
-            <div className="notebook-done">
-              <p className="notebook-question">{t('heroQuiz.doneTitle', { score, total })}</p>
-              <p className="notebook-explain">{t('heroQuiz.doneText')}</p>
-              <Link to="/courses/javascript-co-ban" className="notebook-done-link">
-                {t('heroQuiz.doneCta')} <ArrowRightIcon />
-              </Link>
-            </div>
-          ) : (
-            <>
-              <p className="notebook-count">{t('heroQuiz.progress', { current: index + 1, total })}</p>
-              <p className="notebook-question">{current.question}</p>
-              <div className="notebook-options">
-                {current.options.map((option, i) => (
-                  <button
-                    key={option}
-                    type="button"
-                    className="quiz-opt"
-                    data-state={optionState(i)}
-                    aria-pressed={picked === i}
-                    onClick={() => pick(i)}
-                  >
-                    <span className="keycap">{i + 1}</span>
-                    {option}
-                  </button>
-                ))}
+          <div className="laptop-content">
+            <div className="notebook-head">
+              <span className="notebook-head-icon" aria-hidden>
+                <ListIcon />
+              </span>
+              <div>
+                <strong>{t('heroQuiz.title')}</strong>
+                <span>{t('heroQuiz.subtitle', { count: total })}</span>
               </div>
-              <p className="notebook-explain" aria-live="polite">
-                {answered ? current.explain : ' '}
-              </p>
-            </>
-          )}
-        </div>
+            </div>
+            <div className="notebook-progress" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}>
+              <span style={{ width: `${progress}%` }} />
+            </div>
 
-        <div className="notebook-toolbar">
-          <button type="button" className="notebook-round" onClick={prev} disabled={!done && index === 0} aria-label={t('heroQuiz.keys.prev')}>
-            <ChevronLeftIcon />
-          </button>
-          <span className="notebook-chip hide-on-narrow">
-            <span className="keycap">1–4</span>
-            {t('heroQuiz.keys.choose')}
-          </span>
-          <button type="button" className="notebook-chip" onClick={retry}>
-            <span className="keycap">R</span>
-            <RotateCwIcon className="hide-on-narrow" />
-            {t('heroQuiz.keys.retry')}
-          </button>
-          <button type="button" className="notebook-chip notebook-chip-primary" onClick={next} disabled={!answered || done}>
-            <span className="keycap">Enter</span>
-            {t('heroQuiz.keys.next')}
-          </button>
-          <button type="button" className="notebook-round" onClick={next} disabled={!answered || done} aria-label={t('heroQuiz.keys.next')}>
-            <ChevronRightIcon />
-          </button>
-        </div>
+            <div className="notebook-panel">
+              {done ? (
+                <div className="notebook-done">
+                  <p className="notebook-question">{t('heroQuiz.doneTitle', { score, total })}</p>
+                  <p className="notebook-explain">{t('heroQuiz.doneText')}</p>
+                  <Link to="/courses/javascript-co-ban" className="notebook-done-link">
+                    {t('heroQuiz.doneCta')} <ArrowRightIcon />
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <p className="notebook-count">{t('heroQuiz.progress', { current: index + 1, total })}</p>
+                  <p className="notebook-question">{current.question}</p>
+                  <div className="notebook-options">
+                    {current.options.map((option, i) => (
+                      <button
+                        key={option}
+                        type="button"
+                        className="quiz-opt"
+                        data-state={optionState(i)}
+                        aria-pressed={picked === i}
+                        onClick={() => pick(i)}
+                      >
+                        <span className="keycap">{i + 1}</span>
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="notebook-explain" aria-live="polite">
+                    {answered ? current.explain : ' '}
+                  </p>
+                </>
+              )}
+            </div>
 
+            <div className="notebook-toolbar">
+              <button type="button" className="notebook-round" onClick={prev} disabled={!done && index === 0} aria-label={t('heroQuiz.keys.prev')}>
+                <ChevronLeftIcon />
+              </button>
+              <span className="notebook-chip hide-on-narrow">
+                <span className="keycap">1–4</span>
+                {t('heroQuiz.keys.choose')}
+              </span>
+              <button type="button" className="notebook-chip" onClick={retry}>
+                <span className="keycap">R</span>
+                <RotateCwIcon className="hide-on-narrow" />
+                {t('heroQuiz.keys.retry')}
+              </button>
+              <button type="button" className="notebook-chip notebook-chip-primary" onClick={next} disabled={!answered || done}>
+                <span className="keycap">Enter</span>
+                {t('heroQuiz.keys.next')}
+              </button>
+              <button type="button" className="notebook-round" onClick={next} disabled={!answered || done} aria-label={t('heroQuiz.keys.next')}>
+                <ChevronRightIcon />
+              </button>
+            </div>
+
+          </div>
         {HOME_ART.accent && <img className="notebook-accent" src={HOME_ART.accent} alt="" width={72} height={72} />}
+        </div>
+        <div className="laptop-base" aria-hidden>
+          <span />
+        </div>
       </div>
 
       <p className="hero-quiz-note">

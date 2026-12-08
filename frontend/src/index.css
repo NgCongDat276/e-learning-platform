@@ -455,45 +455,6 @@ h1.ant-typography.hero-title {
   font-weight: 600;
   color: var(--c-text);
 }
-.notebook {
-  position: relative;
-  padding: 52px 26px 18px 52px;
-  border: 1.5px solid var(--c-text);
-  border-radius: 22px;
-  background-color: var(--c-surface);
-  background-image:
-    linear-gradient(to right, transparent 38px, var(--nb-margin) 38px, var(--nb-margin) 39px, transparent 39px),
-    repeating-linear-gradient(to bottom, transparent 0 31px, var(--nb-line) 31px 32px);
-  box-shadow: 7px 7px 0 0 var(--c-lime), 7px 7px 0 1.5px var(--c-text);
-  outline: none;
-}
-.notebook:focus-visible {
-  box-shadow: 7px 7px 0 0 var(--c-lime), 7px 7px 0 1.5px var(--c-text), 0 0 0 4px var(--hl-soft);
-}
-.notebook-rings {
-  position: absolute;
-  left: -16px;
-  top: 34px;
-  bottom: 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.notebook-rings span {
-  width: 34px;
-  height: 9px;
-  border-radius: 9999px;
-  background: linear-gradient(to bottom, #e5e7eb, var(--nb-ring));
-  border: 1px solid rgba(0, 0, 0, 0.25);
-}
-.notebook-clip {
-  position: absolute;
-  top: -22px;
-  right: 56px;
-  width: 22px;
-  height: 52px;
-  color: var(--nb-ring);
-}
 .notebook-head {
   display: flex;
   align-items: center;
@@ -691,13 +652,86 @@ span.notebook-chip {
 }
 .notebook-accent {
   position: absolute;
-  right: -26px;
-  bottom: -30px;
+  right: -34px;
+  bottom: -52px;
   width: 72px;
   height: 72px;
   object-fit: contain;
   pointer-events: none;
 }
+.laptop {
+  position: relative;
+  margin-right: 24px;
+}
+.laptop-screen {
+  position: relative;
+  border: 10px solid var(--c-ink-fixed);
+  border-radius: 20px 20px 6px 6px;
+  background: var(--c-surface);
+  box-shadow: 0 0 0 1px var(--c-border), 7px 7px 0 0 var(--c-lime);
+  outline: none;
+}
+.laptop-screen:focus-visible {
+  box-shadow: 0 0 0 1px var(--c-border), 7px 7px 0 0 var(--c-lime), 0 0 0 4px var(--hl-soft);
+}
+.laptop-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--c-surface-sunken);
+  border-bottom: 1px solid var(--c-border);
+  border-radius: 10px 10px 0 0;
+}
+.laptop-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-border);
+}
+.laptop-bar span:first-child {
+  background: #f87171;
+}
+.laptop-bar span:nth-child(2) {
+  background: #fbbf24;
+}
+.laptop-bar span:nth-child(3) {
+  background: var(--c-lime);
+}
+.laptop-content {
+  padding: 18px 20px 16px;
+  background-image: radial-gradient(var(--nb-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.laptop-base {
+  position: relative;
+  height: 16px;
+  margin: 0 -26px;
+  background: linear-gradient(to bottom, #e5e7eb, #b8bec6);
+  border: 1.5px solid var(--c-ink-fixed);
+  border-radius: 0 0 22px 22px;
+  box-shadow: 7px 7px 0 0 var(--c-lime), 7px 7px 0 1.5px var(--c-ink-fixed);
+}
+.laptop-base span {
+  position: absolute;
+  top: -1.5px;
+  left: 50%;
+  width: 96px;
+  height: 7px;
+  transform: translateX(-50%);
+  background: #9aa1ab;
+  border-radius: 0 0 10px 10px;
+}
+@media (max-width: 479px) {
+  .laptop {
+    margin-right: 10px;
+  }
+  .laptop-base {
+    margin: 0 -12px;
+  }
+}
+
 .hero-quiz-note {
   display: flex;
   align-items: flex-start;
@@ -775,11 +809,8 @@ span.notebook-chip {
   }
 }
 @media (max-width: 479px) {
-  .notebook {
-    padding: 46px 14px 14px 34px;
-    background-image:
-      linear-gradient(to right, transparent 24px, var(--nb-margin) 24px, var(--nb-margin) 25px, transparent 25px),
-      repeating-linear-gradient(to bottom, transparent 0 31px, var(--nb-line) 31px 32px);
+  .laptop-content {
+    padding: 14px 12px 12px;
   }
   .hero-quiz-wrap {
     padding-left: 14px;
