@@ -191,6 +191,7 @@
   },
   "footer": {
     "tagline": "A learning platform for engineers: real projects and a quiz after every chapter.",
+    "thesis": "This is the graduation thesis project of student Nguyễn Công Đạt - Student ID 20226022 - Hanoi University of Science and Technology",
     "copyright": "© 2026 Edutech LMS",
     "courses": {
       "heading": "Courses",
