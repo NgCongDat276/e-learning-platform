@@ -134,7 +134,13 @@
     "enrolled_other": "{{count}} students",
     "viewSyllabus": "View Syllabus",
     "empty": "No courses yet",
-    "browseAll": "See all courses →"
+    "browseAll": "See all courses →",
+    "sort": {
+      "label": "Sort",
+      "default": "Default",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    }
   },
   "teach": {
     "kicker": "For Instructors",

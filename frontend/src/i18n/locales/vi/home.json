@@ -130,7 +130,13 @@
     "enrolled_other": "{{count}} học viên",
     "viewSyllabus": "Xem nội dung",
     "empty": "Chưa có khóa học nào",
-    "browseAll": "Xem tất cả khóa học →"
+    "browseAll": "Xem tất cả khóa học →",
+    "sort": {
+      "label": "Sắp xếp",
+      "default": "Mặc định",
+      "priceAsc": "Giá thấp đến cao",
+      "priceDesc": "Giá cao đến thấp"
+    }
   },
   "teach": {
     "kicker": "Dành cho giảng viên",
