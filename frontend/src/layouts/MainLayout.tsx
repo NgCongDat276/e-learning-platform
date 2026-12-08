@@ -465,7 +465,10 @@ export const MainLayout: React.FC = () => {
           fontSize: 13,
         }}
       >
-        <Text type="secondary">
+        <Text type="secondary" style={{ display: "block" }}>
+          {t("footer.thesis")}
+        </Text>
+        <Text type="secondary" style={{ display: "block", marginTop: 4 }}>
           {t("footer.copyright")}
         </Text>
       </Footer>

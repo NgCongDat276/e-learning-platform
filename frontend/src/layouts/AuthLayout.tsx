@@ -122,7 +122,10 @@ export const AuthLayout: React.FC = () => {
           backgroundColor: token.colorBgContainer,
         }}
       >
-        <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>
+        <Text style={{ fontSize: 13, color: token.colorTextSecondary, display: 'block' }}>
+          {t('footer.thesis')}
+        </Text>
+        <Text style={{ fontSize: 13, color: token.colorTextSecondary, display: 'block', marginTop: 4 }}>
           {t('footer.copyright')}
         </Text>
       </footer>

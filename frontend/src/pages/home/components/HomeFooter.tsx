@@ -96,7 +96,10 @@ export const HomeFooter: React.FC = () => {
             borderTop: `1px solid ${token.colorBorder}`,
           }}
         >
-          <Text type="secondary" style={{ fontSize: 13 }}>
+          <Text type="secondary" style={{ fontSize: 13, display: 'block' }}>
+            {t('footer.thesis')}
+          </Text>
+          <Text type="secondary" style={{ fontSize: 13, display: 'block', marginTop: 4 }}>
             {t('footer.copyright')}
           </Text>
         </div>
