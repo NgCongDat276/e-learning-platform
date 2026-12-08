@@ -9,7 +9,6 @@ import {
   Button,
   Tag,
   Pagination,
-  Skeleton,
   Avatar,
   Space,
   theme,
@@ -30,6 +29,8 @@ import type {
 } from '../../types/course.types';
 import { EmptyState } from "../../components/EmptyState";
 import { LearningStreakBanner } from './components/LearningStreakBanner';
+import { CourseCardSkeleton } from '../../components/skeleton/CourseCardSkeleton';
+import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
@@ -406,22 +407,15 @@ export const CourseCatalogPage: React.FC = () => {
 
       {/* 3. Courses Grid / Loading / Empty */}
       {loading ? (
-        <Row gutter={[24, 24]}>
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Col xs={24} sm={12} lg={8} key={i}>
-              <Card
-                style={{
-                  borderRadius: 8,
-                  borderColor: token.colorBorder,
-                  backgroundColor: token.colorBgContainer,
-                }}
-              >
-                <Skeleton.Image style={{ width: '100%', height: 160, marginBottom: 16 }} active />
-                <Skeleton active paragraph={{ rows: 3 }} />
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <SkeletonRegion>
+          <Row gutter={[24, 24]}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Col xs={24} sm={12} lg={8} key={i}>
+                <CourseCardSkeleton />
+              </Col>
+            ))}
+          </Row>
+        </SkeletonRegion>
       ) : displayedCourses.length === 0 ? (
         <div
           style={{
