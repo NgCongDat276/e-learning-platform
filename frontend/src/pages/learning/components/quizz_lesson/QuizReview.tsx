@@ -164,7 +164,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                 </Space>
 
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 600 }}>
-                  {t('quiz.review.earned', { earned: q.points_earned, count: q.points })}
+                  {t('quiz.review.earned', { earned: q.points_earned, count: q.points_snapshot ?? q.points })}
                 </Text>
               </div>
 
@@ -182,7 +182,10 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                   let borderColor = token.colorBorderSecondary;
                   let indicator = null;
 
-                  if (isSelected && isCorrect) {
+                  // With the key revealed, judge each picked option on its own (multiple-choice can be half right).
+                  const selectedIsRight = reviewData.show_correct_answers ? isKeyAnswer : isCorrect;
+
+                  if (isSelected && selectedIsRight) {
                     bg = 'var(--c-success-bg)';
                     borderColor = 'var(--c-success-border)';
                     indicator = (
@@ -190,7 +193,7 @@ export const QuizReview: React.FC<QuizReviewProps> = ({
                         {t('quiz.review.yourCorrectAnswer')}
                       </Tag>
                     );
-                  } else if (isSelected && !isCorrect) {
+                  } else if (isSelected && !selectedIsRight) {
                     bg = 'var(--c-danger-bg)';
                     borderColor = 'var(--c-danger-border)';
                     indicator = (
