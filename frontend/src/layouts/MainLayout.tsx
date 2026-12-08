@@ -21,6 +21,7 @@ import { NotificationBell } from "../components/NotificationBell";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { SkipLink } from "../components/SkipLink";
+import { ThesisBadge } from "../components/ThesisBadge";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
@@ -465,12 +466,10 @@ export const MainLayout: React.FC = () => {
           fontSize: 13,
         }}
       >
-        <Text type="secondary" style={{ display: "block" }}>
-          {t("footer.thesis")}
-        </Text>
-        <Text type="secondary" style={{ display: "block", marginTop: 4 }}>
-          {t("footer.copyright")}
-        </Text>
+        <div className="footer-bottom footer-bottom-center">
+          <Text type="secondary">{t("footer.copyright")}</Text>
+          <ThesisBadge />
+        </div>
       </Footer>
     </Layout>
   );
