@@ -16,6 +16,7 @@ import { CourseStudentsPage } from '../pages/teacher/CourseStudentsPage';
 import { CourseCatalogPage } from '../pages/course/CourseCatalogPage';
 import { CourseDetailPage } from '../pages/course/CourseDetailPage';
 import { LearningPage } from '../pages/learning/LearningPage';
+import { FaqPage } from '../pages/faq/FaqPage';
 import { MyCoursesPage } from '../pages/student/MyCoursesPage';
 import { MyOrdersPage } from '../pages/student/MyOrdersPage';
 import { CheckoutPage } from '../pages/payment/CheckoutPage';
@@ -33,6 +34,7 @@ export const AppRoutes: React.FC = () => {
       <Route element={<MainLayout />}>
         <Route path="/courses" element={<CourseCatalogPage />} />
         <Route path="/courses/:slug" element={<CourseDetailPage />} />
+        <Route path="/faq" element={<FaqPage />} />
       </Route>
 
       {/* Guest-only Auth Routes */}

@@ -3,8 +3,6 @@
     "menu": "Menu",
     "nav": {
       "courses": "Khóa học",
-      "methodology": "Phương pháp",
-      "interactive": "Dùng thử",
       "teach": "Trở thành giảng viên",
       "faq": "Hỏi đáp"
     },
@@ -134,71 +132,6 @@
     "empty": "Chưa có khóa học nào",
     "browseAll": "Xem tất cả khóa học →"
   },
-  "methodology": {
-    "kicker": "Cách chúng tôi dạy",
-    "title": "Học theo cách của người làm nghề",
-    "subtitle": "Ba nguyên tắc giúp bạn từ xem video thụ động thành người tự xây sản phẩm.",
-    "items": {
-      "verticalSlice": {
-        "title": "Học qua dự án hoàn chỉnh",
-        "description": "Mỗi khóa xây một ứng dụng từ đầu đến cuối: cơ sở dữ liệu, đăng nhập JWT, backend, frontend và lưu trữ đám mây. Không có ví dụ rời rạc."
-      },
-      "diagnosticQuizzes": {
-        "title": "Kiểm tra sau mỗi chương",
-        "description": "Xem video dễ tạo cảm giác đã hiểu. Bài kiểm tra cuối chương giúp bạn biết mình thật sự nắm được gì, kèm giải thích ngay."
-      },
-      "vettedEducators": {
-        "title": "Giảng viên được xác minh",
-        "description": "Hồ sơ của mỗi giảng viên đều được quản trị viên xem xét về bằng cấp, dự án và kinh nghiệm trước khi được dạy."
-      }
-    }
-  },
-  "demo": {
-    "kicker": "Dùng thử",
-    "title": "Thử giao diện học viên",
-    "subtitle": "Làm thử một câu hỏi và xem cách theo dõi tiến độ học.",
-    "streak": {
-      "title": "Chuỗi ngày học",
-      "tagline": "Đều đặn hơn học dồn",
-      "active": "Đang giữ chuỗi",
-      "daysInARow": "ngày liên tiếp",
-      "message": "Bạn nằm trong top 5% học viên chăm chỉ tuần này. Học một bài hôm nay để giữ chuỗi.",
-      "weeklyTarget": "Mục tiêu tuần: 6 / 7 bài học",
-      "onTrack": "Đạt 85% tiến độ"
-    },
-    "weekdays": {
-      "mon": "T2",
-      "tue": "T3",
-      "wed": "T4",
-      "thu": "T5",
-      "fri": "T6",
-      "sat": "T7",
-      "sun": "CN"
-    },
-    "nextUp": {
-      "title": "Tiếp theo: Chương 4 · Đánh chỉ mục cơ sở dữ liệu",
-      "estimate": "Khoảng 18 phút",
-      "resume": "Tiếp tục học"
-    },
-    "quiz": {
-      "heading": "Kiểm tra chương 3",
-      "badge": "Thử 1 câu hỏi",
-      "submit": "Gửi đáp án",
-      "correct": "✓ Chính xác",
-      "incorrect": "✕ Chưa đúng, xem lại nhé",
-      "reset": "Làm lại"
-    }
-  },
-  "quiz": {
-    "prompt": "Vì sao nền tảng phát video lớn nên tải file lên trực tiếp bằng presigned URL, thay vì cho file đi qua máy chủ API?",
-    "options": {
-      "0": "Máy chủ ứng dụng không phải chịu tải bộ nhớ và băng thông, vì file đi thẳng lên kho lưu trữ đám mây.",
-      "1": "Tự động mã hóa máy của lập trình viên bằng khóa bảo mật phần cứng.",
-      "2": "Biến khung hình video thành ảnh thu nhỏ JPEG ngay trong PostgreSQL.",
-      "3": "Ngăn trình duyệt kết nối HTTPS tới máy chủ."
-    },
-    "explanation": "Chính xác! Presigned URL cho phép tải thẳng lên kho lưu trữ đám mây (S3/R2) trong thời gian giới hạn, nên máy chủ API không bị quá tải khi truyền hàng gigabyte video."
-  },
   "teach": {
     "kicker": "Dành cho giảng viên",
     "title": "Bạn là kỹ sư giàu kinh nghiệm hay nhà giáo?",
@@ -256,8 +189,6 @@
     },
     "platform": {
       "heading": "Nền tảng",
-      "methodology": "Phương pháp",
-      "simulator": "Dùng thử",
       "faq": "Câu hỏi thường gặp",
       "accountSettings": "Cài đặt tài khoản"
     },

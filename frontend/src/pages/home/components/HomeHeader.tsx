@@ -26,10 +26,8 @@ const HEADER_COMPACT_WIDTH = 1100;
 
 const NAV_LINKS = [
   { labelKey: "header.nav.courses", to: "/courses" },
-  { labelKey: "header.nav.methodology", href: "#methodology" },
-  { labelKey: "header.nav.interactive", href: "#interactive-demo" },
   { labelKey: "header.nav.teach", href: "#teach-with-us" },
-  { labelKey: "header.nav.faq", href: "#faq" },
+  { labelKey: "header.nav.faq", to: "/faq" },
 ];
 
 interface NavLinkProps {

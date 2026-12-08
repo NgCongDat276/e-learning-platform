@@ -1,24 +1,27 @@
 import React, { useState, useEffect } from 'react';
+import { Navigate } from 'react-router-dom';
+import { Spin } from 'antd';
 import { HomeHeader } from './components/HomeHeader';
 import { HeroSection } from './components/HeroSection';
 import { MetricsRibbon } from './components/MetricsRibbon';
 import { FeaturedCurricula } from './components/FeaturedCurricula';
-import { MethodologySection } from './components/MethodologySection';
-import { InteractiveDemoSection } from './components/InteractiveDemoSection';
 import { TeachWithUsSection } from './components/TeachWithUsSection';
-import { FaqSection } from './components/FaqSection';
 import { HomeFooter } from './components/HomeFooter';
 import { getCoursesListApi, getPublicMetricsApi } from '../../api/course.api';
 import type { Course, PublicMetrics } from '../../types/course.types';
 import { SkipLink } from '../../components/SkipLink';
 import { Reveal } from '../../components/Reveal';
+import { useAuth } from '../../context/useAuth';
 
 export const HomePage: React.FC = () => {
+  const { isAuthenticated, isLoading } = useAuth();
   const [backendCourses, setBackendCourses] = useState<Course[]>([]);
   const [loadingCourses, setLoadingCourses] = useState<boolean>(true);
   const [metrics, setMetrics] = useState<PublicMetrics | null>(null);
 
   useEffect(() => {
+    // Signed-in users are redirected below, no need to load the public data
+    if (isLoading || isAuthenticated) return;
     let isMounted = true;
     getCoursesListApi({ limit: 50, status: 'published' })
       .then((res) => {
@@ -47,7 +50,18 @@ export const HomePage: React.FC = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isLoading, isAuthenticated]);
+
+  if (isLoading) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Spin size="large" />
+      </div>
+    );
+  }
+
+  // The landing page is for guests; signed-in users go straight to the courses
+  if (isAuthenticated) return <Navigate to="/courses" replace />;
 
   return (
     <div
@@ -67,10 +81,7 @@ export const HomePage: React.FC = () => {
       </div>
       <Reveal><MetricsRibbon metrics={metrics} /></Reveal>
       <Reveal><FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} /></Reveal>
-      <Reveal><MethodologySection /></Reveal>
-      <Reveal><InteractiveDemoSection /></Reveal>
       <Reveal><TeachWithUsSection /></Reveal>
-      <Reveal><FaqSection /></Reveal>
       </main>
       <HomeFooter />
     </div>
