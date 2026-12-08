@@ -14,7 +14,7 @@ import {
   Drawer,
 } from "antd";
 import type { MenuProps } from "antd";
-import { BookIcon, BookOpenIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LayoutGridIcon, LogOutIcon, MenuIcon, UserIcon, UsersIcon, WalletIcon } from "../components/icons";
+import { BookIcon, BookOpenIcon, CircleHelpIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LayoutGridIcon, LogOutIcon, MenuIcon, UserIcon, UsersIcon, WalletIcon } from "../components/icons";
 import { useAuth } from "../context/useAuth";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
@@ -148,11 +148,16 @@ export const MainLayout: React.FC = () => {
   ];
 
   const navMenuItems: MenuProps["items"] = [
-    {
-      key: "/",
-      icon: <LayoutGridIcon />,
-      label: <Link to="/">{t("nav.home")}</Link>,
-    },
+    // Signed-in users land on the courses page, so "Home" is only for guests
+    ...(isAuthenticated
+      ? []
+      : [
+          {
+            key: "/",
+            icon: <LayoutGridIcon />,
+            label: <Link to="/">{t("nav.home")}</Link>,
+          },
+        ]),
     {
       key: "/courses",
       icon: <BookIcon />,
@@ -200,6 +205,11 @@ export const MainLayout: React.FC = () => {
           },
         ]
       : []),
+    {
+      key: "/faq",
+      icon: <CircleHelpIcon />,
+      label: <Link to="/faq">{t("nav.faq")}</Link>,
+    },
   ];
 
   return (

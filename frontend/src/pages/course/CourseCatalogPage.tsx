@@ -29,6 +29,7 @@ import type {
   CoursesListQuery,
 } from '../../types/course.types';
 import { EmptyState } from "../../components/EmptyState";
+import { LearningStreakBanner } from './components/LearningStreakBanner';
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
@@ -225,6 +226,7 @@ export const CourseCatalogPage: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: 48 }}>
+      <LearningStreakBanner />
       {/* 1. Header Banner */}
       <div
         style={{

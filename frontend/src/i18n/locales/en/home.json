@@ -3,8 +3,6 @@
     "menu": "Menu",
     "nav": {
       "courses": "Courses",
-      "methodology": "Methodology",
-      "interactive": "Try It",
       "teach": "Teach",
       "faq": "FAQ"
     },
@@ -138,71 +136,6 @@
     "empty": "No courses yet",
     "browseAll": "See all courses →"
   },
-  "methodology": {
-    "kicker": "How We Teach",
-    "title": "Learn the Way Practitioners Work",
-    "subtitle": "Three principles that take you from watching videos to building on your own.",
-    "items": {
-      "verticalSlice": {
-        "title": "Complete Projects",
-        "description": "Each course builds one app end to end: database, JWT login, backend, frontend and cloud storage. No isolated snippets."
-      },
-      "diagnosticQuizzes": {
-        "title": "A Quiz After Every Chapter",
-        "description": "Watching videos feels like learning. Chapter quizzes show what you actually know, with an explanation right away."
-      },
-      "vettedEducators": {
-        "title": "Verified Instructors",
-        "description": "An administrator reviews every instructor's degrees, projects and experience before they can teach."
-      }
-    }
-  },
-  "demo": {
-    "kicker": "Try It",
-    "title": "Try the Student Interface",
-    "subtitle": "Answer one question and see how progress tracking works.",
-    "streak": {
-      "title": "Learning Streak",
-      "tagline": "Steady beats cramming",
-      "active": "Streak active",
-      "daysInARow": "days in a row",
-      "message": "You're in the top 5% of active learners this week. Finish a lesson today to keep your streak.",
-      "weeklyTarget": "Weekly Target: 6 / 7 Lessons",
-      "onTrack": "85% on track"
-    },
-    "weekdays": {
-      "mon": "Mon",
-      "tue": "Tue",
-      "wed": "Wed",
-      "thu": "Thu",
-      "fri": "Fri",
-      "sat": "Sat",
-      "sun": "Sun"
-    },
-    "nextUp": {
-      "title": "Next Up: Chapter 4 · Database Indexing",
-      "estimate": "About 18 minutes",
-      "resume": "Resume"
-    },
-    "quiz": {
-      "heading": "Chapter 3 Quiz",
-      "badge": "Try 1 question",
-      "submit": "Submit",
-      "correct": "✓ Correct",
-      "incorrect": "✕ Not quite, review and retry",
-      "reset": "Try Again"
-    }
-  },
-  "quiz": {
-    "prompt": "Why should a high-traffic video platform upload files directly with a presigned URL instead of routing them through the API server?",
-    "options": {
-      "0": "The app server no longer carries the memory and bandwidth load, because files go straight to cloud storage.",
-      "1": "It automatically encrypts the developer's machine with a hardware security key.",
-      "2": "It turns video frames into JPEG thumbnails inside PostgreSQL.",
-      "3": "It stops browsers from opening HTTPS connections to the server."
-    },
-    "explanation": "Correct! A presigned URL gives time-limited upload access straight to cloud storage (S3/R2), so the API server isn't overloaded moving gigabytes of video."
-  },
   "teach": {
     "kicker": "For Instructors",
     "title": "Are You a Senior Engineer or Educator?",
@@ -260,8 +193,6 @@
     },
     "platform": {
       "heading": "Platform",
-      "methodology": "Methodology",
-      "simulator": "Try It",
       "faq": "Frequently Asked Questions",
       "accountSettings": "Account Settings"
     },

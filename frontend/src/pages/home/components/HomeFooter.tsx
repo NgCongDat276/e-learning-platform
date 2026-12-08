@@ -101,15 +101,9 @@ export const HomeFooter: React.FC = () => {
               {t('footer.platform.heading')}
             </Text>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
-              <a href="#methodology" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
-                {t('footer.platform.methodology')}
-              </a>
-              <a href="#interactive-demo" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
-                {t('footer.platform.simulator')}
-              </a>
-              <a href="#faq" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
+              <Link to="/faq" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.platform.faq')}
-              </a>
+              </Link>
               <Link to="/profile" style={{ color: token.colorTextSecondary, textDecoration: 'none', display: 'inline-block', padding: '2px 0' }}>
                 {t('footer.platform.accountSettings')}
               </Link>
