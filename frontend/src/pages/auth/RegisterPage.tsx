@@ -20,6 +20,7 @@ import {
 import { ArrowRightIcon, BookOpenIcon, CircleCheckIcon, ClipboardListIcon, Link2Icon, LockIcon, MailIcon, ShieldCheckIcon, UserIcon } from "../../components/icons";
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
+import { PageMascot } from '../../components/PageMascot';
 import { useAuth } from '../../context/useAuth';
 import type { RegisterRequest } from '../../types/auth.types';
 import type { ApiResponse } from '../../types/api';
@@ -101,6 +102,7 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <Card
+      className="auth-card"
       style={{
         width: '100%',
         maxWidth: 620,
@@ -114,6 +116,7 @@ export const RegisterPage: React.FC = () => {
         body: { padding: '36px 32px' },
       }}
     >
+      <PageMascot placement="peek" />
       {/* Header Form */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
         <Title level={1} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
@@ -472,6 +475,7 @@ export const RegisterPage: React.FC = () => {
             type="primary"
             htmlType="submit"
             size="large"
+            className="hero-btn"
             block
             loading={loading}
             icon={<ArrowRightIcon />}

@@ -6,7 +6,7 @@
   "catalog": {
     "loadFailed": "Không thể tải danh mục khóa học",
     "kicker": "Danh mục khóa học",
-    "title": "Khám phá khóa học kỹ thuật",
+    "title": "Khám phá khóa học <hl>kỹ thuật</hl>",
     "subtitle": "Học công nghệ đang dùng thật qua bài tập thực hành, từ giảng viên đã xác minh.",
     "searchPlaceholder": "Tìm theo tiêu đề hoặc chủ đề...",
     "allLevels": "Mọi cấp độ",

@@ -9,7 +9,7 @@
   "catalog": {
     "loadFailed": "Failed to load courses catalog",
     "kicker": "Course Catalog",
-    "title": "Explore Engineering Courses",
+    "title": "Explore <hl>Engineering</hl> Courses",
     "subtitle": "Learn tools used in production through hands-on exercises, from verified instructors.",
     "searchPlaceholder": "Search by title or topic...",
     "allLevels": "All Levels",
