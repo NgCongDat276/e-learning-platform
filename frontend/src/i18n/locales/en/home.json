@@ -172,20 +172,36 @@
     "title": "Frequently Asked Questions",
     "items": {
       "1": {
-        "question": "How is Edutech different from other video platforms?",
-        "answer": "Many platforms just have you copy code along. On Edutech each course is a complete project, from data design and error handling to security, with a quiz after every chapter."
+        "question": "How is Edutech different from ordinary video platforms?",
+        "answer": "Every course is a complete project split into chapters and lessons. Each chapter ends with a quiz so you know whether you really understood it, instead of just watching videos."
       },
       "2": {
-        "question": "Can I verify my completion certificate?",
-        "answer": "Yes. Finish 100% of a course and score at least 80% on every chapter quiz, and you get a digitally signed certificate with a public verification link."
+        "question": "Does it cost anything to learn?",
+        "answer": "Creating an account is free. Some courses are free, so you can enroll and start right away. Paid courses are a one-time payment with no time limit."
       },
       "3": {
-        "question": "What does it take to become an instructor?",
-        "answer": "Submit your degree (Bachelor's, Master's, Doctorate or an industry certification) and a CV or portfolio. An administrator reviews each application for real industry or teaching experience. If rejected, you can update your profile and apply again."
+        "question": "How do I pay for a course?",
+        "answer": "You pay through PayOS by scanning a QR code or with a bank transfer. The course opens automatically once the payment goes through. Payment orders expire after a while, and if yours does you can simply create a new one."
       },
       "4": {
+        "question": "How are quizzes scored?",
+        "answer": "Each quiz has a passing score and a number of attempts set by the instructor. After you submit, you see your score and the correct answer to every question so you can review. Reaching the passing score marks the lesson as complete."
+      },
+      "5": {
+        "question": "Where is my learning progress saved?",
+        "answer": "Under My Courses. You see the completion percentage of each course, the lesson you left off at, your study time and your learning streak. To continue, just press Continue learning."
+      },
+      "6": {
+        "question": "Where can I ask when I do not understand a lesson?",
+        "answer": "Every lesson has a Discussion and Q&A section underneath. Post your question there and the instructor or other learners will answer."
+      },
+      "7": {
         "question": "Can I learn on my phone?",
-        "answer": "Yes. Lessons, code samples and quizzes work on desktop, tablet and phone."
+        "answer": "Yes. The site works well on phones, tablets and computers. You can read lessons, take quizzes and track your progress on all three."
+      },
+      "8": {
+        "question": "How do I become an instructor?",
+        "answer": "Register an account as an instructor and submit your degree and a profile of your experience. An admin reviews each application. Once approved, you create courses and follow your learners and revenue. After the platform fee, revenue goes into your wallet and you send a payout request whenever you need it."
       }
     }
   },

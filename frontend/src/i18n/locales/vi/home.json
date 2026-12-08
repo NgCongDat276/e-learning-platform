@@ -168,19 +168,35 @@
     "items": {
       "1": {
         "question": "Edutech khác gì các nền tảng video thông thường?",
-        "answer": "Nhiều nền tảng chỉ dạy gõ code theo mẫu. Ở Edutech, mỗi khóa là một dự án hoàn chỉnh, từ thiết kế dữ liệu, xử lý lỗi đến bảo mật, và có bài kiểm tra sau mỗi chương."
+        "answer": "Mỗi khóa là một dự án hoàn chỉnh chia thành chương và bài học. Cuối chương có bài kiểm tra trắc nghiệm để bạn biết mình đã hiểu hay chưa, thay vì chỉ xem video rồi bỏ đó."
       },
       "2": {
-        "question": "Chứng chỉ hoàn thành có xác minh được không?",
-        "answer": "Có. Khi bạn học hết 100% bài và đạt ít nhất 80% ở mọi bài kiểm tra chương, hệ thống cấp chứng chỉ có chữ ký số và đường dẫn công khai để xác minh."
+        "question": "Học có mất phí không?",
+        "answer": "Tạo tài khoản là miễn phí. Một số khóa học miễn phí, bạn đăng ký là học ngay. Khóa trả phí chỉ thanh toán một lần và học không giới hạn thời gian."
       },
       "3": {
-        "question": "Cần gì để trở thành giảng viên?",
-        "answer": "Bạn nộp bằng cấp (cử nhân, thạc sĩ, tiến sĩ hoặc chứng nhận chuyên gia) cùng CV hoặc hồ sơ năng lực. Quản trị viên sẽ xem từng đơn để đảm bảo bạn có kinh nghiệm làm nghề hoặc giảng dạy. Nếu bị từ chối, bạn có thể cập nhật hồ sơ và đăng ký lại."
+        "question": "Thanh toán khóa học như thế nào?",
+        "answer": "Bạn thanh toán qua PayOS bằng cách quét mã QR hoặc chuyển khoản ngân hàng. Thanh toán xong, khóa học được mở tự động. Đơn thanh toán có thời hạn, quá hạn thì bạn chỉ cần tạo đơn mới."
       },
       "4": {
+        "question": "Bài kiểm tra tính điểm như thế nào?",
+        "answer": "Mỗi bài kiểm tra có điểm đạt và số lượt làm do giảng viên đặt. Sau khi nộp, bạn thấy điểm và đáp án đúng của từng câu để ôn lại. Đạt điểm yêu cầu thì bài được tính hoàn thành."
+      },
+      "5": {
+        "question": "Tiến độ học của tôi được lưu ở đâu?",
+        "answer": "Ở mục Khóa học của tôi. Bạn thấy phần trăm hoàn thành từng khóa, bài đang học dở, thời gian học và chuỗi ngày học liên tục. Muốn học tiếp, chỉ cần bấm Tiếp tục học."
+      },
+      "6": {
+        "question": "Chưa hiểu bài thì hỏi ở đâu?",
+        "answer": "Dưới mỗi bài học có phần Thảo luận và hỏi đáp. Bạn đặt câu hỏi ở đó, giảng viên và các bạn cùng học sẽ trả lời."
+      },
+      "7": {
         "question": "Tôi học được trên điện thoại không?",
-        "answer": "Có. Bạn học được trên máy tính, máy tính bảng và điện thoại: xem bài, xem lại mã mẫu và làm bài kiểm tra."
+        "answer": "Được. Trang web hiển thị tốt trên điện thoại, máy tính bảng và máy tính. Bạn có thể đọc bài, làm bài kiểm tra và theo dõi tiến độ trên cả ba."
+      },
+      "8": {
+        "question": "Làm sao để trở thành giảng viên?",
+        "answer": "Bạn đăng ký tài khoản với vai trò giảng viên, nộp bằng cấp và hồ sơ năng lực. Quản trị viên xem xét từng đơn. Khi được duyệt, bạn tạo khóa học, theo dõi học viên và doanh thu. Sau khi trừ phí nền tảng, doanh thu vào ví của bạn và bạn gửi yêu cầu rút tiền khi cần."
       }
     }
   },
