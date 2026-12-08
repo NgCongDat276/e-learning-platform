@@ -104,6 +104,7 @@ export interface PublicMetrics {
   totalUsers: number;
   totalLessons: number;
   approvedLecturers: number;
+  onlineUsers: number;
 }
 
 export type PublicMetricsResponse = ApiResponse<PublicMetrics>;

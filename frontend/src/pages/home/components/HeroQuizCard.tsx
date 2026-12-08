@@ -20,7 +20,11 @@ const HandArrow = () => (
   </svg>
 );
 
-export const HeroQuizCard: React.FC = () => {
+interface HeroQuizCardProps {
+  onlineUsers: number;
+}
+
+export const HeroQuizCard: React.FC<HeroQuizCardProps> = ({ onlineUsers }) => {
   const { t } = useTranslation('home');
   const questions = t('heroQuiz.questions', { returnObjects: true }) as QuizQuestion[];
   const total = questions.length;
@@ -100,10 +104,18 @@ export const HeroQuizCard: React.FC = () => {
           aria-label={t('heroQuiz.title')}
           onKeyDown={handleKeyDown}
         >
-          <div className="monitor-bar" aria-hidden>
-            <span />
-            <span />
-            <span />
+          <div className="monitor-bar">
+            <span className="monitor-dots" aria-hidden>
+              <span />
+              <span />
+              <span />
+            </span>
+            {onlineUsers > 0 && (
+              <span className="online-badge" role="status">
+                <span className="online-dot" aria-hidden />
+                {t('heroQuiz.online', { count: onlineUsers })}
+              </span>
+            )}
           </div>
           <div className="monitor-content">
             <div className="notebook-head">

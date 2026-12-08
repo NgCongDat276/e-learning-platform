@@ -106,7 +106,8 @@
         "answer": 1,
         "explain": "=== so sánh cả kiểu: số khác chuỗi."
       }
-    ]
+    ],
+    "online_other": "{{count}} người đang học"
   },
   "metrics": {
     "publishedCourses": "Khóa học",

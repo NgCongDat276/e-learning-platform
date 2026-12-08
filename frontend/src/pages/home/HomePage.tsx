@@ -38,18 +38,23 @@ export const HomePage: React.FC = () => {
         if (isMounted) setLoadingCourses(false);
       });
 
-    getPublicMetricsApi()
-      .then((res) => {
-        if (isMounted && res.success && res.data) {
-          setMetrics(res.data);
-        }
-      })
-      .catch(() => {
-        // Keep placeholders in MetricsRibbon
-      });
+    const loadMetrics = () =>
+      getPublicMetricsApi()
+        .then((res) => {
+          if (isMounted && res.success && res.data) {
+            setMetrics(res.data);
+          }
+        })
+        .catch(() => {
+          // Keep placeholders in MetricsRibbon
+        });
+    void loadMetrics();
+    // The "learning now" badge is live, so refresh the numbers while the page is open
+    const refresh = window.setInterval(() => void loadMetrics(), 30_000);
 
     return () => {
       isMounted = false;
+      window.clearInterval(refresh);
     };
   }, [isLoading, isAuthenticated]);
 
@@ -80,7 +85,7 @@ export const HomePage: React.FC = () => {
       <HomeHeader />
       <main id="main-content" className="home-layer">
       <div className="page-enter">
-        <HeroSection />
+        <HeroSection onlineUsers={metrics?.onlineUsers ?? 0} />
       </div>
       <Reveal><MetricsRibbon metrics={metrics} /></Reveal>
       <Reveal><FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} /></Reveal>
