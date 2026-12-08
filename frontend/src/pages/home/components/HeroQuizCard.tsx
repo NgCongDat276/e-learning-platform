@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, ListIcon, RotateCwIcon } from '../../../components/icons';
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, ListIcon, RotateCwIcon } from '../../../components/icons';
 import { HOME_ART } from '../homeArt';
 
 export const HERO_QUIZ_ID = 'hero-quiz';
@@ -72,7 +72,7 @@ export const HeroQuizCard: React.FC = () => {
   };
 
   const isCorrect = answered && picked === current.answer;
-  const mascotSrc = (done || isCorrect ? HOME_ART.mascotHappy : answered ? HOME_ART.mascotOops : null) ?? HOME_ART.mascot;
+  const mascotSrc = done || isCorrect ? HOME_ART.mascotHappy : answered ? HOME_ART.mascotOops : HOME_ART.mascot;
   const bubble = done
     ? t('heroQuiz.bubbleDone')
     : answered
@@ -85,13 +85,7 @@ export const HeroQuizCard: React.FC = () => {
   return (
     <div className="hero-quiz-wrap">
       <div className="hero-quiz-mascot">
-        {mascotSrc ? (
-          <img src={mascotSrc} alt="" width={84} height={84} />
-        ) : (
-          <span className="hero-quiz-mascot-fallback" aria-hidden>
-            <CodeIcon />
-          </span>
-        )}
+        <img src={mascotSrc} alt="" width={104} height={104} />
         <p className="hero-quiz-bubble" aria-live="polite">
           {bubble}
         </p>
@@ -183,7 +177,7 @@ export const HeroQuizCard: React.FC = () => {
             </div>
 
           </div>
-        {HOME_ART.accent && <img className="notebook-accent" src={HOME_ART.accent} alt="" width={72} height={72} />}
+        <img className="notebook-accent" src={HOME_ART.accent} alt="" width={84} height={84} />
         </div>
         <div className="monitor-stand" aria-hidden>
           <span className="monitor-neck" />

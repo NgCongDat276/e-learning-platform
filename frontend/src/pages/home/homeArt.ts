@@ -1,13 +1,13 @@
-// Painted pieces for the home page (public/home-art). null = not drawn yet, the UI falls back to an icon.
+// Painted pieces for the home page (public/home-art), cut from the Gemini sheet.
 export const HOME_ART = {
-  mascot: null as string | null,
-  mascotHappy: null as string | null,
-  mascotOops: null as string | null,
-  accent: null as string | null,
+  mascot: '/home-art/mascot.webp',
+  mascotHappy: '/home-art/mascotHappy.webp',
+  mascotOops: '/home-art/mascotOops.webp',
+  accent: '/home-art/accent.webp',
   metrics: {
-    courses: null as string | null,
-    lessons: null as string | null,
-    users: null as string | null,
-    lecturers: null as string | null,
+    courses: '/home-art/courses.webp',
+    lessons: '/home-art/lessons.webp',
+    users: '/home-art/users.webp',
+    lecturers: '/home-art/lecturers.webp',
   },
 };

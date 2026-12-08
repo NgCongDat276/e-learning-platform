@@ -412,7 +412,7 @@ h1.ant-typography.hero-title {
 /* Notebook card */
 .hero-quiz-wrap {
   position: relative;
-  padding: 44px 0 0 24px;
+  padding: 60px 0 0 24px;
 }
 .hero-quiz-mascot {
   position: absolute;
@@ -425,24 +425,10 @@ h1.ant-typography.hero-title {
   max-width: calc(100% - 48px);
 }
 .hero-quiz-mascot img {
-  width: 84px;
-  height: 84px;
+  width: 104px;
+  height: 104px;
   object-fit: contain;
   flex-shrink: 0;
-}
-.hero-quiz-mascot-fallback {
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--c-lime);
-  color: var(--c-ink-fixed);
-  border: 2px solid var(--c-ink-fixed);
-  box-shadow: 2px 2px 0 0 var(--c-shadow);
-  font-size: 28px;
 }
 .hero-quiz-bubble {
   margin: 0;
@@ -654,8 +640,8 @@ span.notebook-chip {
   position: absolute;
   right: -34px;
   bottom: -52px;
-  width: 72px;
-  height: 72px;
+  width: 84px;
+  height: 84px;
   object-fit: contain;
   pointer-events: none;
 }
