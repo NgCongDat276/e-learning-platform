@@ -24,18 +24,99 @@
     "getStartedFree": "Get Started Free"
   },
   "hero": {
-    "kicker": "✦ 2026 Edition",
-    "title": "A Hands-On <em>Learning Platform</em> for Engineers",
-    "subtitle": "Learn through complete projects, with a quiz after every chapter, taught by verified instructors.",
-    "exploreCatalog": "Browse Courses",
+    "kicker": "Real tech skills, all in <hl>one place</hl>",
+    "titleLine1": "Learn to code",
+    "titleLine2": "for real",
+    "subtitle": "No more scattered learning. Every course is a complete project with <hl>a quiz after each chapter</hl>, <hl>a clear path</hl> and <hl>verified instructors</hl>.",
+    "startFree": "Start learning free",
+    "continueLearning": "Continue learning",
+    "tryNow": "Try it now",
     "teach": "Teach on Edutech",
-    "vetted": "<strong>100%</strong> of instructors are verified"
+    "vetted": "<strong>100%</strong> of instructors are verified",
+    "tryNote": "Try it right here, no account needed"
+  },
+  "heroQuiz": {
+    "bubble": "Pick an answer, you will see right away!",
+    "bubbleDone": "All done! Check your score.",
+    "correct": "Correct, nice work!",
+    "incorrect": "Not quite, see why below.",
+    "title": "Practice quiz.",
+    "subtitle_one": "{{count}} JavaScript question, no account needed",
+    "subtitle_other": "{{count}} JavaScript questions, no account needed",
+    "progress": "Question {{current}}/{{total}}",
+    "doneTitle": "You got {{score}}/{{total}} right",
+    "doneText": "Want to learn properly? JavaScript Basics is free.",
+    "doneCta": "Learn JavaScript free",
+    "keys": {
+      "choose": "Choose",
+      "retry": "Retry",
+      "next": "Continue",
+      "prev": "Previous"
+    },
+    "questions": [
+      {
+        "question": "What does \"5\" + 3 give?",
+        "options": [
+          "\"53\"",
+          "8",
+          "NaN",
+          "Error"
+        ],
+        "answer": 0,
+        "explain": "If one side is a string, + joins strings."
+      },
+      {
+        "question": "Which keyword declares a variable you cannot reassign?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "answer": 2,
+        "explain": "A const variable cannot be reassigned."
+      },
+      {
+        "question": "What does typeof null return?",
+        "options": [
+          "\"null\"",
+          "\"object\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 1,
+        "explain": "A historical JavaScript bug that is kept to this day."
+      },
+      {
+        "question": "What does [1, 2, 3].map(x => x * 2) give?",
+        "options": [
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "12",
+          "[3, 6, 9]"
+        ],
+        "answer": 1,
+        "explain": "map builds a new array from the function result of each item."
+      },
+      {
+        "question": "What does 0 === \"0\" give?",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1,
+        "explain": "=== also compares types: a number is not a string."
+      }
+    ]
   },
   "metrics": {
     "publishedCourses": "Courses",
     "lessons": "Lessons",
     "registeredUsers": "Users",
-    "approvedInstructors": "Instructors"
+    "approvedInstructors": "Instructors",
+    "title": "On Edutech now."
   },
   "featured": {
     "kicker": "Featured Courses",

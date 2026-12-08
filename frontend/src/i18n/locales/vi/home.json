@@ -24,18 +24,98 @@
     "getStartedFree": "Bắt đầu miễn phí"
   },
   "hero": {
-    "kicker": "✦ Phiên bản 2026",
-    "title": "Nền tảng <em>học tập</em> thực chiến cho người làm kỹ thuật",
-    "subtitle": "Học qua dự án hoàn chỉnh, có bài kiểm tra sau mỗi chương, do giảng viên đã xác minh giảng dạy.",
-    "exploreCatalog": "Xem các khóa học",
+    "kicker": "Học công nghệ thật, trong <hl>một nơi</hl>",
+    "titleLine1": "Học lập trình",
+    "titleLine2": "thực chiến",
+    "subtitle": "Không còn học lan man. Mỗi khóa là một dự án hoàn chỉnh, có <hl>bài kiểm tra sau mỗi chương</hl>, <hl>lộ trình rõ ràng</hl> và <hl>giảng viên đã xác minh</hl>.",
+    "startFree": "Bắt đầu học miễn phí",
+    "continueLearning": "Vào học tiếp",
+    "tryNow": "Làm thử ngay",
     "teach": "Dạy trên Edutech",
-    "vetted": "<strong>100%</strong> giảng viên đã được xác minh"
+    "vetted": "<strong>100%</strong> giảng viên đã được xác minh",
+    "tryNote": "Thử ngay ở đây, không cần tài khoản"
+  },
+  "heroQuiz": {
+    "bubble": "Chọn một đáp án, đúng sai hiện ngay nhé!",
+    "bubbleDone": "Xong rồi! Xem điểm của bạn nhé.",
+    "correct": "Chính xác, giỏi lắm!",
+    "incorrect": "Chưa đúng, xem giải thích bên dưới nhé.",
+    "title": "Bài làm thử.",
+    "subtitle_other": "{{count}} câu JavaScript, không cần tài khoản",
+    "progress": "Câu {{current}}/{{total}}",
+    "doneTitle": "Bạn đúng {{score}}/{{total}} câu",
+    "doneText": "Muốn học bài bản? Khóa JavaScript Cơ Bản đang miễn phí.",
+    "doneCta": "Học JavaScript miễn phí",
+    "keys": {
+      "choose": "Chọn",
+      "retry": "Làm lại",
+      "next": "Tiếp tục",
+      "prev": "Câu trước"
+    },
+    "questions": [
+      {
+        "question": "\"5\" + 3 cho kết quả gì?",
+        "options": [
+          "\"53\"",
+          "8",
+          "NaN",
+          "Lỗi"
+        ],
+        "answer": 0,
+        "explain": "Khi một vế là chuỗi, + sẽ nối chuỗi."
+      },
+      {
+        "question": "Từ khóa nào khai báo biến không gán lại được?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "answer": 2,
+        "explain": "Biến khai báo bằng const không gán lại được."
+      },
+      {
+        "question": "typeof null trả về gì?",
+        "options": [
+          "\"null\"",
+          "\"object\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 1,
+        "explain": "Đây là một lỗi lịch sử của JavaScript, vẫn giữ đến nay."
+      },
+      {
+        "question": "[1, 2, 3].map(x => x * 2) cho kết quả?",
+        "options": [
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "12",
+          "[3, 6, 9]"
+        ],
+        "answer": 1,
+        "explain": "map tạo mảng mới từ kết quả của hàm cho từng phần tử."
+      },
+      {
+        "question": "0 === \"0\" cho kết quả gì?",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Lỗi"
+        ],
+        "answer": 1,
+        "explain": "=== so sánh cả kiểu: số khác chuỗi."
+      }
+    ]
   },
   "metrics": {
     "publishedCourses": "Khóa học",
     "lessons": "Bài học",
     "registeredUsers": "Người dùng",
-    "approvedInstructors": "Giảng viên"
+    "approvedInstructors": "Giảng viên",
+    "title": "Đang có trên Edutech."
   },
   "featured": {
     "kicker": "Khóa học chọn lọc",
