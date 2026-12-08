@@ -138,7 +138,7 @@ export const RegisterPage: React.FC = () => {
             {
               label: (
                 <div style={{ padding: '6px 0' }}>
-                  <BookOpenIcon style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
+                  <BookOpenIcon className="hide-on-narrow" style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
                   <span style={{ fontWeight: role === 'student' ? 600 : 400 }}>{t('common:role.student')}</span>
                 </div>
               ),
@@ -147,7 +147,7 @@ export const RegisterPage: React.FC = () => {
             {
               label: (
                 <div style={{ padding: '6px 0' }}>
-                  <ClipboardListIcon style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
+                  <ClipboardListIcon className="hide-on-narrow" style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
                   <span style={{ fontWeight: role === 'lecturer' ? 600 : 400 }}>{t('common:role.lecturer')}</span>
                 </div>
               ),

@@ -497,12 +497,13 @@ export const CourseDetailPage: React.FC = () => {
                       style={{
                         display: "flex",
                         justifyContent: "space-between",
+                        gap: 12,
                       }}
                     >
                       <Text strong style={{ fontSize: 15 }}>
                         {t("detail.syllabus.chapterLabel", { number: chIdx + 1, title: chapter.title })}
                       </Text>
-                      <Text type="secondary" style={{ fontSize: 13 }}>
+                      <Text type="secondary" style={{ fontSize: 13, whiteSpace: "nowrap" }}>
                         {t("lessons", { count: chapter.lessons?.length || 0 })}
                       </Text>
                     </div>
@@ -523,6 +524,7 @@ export const CourseDetailPage: React.FC = () => {
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "space-between",
+                              gap: 12,
                               padding: "10px 14px",
                               borderRadius: 4,
                               backgroundColor: token.colorBgLayout,
@@ -549,11 +551,11 @@ export const CourseDetailPage: React.FC = () => {
                             </Space>
 
                             {lesson.duration_seconds ? (
-                              <Text type="secondary" style={{ fontSize: 12 }}>
+                              <Text type="secondary" style={{ fontSize: 12, whiteSpace: "nowrap" }}>
                                 {t("detail.syllabus.minutes", { count: Math.ceil(lesson.duration_seconds / 60) })}
                               </Text>
                             ) : (
-                              <Text type="secondary" style={{ fontSize: 12 }}>
+                              <Text type="secondary" style={{ fontSize: 12, whiteSpace: "nowrap" }}>
                                 {t(`common:lessonType.${lesson.lesson_type}`, { defaultValue: lesson.lesson_type })}
                               </Text>
                             )}
