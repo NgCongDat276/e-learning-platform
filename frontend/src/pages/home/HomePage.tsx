@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Spin } from 'antd';
+import { HomeBackdrop } from './components/HomeBackdrop';
 import { HomeHeader } from './components/HomeHeader';
 import { HeroSection } from './components/HeroSection';
 import { MetricsRibbon } from './components/MetricsRibbon';
@@ -71,11 +72,13 @@ export const HomePage: React.FC = () => {
         color: 'var(--c-text)',
         minHeight: '100vh',
         width: '100%',
+        position: 'relative',
       }}
     >
       <SkipLink />
+      <HomeBackdrop />
       <HomeHeader />
-      <main id="main-content">
+      <main id="main-content" className="home-layer">
       <div className="page-enter">
         <HeroSection />
       </div>
@@ -83,7 +86,9 @@ export const HomePage: React.FC = () => {
       <Reveal><FeaturedCurricula backendCourses={backendCourses} loading={loadingCourses} /></Reveal>
       <Reveal><TeachWithUsSection /></Reveal>
       </main>
-      <HomeFooter />
+      <div className="home-layer">
+        <HomeFooter />
+      </div>
     </div>
   );
 };
