@@ -11,6 +11,9 @@ import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Paragraph, Text } = Typography;
 
+// Phones show only the first few courses; the rest live in the catalog.
+const MOBILE_VISIBLE_COUNT = 6;
+
 interface FeaturedCurriculaProps {
   backendCourses?: Course[];
   loading?: boolean;
@@ -163,7 +166,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
 
               return (
-                <Col xs={24} md={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(idx)}>
+                <Col xs={24} md={12} lg={8} key={course.id} className={idx >= MOBILE_VISIBLE_COUNT ? 'stagger-item hide-on-mobile' : 'stagger-item'} style={staggerStyle(idx)}>
                   <Card
                     className="card-hard-shadow"
                     style={{

@@ -29,6 +29,7 @@ export const AuthLayout: React.FC = () => {
           borderBottom: `1px solid ${token.colorBorder}`,
           backgroundColor: token.colorBgContainer, // #ffffff
           padding: '16px 32px',
+          gap: 12,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -40,7 +41,7 @@ export const AuthLayout: React.FC = () => {
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
           <Space size="small" align="center">
             <BookIcon style={{ fontSize: 22, color: token.colorText }} />
-            <Text strong style={{ fontSize: 17, letterSpacing: -0.5, color: token.colorText }}>
+            <Text strong style={{ fontSize: 17, letterSpacing: -0.5, color: token.colorText, whiteSpace: 'nowrap' }}>
               EDUTECH{' '}
               <span
                 style={{
@@ -63,6 +64,7 @@ export const AuthLayout: React.FC = () => {
           <ThemeToggle />
           <Link
             to="/"
+            aria-label={t('authLayout.backToHome')}
             style={{
               color: token.colorTextSecondary,
               fontSize: 14,
@@ -70,9 +72,10 @@ export const AuthLayout: React.FC = () => {
               alignItems: 'center',
               gap: 6,
               textDecoration: 'none',
+              whiteSpace: 'nowrap',
             }}
           >
-            <ArrowLeftIcon /> {t('authLayout.backToHome')}
+            <ArrowLeftIcon /> <span className="hide-on-narrow">{t('authLayout.backToHome')}</span>
           </Link>
         </Space>
       </header>
