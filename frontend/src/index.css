@@ -286,11 +286,6 @@ body {
   }
 }
 
-@media (max-width: 767px) {
-  .hide-on-mobile {
-    display: none !important;
-  }
-}
 
 @media (max-width: 479px) {
   .hide-on-narrow {
