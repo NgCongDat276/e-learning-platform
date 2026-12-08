@@ -15,6 +15,7 @@ export const AuthLayout: React.FC = () => {
 
   return (
     <div
+      className="paper-bg"
       style={{
         minHeight: '100vh',
         backgroundColor: token.colorBgLayout, // #fcfff7 Cream

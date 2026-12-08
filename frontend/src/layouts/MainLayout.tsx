@@ -214,6 +214,7 @@ export const MainLayout: React.FC = () => {
 
   return (
     <Layout
+      className="paper-bg"
       style={{ minHeight: "100vh", backgroundColor: token.colorBgLayout }}
     >
       <SkipLink />

@@ -31,6 +31,7 @@ import { useAuth } from "../../context/useAuth";
 import { getDegreeLabel } from "../../constants/degree-labels";
 import { getNumberLocale } from "../../i18n";
 import { EmptyState } from "../../components/EmptyState";
+import { PageMascot } from "../../components/PageMascot";
 import { CourseDetailSkeleton } from "../../components/skeleton/CourseDetailSkeleton";
 import { SkeletonRegion } from "../../components/skeleton/SkeletonRegion";
 
@@ -299,6 +300,7 @@ export const CourseDetailPage: React.FC = () => {
       {/* 2. Top Banner Header */}
       <div
         style={{
+          position: "relative",
           padding: "32px 36px",
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
@@ -307,6 +309,7 @@ export const CourseDetailPage: React.FC = () => {
           marginBottom: 32,
         }}
       >
+        <PageMascot mood={enrollmentStatus?.isEnrolled ? "happy" : "wave"} />
         <Space size="middle" wrap style={{ marginBottom: 12 }}>
           <Tag
             style={{
@@ -755,6 +758,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="hero-btn"
                   block
                   loading={statusLoading}
                   icon={<ChevronRightIcon />}
@@ -781,6 +785,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="hero-btn"
                   block
                   loading={enrolling || statusLoading}
                   icon={!isAuthenticated ? <LogInIcon /> : <CreditCardIcon />}
@@ -805,6 +810,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="hero-btn"
                   block
                   loading={enrolling || statusLoading}
                   icon={

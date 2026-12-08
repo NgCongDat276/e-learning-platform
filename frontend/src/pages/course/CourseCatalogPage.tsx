@@ -29,6 +29,7 @@ import type {
 } from '../../types/course.types';
 import { EmptyState } from "../../components/EmptyState";
 import { LearningStreakBanner } from './components/LearningStreakBanner';
+import { PageMascot } from '../../components/PageMascot';
 import { CourseCardSkeleton } from '../../components/skeleton/CourseCardSkeleton';
 import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
 
@@ -231,6 +232,7 @@ export const CourseCatalogPage: React.FC = () => {
       {/* 1. Header Banner */}
       <div
         style={{
+          position: 'relative',
           marginBottom: 32,
           padding: '28px 32px',
           backgroundColor: token.colorBgContainer,
@@ -239,6 +241,7 @@ export const CourseCatalogPage: React.FC = () => {
           boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         }}
       >
+        <PageMascot />
         <Space direction="vertical" size="small" style={{ width: '100%' }}>
           <Tag
             style={{
@@ -257,7 +260,7 @@ export const CourseCatalogPage: React.FC = () => {
             {t('catalog.kicker')}
           </Tag>
           <Title level={1} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
-            {t('catalog.title')}
+            <Trans i18nKey="catalog.title" ns="course" components={{ hl: <mark className="hl-block hl-block-sm" /> }} />
           </Title>
           <Paragraph
             type="secondary"
