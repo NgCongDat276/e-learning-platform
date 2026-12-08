@@ -45,16 +45,16 @@ interface Doodle {
 
 // Kept near the page edges so they never sit under the text
 const DOODLES: Doodle[] = [
-  { kind: 'code', top: '7%', side: 'left', offset: '2%', size: 64, duration: 9, delay: 0, rotate: -8 },
-  { kind: 'star', top: '4%', side: 'right', offset: '3%', size: 52, duration: 11, delay: 1.5, rotate: 10 },
-  { kind: 'squiggle', top: '34%', side: 'right', offset: '1%', size: 84, duration: 10, delay: 0.5, rotate: 6 },
-  { kind: 'pencil', top: '30%', side: 'left', offset: '1%', size: 70, duration: 12, delay: 2, rotate: 14, mobile: true },
-  { kind: 'ring', top: '48%', side: 'left', offset: '4%', size: 56, duration: 8, delay: 1, rotate: 0 },
-  { kind: 'bulb', top: '56%', side: 'right', offset: '3%', size: 64, duration: 10, delay: 3, rotate: -6, mobile: true },
-  { kind: 'braces', top: '70%', side: 'left', offset: '2%', size: 60, duration: 11, delay: 0.8, rotate: 8 },
-  { kind: 'plus', top: '78%', side: 'right', offset: '6%', size: 36, duration: 7, delay: 2.4, rotate: 12 },
-  { kind: 'dots', top: '88%', side: 'left', offset: '5%', size: 58, duration: 12, delay: 1.2, rotate: 0 },
-  { kind: 'star', top: '92%', side: 'right', offset: '2%', size: 44, duration: 9, delay: 0.3, rotate: -12 },
+  { kind: 'code', top: '7%', side: 'left', offset: '2%', size: 64, duration: 14, delay: 0, rotate: -8 },
+  { kind: 'star', top: '4%', side: 'right', offset: '3%', size: 52, duration: 18, delay: 1.5, rotate: 10 },
+  { kind: 'squiggle', top: '34%', side: 'right', offset: '1%', size: 84, duration: 16, delay: 0.5, rotate: 6 },
+  { kind: 'pencil', top: '30%', side: 'left', offset: '1%', size: 70, duration: 19, delay: 2, rotate: 14, mobile: true },
+  { kind: 'ring', top: '48%', side: 'left', offset: '4%', size: 56, duration: 13, delay: 1, rotate: 0 },
+  { kind: 'bulb', top: '56%', side: 'right', offset: '3%', size: 64, duration: 16, delay: 3, rotate: -6, mobile: true },
+  { kind: 'braces', top: '70%', side: 'left', offset: '2%', size: 60, duration: 18, delay: 0.8, rotate: 8 },
+  { kind: 'plus', top: '78%', side: 'right', offset: '6%', size: 36, duration: 11, delay: 2.4, rotate: 12 },
+  { kind: 'dots', top: '88%', side: 'left', offset: '5%', size: 58, duration: 19, delay: 1.2, rotate: 0 },
+  { kind: 'star', top: '92%', side: 'right', offset: '2%', size: 44, duration: 14, delay: 0.3, rotate: -12 },
 ];
 
 /** Decorative, slowly drifting doodles behind the landing page. Purely visual. */

@@ -952,15 +952,15 @@ span.notebook-chip {
 }
 .doodle {
   position: absolute;
-  opacity: 0.75;
+  opacity: 0.5;
   animation: doodle-float var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
 }
 [data-theme='dark'] .doodle {
-  opacity: 0.55;
+  opacity: 0.4;
 }
 @keyframes doodle-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
-  50% { transform: translate3d(0, -18px, 0) rotate(calc(var(--rot, 0deg) * -1)); }
+  50% { transform: translate3d(0, -8px, 0) rotate(calc(var(--rot, 0deg) * -0.5)); }
 }
 @media (max-width: 767px) {
   .doodle-desktop {
@@ -981,7 +981,7 @@ span.notebook-chip {
   position: absolute;
   border-radius: 50%;
   filter: blur(70px);
-  opacity: 0.55;
+  opacity: 0.4;
   animation: blob-drift 16s ease-in-out infinite;
 }
 .blob-lime {
@@ -1014,7 +1014,7 @@ span.notebook-chip {
 }
 @keyframes blob-drift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(50px, 36px, 0) scale(1.12); }
+  50% { transform: translate3d(30px, 20px, 0) scale(1.06); }
 }
 @media (max-width: 767px) {
   .blob {
@@ -1029,4 +1029,12 @@ span.notebook-chip {
   .blob {
     animation: none;
   }
+}
+
+/* Keep the backdrop still while someone is doing the practice quiz */
+.paper-bg:has(.monitor-screen:focus-within) .doodle,
+.paper-bg:has(.monitor-screen:focus-within) .blob,
+.paper-bg:has(.hero-quiz-wrap:hover) .doodle,
+.paper-bg:has(.hero-quiz-wrap:hover) .blob {
+  animation-play-state: paused;
 }
