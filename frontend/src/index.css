@@ -1106,3 +1106,26 @@ span.notebook-chip {
     right: 18px;
   }
 }
+
+/* One look for every course card: heavy border, big radius, hard shadow that lifts on hover */
+.ant-card.course-card {
+  border: 1.5px solid var(--c-text) !important;
+  border-radius: 14px !important;
+  box-shadow: 3px 3px 0 0 var(--c-shadow) !important;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ant-card.course-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--c-shadow) !important;
+}
+.sk-card {
+  border: 1.5px solid var(--c-text);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 0 var(--c-shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ant-card.course-card:hover {
+    transform: none;
+  }
+}

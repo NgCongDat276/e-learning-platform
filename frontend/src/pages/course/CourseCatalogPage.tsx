@@ -468,7 +468,7 @@ export const CourseCatalogPage: React.FC = () => {
             return (
               <Col xs={24} sm={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(index)}>
                 <Card
-                  hoverable
+                  className="course-card"
                   style={{
                     height: '100%',
                     borderRadius: 8,
@@ -507,7 +507,7 @@ export const CourseCatalogPage: React.FC = () => {
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
-                          filter: 'brightness(0.95)',
+                          filter: 'brightness(1)',
                           transition: 'transform 0.3s ease',
                         }}
                       />
