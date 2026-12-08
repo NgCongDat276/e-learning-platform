@@ -9,7 +9,6 @@ import {
   Button,
   Tag,
   Pagination,
-  Skeleton,
   Avatar,
   Space,
   theme,
@@ -29,6 +28,10 @@ import type {
   CoursesListQuery,
 } from '../../types/course.types';
 import { EmptyState } from "../../components/EmptyState";
+import { LearningStreakBanner } from './components/LearningStreakBanner';
+import { PageMascot } from '../../components/PageMascot';
+import { CourseCardSkeleton } from '../../components/skeleton/CourseCardSkeleton';
+import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
@@ -225,9 +228,11 @@ export const CourseCatalogPage: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: 48 }}>
+      <LearningStreakBanner />
       {/* 1. Header Banner */}
       <div
         style={{
+          position: 'relative',
           marginBottom: 32,
           padding: '28px 32px',
           backgroundColor: token.colorBgContainer,
@@ -236,6 +241,7 @@ export const CourseCatalogPage: React.FC = () => {
           boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         }}
       >
+        <PageMascot />
         <Space direction="vertical" size="small" style={{ width: '100%' }}>
           <Tag
             style={{
@@ -254,7 +260,7 @@ export const CourseCatalogPage: React.FC = () => {
             {t('catalog.kicker')}
           </Tag>
           <Title level={1} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
-            {t('catalog.title')}
+            <Trans i18nKey="catalog.title" ns="course" components={{ hl: <mark className="hl-block hl-block-sm" /> }} />
           </Title>
           <Paragraph
             type="secondary"
@@ -404,22 +410,15 @@ export const CourseCatalogPage: React.FC = () => {
 
       {/* 3. Courses Grid / Loading / Empty */}
       {loading ? (
-        <Row gutter={[24, 24]}>
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Col xs={24} sm={12} lg={8} key={i}>
-              <Card
-                style={{
-                  borderRadius: 8,
-                  borderColor: token.colorBorder,
-                  backgroundColor: token.colorBgContainer,
-                }}
-              >
-                <Skeleton.Image style={{ width: '100%', height: 160, marginBottom: 16 }} active />
-                <Skeleton active paragraph={{ rows: 3 }} />
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <SkeletonRegion>
+          <Row gutter={[24, 24]}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Col xs={24} sm={12} lg={8} key={i}>
+                <CourseCardSkeleton />
+              </Col>
+            ))}
+          </Row>
+        </SkeletonRegion>
       ) : displayedCourses.length === 0 ? (
         <div
           style={{
@@ -469,7 +468,7 @@ export const CourseCatalogPage: React.FC = () => {
             return (
               <Col xs={24} sm={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(index)}>
                 <Card
-                  hoverable
+                  className="course-card"
                   style={{
                     height: '100%',
                     borderRadius: 8,
@@ -508,7 +507,7 @@ export const CourseCatalogPage: React.FC = () => {
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
-                          filter: 'brightness(0.95)',
+                          filter: 'brightness(1)',
                           transition: 'transform 0.3s ease',
                         }}
                       />
@@ -537,6 +536,7 @@ export const CourseCatalogPage: React.FC = () => {
                     >
                       <Link
                         to={`/courses/${course.slug}`}
+                        className="card-link"
                         style={{ color: token.colorText, textDecoration: 'none' }}
                       >
                         {course.title}
@@ -608,7 +608,7 @@ export const CourseCatalogPage: React.FC = () => {
                       </Text>
                     </div>
 
-                    <Link to={`/courses/${course.slug}`}>
+                    <Link to={`/courses/${course.slug}`} className="card-link-above">
                       <Button
                         type="primary"
                         size="small"

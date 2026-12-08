@@ -3,8 +3,6 @@
     "menu": "Menu",
     "nav": {
       "courses": "Khóa học",
-      "methodology": "Phương pháp",
-      "interactive": "Dùng thử",
       "teach": "Trở thành giảng viên",
       "faq": "Hỏi đáp"
     },
@@ -24,18 +22,99 @@
     "getStartedFree": "Bắt đầu miễn phí"
   },
   "hero": {
-    "kicker": "✦ Phiên bản 2026",
-    "title": "Nền tảng <em>học tập</em> thực chiến cho người làm kỹ thuật",
-    "subtitle": "Học qua dự án hoàn chỉnh, có bài kiểm tra sau mỗi chương, do giảng viên đã xác minh giảng dạy.",
-    "exploreCatalog": "Xem các khóa học",
+    "kicker": "Học công nghệ thật, trong <hl>một nơi</hl>",
+    "titleLine1": "Học lập trình",
+    "titleLine2": "thực chiến",
+    "subtitle": "Không còn học lan man. Mỗi khóa là một dự án hoàn chỉnh, có <hl>bài kiểm tra sau mỗi chương</hl>, <hl>lộ trình rõ ràng</hl> và <hl>giảng viên đã xác minh</hl>.",
+    "startFree": "Bắt đầu học miễn phí",
+    "continueLearning": "Vào học tiếp",
+    "tryNow": "Làm thử ngay",
     "teach": "Dạy trên Edutech",
-    "vetted": "<strong>100%</strong> giảng viên đã được xác minh"
+    "vetted": "<strong>100%</strong> giảng viên đã được xác minh",
+    "tryNote": "Thử ngay ở đây, không cần tài khoản"
+  },
+  "heroQuiz": {
+    "bubble": "Chọn một đáp án, đúng sai hiện ngay nhé!",
+    "bubbleDone": "Xong rồi! Xem điểm của bạn nhé.",
+    "correct": "Chính xác, giỏi lắm!",
+    "incorrect": "Chưa đúng, xem giải thích bên dưới nhé.",
+    "title": "Bài làm thử.",
+    "subtitle_other": "{{count}} câu JavaScript, không cần tài khoản",
+    "progress": "Câu {{current}}/{{total}}",
+    "doneTitle": "Bạn đúng {{score}}/{{total}} câu",
+    "doneText": "Muốn học bài bản? Khóa JavaScript Cơ Bản đang miễn phí.",
+    "doneCta": "Học JavaScript miễn phí",
+    "keys": {
+      "choose": "Chọn",
+      "retry": "Làm lại",
+      "next": "Tiếp tục",
+      "prev": "Câu trước"
+    },
+    "questions": [
+      {
+        "question": "\"5\" + 3 cho kết quả gì?",
+        "options": [
+          "\"53\"",
+          "8",
+          "NaN",
+          "Lỗi"
+        ],
+        "answer": 0,
+        "explain": "Khi một vế là chuỗi, + sẽ nối chuỗi."
+      },
+      {
+        "question": "Từ khóa nào khai báo biến không gán lại được?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "answer": 2,
+        "explain": "Biến khai báo bằng const không gán lại được."
+      },
+      {
+        "question": "typeof null trả về gì?",
+        "options": [
+          "\"null\"",
+          "\"object\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 1,
+        "explain": "Đây là một lỗi lịch sử của JavaScript, vẫn giữ đến nay."
+      },
+      {
+        "question": "[1, 2, 3].map(x => x * 2) cho kết quả?",
+        "options": [
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "12",
+          "[3, 6, 9]"
+        ],
+        "answer": 1,
+        "explain": "map tạo mảng mới từ kết quả của hàm cho từng phần tử."
+      },
+      {
+        "question": "0 === \"0\" cho kết quả gì?",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Lỗi"
+        ],
+        "answer": 1,
+        "explain": "=== so sánh cả kiểu: số khác chuỗi."
+      }
+    ],
+    "online_other": "{{count}} người đang học"
   },
   "metrics": {
     "publishedCourses": "Khóa học",
     "lessons": "Bài học",
     "registeredUsers": "Người dùng",
-    "approvedInstructors": "Giảng viên"
+    "approvedInstructors": "Giảng viên",
+    "title": "Đang có trên Edutech."
   },
   "featured": {
     "kicker": "Khóa học chọn lọc",
@@ -52,72 +131,13 @@
     "enrolled_other": "{{count}} học viên",
     "viewSyllabus": "Xem nội dung",
     "empty": "Chưa có khóa học nào",
-    "browseAll": "Xem tất cả khóa học →"
-  },
-  "methodology": {
-    "kicker": "Cách chúng tôi dạy",
-    "title": "Học theo cách của người làm nghề",
-    "subtitle": "Ba nguyên tắc giúp bạn từ xem video thụ động thành người tự xây sản phẩm.",
-    "items": {
-      "verticalSlice": {
-        "title": "Học qua dự án hoàn chỉnh",
-        "description": "Mỗi khóa xây một ứng dụng từ đầu đến cuối: cơ sở dữ liệu, đăng nhập JWT, backend, frontend và lưu trữ đám mây. Không có ví dụ rời rạc."
-      },
-      "diagnosticQuizzes": {
-        "title": "Kiểm tra sau mỗi chương",
-        "description": "Xem video dễ tạo cảm giác đã hiểu. Bài kiểm tra cuối chương giúp bạn biết mình thật sự nắm được gì, kèm giải thích ngay."
-      },
-      "vettedEducators": {
-        "title": "Giảng viên được xác minh",
-        "description": "Hồ sơ của mỗi giảng viên đều được quản trị viên xem xét về bằng cấp, dự án và kinh nghiệm trước khi được dạy."
-      }
+    "browseAll": "Xem tất cả khóa học →",
+    "sort": {
+      "label": "Sắp xếp",
+      "default": "Mặc định",
+      "priceAsc": "Giá thấp đến cao",
+      "priceDesc": "Giá cao đến thấp"
     }
-  },
-  "demo": {
-    "kicker": "Dùng thử",
-    "title": "Thử giao diện học viên",
-    "subtitle": "Làm thử một câu hỏi và xem cách theo dõi tiến độ học.",
-    "streak": {
-      "title": "Chuỗi ngày học",
-      "tagline": "Đều đặn hơn học dồn",
-      "active": "Đang giữ chuỗi",
-      "daysInARow": "ngày liên tiếp",
-      "message": "Bạn nằm trong top 5% học viên chăm chỉ tuần này. Học một bài hôm nay để giữ chuỗi.",
-      "weeklyTarget": "Mục tiêu tuần: 6 / 7 bài học",
-      "onTrack": "Đạt 85% tiến độ"
-    },
-    "weekdays": {
-      "mon": "T2",
-      "tue": "T3",
-      "wed": "T4",
-      "thu": "T5",
-      "fri": "T6",
-      "sat": "T7",
-      "sun": "CN"
-    },
-    "nextUp": {
-      "title": "Tiếp theo: Chương 4 · Đánh chỉ mục cơ sở dữ liệu",
-      "estimate": "Khoảng 18 phút",
-      "resume": "Tiếp tục học"
-    },
-    "quiz": {
-      "heading": "Kiểm tra chương 3",
-      "badge": "Thử 1 câu hỏi",
-      "submit": "Gửi đáp án",
-      "correct": "✓ Chính xác",
-      "incorrect": "✕ Chưa đúng, xem lại nhé",
-      "reset": "Làm lại"
-    }
-  },
-  "quiz": {
-    "prompt": "Vì sao nền tảng phát video lớn nên tải file lên trực tiếp bằng presigned URL, thay vì cho file đi qua máy chủ API?",
-    "options": {
-      "0": "Máy chủ ứng dụng không phải chịu tải bộ nhớ và băng thông, vì file đi thẳng lên kho lưu trữ đám mây.",
-      "1": "Tự động mã hóa máy của lập trình viên bằng khóa bảo mật phần cứng.",
-      "2": "Biến khung hình video thành ảnh thu nhỏ JPEG ngay trong PostgreSQL.",
-      "3": "Ngăn trình duyệt kết nối HTTPS tới máy chủ."
-    },
-    "explanation": "Chính xác! Presigned URL cho phép tải thẳng lên kho lưu trữ đám mây (S3/R2) trong thời gian giới hạn, nên máy chủ API không bị quá tải khi truyền hàng gigabyte video."
   },
   "teach": {
     "kicker": "Dành cho giảng viên",
@@ -148,49 +168,54 @@
     "items": {
       "1": {
         "question": "Edutech khác gì các nền tảng video thông thường?",
-        "answer": "Nhiều nền tảng chỉ dạy gõ code theo mẫu. Ở Edutech, mỗi khóa là một dự án hoàn chỉnh, từ thiết kế dữ liệu, xử lý lỗi đến bảo mật, và có bài kiểm tra sau mỗi chương."
+        "answer": "Mỗi khóa là một dự án hoàn chỉnh chia thành chương và bài học. Cuối chương có bài kiểm tra trắc nghiệm để bạn biết mình đã hiểu hay chưa, thay vì chỉ xem video rồi bỏ đó."
       },
       "2": {
-        "question": "Chứng chỉ hoàn thành có xác minh được không?",
-        "answer": "Có. Khi bạn học hết 100% bài và đạt ít nhất 80% ở mọi bài kiểm tra chương, hệ thống cấp chứng chỉ có chữ ký số và đường dẫn công khai để xác minh."
+        "question": "Học có mất phí không?",
+        "answer": "Tạo tài khoản là miễn phí. Một số khóa học miễn phí, bạn đăng ký là học ngay. Khóa trả phí chỉ thanh toán một lần và học không giới hạn thời gian."
       },
       "3": {
-        "question": "Cần gì để trở thành giảng viên?",
-        "answer": "Bạn nộp bằng cấp (cử nhân, thạc sĩ, tiến sĩ hoặc chứng nhận chuyên gia) cùng CV hoặc hồ sơ năng lực. Quản trị viên sẽ xem từng đơn để đảm bảo bạn có kinh nghiệm làm nghề hoặc giảng dạy. Nếu bị từ chối, bạn có thể cập nhật hồ sơ và đăng ký lại."
+        "question": "Thanh toán khóa học như thế nào?",
+        "answer": "Bạn thanh toán qua PayOS bằng cách quét mã QR hoặc chuyển khoản ngân hàng. Thanh toán xong, khóa học được mở tự động. Đơn thanh toán có thời hạn, quá hạn thì bạn chỉ cần tạo đơn mới."
       },
       "4": {
+        "question": "Bài kiểm tra tính điểm như thế nào?",
+        "answer": "Mỗi bài kiểm tra có điểm đạt và số lượt làm do giảng viên đặt. Sau khi nộp, bạn thấy điểm và đáp án đúng của từng câu để ôn lại. Đạt điểm yêu cầu thì bài được tính hoàn thành."
+      },
+      "5": {
+        "question": "Tiến độ học của tôi được lưu ở đâu?",
+        "answer": "Ở mục Khóa học của tôi. Bạn thấy phần trăm hoàn thành từng khóa, bài đang học dở, thời gian học và chuỗi ngày học liên tục. Muốn học tiếp, chỉ cần bấm Tiếp tục học."
+      },
+      "6": {
+        "question": "Chưa hiểu bài thì hỏi ở đâu?",
+        "answer": "Dưới mỗi bài học có phần Thảo luận và hỏi đáp. Bạn đặt câu hỏi ở đó, giảng viên và các bạn cùng học sẽ trả lời."
+      },
+      "7": {
         "question": "Tôi học được trên điện thoại không?",
-        "answer": "Có. Bạn học được trên máy tính, máy tính bảng và điện thoại: xem bài, xem lại mã mẫu và làm bài kiểm tra."
+        "answer": "Được. Trang web hiển thị tốt trên điện thoại, máy tính bảng và máy tính. Bạn có thể đọc bài, làm bài kiểm tra và theo dõi tiến độ trên cả ba."
+      },
+      "8": {
+        "question": "Làm sao để trở thành giảng viên?",
+        "answer": "Bạn đăng ký tài khoản với vai trò giảng viên, nộp bằng cấp và hồ sơ năng lực. Quản trị viên xem xét từng đơn. Khi được duyệt, bạn tạo khóa học, theo dõi học viên và doanh thu. Sau khi trừ phí nền tảng, doanh thu vào ví của bạn và bạn gửi yêu cầu rút tiền khi cần."
       }
     }
   },
   "footer": {
     "tagline": "Nền tảng học tập cho người làm kỹ thuật: học qua dự án thật, có kiểm tra sau mỗi chương.",
-    "status": "Hệ thống đang hoạt động bình thường",
-    "curricula": {
-      "heading": "Chủ đề",
-      "webArchitecture": "Kiến trúc Web",
-      "cloud": "Đám mây & Hạ tầng",
-      "algorithms": "Thuật toán & Khoa học máy tính",
-      "security": "Bảo mật & Kiểm toán"
+    "copyright": "© 2026 Edutech LMS",
+    "courses": {
+      "heading": "Khóa học",
+      "all": "Tất cả khóa học"
     },
-    "platform": {
-      "heading": "Nền tảng",
-      "methodology": "Phương pháp",
-      "simulator": "Dùng thử",
+    "support": {
+      "heading": "Hỗ trợ",
       "faq": "Câu hỏi thường gặp",
-      "accountSettings": "Cài đặt tài khoản"
+      "signIn": "Đăng nhập",
+      "signUp": "Đăng ký"
     },
     "instructors": {
       "heading": "Giảng viên",
-      "apply": "Đăng ký giảng dạy",
-      "standards": "Tiêu chuẩn giảng viên",
-      "studio": "Không gian giảng dạy",
-      "governance": "Cổng quản trị"
-    },
-    "copyright": "© 2026 Edutech LMS",
-    "language": "Tiếng Việt",
-    "privacy": "Chính sách bảo mật",
-    "terms": "Điều khoản dịch vụ"
+      "apply": "Trở thành giảng viên"
+    }
   }
 }

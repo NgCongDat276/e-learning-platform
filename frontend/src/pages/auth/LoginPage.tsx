@@ -4,6 +4,7 @@ import { Form, Input, Button, Card, Typography, Alert, App, theme } from 'antd';
 import { ArrowRightIcon, LockIcon, LogInIcon, MailIcon } from "../../components/icons";
 import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
+import { PageMascot } from '../../components/PageMascot';
 import { useAuth } from '../../context/useAuth';
 import type { LoginRequest } from '../../types/auth.types';
 import type { ApiResponse } from '../../types/api';
@@ -49,6 +50,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <Card
+      className="auth-card"
       style={{
         width: '100%',
         maxWidth: 460,
@@ -61,6 +63,7 @@ export const LoginPage: React.FC = () => {
         body: { padding: '36px 32px' },
       }}
     >
+      <PageMascot placement="peek" />
       {/* Header Form */}
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
         <div
@@ -146,6 +149,7 @@ export const LoginPage: React.FC = () => {
             type="primary"
             htmlType="submit"
             size="large"
+            className="hero-btn"
             block
             loading={loading}
             icon={<ArrowRightIcon />}

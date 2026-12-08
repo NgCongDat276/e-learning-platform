@@ -193,7 +193,6 @@ export const MyCoursesPage: React.FC = () => {
     <div
       style={{
         minHeight: '100vh',
-        backgroundColor: token.colorBgLayout, // #fcfff7 Cream
         padding: isMobile ? '16px 0 48px 0' : '36px 24px 64px 24px',
       }}
     >
@@ -435,7 +434,7 @@ export const MyCoursesPage: React.FC = () => {
               return (
                 <Col xs={24} sm={12} lg={8} key={item.id} className="stagger-item" style={staggerStyle(index)}>
                   <Card
-                    hoverable
+                    className="course-card"
                     style={{
                       height: '100%',
                       borderRadius: 8,
@@ -475,7 +474,7 @@ export const MyCoursesPage: React.FC = () => {
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
-                            filter: 'brightness(0.95)',
+                            filter: 'brightness(1)',
                           }}
                         />
 
@@ -535,7 +534,7 @@ export const MyCoursesPage: React.FC = () => {
                       </div>
 
                       {/* Course Title */}
-                      <Link to={classroomLink}>
+                      <Link to={classroomLink} className="card-link">
                         <Title
                           level={4}
                           ellipsis={{ rows: 2 }}
@@ -618,6 +617,7 @@ export const MyCoursesPage: React.FC = () => {
                       }}
                     >
                       <Button
+                        className="card-link-above"
                         type="primary"
                         icon={isCompleted ? <TrophyIcon /> : <CirclePlayIcon />}
                         onClick={() => navigate(classroomLink)}
@@ -641,7 +641,7 @@ export const MyCoursesPage: React.FC = () => {
                       </Button>
 
                       <Tooltip title={t('myCourses.viewOverview')}>
-                        <Link to={`/courses/${course.slug}`}>
+                        <Link to={`/courses/${course.slug}`} className="card-link-above">
                           <Button
                             aria-label={t('myCourses.viewOverview')}
                             icon={<InfoIcon />}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton,theme } from 'antd';
+import { Card, Typography, Tag, Button, Row, Col, Avatar, Select, theme } from 'antd';
 import { BookIcon, BookOpenIcon, CirclePlayIcon, SearchXIcon, UserIcon } from "../../../components/icons";
 import { staggerStyle } from "../../../components/Reveal";
 import { useTranslation } from 'react-i18next';
@@ -8,11 +8,13 @@ import type { Course } from '../../../types/course.types';
 import { getDegreeLabel } from '../../../constants/degree-labels';
 import { getNumberLocale } from '../../../i18n';
 import { EmptyState } from "../../../components/EmptyState";
+import { CourseCardSkeleton } from '../../../components/skeleton/CourseCardSkeleton';
+import { SkeletonRegion } from '../../../components/skeleton/SkeletonRegion';
 
 const { Title, Paragraph, Text } = Typography;
 
-// Phones show only the first few courses; the rest live in the catalog.
-const MOBILE_VISIBLE_COUNT = 6;
+// The home page only shows the most popular courses; the rest live in the catalog.
+const FEATURED_COUNT = 6;
 
 interface FeaturedCurriculaProps {
   backendCourses?: Course[];
@@ -26,17 +28,23 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
   const { token } = theme.useToken();
   const { t } = useTranslation('home');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
+  const [sortBy, setSortBy] = useState<'default' | 'priceAsc' | 'priceDesc'>('default');
 
   const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
   // Prioritize real database courses if available
   const hasRealCourses = backendCourses && backendCourses.length > 0;
 
-  // Filter real courses by level if available
-  const filteredRealCourses = backendCourses.filter((course) => {
-    if (selectedLevel === 'All') return true;
-    return course.level?.toLowerCase() === selectedLevel.toLowerCase();
-  });
+  // Most enrolled courses of the chosen level, then ordered by price when asked
+  const filteredRealCourses = backendCourses
+    .filter((course) => selectedLevel === 'All' || course.level?.toLowerCase() === selectedLevel.toLowerCase())
+    .sort((a, b) => (b._count?.enrollments ?? 0) - (a._count?.enrollments ?? 0))
+    .slice(0, FEATURED_COUNT)
+    .sort((a, b) => {
+      if (sortBy === 'default') return 0;
+      const diff = (Number(a.price) || 0) - (Number(b.price) || 0);
+      return sortBy === 'priceAsc' ? diff : -diff;
+    });
 
   const getLevelLabel = (level: string) =>
     t(`common:level.${level}`, { defaultValue: level });
@@ -136,20 +144,32 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               </button>
             );
           })}
+          <Select
+            value={sortBy}
+            onChange={setSortBy}
+            aria-label={t('featured.sort.label')}
+            size="middle"
+            style={{ minWidth: 168 }}
+            options={[
+              { value: 'default', label: t('featured.sort.default') },
+              { value: 'priceAsc', label: t('featured.sort.priceAsc') },
+              { value: 'priceDesc', label: t('featured.sort.priceDesc') },
+            ]}
+          />
         </div>
       </div>
 
       {/* Loading Skeleton */}
       {loading ? (
-        <Row gutter={[24, 24]}>
-          {[1, 2, 3, 4, 5, 6].map((k) => (
-            <Col xs={24} md={12} lg={8} key={k}>
-              <Card style={{ borderRadius: token.borderRadiusLG }}>
-                <Skeleton active avatar paragraph={{ rows: 3 }} />
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <SkeletonRegion>
+          <Row gutter={[24, 24]}>
+            {[1, 2, 3, 4, 5, 6].map((k) => (
+              <Col xs={24} md={12} lg={8} key={k}>
+                <CourseCardSkeleton />
+              </Col>
+            ))}
+          </Row>
+        </SkeletonRegion>
       ) : hasRealCourses ? (
         /* Real Courses from PostgreSQL Database */
         filteredRealCourses.length === 0 ? (
@@ -166,9 +186,9 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
 
               return (
-                <Col xs={24} md={12} lg={8} key={course.id} className={idx >= MOBILE_VISIBLE_COUNT ? 'stagger-item hide-on-mobile' : 'stagger-item'} style={staggerStyle(idx)}>
+                <Col xs={24} md={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(idx)}>
                   <Card
-                    className="card-hard-shadow"
+                    className="course-card"
                     style={{
                       backgroundColor: token.colorBgContainer,
                       borderColor: token.colorBorder,
@@ -207,7 +227,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
-                            filter: 'brightness(0.92)',
+                            filter: 'brightness(1)',
                             transition: 'transform 0.3s ease',
                           }}
                         />
@@ -256,7 +276,9 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         level={4}
                         style={{ fontSize: 18, lineHeight: 1.35, margin: '0 0 8px 0', letterSpacing: -0.4 }}
                       >
-                        {course.title}
+                        <Link to={`/courses/${course.slug}`} className="card-link" style={{ color: 'inherit' }}>
+                          {course.title}
+                        </Link>
                       </Title>
                       <Paragraph
                         type="secondary"
@@ -314,7 +336,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         </Text>
                       </div>
 
-                      <Link to={`/courses/${course.slug}`}>
+                      <Link to={`/courses/${course.slug}`} className="card-link-above">
                         <Button
                           type="primary"
                           size="small"

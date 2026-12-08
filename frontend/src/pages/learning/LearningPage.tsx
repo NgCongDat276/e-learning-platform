@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Skeleton, Result, Button, App, theme } from 'antd';
+import { Result, Button, App, theme } from 'antd';
+import { LearningPageSkeleton } from '../../components/skeleton/LearningPageSkeleton';
+import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
 import { ArrowLeftIcon } from "../../components/icons";
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -256,40 +258,7 @@ export const LearningPage: React.FC = () => {
 
   // 1. Loading State (Light Theme)
   if (loading) {
-    return (
-      <div
-        style={{
-          minHeight: '100vh',
-          backgroundColor: token.colorBgLayout, // #fcfff7
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        <div
-          style={{
-            height: 64,
-            backgroundColor: token.colorBgContainer,
-            borderBottom: `1px solid ${token.colorBorder}`,
-            padding: '16px 24px',
-          }}
-        >
-          <Skeleton.Input active size="small" style={{ width: 280 }} />
-        </div>
-        <div style={{ flex: 1, display: 'flex', padding: 28, gap: 28 }}>
-          <div style={{ flex: 1 }}>
-            <Skeleton.Node style={{ width: '100%', height: 460 }} active>
-              <div />
-            </Skeleton.Node>
-            <div style={{ marginTop: 24 }}>
-              <Skeleton active paragraph={{ rows: 4 }} />
-            </div>
-          </div>
-          <div style={{ width: 340 }}>
-            <Skeleton active paragraph={{ rows: 8 }} />
-          </div>
-        </div>
-      </div>
-    );
+    return (<SkeletonRegion><LearningPageSkeleton /></SkeletonRegion>);
   }
 
   // 2. Error State: 403 Forbidden (Not Enrolled)

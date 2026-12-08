@@ -6,7 +6,7 @@
   "catalog": {
     "loadFailed": "Không thể tải danh mục khóa học",
     "kicker": "Danh mục khóa học",
-    "title": "Khám phá khóa học kỹ thuật",
+    "title": "Khám phá khóa học <hl>kỹ thuật</hl>",
     "subtitle": "Học công nghệ đang dùng thật qua bài tập thực hành, từ giảng viên đã xác minh.",
     "searchPlaceholder": "Tìm theo tiêu đề hoặc chủ đề...",
     "allLevels": "Mọi cấp độ",
@@ -30,7 +30,7 @@
     "verifiedLecturer": "Giảng viên đã xác minh",
     "defaultDescription": "Khóa học có bài tập thực hành và dự án hoàn chỉnh.",
     "courseAuthor": "Tác giả khóa học",
-    "details": "Chi tiết"
+    "details": "Xem nội dung"
   },
   "detail": {
     "loadFailed": "Không thể tải thông tin khóa học",

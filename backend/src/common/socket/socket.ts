@@ -110,6 +110,19 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
 }
 
 /**
+ * Number of distinct signed-in users that currently hold a live connection.
+ * Each connection joins the `user:<id>` room, so one room = one user, however many tabs.
+ */
+export function getOnlineUserCount(): number {
+  if (!ioInstance) return 0;
+  let count = 0;
+  for (const [room, sockets] of ioInstance.sockets.adapter.rooms) {
+    if (room.startsWith("user:") && sockets.size > 0) count += 1;
+  }
+  return count;
+}
+
+/**
  * Return the active Socket.IO server instance if initialized.
  */
 export function getIO(): SocketIOServer | null {

@@ -11,7 +11,6 @@ import {
   Avatar,
   Divider,
   Space,
-  Skeleton,
   Progress,
   theme,
   App,
@@ -32,6 +31,9 @@ import { useAuth } from "../../context/useAuth";
 import { getDegreeLabel } from "../../constants/degree-labels";
 import { getNumberLocale } from "../../i18n";
 import { EmptyState } from "../../components/EmptyState";
+import { PageMascot } from "../../components/PageMascot";
+import { CourseDetailSkeleton } from "../../components/skeleton/CourseDetailSkeleton";
+import { SkeletonRegion } from "../../components/skeleton/SkeletonRegion";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -231,21 +233,7 @@ export const CourseDetailPage: React.FC = () => {
   };
 
   if (loading) {
-    return (
-      <div style={{ padding: "24px 0" }}>
-        <Skeleton active paragraph={{ rows: 2 }} />
-        <Row gutter={[32, 32]} style={{ marginTop: 24 }}>
-          <Col xs={24} lg={16}>
-            <Skeleton active paragraph={{ rows: 8 }} />
-          </Col>
-          <Col xs={24} lg={8}>
-            <Skeleton.Node style={{ width: "100%", height: 320 }} active>
-              <div />
-            </Skeleton.Node>
-          </Col>
-        </Row>
-      </div>
-    );
+    return (<SkeletonRegion><CourseDetailSkeleton /></SkeletonRegion>);
   }
 
   if (notFound || !course) {
@@ -312,6 +300,7 @@ export const CourseDetailPage: React.FC = () => {
       {/* 2. Top Banner Header */}
       <div
         style={{
+          position: "relative",
           padding: "32px 36px",
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
@@ -320,6 +309,7 @@ export const CourseDetailPage: React.FC = () => {
           marginBottom: 32,
         }}
       >
+        <PageMascot mood={enrollmentStatus?.isEnrolled ? "happy" : "wave"} />
         <Space size="middle" wrap style={{ marginBottom: 12 }}>
           <Tag
             style={{
@@ -768,6 +758,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="hero-btn"
                   block
                   loading={statusLoading}
                   icon={<ChevronRightIcon />}
@@ -794,6 +785,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="hero-btn"
                   block
                   loading={enrolling || statusLoading}
                   icon={!isAuthenticated ? <LogInIcon /> : <CreditCardIcon />}
@@ -818,6 +810,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="hero-btn"
                   block
                   loading={enrolling || statusLoading}
                   icon={

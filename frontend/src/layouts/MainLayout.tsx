@@ -14,13 +14,14 @@ import {
   Drawer,
 } from "antd";
 import type { MenuProps } from "antd";
-import { BookIcon, BookOpenIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LayoutGridIcon, LogOutIcon, MenuIcon, UserIcon, UsersIcon, WalletIcon } from "../components/icons";
+import { BookIcon, BookOpenIcon, CircleHelpIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LayoutGridIcon, LogOutIcon, MenuIcon, UserIcon, UsersIcon, WalletIcon } from "../components/icons";
 import { useAuth } from "../context/useAuth";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { SkipLink } from "../components/SkipLink";
+import { ThesisBadge } from "../components/ThesisBadge";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
@@ -148,11 +149,16 @@ export const MainLayout: React.FC = () => {
   ];
 
   const navMenuItems: MenuProps["items"] = [
-    {
-      key: "/",
-      icon: <LayoutGridIcon />,
-      label: <Link to="/">{t("nav.home")}</Link>,
-    },
+    // Signed-in users land on the courses page, so "Home" is only for guests
+    ...(isAuthenticated
+      ? []
+      : [
+          {
+            key: "/",
+            icon: <LayoutGridIcon />,
+            label: <Link to="/">{t("nav.home")}</Link>,
+          },
+        ]),
     {
       key: "/courses",
       icon: <BookIcon />,
@@ -200,10 +206,16 @@ export const MainLayout: React.FC = () => {
           },
         ]
       : []),
+    {
+      key: "/faq",
+      icon: <CircleHelpIcon />,
+      label: <Link to="/faq">{t("nav.faq")}</Link>,
+    },
   ];
 
   return (
     <Layout
+      className="paper-bg"
       style={{ minHeight: "100vh", backgroundColor: token.colorBgLayout }}
     >
       <SkipLink />
@@ -454,9 +466,10 @@ export const MainLayout: React.FC = () => {
           fontSize: 13,
         }}
       >
-        <Text type="secondary">
-          {t("footer.copyright")}
-        </Text>
+        <div className="footer-bottom footer-bottom-center">
+          <Text type="secondary">{t("footer.copyright")}</Text>
+          <ThesisBadge />
+        </div>
       </Footer>
     </Layout>
   );

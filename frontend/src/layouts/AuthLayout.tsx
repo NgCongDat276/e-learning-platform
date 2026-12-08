@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { SkipLink } from '../components/SkipLink';
+import { ThesisBadge } from '../components/ThesisBadge';
 import { Typography, Space, theme, Row, Col } from 'antd';
 import { ArrowLeftIcon, BookIcon } from "../components/icons";
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
@@ -15,6 +16,7 @@ export const AuthLayout: React.FC = () => {
 
   return (
     <div
+      className="paper-bg"
       style={{
         minHeight: '100vh',
         backgroundColor: token.colorBgLayout, // #fcfff7 Cream
@@ -121,9 +123,10 @@ export const AuthLayout: React.FC = () => {
           backgroundColor: token.colorBgContainer,
         }}
       >
-        <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>
-          {t('footer.copyright')}
-        </Text>
+        <div className="footer-bottom footer-bottom-center">
+          <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>{t('footer.copyright')}</Text>
+          <ThesisBadge />
+        </div>
       </footer>
     </div>
   );

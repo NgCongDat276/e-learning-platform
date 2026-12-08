@@ -9,7 +9,7 @@
   "catalog": {
     "loadFailed": "Failed to load courses catalog",
     "kicker": "Course Catalog",
-    "title": "Explore Engineering Courses",
+    "title": "Explore <hl>Engineering</hl> Courses",
     "subtitle": "Learn tools used in production through hands-on exercises, from verified instructors.",
     "searchPlaceholder": "Search by title or topic...",
     "allLevels": "All Levels",
@@ -33,7 +33,7 @@
     "verifiedLecturer": "Verified Lecturer",
     "defaultDescription": "A course with hands-on exercises and a complete project.",
     "courseAuthor": "Course Author",
-    "details": "Details"
+    "details": "View course"
   },
   "detail": {
     "loadFailed": "Failed to load course details",
