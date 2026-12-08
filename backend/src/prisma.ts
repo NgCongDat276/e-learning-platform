@@ -4,12 +4,17 @@ import pg from "pg";
 import { envConfig } from "./config/env.config";
 
 const connectionString = envConfig.DATABASE_URL;
-const pool = new pg.Pool({ connectionString });
+const isDevelopment = envConfig.NODE_ENV === "development";
+
+const pool = new pg.Pool({
+  connectionString,
+  ssl: isDevelopment ? undefined : { rejectUnauthorized: false },
+});
 const adapter = new PrismaPg(pool);
 
 const prisma = new PrismaClient({
   adapter,
-  log: ["query", "info", "warn", "error"],
+  log: isDevelopment ? ["query", "info", "warn", "error"] : ["warn", "error"],
 });
 
 export default prisma;
