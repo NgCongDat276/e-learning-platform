@@ -10,7 +10,11 @@ const { Title, Paragraph } = Typography;
 
 const highlight = { hl: <mark className="hl" /> };
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onlineUsers: number;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onlineUsers }) => {
   const { t } = useTranslation('home');
   const { isAuthenticated } = useAuth();
 
@@ -61,7 +65,7 @@ export const HeroSection: React.FC = () => {
         </p>
       </div>
 
-      <HeroQuizCard />
+      <HeroQuizCard onlineUsers={onlineUsers} />
     </section>
   );
 };

@@ -107,7 +107,9 @@
         "answer": 1,
         "explain": "=== also compares types: a number is not a string."
       }
-    ]
+    ],
+    "online_one": "{{count}} person learning now",
+    "online_other": "{{count}} people learning now"
   },
   "metrics": {
     "publishedCourses": "Courses",
