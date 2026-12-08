@@ -13,8 +13,8 @@ import { SkeletonRegion } from '../../../components/skeleton/SkeletonRegion';
 
 const { Title, Paragraph, Text } = Typography;
 
-// Phones show only the first few courses; the rest live in the catalog.
-const MOBILE_VISIBLE_COUNT = 6;
+// The home page only shows the most popular courses; the rest live in the catalog.
+const FEATURED_COUNT = 6;
 
 interface FeaturedCurriculaProps {
   backendCourses?: Course[];
@@ -35,9 +35,11 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
   // Prioritize real database courses if available
   const hasRealCourses = backendCourses && backendCourses.length > 0;
 
-  // Filter real courses by level if available, then order by price when asked
+  // Most enrolled courses of the chosen level, then ordered by price when asked
   const filteredRealCourses = backendCourses
     .filter((course) => selectedLevel === 'All' || course.level?.toLowerCase() === selectedLevel.toLowerCase())
+    .sort((a, b) => (b._count?.enrollments ?? 0) - (a._count?.enrollments ?? 0))
+    .slice(0, FEATURED_COUNT)
     .sort((a, b) => {
       if (sortBy === 'default') return 0;
       const diff = (Number(a.price) || 0) - (Number(b.price) || 0);
@@ -184,7 +186,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
 
               return (
-                <Col xs={24} md={12} lg={8} key={course.id} className={idx >= MOBILE_VISIBLE_COUNT ? 'stagger-item hide-on-mobile' : 'stagger-item'} style={staggerStyle(idx)}>
+                <Col xs={24} md={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(idx)}>
                   <Card
                     className="course-card"
                     style={{
