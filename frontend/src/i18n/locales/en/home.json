@@ -191,29 +191,20 @@
   },
   "footer": {
     "tagline": "A learning platform for engineers: real projects and a quiz after every chapter.",
-    "status": "All systems operational",
-    "curricula": {
-      "heading": "Curricula",
-      "webArchitecture": "Web Architecture",
-      "cloud": "Cloud & Infrastructure",
-      "algorithms": "Algorithms & CS",
-      "security": "Security & Audit"
+    "copyright": "© 2026 Edutech LMS",
+    "courses": {
+      "heading": "Courses",
+      "all": "All courses"
     },
-    "platform": {
-      "heading": "Platform",
-      "faq": "Frequently Asked Questions",
-      "accountSettings": "Account Settings"
+    "support": {
+      "heading": "Support",
+      "faq": "FAQ",
+      "signIn": "Sign in",
+      "signUp": "Sign up"
     },
     "instructors": {
       "heading": "Instructors",
-      "apply": "Apply to Teach",
-      "standards": "Instructor Standards",
-      "studio": "Instructor Studio",
-      "governance": "Governance Portal"
-    },
-    "copyright": "© 2026 Edutech LMS",
-    "language": "English (US)",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+      "apply": "Become an instructor"
+    }
   }
 }

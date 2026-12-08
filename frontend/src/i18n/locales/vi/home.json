@@ -186,29 +186,20 @@
   },
   "footer": {
     "tagline": "Nền tảng học tập cho người làm kỹ thuật: học qua dự án thật, có kiểm tra sau mỗi chương.",
-    "status": "Hệ thống đang hoạt động bình thường",
-    "curricula": {
-      "heading": "Chủ đề",
-      "webArchitecture": "Kiến trúc Web",
-      "cloud": "Đám mây & Hạ tầng",
-      "algorithms": "Thuật toán & Khoa học máy tính",
-      "security": "Bảo mật & Kiểm toán"
+    "copyright": "© 2026 Edutech LMS",
+    "courses": {
+      "heading": "Khóa học",
+      "all": "Tất cả khóa học"
     },
-    "platform": {
-      "heading": "Nền tảng",
+    "support": {
+      "heading": "Hỗ trợ",
       "faq": "Câu hỏi thường gặp",
-      "accountSettings": "Cài đặt tài khoản"
+      "signIn": "Đăng nhập",
+      "signUp": "Đăng ký"
     },
     "instructors": {
       "heading": "Giảng viên",
-      "apply": "Đăng ký giảng dạy",
-      "standards": "Tiêu chuẩn giảng viên",
-      "studio": "Không gian giảng dạy",
-      "governance": "Cổng quản trị"
-    },
-    "copyright": "© 2026 Edutech LMS",
-    "language": "Tiếng Việt",
-    "privacy": "Chính sách bảo mật",
-    "terms": "Điều khoản dịch vụ"
+      "apply": "Trở thành giảng viên"
+    }
   }
 }

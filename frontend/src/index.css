@@ -1158,3 +1158,23 @@ span.notebook-chip {
     transform: none;
   }
 }
+
+/* Footer link columns */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.footer-links a {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 0;
+  color: var(--c-text-muted);
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
