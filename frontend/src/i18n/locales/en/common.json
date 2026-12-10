@@ -1,0 +1,70 @@
+{
+  "language": {
+    "label": "Language"
+  },
+  "skipToContent": "Skip to main content",
+  "filters": {
+    "level": "Level",
+    "price": "Price",
+    "sort": "Sort by",
+    "status": "Status",
+    "role": "Role"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "add": "Add",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "close": "Close",
+    "refresh": "Refresh",
+    "copy": "Copy",
+    "search": "Search",
+    "loading": "Loading...",
+    "exportCsv": "Export CSV"
+  },
+  "level": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "courseStatus": {
+    "draft": "Draft",
+    "published": "Published",
+    "hidden": "Hidden"
+  },
+  "lessonType": {
+    "video": "Video",
+    "text": "Text",
+    "quiz": "Quiz"
+  },
+  "role": {
+    "admin": "Admin",
+    "lecturer": "Lecturer",
+    "student": "Student"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "theme": {
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "thesis": {
+    "title": "Graduation thesis project",
+    "author": "Nguyễn Công Đạt · ID 20226022",
+    "university": "Hanoi University of Science and Technology"
+  }
+}

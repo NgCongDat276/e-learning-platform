@@ -17,16 +17,10 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import {
-  UserOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  CheckCircleOutlined,
-  StopOutlined,
-  ReadOutlined,
-  CrownOutlined,
-} from '@ant-design/icons';
+import { BanIcon, BookOpenIcon, CircleCheckIcon, CrownIcon, GraduationCapIcon, RotateCwIcon, SearchIcon, UserIcon, UsersIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import { useAuth } from '../../../context/useAuth';
 import { getUsersListApi, updateUserStatusApi } from '../../../api/user.api';
 import type { User, UserRole } from '../../../types/auth.types';
@@ -36,6 +30,7 @@ const { Title, Text } = Typography;
 const { Option } = Select;
 
 export const UsersDirectoryTab: React.FC = () => {
+  const { t } = useTranslation('adminUsers');
   const { token } = theme.useToken();
   const { user: currentUser } = useAuth();
   const { message } = App.useApp();
@@ -98,13 +93,13 @@ export const UsersDirectoryTab: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Failed to fetch users list');
+          message.error(t('directory.loadError'));
         }
       } finally {
         setLoading(false);
       }
     },
-    [pagination.page, pagination.limit, searchKeyword, roleFilter, message]
+    [pagination.page, pagination.limit, searchKeyword, roleFilter, message, t]
   );
 
   useEffect(() => {
@@ -140,7 +135,7 @@ export const UsersDirectoryTab: React.FC = () => {
 
   const handleToggleStatus = async (userRecord: User) => {
     if (userRecord.id === currentUser?.id) {
-      message.warning('You cannot deactivate your own account');
+      message.warning(t('directory.cannotDeactivateSelf'));
       return;
     }
 
@@ -152,8 +147,8 @@ export const UsersDirectoryTab: React.FC = () => {
       if (res.success) {
         message.success(
           nextStatus
-            ? `User "${userRecord.full_name}" has been activated.`
-            : `User "${userRecord.full_name}" has been deactivated.`
+            ? t('directory.activated', { name: userRecord.full_name })
+            : t('directory.deactivated', { name: userRecord.full_name })
         );
         // Cập nhật lại UI tại chỗ
         setUsers((prev) =>
@@ -164,7 +159,7 @@ export const UsersDirectoryTab: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to update user status');
+        message.error(t('directory.updateStatusError'));
       }
     } finally {
       setUpdatingUserId(null);
@@ -184,50 +179,50 @@ export const UsersDirectoryTab: React.FC = () => {
       case 'admin':
         return (
           <Tag
-            icon={<CrownOutlined />}
+            icon={<CrownIcon />}
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorText}`,
-              backgroundColor: '#fef08a',
-              color: '#713f12',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
               fontWeight: 600,
               padding: '2px 10px',
             }}
           >
-            Admin
+            {t('common:role.admin')}
           </Tag>
         );
       case 'lecturer':
         return (
           <Tag
-            icon={<ReadOutlined />}
+            icon={<BookOpenIcon />}
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorText}`,
-              backgroundColor: '#e0e7ff',
-              color: '#3730a3',
+              backgroundColor: 'var(--c-info-bg)',
+              color: 'var(--c-info-text)',
               fontWeight: 600,
               padding: '2px 10px',
             }}
           >
-            Lecturer
+            {t('common:role.lecturer')}
           </Tag>
         );
       case 'student':
       default:
         return (
           <Tag
-            icon={<UserOutlined />}
+            icon={<UserIcon />}
             style={{
               borderRadius: 9999,
               border: `1px solid ${token.colorBorder}`,
-              backgroundColor: '#f5f5f5',
+              backgroundColor: 'var(--c-surface-sunken)',
               color: token.colorTextSecondary,
               fontWeight: 500,
               padding: '2px 10px',
             }}
           >
-            Student
+            {t('common:role.student')}
           </Tag>
         );
     }
@@ -235,20 +230,20 @@ export const UsersDirectoryTab: React.FC = () => {
 
   const columns: ColumnsType<User> = [
     {
-      title: 'User Profile',
+      title: t('directory.columns.profile'),
       key: 'user',
       render: (_, record) => (
         <Space size="middle" align="center">
           <Avatar
             size={42}
             src={record.avatar_url}
-            icon={<UserOutlined />}
+            icon={<UserIcon />}
             style={{
               backgroundColor: token.colorPrimary,
-              color: token.colorText,
+              color: 'var(--c-ink-fixed)',
               fontWeight: 700,
               border: `1px solid ${token.colorBorder}`,
-              boxShadow: '1px 1px 0 0 #262626',
+              boxShadow: '1px 1px 0 0 var(--c-shadow)',
             }}
           >
             {record.full_name?.charAt(0).toUpperCase()}
@@ -261,12 +256,12 @@ export const UsersDirectoryTab: React.FC = () => {
                   color="default"
                   style={{
                     marginLeft: 8,
-                    fontSize: 11,
+                    fontSize: 12,
                     borderRadius: 9999,
                     border: `1px solid ${token.colorText}`,
                   }}
                 >
-                  You
+                  {t('directory.you')}
                 </Tag>
               )}
             </Text>
@@ -278,14 +273,14 @@ export const UsersDirectoryTab: React.FC = () => {
       ),
     },
     {
-      title: 'Role',
+      title: t('directory.columns.role'),
       dataIndex: 'role',
       key: 'role',
       width: 140,
       render: (role: UserRole) => renderRoleTag(role),
     },
     {
-      title: 'Professional Info',
+      title: t('directory.columns.professionalInfo'),
       key: 'teacher_profile',
       width: 220,
       render: (_, record) => {
@@ -304,21 +299,21 @@ export const UsersDirectoryTab: React.FC = () => {
                 </Text>
               ) : (
                 <Text type="secondary" style={{ fontSize: 12, fontStyle: 'italic' }}>
-                  No expertise specified
+                  {t('directory.noExpertise')}
                 </Text>
               )}
             </div>
           );
         }
         return (
-          <Text type="secondary" style={{ fontSize: 12, color: token.colorTextDisabled }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             —
           </Text>
         );
       },
     },
     {
-      title: 'Joined Date',
+      title: t('directory.columns.joinedDate'),
       dataIndex: 'created_at',
       key: 'created_at',
       width: 130,
@@ -327,9 +322,9 @@ export const UsersDirectoryTab: React.FC = () => {
         const d = new Date(dateStr);
         return (
           <Text style={{ fontSize: 13 }}>
-            {d.toLocaleDateString('en-GB', {
+            {d.toLocaleDateString(getNumberLocale(), {
               day: '2-digit',
-              month: 'short',
+              month: '2-digit',
               year: 'numeric',
             })}
           </Text>
@@ -337,43 +332,43 @@ export const UsersDirectoryTab: React.FC = () => {
       },
     },
     {
-      title: 'Status',
+      title: t('directory.columns.status'),
       dataIndex: 'is_active',
       key: 'is_active',
       width: 130,
       render: (isActive: boolean) =>
         isActive ? (
           <Tag
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             style={{
-              backgroundColor: '#dcfff1',
-              color: '#059669',
-              border: '1px solid #7ee2b8',
+              backgroundColor: 'var(--c-success-bg)',
+              color: 'var(--c-success-text)',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Active
+            {t('directory.active')}
           </Tag>
         ) : (
           <Tag
-            icon={<StopOutlined />}
+            icon={<BanIcon />}
             style={{
-              backgroundColor: '#fee2e2',
-              color: '#ef4444',
-              border: '1px solid #fca5a5',
+              backgroundColor: 'var(--c-danger-bg)',
+              color: 'var(--c-danger-text)',
+              border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Suspended
+            {t('directory.suspended')}
           </Tag>
         ),
     },
     {
-      title: 'Action',
+      title: t('directory.columns.action'),
       key: 'action',
       width: 140,
       render: (_, record) => {
@@ -383,9 +378,9 @@ export const UsersDirectoryTab: React.FC = () => {
 
         if (isSelf) {
           return (
-            <Tooltip title="You cannot change the status of your own account">
+            <Tooltip title={t('directory.cannotChangeOwnStatus')}>
               <Button size="small" disabled style={{ borderRadius: 4 }}>
-                Current User
+                {t('directory.currentUser')}
               </Button>
             </Tooltip>
           );
@@ -393,22 +388,22 @@ export const UsersDirectoryTab: React.FC = () => {
 
         return (
           <Popconfirm
-            title={willActivate ? 'Activate this account?' : 'Suspend this account?'}
+            title={willActivate ? t('directory.confirm.activateTitle') : t('directory.confirm.deactivateTitle')}
             description={
               willActivate
-                ? 'The user will be able to log in and use the platform.'
-                : 'The user will be temporarily blocked from signing in.'
+                ? t('directory.confirm.activateDescription')
+                : t('directory.confirm.deactivateDescription')
             }
-            okText={willActivate ? 'Activate' : 'Suspend'}
-            cancelText="Cancel"
+            okText={willActivate ? t('directory.activate') : t('directory.deactivate')}
+            cancelText={t('common:actions.cancel')}
             okButtonProps={{
               danger: !willActivate,
               style: willActivate
                 ? {
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: 'var(--c-ink-fixed)',
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '1px 1px 0 0 #262626',
+                    boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   }
                 : undefined,
             }}
@@ -424,12 +419,12 @@ export const UsersDirectoryTab: React.FC = () => {
                 ...(willActivate
                   ? {
                       borderColor: '#059669',
-                      color: '#059669',
+                      color: 'var(--c-success-text)',
                     }
                   : {}),
               }}
             >
-              {willActivate ? 'Activate' : 'Suspend'}
+              {willActivate ? t('directory.activate') : t('directory.deactivate')}
             </Button>
           </Popconfirm>
         );
@@ -447,13 +442,15 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Total Accounts
+                <UsersIcon style={{ marginRight: 6 }} />
+                {t('directory.metrics.total')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.total}
@@ -467,15 +464,17 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Active in View
+                <CircleCheckIcon style={{ marginRight: 6 }} />
+                {t('directory.metrics.activeInView')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-success-text)' }}>
                 {stats.active}
               </Title>
             </Space>
@@ -487,15 +486,17 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Lecturers in View
+                <GraduationCapIcon style={{ marginRight: 6 }} />
+                {t('directory.metrics.lecturersInView')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-indigo-text)' }}>
                 {stats.lecturers}
               </Title>
             </Space>
@@ -507,13 +508,15 @@ export const UsersDirectoryTab: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Students in View
+                <BookOpenIcon style={{ marginRight: 6 }} />
+                {t('directory.metrics.studentsInView')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.students}
@@ -529,7 +532,7 @@ export const UsersDirectoryTab: React.FC = () => {
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '2px 2px 0 0 #262626',
+          boxShadow: '2px 2px 0 0 var(--c-shadow)',
           backgroundColor: token.colorBgContainer,
         }}
         styles={{ body: { padding: 24 } }}
@@ -544,8 +547,9 @@ export const UsersDirectoryTab: React.FC = () => {
           <Col xs={24} md={16}>
             <Space wrap size="middle">
               <Input
-                placeholder="Search by name or email..."
-                prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+                aria-label={t('directory.searchPlaceholder')}
+                placeholder={t('directory.searchPlaceholder')}
+                prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onPressEnter={handleSearch}
@@ -553,14 +557,15 @@ export const UsersDirectoryTab: React.FC = () => {
                 allowClear
               />
               <Select
+                aria-label={t('common:filters.role')}
                 value={roleFilter}
                 onChange={(val) => setRoleFilter(val)}
                 style={{ width: 160, borderRadius: 4 }}
               >
-                <Option value="all">All Roles</Option>
-                <Option value="student">Students</Option>
-                <Option value="lecturer">Lecturers</Option>
-                <Option value="admin">Admins</Option>
+                <Option value="all">{t('directory.roleFilter.all')}</Option>
+                <Option value="student">{t('directory.roleFilter.student')}</Option>
+                <Option value="lecturer">{t('directory.roleFilter.lecturer')}</Option>
+                <Option value="admin">{t('directory.roleFilter.admin')}</Option>
               </Select>
               <Button
                 type="primary"
@@ -568,29 +573,33 @@ export const UsersDirectoryTab: React.FC = () => {
                 style={{
                   borderRadius: 4,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,
                 }}
               >
-                Filter
+                {t('directory.filter')}
               </Button>
               {(searchKeyword || roleFilter !== 'all') && (
                 <Button
-                  icon={<ReloadOutlined />}
+                  icon={<RotateCwIcon />}
                   onClick={handleReset}
                   style={{ borderRadius: 4 }}
                 >
-                  Reset
+                  {t('directory.reset')}
                 </Button>
               )}
             </Space>
           </Col>
           <Col xs={24} md={8} style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Displaying <Text strong>{users.length}</Text> of <Text strong>{pagination.total}</Text>{' '}
-              accounts
+              <Trans
+                i18nKey="directory.displaying"
+                ns="adminUsers"
+                values={{ shown: users.length, total: pagination.total }}
+                components={{ bold: <Text strong /> }}
+              />
             </Text>
           </Col>
         </Row>
@@ -607,7 +616,11 @@ export const UsersDirectoryTab: React.FC = () => {
             total: pagination.total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '20', '50'],
-            showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} users`,
+            showTotal: (total, range) => t('directory.paginationTotal', {
+              from: range[0],
+              to: range[1],
+              count: total,
+            }),
           }}
           onChange={handleTableChange}
           scroll={{ x: 800 }}

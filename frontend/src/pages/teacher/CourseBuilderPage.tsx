@@ -6,7 +6,6 @@ import {
   Space,
   Tag,
   Breadcrumb,
-  Empty,
   Skeleton,
   Popconfirm,
   Tooltip,
@@ -14,25 +13,11 @@ import {
   App,
   theme,
 } from 'antd';
-import {
-  ArrowLeftOutlined,
-  PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  ArrowUpOutlined,
-  ArrowDownOutlined,
-  PlayCircleOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  CloudUploadOutlined,
-  BookOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  DatabaseOutlined,
-  SettingOutlined,
-} from '@ant-design/icons';
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, BookIcon, BookOpenIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CloudUploadIcon, DatabaseIcon, FileTextIcon, PencilIcon, PlusIcon, SettingsIcon, Trash2Icon } from "../../components/icons";
 import { useParams, Link } from 'react-router-dom';
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 import { getCourseBySlugApi } from '../../api/course.api';
 import {
   getChaptersByCourseApi,
@@ -50,10 +35,12 @@ import { ChapterModal } from './components/ChapterModal';
 import { LessonModal } from './components/LessonModal';
 import { QuizConfigModal } from './components/QuizConfigModal';
 import { QuestionBankDrawer } from './components/QuestionBankDrawer';
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
 export const CourseBuilderPage: React.FC = () => {
+  const { t } = useTranslation('courseBuilder');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { courseId } = useParams<{ courseId: string }>();
@@ -102,7 +89,7 @@ export const CourseBuilderPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to load course curriculum data');
+        message.error(i18n.t('courseBuilder:loadFailed'));
       }
     } finally {
       setLoading(false);
@@ -140,14 +127,14 @@ export const CourseBuilderPage: React.FC = () => {
     try {
       const res = await deleteChapterApi(chId);
       if (res.success) {
-        message.success('Chapter deleted successfully');
+        message.success(t('deleteChapterSuccess'));
         void fetchData();
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to delete chapter');
+        message.error(t('deleteChapterFailed'));
       }
     }
   };
@@ -179,7 +166,7 @@ export const CourseBuilderPage: React.FC = () => {
         setChapters(res.data);
       }
     } catch {
-      message.error('Failed to update chapter order');
+      message.error(t('reorderChapterFailed'));
       void fetchData();
     }
   };
@@ -205,14 +192,14 @@ export const CourseBuilderPage: React.FC = () => {
     try {
       const res = await deleteLessonApi(lessonId);
       if (res.success) {
-        message.success('Lesson deleted successfully');
+        message.success(t('deleteLessonSuccess'));
         void fetchData();
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to delete lesson');
+        message.error(t('deleteLessonFailed'));
       }
     }
   };
@@ -251,7 +238,7 @@ export const CourseBuilderPage: React.FC = () => {
         );
       }
     } catch {
-      message.error('Failed to update lesson order');
+      message.error(t('reorderLessonFailed'));
       void fetchData();
     }
   };
@@ -268,11 +255,11 @@ export const CourseBuilderPage: React.FC = () => {
   }, 0);
 
   const formatTotalDuration = (seconds: number) => {
-    if (seconds <= 0) return '0 minutes';
+    if (seconds <= 0) return t('duration.zero');
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
-    if (h > 0) return `${h}h ${m}m`;
-    return `${m}m`;
+    if (h > 0) return t('duration.hoursMinutes', { h, m });
+    return t('duration.minutes', { m });
   };
 
   if (loading) {
@@ -290,10 +277,10 @@ export const CourseBuilderPage: React.FC = () => {
       <Breadcrumb
         style={{ marginBottom: 16 }}
         items={[
-          { title: <Link to="/">Home</Link> },
-          { title: <Link to="/teacher/courses">Teaching Workspace</Link> },
-          { title: course?.title || 'Course Details' },
-          { title: 'Curriculum Builder' },
+          { title: <Link to="/">{t('breadcrumb.home')}</Link> },
+          { title: <Link to="/teacher/courses">{t('breadcrumb.workspace')}</Link> },
+          { title: course?.title || t('breadcrumb.courseDetails') },
+          { title: t('breadcrumb.builder') },
         ]}
       />
 
@@ -305,7 +292,7 @@ export const CourseBuilderPage: React.FC = () => {
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
           border: `1px solid ${token.colorBorder}`,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         }}
       >
         <div
@@ -318,59 +305,58 @@ export const CourseBuilderPage: React.FC = () => {
           }}
         >
           <div>
-            <Space size="middle" align="center" style={{ marginBottom: 8 }}>
+            <Space size="middle" align="center" wrap style={{ marginBottom: 8 }}>
               <Link to="/teacher/courses">
                 <Button
                   size="small"
-                  icon={<ArrowLeftOutlined />}
+                  icon={<ArrowLeftIcon />}
                   style={{ borderRadius: 4 }}
                 >
-                  Back to Courses
+                  {t('header.backToCourses')}
                 </Button>
               </Link>
               <Tag
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 11,
+                  fontSize: 12,
                   textTransform: 'uppercase',
                   backgroundColor:
-                    course?.status === 'published' ? '#dcfff1' : '#fef3c7',
-                  color: course?.status === 'published' ? '#059669' : '#b45309',
+                    course?.status === 'published' ? 'var(--c-success-bg)' : 'var(--c-warning-bg)',
+                  color: course?.status === 'published' ? 'var(--c-success-text)' : 'var(--c-warning-text)',
                   border: `1px solid ${
-                    course?.status === 'published' ? '#7ee2b8' : '#fde68a'
+                    course?.status === 'published' ? 'var(--c-success-border)' : 'var(--c-warning-border)'
                   }`,
                 }}
               >
-                {course?.status || 'Draft'}
+                {t(`common:courseStatus.${course?.status || 'draft'}`, { defaultValue: course?.status })}
               </Tag>
               {course?.level && (
                 <Tag style={{ borderRadius: 9999, textTransform: 'capitalize' }}>
-                  {course.level}
+                  {t(`common:level.${course.level}`, { defaultValue: course.level })}
                 </Tag>
               )}
             </Space>
 
             <Title
-              level={2}
+              level={1}
               style={{ margin: 0, fontSize: 26, letterSpacing: -0.6 }}
             >
-              Curriculum Builder: {course?.title}
+              {t('header.title', { title: course?.title ?? '' })}
             </Title>
             <Paragraph
               type="secondary"
               style={{ fontSize: 13, margin: '6px 0 0 0' }}
             >
-              Organize sequential chapters, craft multimedia lessons, and attach
-              assets hosted directly on Cloudflare R2.
+              {t('header.subtitle')}
             </Paragraph>
           </div>
 
           {/* Actions: Question Banks & Add Chapter */}
-          <Space size="middle">
+          <Space size="middle" wrap>
             <Button
               size="large"
-              icon={<DatabaseOutlined />}
+              icon={<DatabaseIcon />}
               onClick={() => setQuestionBankDrawerOpen(true)}
               style={{
                 backgroundColor: token.colorBgContainer,
@@ -378,27 +364,27 @@ export const CourseBuilderPage: React.FC = () => {
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: 4,
                 fontWeight: 600,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
-              Question Banks
+              {t('header.questionBanks')}
             </Button>
 
             <Button
               type="primary"
               size="large"
-              icon={<PlusOutlined />}
+              icon={<PlusIcon />}
               onClick={handleOpenAddChapter}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 border: `1px solid ${token.colorText}`,
                 borderRadius: 4,
                 fontWeight: 600,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
-              Add Chapter
+              {t('header.addChapter')}
             </Button>
           </Space>
         </div>
@@ -407,27 +393,42 @@ export const CourseBuilderPage: React.FC = () => {
         <Divider style={{ margin: '18px 0 14px 0' }} />
         <Space size="large" wrap>
           <Space size="small">
-            <BookOutlined style={{ color: token.colorTextSecondary }} />
+            <BookIcon style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              Total Chapters: <Text strong>{chapters.length}</Text>
+              <Trans
+                i18nKey="stats.totalChapters"
+                ns="courseBuilder"
+                values={{ value: chapters.length }}
+                components={{ b: <Text strong /> }}
+              />
             </Text>
           </Space>
           <Space size="small">
-            <PlayCircleOutlined style={{ color: token.colorTextSecondary }} />
+            <CirclePlayIcon style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              Total Lessons: <Text strong>{totalLessons}</Text>
+              <Trans
+                i18nKey="stats.totalLessons"
+                ns="courseBuilder"
+                values={{ value: totalLessons }}
+                components={{ b: <Text strong /> }}
+              />
             </Text>
           </Space>
           <Space size="small">
-            <ClockCircleOutlined style={{ color: token.colorTextSecondary }} />
+            <ClockIcon style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              Total Duration: <Text strong>{formatTotalDuration(totalDurationSeconds)}</Text>
+              <Trans
+                i18nKey="stats.totalDuration"
+                ns="courseBuilder"
+                values={{ value: formatTotalDuration(totalDurationSeconds) }}
+                components={{ b: <Text strong /> }}
+              />
             </Text>
           </Space>
           <Space size="small">
-            <CloudUploadOutlined style={{ color: '#059669' }} />
+            <CloudUploadIcon style={{ color: 'var(--c-success-text)' }} />
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Cloudflare R2 Storage: Active
+              {t('stats.storageActive')}
             </Text>
           </Space>
         </Space>
@@ -444,33 +445,33 @@ export const CourseBuilderPage: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          <Empty
+          <EmptyState icon={<BookOpenIcon />}
             description={
               <Space direction="vertical" size="small">
                 <Text strong style={{ fontSize: 16 }}>
-                  No chapters created yet
+                  {t('empty.title')}
                 </Text>
                 <Text type="secondary">
-                  Start building this course curriculum by adding your first chapter.
+                  {t('empty.description')}
                 </Text>
               </Space>
             }
           >
             <Button
               type="primary"
-              icon={<PlusOutlined />}
+              icon={<PlusIcon />}
               onClick={handleOpenAddChapter}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 border: `1px solid ${token.colorText}`,
                 fontWeight: 600,
                 marginTop: 12,
               }}
             >
-              Add First Chapter
+              {t('empty.addFirst')}
             </Button>
-          </Empty>
+          </EmptyState>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -486,7 +487,7 @@ export const CourseBuilderPage: React.FC = () => {
                   borderRadius: 8,
                   borderColor: token.colorBorder,
                   backgroundColor: token.colorBgContainer,
-                  boxShadow: '1px 1px 0px 0px #262626',
+                  boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                 }}
                 styles={{
                   body: { padding: '20px 24px' },
@@ -506,7 +507,7 @@ export const CourseBuilderPage: React.FC = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <Tag
                       style={{
-                        backgroundColor: '#262626',
+                        backgroundColor: 'var(--c-ink-fixed)',
                         color: token.colorPrimary,
                         fontWeight: 700,
                         fontSize: 12,
@@ -515,7 +516,7 @@ export const CourseBuilderPage: React.FC = () => {
                         border: 'none',
                       }}
                     >
-                      Chapter {chIdx + 1}
+                      {t('chapter.label', { number: chIdx + 1 })}
                     </Tag>
                     <div>
                       <Text strong style={{ fontSize: 17, color: token.colorText }}>
@@ -525,7 +526,7 @@ export const CourseBuilderPage: React.FC = () => {
                         type="secondary"
                         style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                       >
-                        {chapterLessons.length} lessons in this chapter
+                        {t('chapter.lessonCount', { count: chapterLessons.length })}
                       </Text>
                     </div>
                   </div>
@@ -533,10 +534,11 @@ export const CourseBuilderPage: React.FC = () => {
                   {/* Chapter Actions */}
                   <Space size="small">
                     {/* Move Up */}
-                    <Tooltip title="Move Chapter Up">
+                    <Tooltip title={t('chapter.moveUp')}>
                       <Button
+                        aria-label={t('chapter.moveUp')}
                         size="small"
-                        icon={<ArrowUpOutlined />}
+                        icon={<ArrowUpIcon />}
                         disabled={isFirstChapter}
                         onClick={() => handleMoveChapter(chIdx, 'up')}
                         style={{ borderRadius: 4 }}
@@ -544,10 +546,11 @@ export const CourseBuilderPage: React.FC = () => {
                     </Tooltip>
 
                     {/* Move Down */}
-                    <Tooltip title="Move Chapter Down">
+                    <Tooltip title={t('chapter.moveDown')}>
                       <Button
+                        aria-label={t('chapter.moveDown')}
                         size="small"
-                        icon={<ArrowDownOutlined />}
+                        icon={<ArrowDownIcon />}
                         disabled={isLastChapter}
                         onClick={() => handleMoveChapter(chIdx, 'down')}
                         style={{ borderRadius: 4 }}
@@ -555,10 +558,11 @@ export const CourseBuilderPage: React.FC = () => {
                     </Tooltip>
 
                     {/* Edit Chapter */}
-                    <Tooltip title="Edit Chapter Title">
+                    <Tooltip title={t('chapter.edit')}>
                       <Button
+                        aria-label={t('chapter.edit')}
                         size="small"
-                        icon={<EditOutlined />}
+                        icon={<PencilIcon />}
                         onClick={() => handleOpenEditChapter(chapter)}
                         style={{ borderRadius: 4 }}
                       />
@@ -566,18 +570,19 @@ export const CourseBuilderPage: React.FC = () => {
 
                     {/* Delete Chapter */}
                     <Popconfirm
-                      title="Delete this chapter?"
-                      description="This will delete the chapter and all its lessons permanently."
-                      okText="Delete"
-                      cancelText="Cancel"
+                      title={t('chapter.deleteConfirmTitle')}
+                      description={t('chapter.deleteConfirmDesc')}
+                      okText={t('common:actions.delete')}
+                      cancelText={t('common:actions.cancel')}
                       okButtonProps={{ danger: true }}
                       onConfirm={() => handleDeleteChapter(chapter.id)}
                     >
-                      <Tooltip title="Delete Chapter">
+                      <Tooltip title={t('chapter.delete')}>
                         <Button
+                          aria-label={t('chapter.delete')}
                           size="small"
                           danger
-                          icon={<DeleteOutlined />}
+                          icon={<Trash2Icon />}
                           style={{ borderRadius: 4 }}
                         />
                       </Tooltip>
@@ -587,18 +592,18 @@ export const CourseBuilderPage: React.FC = () => {
                     <Button
                       size="small"
                       type="primary"
-                      icon={<PlusOutlined />}
+                      icon={<PlusIcon />}
                       onClick={() => handleOpenAddLesson(chapter)}
                       style={{
                         backgroundColor: token.colorPrimary,
-                        color: token.colorText,
+                        color: 'var(--c-ink-fixed)',
                         border: `1px solid ${token.colorText}`,
                         fontWeight: 600,
                         borderRadius: 4,
                         marginLeft: 6,
                       }}
                     >
-                      Add Lesson
+                      {t('chapter.addLesson')}
                     </Button>
                   </Space>
                 </div>
@@ -615,7 +620,7 @@ export const CourseBuilderPage: React.FC = () => {
                   {chapterLessons.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '16px 0' }}>
                       <Text type="secondary" style={{ fontSize: 13, fontStyle: 'italic' }}>
-                        No lessons added yet. Click "+ Add Lesson" to build this chapter.
+                        {t('chapter.noLessons')}
                       </Text>
                     </div>
                   ) : (
@@ -626,12 +631,12 @@ export const CourseBuilderPage: React.FC = () => {
 
                         const renderTypeIcon = () => {
                           if (lesson.lesson_type === 'quiz') {
-                            return <QuestionCircleOutlined style={{ color: '#2563eb', fontSize: 16 }} />;
+                            return <CircleHelpIcon style={{ color: 'var(--c-info-text)', fontSize: 16 }} />;
                           }
                           if (lesson.lesson_type === 'text') {
-                            return <FileTextOutlined style={{ color: '#f59e0b', fontSize: 16 }} />;
+                            return <FileTextIcon style={{ color: 'var(--c-warning-text)', fontSize: 16 }} />;
                           }
-                          return <PlayCircleOutlined style={{ color: '#059669', fontSize: 16 }} />;
+                          return <CirclePlayIcon style={{ color: 'var(--c-success-text)', fontSize: 16 }} />;
                         };
 
                         const durationMinutes = lesson.duration_seconds
@@ -673,27 +678,27 @@ export const CourseBuilderPage: React.FC = () => {
                                   {lesson.title}
                                 </Text>
                                 <Space size="small" style={{ marginTop: 2 }}>
-                                  <Tag style={{ fontSize: 10, borderRadius: 9999, textTransform: 'uppercase' }}>
-                                    {lesson.lesson_type}
+                                  <Tag style={{ fontSize: 12, borderRadius: 9999, textTransform: 'uppercase' }}>
+                                    {t(`lessonTypes.${lesson.lesson_type}`, { defaultValue: lesson.lesson_type })}
                                   </Tag>
                                   {durationMinutes > 0 && (
-                                    <Text type="secondary" style={{ fontSize: 11 }}>
-                                      <ClockCircleOutlined style={{ marginRight: 3 }} />
-                                      {durationMinutes} min
+                                    <Text type="secondary" style={{ fontSize: 12 }}>
+                                      <ClockIcon style={{ marginRight: 3 }} />
+                                      {t('lesson.minutes', { minutes: durationMinutes })}
                                     </Text>
                                   )}
                                   {lesson.content_url && (
                                     <Tag
-                                      icon={<CheckCircleOutlined />}
+                                      icon={<CircleCheckIcon />}
                                       style={{
-                                        fontSize: 10,
+                                        fontSize: 12,
                                         borderRadius: 9999,
-                                        backgroundColor: '#dcfff1',
-                                        color: '#065f46',
-                                        borderColor: '#7ee2b8',
+                                        backgroundColor: 'var(--c-success-bg)',
+                                        color: 'var(--c-success-text)',
+                                        borderColor: 'var(--c-success-border)',
                                       }}
                                     >
-                                      Media Linked
+                                      {t('lesson.mediaLinked')}
                                     </Tag>
                                   )}
                                 </Space>
@@ -702,20 +707,22 @@ export const CourseBuilderPage: React.FC = () => {
 
                             {/* Right action buttons */}
                             <Space size="small" style={{ flexShrink: 0 }}>
-                              <Tooltip title="Move Lesson Up">
+                              <Tooltip title={t('lesson.moveUp')}>
                                 <Button
+                                  aria-label={t('lesson.moveUp')}
                                   size="small"
-                                  icon={<ArrowUpOutlined />}
+                                  icon={<ArrowUpIcon />}
                                   disabled={isFirstLesson}
                                   onClick={() => handleMoveLesson(chapter.id, lIdx, 'up')}
                                   style={{ borderRadius: 4 }}
                                 />
                               </Tooltip>
 
-                              <Tooltip title="Move Lesson Down">
+                              <Tooltip title={t('lesson.moveDown')}>
                                 <Button
+                                  aria-label={t('lesson.moveDown')}
                                   size="small"
-                                  icon={<ArrowDownOutlined />}
+                                  icon={<ArrowDownIcon />}
                                   disabled={isLastLesson}
                                   onClick={() => handleMoveLesson(chapter.id, lIdx, 'down')}
                                   style={{ borderRadius: 4 }}
@@ -723,27 +730,29 @@ export const CourseBuilderPage: React.FC = () => {
                               </Tooltip>
 
                               {lesson.lesson_type === 'quiz' && (
-                                <Tooltip title="Configure Quiz Rules & Time Limit">
+                                <Tooltip title={t('lesson.configureQuiz')}>
                                   <Button
+                                    aria-label={t('lesson.configureQuiz')}
                                     size="small"
-                                    icon={<SettingOutlined />}
+                                    icon={<SettingsIcon />}
                                     onClick={() =>
                                       handleOpenQuizConfig(lesson as unknown as Lesson)
                                     }
                                     style={{
                                       borderRadius: 4,
-                                      backgroundColor: '#eff6ff',
-                                      color: '#1d4ed8',
-                                      borderColor: '#bfdbfe',
+                                      backgroundColor: 'var(--c-info-bg)',
+                                      color: 'var(--c-info-text)',
+                                      borderColor: 'var(--c-info-border)',
                                     }}
                                   />
                                 </Tooltip>
                               )}
 
-                              <Tooltip title="Edit Lesson Details">
+                              <Tooltip title={t('lesson.edit')}>
                                 <Button
+                                  aria-label={t('lesson.edit')}
                                   size="small"
-                                  icon={<EditOutlined />}
+                                  icon={<PencilIcon />}
                                   onClick={() =>
                                     handleOpenEditLesson(chapter, lesson as unknown as Lesson)
                                   }
@@ -752,18 +761,19 @@ export const CourseBuilderPage: React.FC = () => {
                               </Tooltip>
 
                               <Popconfirm
-                                title="Delete this lesson?"
-                                description="Are you sure you want to remove this lesson?"
-                                okText="Delete"
-                                cancelText="Cancel"
+                                title={t('lesson.deleteConfirmTitle')}
+                                description={t('lesson.deleteConfirmDesc')}
+                                okText={t('common:actions.delete')}
+                                cancelText={t('common:actions.cancel')}
                                 okButtonProps={{ danger: true }}
                                 onConfirm={() => handleDeleteLesson(lesson.id)}
                               >
-                                <Tooltip title="Delete Lesson">
+                                <Tooltip title={t('lesson.delete')}>
                                   <Button
+                                    aria-label={t('lesson.delete')}
                                     size="small"
                                     danger
-                                    icon={<DeleteOutlined />}
+                                    icon={<Trash2Icon />}
                                     style={{ borderRadius: 4 }}
                                   />
                                 </Tooltip>

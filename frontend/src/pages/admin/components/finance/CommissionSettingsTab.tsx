@@ -16,12 +16,10 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  PercentageOutlined,
-  SaveOutlined,
-  UndoOutlined,
-} from '@ant-design/icons';
+import { PercentIcon, SaveIcon, Undo2Icon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import {
   getAdminCommissionSettingsApi,
   updateAdminPlatformSettingsApi,
@@ -33,6 +31,7 @@ import type { AdminCommissionSettingsResponse } from '../../../../types/revenue.
 const { Title, Text } = Typography;
 
 export const CommissionSettingsTab: React.FC = () => {
+  const { t } = useTranslation('adminFinance');
   const { message } = App.useApp();
 
   const [data, setData] = useState<AdminCommissionSettingsResponse | null>(null);
@@ -71,7 +70,7 @@ export const CommissionSettingsTab: React.FC = () => {
           setCourseDrafts(cMap);
         }
       } catch {
-        if (!ignore) message.error('Failed to load commission settings');
+        if (!ignore) message.error(t('commission.loadError'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -80,7 +79,7 @@ export const CommissionSettingsTab: React.FC = () => {
     return () => {
       ignore = true;
     };
-  }, [message]);
+  }, [message, t]);
 
   const handleSaveGlobal = async () => {
     setSavingGlobal(true);
@@ -91,14 +90,14 @@ export const CommissionSettingsTab: React.FC = () => {
         orderExpiryMinutes: expiryMinutes,
       });
       if (res.success && res.data) {
-        message.success('Platform financial settings updated');
+        message.success(t('commission.global.saveSuccess'));
         setData((prev) => (prev ? { ...prev, settings: res.data! } : prev));
       }
     } catch (error: unknown) {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to update platform settings');
+        message.error(t('commission.global.saveError'));
       }
     } finally {
       setSavingGlobal(false);
@@ -115,8 +114,8 @@ export const CommissionSettingsTab: React.FC = () => {
       if (res.success) {
         message.success(
           rate === null
-            ? 'Reset lecturer to global default rate'
-            : `Set platform fee to ${rate}% for lecturer`
+            ? t('commission.lecturer.resetSuccess')
+            : t('commission.lecturer.setSuccess', { rate })
         );
         setLecturerDrafts((prev) => ({ ...prev, [lecturerId]: rate }));
         setData((prev) =>
@@ -131,7 +130,7 @@ export const CommissionSettingsTab: React.FC = () => {
         );
       }
     } catch {
-      message.error('Failed to update lecturer commission rate');
+      message.error(t('commission.lecturer.updateError'));
     } finally {
       setSavingRowId(null);
     }
@@ -147,8 +146,8 @@ export const CommissionSettingsTab: React.FC = () => {
       if (res.success) {
         message.success(
           rate === null
-            ? 'Reset course to inherit Lecturer / Global rate'
-            : `Set platform fee to ${rate}% for course`
+            ? t('commission.course.resetSuccess')
+            : t('commission.course.setSuccess', { rate })
         );
         setCourseDrafts((prev) => ({ ...prev, [courseId]: rate }));
         setData((prev) =>
@@ -163,7 +162,7 @@ export const CommissionSettingsTab: React.FC = () => {
         );
       }
     } catch {
-      message.error('Failed to update course commission rate');
+      message.error(t('commission.course.updateError'));
     } finally {
       setSavingRowId(null);
     }
@@ -176,10 +175,11 @@ export const CommissionSettingsTab: React.FC = () => {
   const simPrice = 1_000_000;
   const simAdmin = Math.round((simPrice * defaultRate) / 100);
   const simLecturer = simPrice - simAdmin;
+  const groupSeparator = getNumberLocale() === 'en-US' ? ',' : '.';
 
   const lecturerColumns: ColumnsType<AdminCommissionSettingsResponse['lecturers'][0]> = [
     {
-      title: 'Lecturer',
+      title: t('commission.lecturer.column'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.fullName}</Text>
@@ -190,26 +190,33 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Applied Rule',
+      title: t('commission.appliedRule'),
       render: (_, r) =>
         r.platformFeeRate !== null ? (
           <Tag color="blue" style={{ borderRadius: 9999 }}>
-            Custom: Admin {r.platformFeeRate}% / Lecturer {100 - r.platformFeeRate}%
+            {t('commission.lecturer.customRule', {
+              admin: r.platformFeeRate,
+              lecturer: 100 - r.platformFeeRate,
+            })}
           </Tag>
         ) : (
           <Tag style={{ borderRadius: 9999 }}>
-            Inherits Global ({data?.settings.defaultPlatformFeeRate}%)
+            {t('commission.lecturer.inheritsGlobal', {
+              rate: data?.settings.defaultPlatformFeeRate,
+            })}
           </Tag>
         ),
     },
     {
-      title: 'Custom Admin Fee %',
+      title: t('commission.customAdminFee'),
       render: (_, r) => (
         <InputNumber
           min={0}
           max={100}
           value={lecturerDrafts[r.id] ?? undefined}
-          placeholder={`Default (${data?.settings.defaultPlatformFeeRate}%)`}
+          placeholder={t('commission.lecturer.defaultPlaceholder', {
+            rate: data?.settings.defaultPlatformFeeRate,
+          })}
           onChange={(val) =>
             setLecturerDrafts((prev) => ({
               ...prev,
@@ -222,37 +229,37 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Actions',
+      title: t('commission.actions'),
       align: 'right',
       render: (_, r) => (
         <Space>
           <Button
             size="small"
             type="primary"
-            icon={<SaveOutlined />}
+            icon={<SaveIcon />}
             loading={savingRowId === r.id}
             onClick={() =>
               void handleSaveLecturerRate(r.id, lecturerDrafts[r.id] ?? null)
             }
             style={{
               backgroundColor: '#a3e635',
-              borderColor: '#262626',
-              color: '#262626',
+              borderColor: 'var(--c-text)',
+              color: 'var(--c-ink-fixed)',
               fontWeight: 600,
               borderRadius: 4,
             }}
           >
-            Save
+            {t('common:actions.save')}
           </Button>
           {r.platformFeeRate !== null && (
             <Button
               size="small"
-              icon={<UndoOutlined />}
+              icon={<Undo2Icon />}
               loading={savingRowId === r.id}
               onClick={() => void handleSaveLecturerRate(r.id, null)}
               style={{ borderRadius: 4 }}
             >
-              Reset
+              {t('commission.reset')}
             </Button>
           )}
         </Space>
@@ -262,35 +269,41 @@ export const CommissionSettingsTab: React.FC = () => {
 
   const courseColumns: ColumnsType<AdminCommissionSettingsResponse['courses'][0]> = [
     {
-      title: 'Paid Course',
+      title: t('commission.course.column'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.title}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Lecturer: {r.lecturer.fullName} · Price: {r.price.toLocaleString('vi-VN')} ₫
+            {t('commission.course.lecturerAndPrice', {
+              lecturer: r.lecturer.fullName,
+              price: r.price.toLocaleString(getNumberLocale()),
+            })}
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Applied Rule',
+      title: t('commission.appliedRule'),
       render: (_, r) =>
         r.platformFeeRate !== null ? (
           <Tag color="purple" style={{ borderRadius: 9999 }}>
-            Course Override: Admin {r.platformFeeRate}% / Lecturer {100 - r.platformFeeRate}%
+            {t('commission.course.overrideRule', {
+              admin: r.platformFeeRate,
+              lecturer: 100 - r.platformFeeRate,
+            })}
           </Tag>
         ) : (
-          <Tag style={{ borderRadius: 9999 }}>Inherits Lecturer / Global</Tag>
+          <Tag style={{ borderRadius: 9999 }}>{t('commission.course.inheritsLecturerGlobal')}</Tag>
         ),
     },
     {
-      title: 'Custom Admin Fee %',
+      title: t('commission.customAdminFee'),
       render: (_, r) => (
         <InputNumber
           min={0}
           max={100}
           value={courseDrafts[r.id] ?? undefined}
-          placeholder="Inherit"
+          placeholder={t('commission.course.inheritPlaceholder')}
           onChange={(val) =>
             setCourseDrafts((prev) => ({
               ...prev,
@@ -303,37 +316,37 @@ export const CommissionSettingsTab: React.FC = () => {
       ),
     },
     {
-      title: 'Actions',
+      title: t('commission.actions'),
       align: 'right',
       render: (_, r) => (
         <Space>
           <Button
             size="small"
             type="primary"
-            icon={<SaveOutlined />}
+            icon={<SaveIcon />}
             loading={savingRowId === r.id}
             onClick={() =>
               void handleSaveCourseRate(r.id, courseDrafts[r.id] ?? null)
             }
             style={{
               backgroundColor: '#a3e635',
-              borderColor: '#262626',
-              color: '#262626',
+              borderColor: 'var(--c-text)',
+              color: 'var(--c-ink-fixed)',
               fontWeight: 600,
               borderRadius: 4,
             }}
           >
-            Save
+            {t('common:actions.save')}
           </Button>
           {r.platformFeeRate !== null && (
             <Button
               size="small"
-              icon={<UndoOutlined />}
+              icon={<Undo2Icon />}
               loading={savingRowId === r.id}
               onClick={() => void handleSaveCourseRate(r.id, null)}
               style={{ borderRadius: 4 }}
             >
-              Reset
+              {t('commission.reset')}
             </Button>
           )}
         </Space>
@@ -346,26 +359,28 @@ export const CommissionSettingsTab: React.FC = () => {
       <Alert
         type="info"
         showIcon
-        message="Commission Priority Hierarchy: Course Override > Lecturer Override > Global Default. Changes apply to newly created orders only (existing paid orders preserve their snapshot)."
+        message={t('commission.priorityNotice')}
         style={{ borderRadius: 6 }}
       />
 
       <Card
         title={
           <Space>
-            <PercentageOutlined />
-            <span>Global Commission & System Limits</span>
+            <PercentIcon />
+            <span>{t('commission.global.title')}</span>
           </Space>
         }
-        style={{ borderRadius: 8, border: '1.5px solid #262626' }}
+        style={{ borderRadius: 8, border: '1.5px solid var(--c-text)' }}
       >
         <Row gutter={[24, 24]} align="middle">
           <Col xs={24} lg={14}>
             <Space direction="vertical" size="middle" style={{ width: '100%' }}>
               <div>
                 <Text strong>
-                  Default Platform Fee (Admin): {defaultRate}% · Lecturer Share:{' '}
-                  {100 - defaultRate}%
+                  {t('commission.global.defaultFee', {
+                    admin: defaultRate,
+                    lecturer: 100 - defaultRate,
+                  })}
                 </Text>
                 <Row gutter={16} align="middle" style={{ marginTop: 8 }}>
                   <Col flex="auto">
@@ -391,7 +406,7 @@ export const CommissionSettingsTab: React.FC = () => {
               <Row gutter={16}>
                 <Col xs={24} sm={12}>
                   <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                    Minimum Payout Amount (VND)
+                    {t('commission.global.minPayout')}
                   </Text>
                   <InputNumber
                     style={{ width: '100%' }}
@@ -400,15 +415,15 @@ export const CommissionSettingsTab: React.FC = () => {
                     value={minPayout}
                     onChange={(val) => setMinPayout(Number(val ?? 0))}
                     formatter={(value) =>
-                      `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+                      `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator)
                     }
-                    parser={(value) => Number((value || '').replace(/,/g, ''))}
+                    parser={(value) => Number((value || '').split(groupSeparator).join(''))}
                     addonAfter="₫"
                   />
                 </Col>
                 <Col xs={24} sm={12}>
                   <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                    VietQR Order Expiry (Minutes)
+                    {t('commission.global.orderExpiry')}
                   </Text>
                   <InputNumber
                     style={{ width: '100%' }}
@@ -416,26 +431,26 @@ export const CommissionSettingsTab: React.FC = () => {
                     max={1440}
                     value={expiryMinutes}
                     onChange={(val) => setExpiryMinutes(Number(val ?? 15))}
-                    addonAfter="min"
+                    addonAfter={t('commission.global.minutesUnit')}
                   />
                 </Col>
               </Row>
 
               <Button
                 type="primary"
-                icon={<SaveOutlined />}
+                icon={<SaveIcon />}
                 loading={savingGlobal}
                 onClick={() => void handleSaveGlobal()}
                 style={{
                   backgroundColor: '#a3e635',
-                  borderColor: '#262626',
-                  color: '#262626',
+                  borderColor: 'var(--c-text)',
+                  color: 'var(--c-ink-fixed)',
                   fontWeight: 700,
                   borderRadius: 4,
-                  boxShadow: '2px 2px 0 0 #262626',
+                  boxShadow: '2px 2px 0 0 var(--c-shadow)',
                 }}
               >
-                Save Global Settings
+                {t('commission.global.save')}
               </Button>
             </Space>
           </Col>
@@ -443,31 +458,33 @@ export const CommissionSettingsTab: React.FC = () => {
           <Col xs={24} lg={10}>
             <div
               style={{
-                background: '#fcfff7',
-                border: '1.5px solid #262626',
+                background: 'var(--c-layout)',
+                border: '1.5px solid var(--c-text)',
                 borderRadius: 8,
                 padding: 16,
               }}
             >
               <Title level={5} style={{ marginTop: 0 }}>
-                Revenue Split Simulator (1,000,000 ₫ Course)
+                {t('commission.simulator.title', {
+                  price: simPrice.toLocaleString(getNumberLocale()),
+                })}
               </Title>
               <Space direction="vertical" size="small" style={{ width: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text type="secondary">Student Pays:</Text>
-                  <Text strong>1.000.000 ₫</Text>
+                  <Text type="secondary">{t('commission.simulator.studentPays')}</Text>
+                  <Text strong>{simPrice.toLocaleString(getNumberLocale())} ₫</Text>
                 </div>
                 <Divider style={{ margin: '6px 0' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text>Admin Profit ({defaultRate}%):</Text>
-                  <Text strong style={{ color: '#2563eb' }}>
-                    {simAdmin.toLocaleString('vi-VN')} ₫
+                  <Text>{t('commission.simulator.adminProfit', { rate: defaultRate })}</Text>
+                  <Text strong style={{ color: 'var(--c-info-text)' }}>
+                    {simAdmin.toLocaleString(getNumberLocale())} ₫
                   </Text>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Text>Lecturer Earnings ({100 - defaultRate}%):</Text>
-                  <Text strong style={{ color: '#059669' }}>
-                    {simLecturer.toLocaleString('vi-VN')} ₫
+                  <Text>{t('commission.simulator.lecturerEarnings', { rate: 100 - defaultRate })}</Text>
+                  <Text strong style={{ color: 'var(--c-success-text)' }}>
+                    {simLecturer.toLocaleString(getNumberLocale())} ₫
                   </Text>
                 </div>
               </Space>
@@ -477,7 +494,7 @@ export const CommissionSettingsTab: React.FC = () => {
       </Card>
 
       <Card
-        title="Custom Commission Rate by Lecturer"
+        title={t('commission.lecturer.cardTitle')}
         style={{ borderRadius: 8 }}
       >
         <Table
@@ -490,7 +507,7 @@ export const CommissionSettingsTab: React.FC = () => {
       </Card>
 
       <Card
-        title="Custom Commission Rate by Course"
+        title={t('commission.course.cardTitle')}
         style={{ borderRadius: 8 }}
       >
         <Table

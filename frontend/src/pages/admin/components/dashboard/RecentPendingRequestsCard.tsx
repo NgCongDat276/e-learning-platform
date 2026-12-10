@@ -1,9 +1,11 @@
 import React from 'react';
-import { Button, Card, Empty, List, Skeleton, Tag, Typography, theme } from 'antd';
-import { ArrowRightOutlined, SolutionOutlined } from '@ant-design/icons';
+import { Button, Card,List, Skeleton, Tag, Typography, theme } from 'antd';
+import { ArrowRightIcon, ClipboardListIcon } from "../../../../components/icons";
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Text, Title } = Typography;
 
@@ -16,6 +18,7 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
   requests = [],
   loading,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const navigate = useNavigate();
 
@@ -23,8 +26,8 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
       }}
       styles={{ body: { padding: 20 } }}
     >
@@ -37,31 +40,30 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
         }}
       >
         <Title level={5} style={{ margin: 0 }}>
-          <SolutionOutlined style={{ marginRight: 8 }} />
-          Pending Lecturer Applications
+          <ClipboardListIcon style={{ marginRight: 8 }} />
+          {t('pendingRequests.title')}
         </Title>
         <Button
           type="primary"
           size="small"
-          icon={<ArrowRightOutlined />}
+          icon={<ArrowRightIcon />}
           onClick={() => navigate('/admin/users')}
           style={{
             borderRadius: 4,
-            color: '#262626',
+            color: 'var(--c-ink-fixed)',
             fontWeight: 600,
-            boxShadow: '2px 2px 0px 0px #262626',
+            boxShadow: '2px 2px 0px 0px var(--c-shadow)',
           }}
         >
-          Review Now
+          {t('pendingRequests.reviewNow')}
         </Button>
       </div>
 
       {loading ? (
         <Skeleton active paragraph={{ rows: 3 }} />
       ) : requests.length === 0 ? (
-        <Empty
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description="No pending lecturer applications"
+        <EmptyState icon={<ClipboardListIcon />}
+          description={t('pendingRequests.empty')}
         />
       ) : (
         <List
@@ -88,13 +90,13 @@ export const RecentPendingRequestsCard: React.FC<RecentPendingRequestsCardProps>
                     style={{
                       borderRadius: 9999,
                       margin: 0,
-                      fontSize: 11,
+                      fontSize: 12,
                       border: 'none',
-                      backgroundColor: '#fef3c7',
-                      color: '#92400e',
+                      backgroundColor: 'var(--c-warning-bg)',
+                      color: 'var(--c-warning-text)',
                     }}
                   >
-                    {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : 'N/A'}
+                    {item.createdAt ? dayjs(item.createdAt).format('DD/MM/YYYY') : t('common.notAvailable')}
                   </Tag>
                 </div>
                 <Text type="secondary" style={{ fontSize: 12, display: 'block' }}>

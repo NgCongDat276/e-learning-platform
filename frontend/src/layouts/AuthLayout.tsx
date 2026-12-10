@@ -1,15 +1,22 @@
 import React from 'react';
 import { Link, Outlet } from 'react-router-dom';
+import { SkipLink } from '../components/SkipLink';
+import { ThesisBadge } from '../components/ThesisBadge';
 import { Typography, Space, theme, Row, Col } from 'antd';
-import { BookOutlined, ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftIcon, BookIcon } from "../components/icons";
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { ThemeToggle } from '../components/ThemeToggle';
+import { useTranslation } from 'react-i18next';
 
 const { Text } = Typography;
 
 export const AuthLayout: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('layout');
 
   return (
     <div
+      className="paper-bg"
       style={{
         minHeight: '100vh',
         backgroundColor: token.colorBgLayout, // #fcfff7 Cream
@@ -17,12 +24,14 @@ export const AuthLayout: React.FC = () => {
         flexDirection: 'column',
       }}
     >
+      <SkipLink />
       {/* Top Header Bar */}
       <header
         style={{
           borderBottom: `1px solid ${token.colorBorder}`,
           backgroundColor: token.colorBgContainer, // #ffffff
           padding: '16px 32px',
+          gap: 12,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -33,13 +42,13 @@ export const AuthLayout: React.FC = () => {
       >
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
           <Space size="small" align="center">
-            <BookOutlined style={{ fontSize: 22, color: token.colorText }} />
-            <Text strong style={{ fontSize: 17, letterSpacing: -0.5, color: token.colorText }}>
+            <BookIcon style={{ fontSize: 22, color: token.colorText }} />
+            <Text strong style={{ fontSize: 17, letterSpacing: -0.5, color: token.colorText, whiteSpace: 'nowrap' }}>
               EDUTECH{' '}
               <span
                 style={{
                   color: token.colorPrimary,
-                  background: token.colorText,
+                  background: 'var(--c-ink-fixed)',
                   padding: '2px 6px',
                   borderRadius: 4,
                   fontSize: 13,
@@ -52,19 +61,25 @@ export const AuthLayout: React.FC = () => {
           </Space>
         </Link>
 
-        <Link
-          to="/"
-          style={{
-            color: token.colorTextSecondary,
-            fontSize: 14,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            textDecoration: 'none',
-          }}
-        >
-          <ArrowLeftOutlined /> Back to Home
-        </Link>
+        <Space size="middle" align="center">
+          <LanguageSwitcher />
+          <ThemeToggle />
+          <Link
+            to="/"
+            aria-label={t('authLayout.backToHome')}
+            style={{
+              color: token.colorTextSecondary,
+              fontSize: 14,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <ArrowLeftIcon /> <span className="hide-on-narrow">{t('authLayout.backToHome')}</span>
+          </Link>
+        </Space>
       </header>
 
       {/* Main Body: Editorial Split-Screen Layout */}
@@ -85,7 +100,8 @@ export const AuthLayout: React.FC = () => {
 
           {/* Right Column: Dynamic Auth Form Container */}
           <Col xs={24} lg={13} xl={14}>
-            <div
+            <main
+              id="main-content"
               style={{
                 display: 'flex',
                 justifyContent: 'center',
@@ -93,7 +109,7 @@ export const AuthLayout: React.FC = () => {
               }}
             >
               <Outlet />
-            </div>
+            </main>
           </Col>
         </Row>
       </div>
@@ -107,9 +123,10 @@ export const AuthLayout: React.FC = () => {
           backgroundColor: token.colorBgContainer,
         }}
       >
-        <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>
-          EDUTECH LMS © 2026. Editorial Broadsheet Design System & Ant Design Tokens.
-        </Text>
+        <div className="footer-bottom footer-bottom-center">
+          <Text style={{ fontSize: 13, color: token.colorTextSecondary }}>{t('footer.copyright')}</Text>
+          <ThesisBadge />
+        </div>
       </footer>
     </div>
   );

@@ -1,11 +1,13 @@
 import React from 'react';
-import { Card, Col, Empty, Row, Skeleton, Space, Typography, theme } from 'antd';
-import { FallOutlined, RiseOutlined } from '@ant-design/icons';
+import { Card, Col,Row, Skeleton, Space, Typography, theme } from 'antd';
+import { TrendingDownIcon, TrendingUpIcon, TrophyIcon } from "../../../../components/icons";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { getAdminCourseRankingsApi } from '../../../../api/admin-stats.api';
 import type { CourseCompletionRankItem } from '../../../../types/admin-stats.types';
 import { formatNumber } from './formatters';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Text, Title } = Typography;
 
@@ -26,25 +28,30 @@ const RankListCard: React.FC<RankListCardProps> = ({
   loading,
   minEnrollments,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const isHighest = variant === 'highest';
 
   const getBadgeColors = (index: number) => {
     if (isHighest) {
-      return { bg: '#ecfdf5', text: token.colorSuccess, border: '#a7f3d0' };
+      return {
+        bg: 'var(--c-success-bg)',
+        text: token.colorSuccess,
+        border: 'var(--c-success-border)',
+      };
     }
     if (index < 3) {
-      return { bg: '#fef2f2', text: token.colorError, border: '#fecaca' };
+      return { bg: 'var(--c-danger-bg)', text: token.colorError, border: 'var(--c-danger-border)' };
     }
-    return { bg: '#fffbeb', text: '#d97706', border: '#fde68a' };
+    return { bg: 'var(--c-warning-bg)', text: '#d97706', border: 'var(--c-warning-border)' };
   };
 
   return (
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         height: '100%',
       }}
       styles={{ body: { padding: 20 } }}
@@ -52,9 +59,9 @@ const RankListCard: React.FC<RankListCardProps> = ({
       <div style={{ marginBottom: 14 }}>
         <Space size={8} align="center">
           {isHighest ? (
-            <RiseOutlined style={{ fontSize: 16, color: token.colorSuccess }} />
+            <TrendingUpIcon style={{ fontSize: 16, color: token.colorSuccess }} />
           ) : (
-            <FallOutlined style={{ fontSize: 16, color: token.colorError }} />
+            <TrendingDownIcon style={{ fontSize: 16, color: token.colorError }} />
           )}
           <Title level={5} style={{ margin: 0 }}>
             {title}
@@ -70,9 +77,8 @@ const RankListCard: React.FC<RankListCardProps> = ({
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : items.length === 0 ? (
-        <Empty
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description={`No published courses with at least ${minEnrollments} enrollments`}
+        <EmptyState icon={<TrophyIcon />}
+          description={t('rankings.empty', { min: minEnrollments })}
         />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -135,7 +141,7 @@ const RankListCard: React.FC<RankListCardProps> = ({
                       {item.title}
                     </Link>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      {formatNumber(item.completedEnrollments)}/{formatNumber(item.totalEnrollments)} completed ·{' '}
+                      {formatNumber(item.completedEnrollments)}/{formatNumber(item.totalEnrollments)} {t('rankings.completed')} ·{' '}
                       {item.lecturerName}
                     </Text>
                   </div>
@@ -169,6 +175,7 @@ interface CourseCompletionRankingsProps {
 export const CourseCompletionRankings: React.FC<
   CourseCompletionRankingsProps
 > = ({ minEnrollments = 10, limit = 5 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { data, isLoading } = useQuery({
     queryKey: ['admin-stats-course-rankings', minEnrollments, limit],
     queryFn: () => getAdminCourseRankingsApi({ minEnrollments, limit }),
@@ -180,8 +187,8 @@ export const CourseCompletionRankings: React.FC<
     <Row gutter={[16, 16]}>
       <Col xs={24} lg={12}>
         <RankListCard
-          title="Top Completion Rate"
-          subtitle={`Top ${limit} published courses (≥ ${minEnrollments} enrollments)`}
+          title={t('rankings.highest.title')}
+          subtitle={t('rankings.highest.subtitle', { limit, min: minEnrollments })}
           variant="highest"
           items={rankings?.highest ?? []}
           loading={isLoading}
@@ -190,8 +197,8 @@ export const CourseCompletionRankings: React.FC<
       </Col>
       <Col xs={24} lg={12}>
         <RankListCard
-          title="Needs Improvement"
-          subtitle={`Lowest ${limit} completion rates (≥ ${minEnrollments} enrollments)`}
+          title={t('rankings.lowest.title')}
+          subtitle={t('rankings.lowest.subtitle', { limit, min: minEnrollments })}
           variant="lowest"
           items={rankings?.lowest ?? []}
           loading={isLoading}

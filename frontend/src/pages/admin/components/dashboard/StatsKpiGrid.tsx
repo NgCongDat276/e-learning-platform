@@ -1,14 +1,8 @@
 import React from 'react';
 import { Card, Col, Row, Skeleton, Tag, Typography, theme } from 'antd';
-import {
-  BookOutlined,
-  ClockCircleOutlined,
-  DollarOutlined,
-  RiseOutlined,
-  TeamOutlined,
-  UserAddOutlined,
-} from '@ant-design/icons';
+import { BookIcon, ClockIcon, DollarSignIcon, TrendingUpIcon, UserPlusIcon, UsersIcon } from "../../../../components/icons";
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
 import { formatGrowthLabel, formatNumber, formatVnd } from './formatters';
 
@@ -20,13 +14,14 @@ interface StatsKpiGridProps {
 }
 
 export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const navigate = useNavigate();
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
-    border: `1px solid #262626`,
-    boxShadow: '2px 2px 0px 0px #262626',
+    border: `1px solid var(--c-text)`,
+    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
     backgroundColor: token.colorBgContainer,
     height: '100%',
   };
@@ -54,11 +49,11 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           margin: 0,
           fontWeight: 600,
           border: 'none',
-          backgroundColor: isPositive ? '#ecfdf5' : '#fef2f2',
+          backgroundColor: isPositive ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
           color: isPositive ? token.colorSuccess : token.colorError,
         }}
       >
-        <RiseOutlined style={{ marginRight: 4 }} />
+        <TrendingUpIcon style={{ marginRight: 4 }} />
         {formatGrowthLabel(growth)}
       </Tag>
     );
@@ -71,8 +66,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
         <Card style={cardStyle} styles={{ body: { padding: 18 } }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-              <TeamOutlined style={{ marginRight: 6 }} />
-              Users
+              <UsersIcon style={{ marginRight: 6 }} />
+              {t('kpi.users.title')}
             </Text>
             {renderGrowthTag(kpis.users.growthPercent)}
           </div>
@@ -80,8 +75,11 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatNumber(kpis.users.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            +{formatNumber(kpis.users.newInPeriod)} new in period · {kpis.users.byRole.student} Students /{' '}
-            {kpis.users.byRole.lecturer} Lecturers
+            {t('kpi.users.detail', {
+              newInPeriod: formatNumber(kpis.users.newInPeriod),
+              students: kpis.users.byRole.student,
+              lecturers: kpis.users.byRole.lecturer,
+            })}
           </Text>
         </Card>
       </Col>
@@ -91,8 +89,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
         <Card style={cardStyle} styles={{ body: { padding: 18 } }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-              <BookOutlined style={{ marginRight: 6 }} />
-              Courses
+              <BookIcon style={{ marginRight: 6 }} />
+              {t('kpi.courses.title')}
             </Text>
             <Tag
               style={{
@@ -100,19 +98,22 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 margin: 0,
                 fontWeight: 600,
                 border: 'none',
-                backgroundColor: '#f0fdf4',
+                backgroundColor: 'var(--c-success-bg)',
                 color: token.colorSuccess,
               }}
             >
-              +{kpis.courses.newInPeriod} new
+              {t('kpi.courses.newBadge', { newInPeriod: kpis.courses.newInPeriod })}
             </Tag>
           </div>
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 8, color: token.colorText }}>
             {formatNumber(kpis.courses.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {kpis.courses.byStatus.published} Published · {kpis.courses.byStatus.draft} Draft ·{' '}
-            {kpis.courses.byStatus.hidden} Hidden
+            {t('kpi.courses.detail', {
+              published: kpis.courses.byStatus.published,
+              draft: kpis.courses.byStatus.draft,
+              hidden: kpis.courses.byStatus.hidden,
+            })}
           </Text>
         </Card>
       </Col>
@@ -122,8 +123,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
         <Card style={cardStyle} styles={{ body: { padding: 18 } }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-              <UserAddOutlined style={{ marginRight: 6 }} />
-              Enrollments
+              <UserPlusIcon style={{ marginRight: 6 }} />
+              {t('kpi.enrollments.title')}
             </Text>
             {renderGrowthTag(kpis.enrollments.growthPercent)}
           </div>
@@ -131,7 +132,7 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatNumber(kpis.enrollments.totalInPeriod)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Total {formatNumber(kpis.enrollments.totalAllTime)} · Completion:{' '}
+            {t('kpi.enrollments.detail', { total: formatNumber(kpis.enrollments.totalAllTime) })}{' '}
             <strong>{kpis.enrollments.completionRate}%</strong>
           </Text>
         </Card>
@@ -142,8 +143,8 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
         <Card style={cardStyle} styles={{ body: { padding: 18 } }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-              <DollarOutlined style={{ marginRight: 6 }} />
-              Est. Revenue
+              <DollarSignIcon style={{ marginRight: 6 }} />
+              {t('kpi.revenue.title')}
             </Text>
             {renderGrowthTag(kpis.estimatedRevenue.growthPercent)}
           </div>
@@ -151,7 +152,10 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
             {formatVnd(kpis.estimatedRevenue.inPeriod)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            From {formatNumber(kpis.estimatedRevenue.paidEnrollmentsInPeriod)} paid enrollments
+            {t('kpi.revenue.detail', {
+              count: kpis.estimatedRevenue.paidEnrollmentsInPeriod,
+              formatted: formatNumber(kpis.estimatedRevenue.paidEnrollmentsInPeriod),
+            })}
           </Text>
         </Card>
       </Col>
@@ -163,15 +167,15 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
           onClick={() => navigate('/admin/users')}
           style={{
             ...cardStyle,
-            backgroundColor: kpis.pendingActions.total > 0 ? '#fffbeb' : token.colorBgContainer,
+            backgroundColor: kpis.pendingActions.total > 0 ? 'var(--c-warning-bg)' : token.colorBgContainer,
             cursor: 'pointer',
           }}
           styles={{ body: { padding: 18 } }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-              <ClockCircleOutlined style={{ marginRight: 6 }} />
-              Pending Actions
+              <ClockIcon style={{ marginRight: 6 }} />
+              {t('kpi.pending.title')}
             </Text>
             <Tag
               style={{
@@ -179,18 +183,21 @@ export const StatsKpiGrid: React.FC<StatsKpiGridProps> = ({ kpis, loading }) => 
                 margin: 0,
                 fontWeight: 600,
                 border: 'none',
-                backgroundColor: kpis.pendingActions.total > 0 ? token.colorWarning : '#e5e5e5',
-                color: kpis.pendingActions.total > 0 ? '#ffffff' : '#262626',
+                backgroundColor: kpis.pendingActions.total > 0 ? token.colorWarning : 'var(--c-border)',
+                color: kpis.pendingActions.total > 0 ? 'var(--c-ink-fixed)' : 'var(--c-text)',
               }}
             >
-              Pending
+              {t('kpi.pending.badge')}
             </Tag>
           </div>
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 8, color: token.colorText }}>
             {formatNumber(kpis.pendingActions.total)}
           </div>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {kpis.pendingActions.lecturerRequests} lecturer requests · {kpis.pendingActions.comments} comments
+            {t('kpi.pending.detail', {
+              requests: kpis.pendingActions.lecturerRequests,
+              comments: kpis.pendingActions.comments,
+            })}
           </Text>
         </Card>
       </Col>

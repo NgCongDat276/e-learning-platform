@@ -1,75 +1,36 @@
 import React from 'react';
-import { Row, Col, Typography, theme } from 'antd';
-
-const { Title, Text } = Typography;
+import { useTranslation } from 'react-i18next';
+import { CountUp } from '../../../components/CountUp';
+import type { PublicMetrics } from '../../../types/course.types';
+import { HOME_ART } from '../homeArt';
 
 interface MetricsRibbonProps {
-  totalCourses?: number;
-  totalChapters?: number;
+  metrics?: PublicMetrics | null;
 }
 
-export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({
-  totalCourses,
-  totalChapters,
-}) => {
-  const { token } = theme.useToken();
+export const MetricsRibbon: React.FC<MetricsRibbonProps> = ({ metrics }) => {
+  const { t } = useTranslation('home');
 
-  const coursesDisplay = totalCourses && totalCourses > 0 ? `${totalCourses}+` : '24+';
-  const chaptersDisplay = totalChapters && totalChapters > 0 ? `${totalChapters}+` : '120+';
+  const items: { value: number | undefined; label: string; art: string }[] = [
+    { value: metrics?.publishedCourses, label: t('metrics.publishedCourses'), art: HOME_ART.metrics.courses },
+    { value: metrics?.totalLessons, label: t('metrics.lessons'), art: HOME_ART.metrics.lessons },
+    { value: metrics?.totalUsers, label: t('metrics.registeredUsers'), art: HOME_ART.metrics.users },
+    { value: metrics?.approvedLecturers, label: t('metrics.approvedInstructors'), art: HOME_ART.metrics.lecturers },
+  ];
 
   return (
     <section style={{ maxWidth: 1200, margin: '0 auto 64px', padding: '0 24px' }}>
-      <div
-        style={{
-          backgroundColor: token.colorBgContainer,
-          border: `1px solid ${token.colorBorder}`,
-          borderRadius: token.borderRadiusLG,
-          boxShadow: 'var(--shadow-hard)',
-          padding: '28px 32px',
-        }}
-      >
-        <Row gutter={[24, 24]} align="middle">
-          <Col xs={12} md={6}>
-            <div style={{ textAlign: 'center', borderRight: '1px solid #f0f0f0' }}>
-              <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1 }}>
-                {coursesDisplay}
-              </Title>
-              <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-                Live Production Curricula
-              </Text>
+      <div className="metrics-strip">
+        <h2 className="metrics-strip-title">{t('metrics.title')}</h2>
+        {items.map((item) => (
+          <div key={item.label} className="metrics-strip-item">
+            <img src={item.art} alt="" width={64} height={64} />
+            <div>
+              <div className="metrics-strip-value">{item.value === undefined ? '–' : <CountUp value={item.value} />}</div>
+              <div className="metrics-strip-label">{item.label}</div>
             </div>
-          </Col>
-          <Col xs={12} md={6}>
-            <div style={{ textAlign: 'center', borderRight: '1px solid #f0f0f0' }}>
-              <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1 }}>
-                {chaptersDisplay}
-              </Title>
-              <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-                Structured Learning Chapters
-              </Text>
-            </div>
-          </Col>
-          <Col xs={12} md={6}>
-            <div style={{ textAlign: 'center', borderRight: '1px solid #f0f0f0' }}>
-              <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1, color: token.colorSuccess }}>
-                98.4%
-              </Title>
-              <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-                Chapter Assessment Pass Rate
-              </Text>
-            </div>
-          </Col>
-          <Col xs={12} md={6}>
-            <div style={{ textAlign: 'center' }}>
-              <Title level={2} style={{ margin: 0, fontSize: 36, letterSpacing: -1 }}>
-                100%
-              </Title>
-              <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-                Vetted & Verified Instructors
-              </Text>
-            </div>
-          </Col>
-        </Row>
+          </div>
+        ))}
       </div>
     </section>
   );

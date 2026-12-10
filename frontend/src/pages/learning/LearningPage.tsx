@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Skeleton, Result, Button, App, theme } from 'antd';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { Result, Button, App, theme } from 'antd';
+import { LearningPageSkeleton } from '../../components/skeleton/LearningPageSkeleton';
+import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
+import { ArrowLeftIcon } from "../../components/icons";
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import {
   getClassroomDataApi,
@@ -19,8 +22,10 @@ import { VideoPlayer } from './components/VideoPlayer';
 import { LessonContent } from './components/LessonContent';
 import { LearningSidebar } from './components/LearningSidebar';
 import { LearningFooter } from './components/LearningFooter';
+import { useIsMobile } from '../../hooks/useIsMobile';
 
 export const LearningPage: React.FC = () => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { slug, lessonId } = useParams<{ slug: string; lessonId?: string }>();
@@ -31,7 +36,9 @@ export const LearningPage: React.FC = () => {
   const [classroomData, setClassroomData] = useState<ClassroomData | null>(null);
   const [activeLesson, setActiveLesson] = useState<ClassroomLesson | null>(null);
   const [activeChapter, setActiveChapter] = useState<ClassroomChapter | null>(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const isMobile = useIsMobile();
+  // On phones the curriculum is a drawer, so it starts closed.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(isMobile);
   const [togglingCompletion, setTogglingCompletion] = useState<boolean>(false);
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
 
@@ -72,12 +79,12 @@ export const LearningPage: React.FC = () => {
       if (isAxiosError(err) && err.response?.status) {
         setErrorStatus(err.response.status);
       } else {
-        message.error('Failed to load classroom curriculum');
+        message.error(t('page.loadError'));
       }
     } finally {
       setLoading(false);
     }
-  }, [slug, message]);
+  }, [slug, message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -146,7 +153,7 @@ export const LearningPage: React.FC = () => {
     if (!activeLesson) return;
     if (!activeLesson.is_completed) {
       await handleToggleComplete(true);
-      message.success('Lesson completed! Awesome progress.');
+      message.success(t('page.lessonCompleted'));
     }
   };
 
@@ -223,7 +230,7 @@ export const LearningPage: React.FC = () => {
         }
       }
     } catch {
-      message.error('Failed to update lesson completion status');
+      message.error(t('page.updateCompletionError'));
     } finally {
       setTogglingCompletion(false);
     }
@@ -235,49 +242,23 @@ export const LearningPage: React.FC = () => {
     navigate(`/courses/${slug}/learn/${lesson.id}`);
   };
 
+  const closeSidebar = () => setSidebarCollapsed(true);
+
+  const handleSidebarSelectLesson = (lesson: ClassroomLesson) => {
+    if (isMobile) closeSidebar();
+    handleSelectLesson(lesson);
+  };
+
   // Helper format duration
   const formatDuration = (totalSeconds: number | null | undefined) => {
-    if (!totalSeconds || totalSeconds <= 0) return 'Self-paced';
+    if (!totalSeconds || totalSeconds <= 0) return t('page.selfPaced');
     const minutes = Math.ceil(totalSeconds / 60);
-    return `${minutes} min`;
+    return t('page.minutes', { count: minutes });
   };
 
   // 1. Loading State (Light Theme)
   if (loading) {
-    return (
-      <div
-        style={{
-          minHeight: '100vh',
-          backgroundColor: token.colorBgLayout, // #fcfff7
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        <div
-          style={{
-            height: 64,
-            backgroundColor: token.colorBgContainer,
-            borderBottom: `1px solid ${token.colorBorder}`,
-            padding: '16px 24px',
-          }}
-        >
-          <Skeleton.Input active size="small" style={{ width: 280 }} />
-        </div>
-        <div style={{ flex: 1, display: 'flex', padding: 28, gap: 28 }}>
-          <div style={{ flex: 1 }}>
-            <Skeleton.Node style={{ width: '100%', height: 460 }} active>
-              <div />
-            </Skeleton.Node>
-            <div style={{ marginTop: 24 }}>
-              <Skeleton active paragraph={{ rows: 4 }} />
-            </div>
-          </div>
-          <div style={{ width: 340 }}>
-            <Skeleton active paragraph={{ rows: 8 }} />
-          </div>
-        </div>
-      </div>
-    );
+    return (<SkeletonRegion><LearningPageSkeleton /></SkeletonRegion>);
   }
 
   // 2. Error State: 403 Forbidden (Not Enrolled)
@@ -295,24 +276,24 @@ export const LearningPage: React.FC = () => {
       >
         <Result
           status="403"
-          title="Access Restricted"
-          subTitle="You must enroll in this course before accessing the learning classroom."
+          title={t('page.accessRestrictedTitle')}
+          subTitle={t('page.accessRestrictedSubtitle')}
           extra={
             <Link to={`/courses/${slug}`}>
               <Button
                 type="primary"
                 size="large"
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   boxShadow: 'var(--shadow-hard)',
                   fontWeight: 700,
                   borderRadius: 4,
                 }}
               >
-                Go To Course Overview & Enroll
+                {t('page.goToCourseEnroll')}
               </Button>
             </Link>
           }
@@ -336,24 +317,24 @@ export const LearningPage: React.FC = () => {
       >
         <Result
           status="404"
-          title="Curriculum Not Found"
-          subTitle="The course curriculum you are looking for does not exist or has not been published yet."
+          title={t('page.notFoundTitle')}
+          subTitle={t('page.notFoundSubtitle')}
           extra={
             <Link to="/courses">
               <Button
                 type="primary"
                 size="large"
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   boxShadow: 'var(--shadow-hard)',
                   fontWeight: 700,
                   borderRadius: 4,
                 }}
               >
-                Browse Other Courses
+                {t('page.browseOtherCourses')}
               </Button>
             </Link>
           }
@@ -380,7 +361,7 @@ export const LearningPage: React.FC = () => {
       {/* 1. TOP HEADER */}
       <LearningHeader
         courseTitle={classroomData.course.title}
-        lessonTitle={activeLesson ? activeLesson.title : 'Loading lesson...'}
+        lessonTitle={activeLesson ? activeLesson.title : t('page.loadingLesson')}
         courseSlug={classroomData.course.slug}
         progressPercent={progressPercent}
         completedLessons={completedLessons}
@@ -421,7 +402,7 @@ export const LearningPage: React.FC = () => {
               <div
                 style={{
                   flex: 1,
-                  padding: '28px 40px 48px 40px',
+                  padding: isMobile ? '20px 16px 32px 16px' : '28px 40px 48px 40px',
                   maxWidth: 1040,
                   width: '100%',
                   margin: '0 auto',
@@ -452,7 +433,8 @@ export const LearningPage: React.FC = () => {
           activeLessonId={activeLesson?.id}
           totalLessons={totalLessons}
           collapsed={sidebarCollapsed}
-          onSelectLesson={handleSelectLesson}
+          onSelectLesson={handleSidebarSelectLesson}
+          onClose={closeSidebar}
           formatDuration={formatDuration}
         />
       </div>

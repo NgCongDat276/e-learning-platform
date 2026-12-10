@@ -1,0 +1,77 @@
+{
+  "loadError": "Failed to fetch lecturer applications",
+  "approveDefaultNote": "Approved by Administrator",
+  "approveSuccess": "Approved! {{name}} is now a Lecturer.",
+  "approveError": "Failed to approve application",
+  "rejectDefaultNote": "Application was not approved at this time.",
+  "rejectInfo": "Application for {{name}} was rejected.",
+  "rejectError": "Failed to reject application",
+  "status": {
+    "pending": "Pending Review",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "columns": {
+    "applicant": "Applicant",
+    "credentials": "Academic & Expertise",
+    "appliedDate": "Applied Date",
+    "status": "Status",
+    "reviewAudit": "Review Audit",
+    "actions": "Actions"
+  },
+  "noDegree": "No degree provided",
+  "noExpertise": "No expertise specified",
+  "viewCv": "View CV Document",
+  "awaitingDecision": "Awaiting decision",
+  "reviewedBy": "by",
+  "actions": {
+    "viewProfile": "View Candidate Profile & Background",
+    "approveAndGrant": "Approve & Grant Lecturer Role",
+    "reject": "Reject Application"
+  },
+  "approveConfirm": {
+    "title": "Approve this application?",
+    "listDescription": "The user will become a lecturer with full teaching access.",
+    "drawerDescription": "Candidate will be given Lecturer privileges immediately.",
+    "ok": "Approve"
+  },
+  "metrics": {
+    "total": "Total Submissions"
+  },
+  "searchPlaceholder": "Search applicant name or email...",
+  "filter": {
+    "pendingOnly": "Pending Only",
+    "all": "All Applications",
+    "apply": "Filter",
+    "reset": "Reset"
+  },
+  "displaying": "Displaying <bold>{{shown}}</bold> of <bold>{{total}}</bold> applications",
+  "paginationTotal_one": "{{from}}-{{to}} of {{count}} application",
+  "paginationTotal_other": "{{from}}-{{to}} of {{count}} applications",
+  "rejectModal": {
+    "title": "Reject Lecturer Application",
+    "confirm": "Confirm Rejection",
+    "confirmText": "Decline the lecturer application from <candidate>{{name}}</candidate>? They will remain a student.",
+    "noteLabel": "Rejection Feedback Note (Optional):",
+    "notePlaceholder": "e.g. The CV could not be opened, or the qualifications do not meet the standard."
+  },
+  "drawer": {
+    "title": "Lecturer Application Details",
+    "academic": "Academic & Credentials",
+    "highestDegree": "Highest Degree",
+    "primaryExpertise": "Primary Expertise",
+    "certifications": "Certifications",
+    "cvDocument": "CV Document",
+    "openDocument": "Open Document Link",
+    "noLink": "No link provided",
+    "biography": "Professional Biography",
+    "noBiography": "The applicant has not provided a biography yet.",
+    "timeline": "Application Timeline",
+    "submittedOn": "Submitted On",
+    "reviewedOn": "Reviewed On",
+    "reviewedBy": "Reviewed By",
+    "reviewNote": "Review Note",
+    "approve": "Approve Application",
+    "reject": "Reject Application"
+  }
+}

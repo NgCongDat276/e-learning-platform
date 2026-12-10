@@ -1,6 +1,7 @@
 import React from 'react';
 import { Card, Progress, Skeleton, Space, Typography, theme } from 'antd';
-import { PieChartOutlined } from '@ant-design/icons';
+import { ChartPieIcon } from "../../../../components/icons";
+import { useTranslation } from 'react-i18next';
 import type { AdminOverviewData } from '../../../../types/admin-stats.types';
 import { formatNumber } from './formatters';
 
@@ -15,6 +16,7 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
   kpis,
   loading,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
 
   if (loading || !kpis) {
@@ -22,8 +24,8 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
       <Card
         style={{
           borderRadius: 8,
-          border: '1px solid #262626',
-          boxShadow: '2px 2px 0px 0px #262626',
+          border: '1px solid var(--c-text)',
+          boxShadow: '2px 2px 0px 0px var(--c-shadow)',
           height: '100%',
         }}
       >
@@ -34,9 +36,9 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
 
   const totalUsers = Math.max(kpis.users.total, 1);
   const roleItems = [
-    { label: 'Student', value: kpis.users.byRole.student, color: token.colorInfo },
-    { label: 'Lecturer', value: kpis.users.byRole.lecturer, color: token.colorSuccess },
-    { label: 'Admin', value: kpis.users.byRole.admin, color: token.colorWarning },
+    { label: t('common:role.student'), value: kpis.users.byRole.student, color: token.colorInfo },
+    { label: t('common:role.lecturer'), value: kpis.users.byRole.lecturer, color: token.colorSuccess },
+    { label: t('common:role.admin'), value: kpis.users.byRole.admin, color: token.colorWarning },
   ];
 
   // SVG Donut calculation
@@ -61,17 +63,17 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
   const totalCourses = Math.max(kpis.courses.total, 1);
   const levels = [
     {
-      label: 'Beginner',
+      label: t('common:level.beginner'),
       count: kpis.courses.byLevel.beginner,
       color: token.colorSuccess,
     },
     {
-      label: 'Intermediate',
+      label: t('common:level.intermediate'),
       count: kpis.courses.byLevel.intermediate,
       color: token.colorInfo,
     },
     {
-      label: 'Advanced',
+      label: t('common:level.advanced'),
       count: kpis.courses.byLevel.advanced,
       color: token.colorWarning,
     },
@@ -81,21 +83,21 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         height: '100%',
       }}
       styles={{ body: { padding: 20 } }}
     >
       <Space size={8} style={{ marginBottom: 4 }}>
-        <PieChartOutlined style={{ fontSize: 16 }} />
+        <ChartPieIcon style={{ fontSize: 16 }} />
         <Title level={5} style={{ margin: 0 }}>
-          System Breakdown
+          {t('breakdown.title')}
         </Title>
       </Space>
       <div>
         <Text type="secondary" style={{ fontSize: 12 }}>
-          User role distribution &amp; course levels
+          {t('breakdown.subtitle')}
         </Text>
       </div>
 
@@ -184,7 +186,7 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
         }}
       >
         <Text type="secondary" style={{ fontSize: 12, fontWeight: 600 }}>
-          Courses by Level
+          {t('breakdown.coursesByLevel')}
         </Text>
         {levels.map((lv) => {
           const pct = Math.round((lv.count / totalCourses) * 100);
@@ -200,7 +202,7 @@ export const SystemBreakdownCard: React.FC<SystemBreakdownCardProps> = ({
               >
                 <Text>{lv.label}</Text>
                 <Text strong>
-                  {lv.count} courses ({pct}%)
+                  {t('breakdown.courseCount', { count: lv.count, pct })}
                 </Text>
               </div>
               <Progress

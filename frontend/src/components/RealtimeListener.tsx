@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../i18n';
 import { useSocket } from '../context/useSocket';
 
 interface LecturerNewSalePayload {
@@ -13,19 +15,24 @@ interface LecturerNewSalePayload {
 }
 
 const formatVnd = (amount: number): string =>
-  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+  new Intl.NumberFormat(getNumberLocale(), { style: 'currency', currency: 'VND' }).format(amount);
 
 export const RealtimeListener: React.FC = () => {
   const { socket } = useSocket();
   const { notification } = App.useApp();
+  const { t } = useTranslation('layout');
 
   useEffect(() => {
     if (!socket) return;
 
     const handleNewSale = (payload: LecturerNewSalePayload) => {
       notification.success({
-        title: 'New Course Sale!',
-        description: `You earned ${formatVnd(payload.lecturerNetAmount)} from "${payload.courseTitle}" (Order #${payload.orderCode}).`,
+        title: t('realtime.newSaleTitle'),
+        description: t('realtime.newSaleDescription', {
+          amount: formatVnd(payload.lecturerNetAmount),
+          courseTitle: payload.courseTitle,
+          orderCode: payload.orderCode,
+        }),
         placement: 'topRight',
         duration: 6,
       });
@@ -35,7 +42,7 @@ export const RealtimeListener: React.FC = () => {
     return () => {
       socket.off('lecturer:new_sale', handleNewSale);
     };
-  }, [socket, notification]);
+  }, [socket, notification, t]);
 
   return null;
 };

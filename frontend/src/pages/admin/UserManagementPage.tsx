@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Tabs, Typography, Space, Badge, theme } from 'antd';
-import {
-  SafetyOutlined,
-  TeamOutlined,
-  SolutionOutlined,
-} from '@ant-design/icons';
+import { ClipboardListIcon, ShieldIcon, UsersIcon } from "../../components/icons";
+import { useTranslation } from 'react-i18next';
 import { UsersDirectoryTab } from './components/UsersDirectoryTab';
 import { LecturerRequestsTab } from './components/LecturerRequestsTab';
 import { getLecturerRequestsStatsApi } from '../../api/lecturer-request.api';
@@ -12,6 +9,7 @@ import { getLecturerRequestsStatsApi } from '../../api/lecturer-request.api';
 const { Title, Paragraph, Text } = Typography;
 
 export const UserManagementPage: React.FC = () => {
+  const { t } = useTranslation('adminUsers');
   const { token } = theme.useToken();
   const [activeTab, setActiveTab] = useState<string>('users');
   const [pendingCount, setPendingCount] = useState<number>(0);
@@ -47,8 +45,8 @@ export const UserManagementPage: React.FC = () => {
       key: 'users',
       label: (
         <Space size="small" align="center">
-          <TeamOutlined style={{ fontSize: 16 }} />
-          <span style={{ fontWeight: 600 }}>All Users</span>
+          <UsersIcon style={{ fontSize: 16 }} />
+          <span style={{ fontWeight: 600 }}>{t('page.tabs.users')}</span>
         </Space>
       ),
       children: <UsersDirectoryTab />,
@@ -57,14 +55,14 @@ export const UserManagementPage: React.FC = () => {
       key: 'lecturer-requests',
       label: (
         <Space size="small" align="center">
-          <SolutionOutlined style={{ fontSize: 16 }} />
-          <span style={{ fontWeight: 600 }}>Lecturer Applications</span>
+          <ClipboardListIcon style={{ fontSize: 16 }} />
+          <span style={{ fontWeight: 600 }}>{t('page.tabs.lecturerRequests')}</span>
           {pendingCount > 0 && (
             <Badge
               count={pendingCount}
               overflowCount={99}
               style={{
-                backgroundColor: '#ef4444',
+                backgroundColor: '#dc2626',
                 color: '#ffffff',
                 fontWeight: 700,
                 boxShadow: 'none',
@@ -78,11 +76,11 @@ export const UserManagementPage: React.FC = () => {
   ];
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '16px 24px 48px' }}>
+    <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 40 }}>
       {/* Editorial Header */}
       <div style={{ marginBottom: 24 }}>
         <Space direction="horizontal" size="small" style={{ marginBottom: 6 }}>
-          <SafetyOutlined style={{ color: token.colorPrimary, fontSize: 18 }} />
+          <ShieldIcon style={{ color: token.colorPrimary, fontSize: 18 }} />
           <Text
             strong
             style={{
@@ -92,11 +90,11 @@ export const UserManagementPage: React.FC = () => {
               color: token.colorTextSecondary,
             }}
           >
-            Admin Console • User Management
+            {t('page.eyebrow')}
           </Text>
         </Space>
         <Title
-          level={2}
+          level={1}
           style={{
             margin: 0,
             fontSize: 32,
@@ -104,7 +102,7 @@ export const UserManagementPage: React.FC = () => {
             color: token.colorText,
           }}
         >
-          User Management & Applications
+          {t('page.title')}
         </Title>
         <Paragraph
           type="secondary"
@@ -115,8 +113,7 @@ export const UserManagementPage: React.FC = () => {
             maxWidth: 720,
           }}
         >
-          Manage platform user accounts, control activation status, and review applications from
-          educators applying to become lecturers.
+          {t('page.subtitle')}
         </Paragraph>
       </div>
 

@@ -99,6 +99,15 @@ export interface CoursesListQuery {
   sort?: 'latest' | 'oldest' | 'price_asc' | 'price_desc';
 }
 
+export interface PublicMetrics {
+  publishedCourses: number;
+  totalUsers: number;
+  totalLessons: number;
+  approvedLecturers: number;
+  onlineUsers: number;
+}
+
+export type PublicMetricsResponse = ApiResponse<PublicMetrics>;
 export type CoursesListResponse = ApiResponse<Course[]>;
 export type CourseDetailResponse = ApiResponse<CourseDetail>;
 export type CourseActionResponse = ApiResponse<Course>;

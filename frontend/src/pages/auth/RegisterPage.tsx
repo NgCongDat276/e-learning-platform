@@ -17,18 +17,10 @@ import {
   Row,
   Col,
 } from 'antd';
-import {
-  UserOutlined,
-  MailOutlined,
-  LockOutlined,
-  SafetyCertificateOutlined,
-  LinkOutlined,
-  ArrowRightOutlined,
-  CheckCircleFilled,
-  ReadOutlined,
-  SolutionOutlined,
-} from '@ant-design/icons';
+import { ArrowRightIcon, BookOpenIcon, CircleCheckIcon, ClipboardListIcon, Link2Icon, LockIcon, MailIcon, ShieldCheckIcon, UserIcon } from "../../components/icons";
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import { PageMascot } from '../../components/PageMascot';
 import { useAuth } from '../../context/useAuth';
 import type { RegisterRequest } from '../../types/auth.types';
 import type { ApiResponse } from '../../types/api';
@@ -51,6 +43,7 @@ const { Option } = Select;
 
 export const RegisterPage: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('auth');
   const { register } = useAuth();
   const navigate = useNavigate();
   const { message } = App.useApp();
@@ -89,12 +82,12 @@ export const RegisterPage: React.FC = () => {
       await register(payload);
       message.success(
         role === 'lecturer'
-          ? 'Lecturer application submitted successfully! Your profile has been sent for review.'
-          : 'Student account created successfully! Welcome to EDUTECH.'
+          ? t('register.successLecturer')
+          : t('register.successStudent')
       );
       navigate('/');
     } catch (error: unknown) {
-      let msg = 'Registration failed. Please check the information provided.';
+      let msg = t('register.failed');
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -109,6 +102,7 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <Card
+      className="auth-card"
       style={{
         width: '100%',
         maxWidth: 620,
@@ -122,20 +116,21 @@ export const RegisterPage: React.FC = () => {
         body: { padding: '36px 32px' },
       }}
     >
+      <PageMascot placement="peek" />
       {/* Header Form */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
-          Create New Account
+        <Title level={1} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
+          {t('register.title')}
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>
-          Join our high-quality practical learning and teaching community
+          {t('register.subtitle')}
         </Paragraph>
       </div>
 
       {/* Role Selection Switcher */}
       <div style={{ marginBottom: 28 }}>
         <Text strong style={{ display: 'block', marginBottom: 8, fontSize: 13 }}>
-          Which role describes you best?
+          {t('register.rolePrompt')}
         </Text>
         <Segmented
           block
@@ -146,8 +141,8 @@ export const RegisterPage: React.FC = () => {
             {
               label: (
                 <div style={{ padding: '6px 0' }}>
-                  <ReadOutlined style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
-                  <span style={{ fontWeight: role === 'student' ? 600 : 400 }}>Student</span>
+                  <BookOpenIcon className="hide-on-narrow" style={{ marginRight: 8, color: role === 'student' ? token.colorText : undefined }} />
+                  <span style={{ fontWeight: role === 'student' ? 600 : 400 }}>{t('common:role.student')}</span>
                 </div>
               ),
               value: 'student',
@@ -155,8 +150,8 @@ export const RegisterPage: React.FC = () => {
             {
               label: (
                 <div style={{ padding: '6px 0' }}>
-                  <SolutionOutlined style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
-                  <span style={{ fontWeight: role === 'lecturer' ? 600 : 400 }}>Lecturer</span>
+                  <ClipboardListIcon className="hide-on-narrow" style={{ marginRight: 8, color: role === 'lecturer' ? token.colorText : undefined }} />
+                  <span style={{ fontWeight: role === 'lecturer' ? 600 : 400 }}>{t('common:role.lecturer')}</span>
                 </div>
               ),
               value: 'lecturer',
@@ -206,27 +201,27 @@ export const RegisterPage: React.FC = () => {
             }}
           >
             <Text strong style={{ fontSize: 14, color: token.colorText }}>
-              1. Account Information
+              {t('register.accountSection')}
             </Text>
             <Tag style={{ borderRadius: 9999, border: `1px solid ${token.colorBorder}` }}>
-              Required
+              {t('register.required')}
             </Tag>
           </div>
 
           <Row gutter={[16, 0]}>
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Full Name</Text>}
+                label={<Text strong>{t('fields.fullName')}</Text>}
                 name="full_name"
                 rules={[
-                  { required: true, message: 'Please enter your full name' },
-                  { min: 2, message: 'Full name must be at least 2 characters' },
+                  { required: true, message: t('validation.fullNameRequired') },
+                  { min: 2, message: t('validation.fullNameMin') },
                 ]}
               >
                 <Input
                   size="large"
-                  prefix={<UserOutlined style={{ color: token.colorTextSecondary }} />}
-                  placeholder="John Doe"
+                  prefix={<UserIcon style={{ color: token.colorTextSecondary }} />}
+                  placeholder={t('placeholders.fullName')}
                   style={{ borderRadius: token.borderRadius }}
                 />
               </Form.Item>
@@ -234,16 +229,16 @@ export const RegisterPage: React.FC = () => {
 
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Email Address</Text>}
+                label={<Text strong>{t('fields.email')}</Text>}
                 name="email"
                 rules={[
-                  { required: true, message: 'Please enter your email address' },
-                  { type: 'email', message: 'Please enter a valid email address' },
+                  { required: true, message: t('validation.emailRequired') },
+                  { type: 'email', message: t('validation.emailInvalid') },
                 ]}
               >
                 <Input
                   size="large"
-                  prefix={<MailOutlined style={{ color: token.colorTextSecondary }} />}
+                  prefix={<MailIcon style={{ color: token.colorTextSecondary }} />}
                   placeholder="name@example.com"
                   autoComplete="email"
                   style={{ borderRadius: token.borderRadius }}
@@ -255,17 +250,17 @@ export const RegisterPage: React.FC = () => {
           <Row gutter={[16, 0]}>
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Password</Text>}
+                label={<Text strong>{t('fields.password')}</Text>}
                 name="password"
                 rules={[
-                  { required: true, message: 'Please enter your password' },
-                  { min: 8, message: 'Password must be at least 8 characters' },
+                  { required: true, message: t('validation.passwordRequired') },
+                  { min: 8, message: t('validation.passwordMin') },
                 ]}
               >
                 <Input.Password
                   size="large"
-                  prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
-                  placeholder="At least 8 characters"
+                  prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
+                  placeholder={t('placeholders.password')}
                   autoComplete="new-password"
                   style={{ borderRadius: token.borderRadius }}
                 />
@@ -274,25 +269,25 @@ export const RegisterPage: React.FC = () => {
 
             <Col xs={24} md={12}>
               <Form.Item
-                label={<Text strong>Confirm Password</Text>}
+                label={<Text strong>{t('fields.confirmPassword')}</Text>}
                 name="confirmPassword"
                 dependencies={['password']}
                 rules={[
-                  { required: true, message: 'Please confirm your password' },
+                  { required: true, message: t('validation.confirmPasswordRequired') },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
                       if (!value || getFieldValue('password') === value) {
                         return Promise.resolve();
                       }
-                      return Promise.reject(new Error('Passwords do not match!'));
+                      return Promise.reject(new Error(t('validation.passwordMismatch')));
                     },
                   }),
                 ]}
               >
                 <Input.Password
                   size="large"
-                  prefix={<SafetyCertificateOutlined style={{ color: token.colorTextSecondary }} />}
-                  placeholder="Re-enter password"
+                  prefix={<ShieldCheckIcon style={{ color: token.colorTextSecondary }} />}
+                  placeholder={t('placeholders.confirmPassword')}
                   autoComplete="new-password"
                   style={{ borderRadius: token.borderRadius }}
                 />
@@ -324,53 +319,53 @@ export const RegisterPage: React.FC = () => {
               }}
             >
               <Text strong style={{ fontSize: 14, color: token.colorText }}>
-                2. Professional Profile & Teaching Expertise
+                {t('register.professionalSection')}
               </Text>
               <Tag
                 style={{
-                  backgroundColor: '#dcfff1',
-                  borderColor: '#7ee2b8',
-                  color: '#262626',
+                  backgroundColor: 'var(--c-success-bg)',
+                  borderColor: 'var(--c-success-border)',
+                  color: 'var(--c-text)',
                   borderRadius: 9999,
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 12,
                 }}
               >
-                For Lecturers
+                {t('register.forLecturers')}
               </Tag>
             </div>
 
             <Row gutter={[16, 0]}>
               <Col xs={24} md={12}>
                 <Form.Item
-                  label={<Text strong>Highest Degree / Qualification</Text>}
+                  label={<Text strong>{t('fields.degree')}</Text>}
                   name="degree"
-                  rules={[{ required: true, message: 'Please select your qualification' }]}
+                  rules={[{ required: true, message: t('validation.degreeRequired') }]}
                 >
                   <Select
                     size="large"
-                    placeholder="Select qualification"
+                    placeholder={t('placeholders.degree')}
                     style={{ width: '100%', borderRadius: token.borderRadius }}
                   >
-                    <Option value="Bachelor's Degree">Bachelor's Degree</Option>
-                    <Option value="Engineer's Degree">Engineer's Degree</Option>
-                    <Option value="Master's Degree">Master's Degree</Option>
-                    <Option value="Ph.D. / Doctorate">Ph.D. / Doctorate</Option>
-                    <Option value="Professor / Associate Professor">Professor / Associate Professor</Option>
-                    <Option value="Industry Expert">Industry Expert</Option>
+                    <Option value="Bachelor's Degree">{t('layout:degree.bachelor')}</Option>
+                    <Option value="Engineer's Degree">{t('layout:degree.engineer')}</Option>
+                    <Option value="Master's Degree">{t('layout:degree.master')}</Option>
+                    <Option value="Ph.D. / Doctorate">{t('layout:degree.doctorate')}</Option>
+                    <Option value="Professor / Associate Professor">{t('layout:degree.professor')}</Option>
+                    <Option value="Industry Expert">{t('layout:degree.industryExpert')}</Option>
                   </Select>
                 </Form.Item>
               </Col>
 
               <Col xs={24} md={12}>
                 <Form.Item
-                  label={<Text strong>Primary Expertise</Text>}
+                  label={<Text strong>{t('fields.expertise')}</Text>}
                   name="expertise"
-                  rules={[{ required: true, message: 'Please specify your primary expertise' }]}
+                  rules={[{ required: true, message: t('validation.expertiseRequired') }]}
                 >
                   <Input
                     size="large"
-                    placeholder="e.g., Fullstack Web Development, AI, Cloud Computing..."
+                    placeholder={t('placeholders.expertise')}
                     style={{ borderRadius: token.borderRadius }}
                   />
                 </Form.Item>
@@ -380,17 +375,17 @@ export const RegisterPage: React.FC = () => {
             <Form.Item
               label={
                 <Space size={4}>
-                  <Text strong>CV / Portfolio / LinkedIn URL</Text>
-                  <Text type="secondary" style={{ fontSize: 12 }}>(Optional)</Text>
+                  <Text strong>{t('fields.cvUrl')}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{t('register.optional')}</Text>
                 </Space>
               }
               name="cv_url"
-              rules={[{ type: 'url', message: 'Invalid URL format (must start with http:// or https://)' }]}
+              rules={[{ type: 'url', message: t('validation.urlInvalid') }]}
             >
               <Input
                 size="large"
-                prefix={<LinkOutlined style={{ color: token.colorTextSecondary }} />}
-                placeholder="https://linkedin.com/in/... or Google Drive resume link"
+                prefix={<Link2Icon style={{ color: token.colorTextSecondary }} />}
+                placeholder={t('placeholders.cvUrl')}
                 style={{ borderRadius: token.borderRadius }}
               />
             </Form.Item>
@@ -398,15 +393,15 @@ export const RegisterPage: React.FC = () => {
             <Form.Item
               label={
                 <Space size={4}>
-                  <Text strong>Professional Certifications</Text>
-                  <Text type="secondary" style={{ fontSize: 12 }}>(Optional)</Text>
+                  <Text strong>{t('fields.certificates')}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{t('register.optional')}</Text>
                 </Space>
               }
               name="certificates"
             >
               <Input
                 size="large"
-                placeholder="e.g., AWS Solutions Architect, PMP, Google Cloud Professional..."
+                placeholder={t('placeholders.certificates')}
                 style={{ borderRadius: token.borderRadius }}
               />
             </Form.Item>
@@ -414,15 +409,15 @@ export const RegisterPage: React.FC = () => {
             <Form.Item
               label={
                 <Space size={4}>
-                  <Text strong>Bio & Teaching Experience</Text>
-                  <Text type="secondary" style={{ fontSize: 12 }}>(Optional)</Text>
+                  <Text strong>{t('fields.bio')}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{t('register.optional')}</Text>
                 </Space>
               }
               name="bio"
             >
               <Input.TextArea
                 rows={3}
-                placeholder="Briefly summarize your years of experience, teaching methodology, and notable projects..."
+                placeholder={t('placeholders.bio')}
                 style={{ borderRadius: token.borderRadius }}
               />
             </Form.Item>
@@ -430,19 +425,17 @@ export const RegisterPage: React.FC = () => {
             {/* Application Review Notice */}
             <div
               style={{
-                backgroundColor: '#dcfff1', // Mint Wash
-                border: '1px solid #7ee2b8', // Mint Edge
+                backgroundColor: 'var(--c-success-bg)', // Mint Wash
+                border: '1px solid var(--c-success-border)', // Mint Edge
                 borderRadius: 4,
                 padding: '12px 16px',
                 marginTop: 8,
               }}
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                <CheckCircleFilled style={{ color: token.colorSuccess, marginTop: 2, fontSize: 16 }} />
-                <div style={{ fontSize: 13, color: '#262626', lineHeight: 1.5 }}>
-                  <strong>Application Review Process:</strong> After registration, your profile will be
-                  verified by the academic board within <strong>24 business hours</strong> to enable course
-                  publishing permissions. You can still sign in immediately to explore the course creation workspace.
+                <CircleCheckIcon style={{ color: token.colorSuccess, marginTop: 2, fontSize: 16 }} />
+                <div style={{ fontSize: 13, color: 'var(--c-text)', lineHeight: 1.5 }}>
+                  <Trans i18nKey="register.reviewNotice" ns="auth" components={{ strong: <strong /> }} />
                 </div>
               </div>
             </div>
@@ -458,7 +451,7 @@ export const RegisterPage: React.FC = () => {
               validator: (_, value) =>
                 value
                   ? Promise.resolve()
-                  : Promise.reject(new Error('Please accept the Terms of Service to continue')),
+                  : Promise.reject(new Error(t('validation.agreementRequired'))),
             },
           ]}
           style={{ marginBottom: 24 }}
@@ -482,9 +475,10 @@ export const RegisterPage: React.FC = () => {
             type="primary"
             htmlType="submit"
             size="large"
+            className="hero-btn"
             block
             loading={loading}
-            icon={<ArrowRightOutlined />}
+            icon={<ArrowRightIcon />}
             iconPosition="end"
             style={{
               height: 46,
@@ -492,7 +486,7 @@ export const RegisterPage: React.FC = () => {
               fontWeight: 600,
             }}
           >
-            {role === 'lecturer' ? 'Submit Lecturer Application' : 'Create Student Account'}
+            {role === 'lecturer' ? t('register.submitLecturer') : t('register.submitStudent')}
           </Button>
         </Form.Item>
       </Form>
@@ -506,7 +500,7 @@ export const RegisterPage: React.FC = () => {
           fontSize: 14,
         }}
       >
-        <Text type="secondary">Already have an account? </Text>
+        <Text type="secondary">{t('register.haveAccount')} </Text>
         <Link
           to="/login"
           style={{
@@ -515,7 +509,7 @@ export const RegisterPage: React.FC = () => {
             textDecoration: 'underline',
           }}
         >
-          Sign in here
+          {t('register.signInHere')}
         </Link>
       </div>
     </Card>

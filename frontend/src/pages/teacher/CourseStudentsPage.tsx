@@ -12,36 +12,17 @@ import {
   Row,
   Col,
   Card,
-  Empty,
   Breadcrumb,
   Skeleton,
   App,
   theme,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import {
-  TeamOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  UserOutlined,
-  TrophyOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  DownloadOutlined,
-  CalendarOutlined,
-  ArrowLeftOutlined,
-  BookOutlined,
-  UnorderedListOutlined,
-  BarChartOutlined,
-  PlayCircleOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  CommentOutlined,
-  EyeOutlined,
-  AimOutlined,
-} from "@ant-design/icons";
+import { ArrowLeftIcon, BookIcon, CalendarIcon, ChartColumnIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, DownloadIcon, EyeIcon, FileTextIcon, ListIcon, MessageCircleIcon, RotateCwIcon, SearchIcon, TargetIcon, TrophyIcon, UserIcon, UsersIcon } from "../../components/icons";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
+import { Trans, useTranslation } from "react-i18next";
+import i18n, { getNumberLocale } from "../../i18n";
 import { getCourseStudentsApi } from "../../api/enrollment.api";
 import type {
   CourseStudentItem,
@@ -50,6 +31,8 @@ import type {
 } from "../../types/enrollment.types";
 import { QuizAnalyticsDrawer } from "./components/QuizAnalyticsDrawer";
 import { StudentProgressDrawer } from "./components/StudentProgressDrawer";
+import { useIsMobile } from "../../hooks/useIsMobile";
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -57,21 +40,21 @@ type ActiveTabKey = "analytics" | "students";
 type LessonTypeFilter = "all" | "video" | "text" | "quiz";
 
 const formatDurationMin = (seconds?: number | null): string => {
-  if (!seconds || seconds <= 0) return "Self-paced";
+  if (!seconds || seconds <= 0) return i18n.t("courseStudents:selfPaced");
   const mins = Math.ceil(seconds / 60);
-  return `${mins} min`;
+  return i18n.t("courseStudents:minutes", { count: mins });
 };
 
 const formatRelativeActivity = (iso?: string | null): string => {
   if (!iso) return "—";
   const diffMs = Date.now() - new Date(iso).getTime();
   const diffMins = Math.floor(diffMs / 60000);
-  if (diffMins < 60) return `${Math.max(1, diffMins)}m ago`;
+  if (diffMins < 60) return i18n.t("common:time.minutesAgo", { count: Math.max(1, diffMins) });
   const diffHours = Math.floor(diffMins / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return i18n.t("common:time.hoursAgo", { count: diffHours });
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 30) return `${diffDays}d ago`;
-  return new Date(iso).toLocaleDateString("en-US", {
+  if (diffDays < 30) return i18n.t("common:time.daysAgo", { count: diffDays });
+  return new Date(iso).toLocaleDateString(getNumberLocale(), {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -79,10 +62,12 @@ const formatRelativeActivity = (iso?: string | null): string => {
 };
 
 export const CourseStudentsPage: React.FC = () => {
+  const { t } = useTranslation("courseStudents");
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const [data, setData] = useState<CourseStudentsResult | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -119,10 +104,10 @@ export const CourseStudentsPage: React.FC = () => {
       if (isAxiosError(err)) {
         message.error(
           err.response?.data?.message ||
-            "Failed to load course analytics and students",
+            i18n.t("courseStudents:loadFailed"),
         );
       } else {
-        message.error("An unexpected error occurred while loading data");
+        message.error(i18n.t("courseStudents:unexpectedError"));
       }
     } finally {
       setLoading(false);
@@ -238,39 +223,39 @@ export const CourseStudentsPage: React.FC = () => {
   // Export to CSV
   const handleExportCSV = () => {
     if (students.length === 0 || !course) {
-      message.warning("No student records to export");
+      message.warning(t("export.noData"));
       return;
     }
 
     const headers = [
-      "Student ID",
-      "Full Name",
-      "Email",
-      "Enrolled Date",
-      "Completed Lessons",
-      "Total Lessons",
-      "Progress (%)",
-      "Avg Quiz Score (%)",
-      "Passed Quizzes",
-      "Status",
+      t("csv.studentId"),
+      t("csv.fullName"),
+      t("csv.email"),
+      t("csv.enrolledDate"),
+      t("csv.completedLessons"),
+      t("csv.totalLessons"),
+      t("csv.progress"),
+      t("csv.avgQuizScore"),
+      t("csv.passedQuizzes"),
+      t("csv.status"),
     ];
     const rows = students.map((s) => [
       `"${s.student.id}"`,
       `"${s.student.full_name}"`,
       `"${s.student.email}"`,
-      `"${new Date(s.enrolledAt).toLocaleDateString("en-US")}"`,
+      `"${new Date(s.enrolledAt).toLocaleDateString(getNumberLocale())}"`,
       s.completedLessons,
       s.totalLessons,
       `${s.progressPercent}%`,
       s.avgQuizScore !== null && s.avgQuizScore !== undefined
         ? `${s.avgQuizScore}%`
-        : "N/A",
+        : t("csv.none"),
       `${s.passedQuizzesCount ?? 0}/${s.totalQuizzesCount ?? 0}`,
       s.progressPercent === 100
-        ? "Completed"
+        ? t("status.completed")
         : s.completedLessons > 0
-          ? "In Progress"
-          : "Not Started",
+          ? t("status.inProgress")
+          : t("status.notStarted"),
     ]);
 
     const csvContent =
@@ -284,7 +269,7 @@ export const CourseStudentsPage: React.FC = () => {
     link.click();
     document.body.removeChild(link);
 
-    message.success("Course report exported as CSV successfully");
+    message.success(t("export.success"));
   };
 
   // ==========================================
@@ -292,7 +277,7 @@ export const CourseStudentsPage: React.FC = () => {
   // ==========================================
   const lessonColumns: ColumnsType<LessonAnalyticsItem> = [
     {
-      title: "Lesson",
+      title: t("lessonColumns.lesson"),
       key: "lesson",
       width: 310,
       render: (_, record) => (
@@ -303,12 +288,16 @@ export const CourseStudentsPage: React.FC = () => {
           <div style={{ marginTop: 2 }}>
             {record.lesson_type === "quiz" ? (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Passing score: {record.quizMetrics?.passingScore ?? 60}% • Max
-                attempts: {record.quizMetrics?.maxAttempts ?? 1}
+                {t("lessonColumns.quizRules", {
+                  passingScore: record.quizMetrics?.passingScore ?? 60,
+                  maxAttempts: record.quizMetrics?.maxAttempts ?? 1,
+                })}
               </Text>
             ) : (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Duration: {formatDurationMin(record.duration_seconds)}
+                {t("lessonColumns.duration", {
+                  value: formatDurationMin(record.duration_seconds),
+                })}
               </Text>
             )}
           </div>
@@ -316,7 +305,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Type",
+      title: t("lessonColumns.type"),
       dataIndex: "lesson_type",
       key: "lesson_type",
       width: 115,
@@ -324,81 +313,85 @@ export const CourseStudentsPage: React.FC = () => {
         if (type === "video") {
           return (
             <Tag
-              icon={<PlayCircleOutlined />}
+              icon={<CirclePlayIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: "uppercase",
-                backgroundColor: "#eff6ff",
-                color: "#1d4ed8",
-                borderColor: "#bfdbfe",
+                backgroundColor: "var(--c-info-bg)",
+                color: "var(--c-info-text)",
+                borderColor: "var(--c-info-border)",
               }}
             >
-              Video
+              {t("lessonType.video")}
             </Tag>
           );
         }
         if (type === "quiz") {
           return (
             <Tag
-              icon={<QuestionCircleOutlined />}
+              icon={<CircleHelpIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: "uppercase",
-                backgroundColor: "#fef3c7",
-                color: "#b45309",
-                borderColor: "#fde68a",
+                backgroundColor: "var(--c-warning-bg)",
+                color: "var(--c-warning-text)",
+                borderColor: "var(--c-warning-border)",
               }}
             >
-              Quiz
+              {t("lessonType.quiz")}
             </Tag>
           );
         }
         return (
           <Tag
-            icon={<FileTextOutlined />}
+            icon={<FileTextIcon />}
             style={{
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
               textTransform: "uppercase",
-              backgroundColor: "#f0fdf4",
-              color: "#15803d",
-              borderColor: "#bbf7d0",
+              backgroundColor: "var(--c-success-bg)",
+              color: "var(--c-success-text)",
+              borderColor: "var(--c-success-border)",
             }}
           >
-            Text
+            {t("lessonType.text")}
           </Tag>
         );
       },
     },
     {
-      title: "Student Views / Participation",
+      title: t("lessonColumns.views"),
       key: "views",
       width: 210,
       sorter: (a, b) => a.viewedStudentsCount - b.viewedStudentsCount,
       render: (_, record) => (
         <div>
           <Space size={6}>
-            <EyeOutlined style={{ color: token.colorTextSecondary }} />
+            <EyeIcon style={{ color: token.colorTextSecondary }} />
             <Text strong style={{ fontSize: 13.5 }}>
               {record.viewedStudentsCount} / {metrics.total}
             </Text>
             <Text type="secondary" style={{ fontSize: 12.5 }}>
-              learners
+              {t("lessonColumns.students")}
             </Text>
           </Space>
           <div style={{ marginTop: 2 }}>
             {record.lesson_type === "quiz" ? (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {record.quizMetrics?.totalAttempts ?? 0} total submissions
+                {t("lessonColumns.submissions", {
+                  count: record.quizMetrics?.totalAttempts ?? 0,
+                })}
               </Text>
             ) : (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {record.completedStudentsCount} marked completed
+                {t("lessonColumns.markedCompleted", {
+                  count: record.completedStudentsCount,
+                })}
               </Text>
             )}
           </div>
@@ -406,7 +399,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Completion Rate",
+      title: t("lessonColumns.completionRate"),
       key: "completionRate",
       width: 200,
       sorter: (a, b) => a.completionRate - b.completionRate,
@@ -420,7 +413,10 @@ export const CourseStudentsPage: React.FC = () => {
             }}
           >
             <Text type="secondary" style={{ fontSize: 12 }}>
-              {record.completedStudentsCount}/{metrics.total} finished
+              {t("lessonColumns.finished", {
+                completed: record.completedStudentsCount,
+                total: metrics.total,
+              })}
             </Text>
             <Text strong style={{ fontSize: 12 }}>
               {record.completionRate}%
@@ -442,7 +438,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Detailed Metrics & Quiz Insights",
+      title: t("lessonColumns.details"),
       key: "details",
       render: (_, record) => {
         if (record.lesson_type === "quiz") {
@@ -463,15 +459,17 @@ export const CourseStudentsPage: React.FC = () => {
                     margin: 0,
                     borderRadius: 9999,
                     fontWeight: 700,
-                    backgroundColor: "#fef9c3",
-                    borderColor: "#fde047",
+                    backgroundColor: "var(--c-warning-bg)",
+                    borderColor: "var(--c-warning-border)",
                     color: token.colorText,
                   }}
                 >
-                  Avg Score:{" "}
-                  {qm?.avgScore !== null && qm?.avgScore !== undefined
-                    ? `${qm.avgScore}%`
-                    : "—"}
+                  {t("lessonColumns.avgScore", {
+                    value:
+                      qm?.avgScore !== null && qm?.avgScore !== undefined
+                        ? `${qm.avgScore}%`
+                        : "—",
+                  })}
                 </Tag>
 
                 <Tag
@@ -479,20 +477,22 @@ export const CourseStudentsPage: React.FC = () => {
                     margin: 0,
                     borderRadius: 9999,
                     fontWeight: 600,
-                    backgroundColor: "#dcfff1",
-                    borderColor: "#7ee2b8",
-                    color: "#065f46",
+                    backgroundColor: "var(--c-success-bg)",
+                    borderColor: "var(--c-success-border)",
+                    color: "var(--c-success-text)",
                   }}
                 >
-                  Pass Rate:{" "}
-                  {qm?.passRate !== null && qm?.passRate !== undefined
-                    ? `${qm.passRate}%`
-                    : "—"}
+                  {t("lessonColumns.passRate", {
+                    value:
+                      qm?.passRate !== null && qm?.passRate !== undefined
+                        ? `${qm.passRate}%`
+                        : "—",
+                  })}
                 </Tag>
 
                 {record.commentsCount > 0 && (
                   <Tag
-                    icon={<CommentOutlined />}
+                    icon={<MessageCircleIcon />}
                     style={{
                       margin: 0,
                       borderRadius: 9999,
@@ -506,7 +506,7 @@ export const CourseStudentsPage: React.FC = () => {
               <Button
                 size="small"
                 type="primary"
-                icon={<BarChartOutlined />}
+                icon={<ChartColumnIcon />}
                 onClick={() =>
                   setSelectedQuizLesson({
                     id: record.id,
@@ -517,12 +517,12 @@ export const CourseStudentsPage: React.FC = () => {
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
               >
-                Quiz Analytics
+                {t("lessonColumns.quizAnalytics")}
               </Button>
             </div>
           );
@@ -532,36 +532,35 @@ export const CourseStudentsPage: React.FC = () => {
           <Space size={10} wrap>
             {record.lesson_type === "video" && (
               <Tag
-                icon={<ClockCircleOutlined />}
+                icon={<ClockIcon />}
                 style={{
                   margin: 0,
                   borderRadius: 9999,
-                  backgroundColor: "#f5f5f4",
+                  backgroundColor: "var(--c-surface-alt)",
                   borderColor: token.colorBorder,
                   color: token.colorText,
                 }}
               >
-                Avg. Watch: {record.avgWatchPercent}%
+                {t("lessonColumns.avgWatch", { percent: record.avgWatchPercent })}
               </Tag>
             )}
 
             <Tag
-              icon={<CommentOutlined />}
+              icon={<MessageCircleIcon />}
               style={{
                 margin: 0,
                 borderRadius: 9999,
                 backgroundColor:
-                  record.commentsCount > 0 ? "#eff6ff" : "#f5f5f4",
+                  record.commentsCount > 0 ? "var(--c-info-bg)" : "var(--c-surface-alt)",
                 borderColor:
-                  record.commentsCount > 0 ? "#bfdbfe" : token.colorBorder,
+                  record.commentsCount > 0 ? "var(--c-info-border)" : token.colorBorder,
                 color:
                   record.commentsCount > 0
-                    ? "#1d4ed8"
+                    ? "var(--c-info-text)"
                     : token.colorTextSecondary,
               }}
             >
-              {record.commentsCount} comment
-              {record.commentsCount === 1 ? "" : "s"}
+              {t("lessonColumns.comments", { count: record.commentsCount })}
             </Tag>
           </Space>
         );
@@ -574,7 +573,7 @@ export const CourseStudentsPage: React.FC = () => {
   // ==========================================
   const studentColumns: ColumnsType<CourseStudentItem> = [
     {
-      title: "Student",
+      title: t("studentColumns.student"),
       key: "student",
       width: 260,
       render: (_, record) => (
@@ -582,9 +581,9 @@ export const CourseStudentsPage: React.FC = () => {
           <Avatar
             size={40}
             src={record.student.avatar_url || undefined}
-            icon={!record.student.avatar_url ? <UserOutlined /> : undefined}
+            icon={!record.student.avatar_url ? <UserIcon /> : undefined}
             style={{
-              backgroundColor: "#fef9c3",
+              backgroundColor: "var(--c-warning-bg)",
               color: token.colorText,
               border: `1px solid ${token.colorText}`,
               fontWeight: 700,
@@ -606,7 +605,7 @@ export const CourseStudentsPage: React.FC = () => {
       ),
     },
     {
-      title: "Enrolled & Last Active",
+      title: t("studentColumns.enrolledLastActive"),
       dataIndex: "enrolledAt",
       key: "enrolledAt",
       width: 180,
@@ -615,11 +614,11 @@ export const CourseStudentsPage: React.FC = () => {
       render: (enrolledAt: string, record) => (
         <div>
           <Space size={6}>
-            <CalendarOutlined
+            <CalendarIcon
               style={{ color: token.colorTextSecondary, fontSize: 12 }}
             />
             <Text style={{ fontSize: 13 }}>
-              {new Date(enrolledAt).toLocaleDateString("en-US", {
+              {new Date(enrolledAt).toLocaleDateString(getNumberLocale(), {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
@@ -627,15 +626,17 @@ export const CourseStudentsPage: React.FC = () => {
             </Text>
           </Space>
           <div>
-            <Text type="secondary" style={{ fontSize: 11.5 }}>
-              Active: {formatRelativeActivity(record.lastActivityAt)}
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              {t("studentColumns.activity", {
+                value: formatRelativeActivity(record.lastActivityAt),
+              })}
             </Text>
           </div>
         </div>
       ),
     },
     {
-      title: "Lesson Progress",
+      title: t("studentColumns.lessonProgress"),
       key: "progress",
       width: 220,
       sorter: (a, b) => a.progressPercent - b.progressPercent,
@@ -652,7 +653,10 @@ export const CourseStudentsPage: React.FC = () => {
               }}
             >
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {record.completedLessons}/{record.totalLessons} lessons
+                {t("studentColumns.lessonsOf", {
+                  completed: record.completedLessons,
+                  total: record.totalLessons,
+                })}
               </Text>
               <Text
                 strong
@@ -675,7 +679,7 @@ export const CourseStudentsPage: React.FC = () => {
       },
     },
     {
-      title: "Quiz Performance",
+      title: t("studentColumns.quizPerformance"),
       key: "quizScore",
       width: 175,
       sorter: (a, b) => (a.avgQuizScore ?? -1) - (b.avgQuizScore ?? -1),
@@ -683,7 +687,7 @@ export const CourseStudentsPage: React.FC = () => {
         if (metrics.totalQuizzes === 0) {
           return (
             <Text type="secondary" style={{ fontSize: 12.5 }}>
-              No quizzes in course
+              {t("studentColumns.noQuizzes")}
             </Text>
           );
         }
@@ -692,53 +696,55 @@ export const CourseStudentsPage: React.FC = () => {
           <div>
             <Text strong style={{ fontSize: 13.5, display: "block" }}>
               {record.avgQuizScore !== null && record.avgQuizScore !== undefined
-                ? `Avg: ${record.avgQuizScore}%`
-                : "Not attempted"}
+                ? t("studentColumns.avg", { value: record.avgQuizScore })
+                : t("studentColumns.notAttempted")}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Passed {record.passedQuizzesCount ?? 0} /{" "}
-              {record.totalQuizzesCount ?? metrics.totalQuizzes} quizzes
+              {t("studentColumns.passedOf", {
+                passed: record.passedQuizzesCount ?? 0,
+                total: record.totalQuizzesCount ?? metrics.totalQuizzes,
+              })}
             </Text>
           </div>
         );
       },
     },
     {
-      title: "Status",
+      title: t("studentColumns.status"),
       key: "status",
       width: 130,
       render: (_, record) => {
         if (record.progressPercent === 100) {
           return (
             <Tag
-              icon={<CheckCircleFilled />}
+              icon={<CircleCheckIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
-                backgroundColor: "#dcfff1",
-                color: "#065f46",
-                border: "1px solid #7ee2b8",
+                fontSize: 12,
+                backgroundColor: "var(--c-success-bg)",
+                color: "var(--c-success-text)",
+                border: "1px solid var(--c-success-border)",
               }}
             >
-              Completed
+              {t("status.completed")}
             </Tag>
           );
         }
         if (record.completedLessons > 0) {
           return (
             <Tag
-              icon={<ClockCircleOutlined />}
+              icon={<ClockIcon />}
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
-                backgroundColor: "#eff6ff",
-                color: "#1d4ed8",
-                border: "1px solid #bfdbfe",
+                fontSize: 12,
+                backgroundColor: "var(--c-info-bg)",
+                color: "var(--c-info-text)",
+                border: "1px solid var(--c-info-border)",
               }}
             >
-              In Progress
+              {t("status.inProgress")}
             </Tag>
           );
         }
@@ -747,35 +753,35 @@ export const CourseStudentsPage: React.FC = () => {
             style={{
               borderRadius: 9999,
               fontWeight: 600,
-              fontSize: 11,
-              backgroundColor: "#f5f5f5",
+              fontSize: 12,
+              backgroundColor: "var(--c-surface-sunken)",
               color: token.colorTextSecondary,
               border: `1px solid ${token.colorBorder}`,
             }}
           >
-            Not Started
+            {t("status.notStarted")}
           </Tag>
         );
       },
     },
     {
-      title: "Action",
+      title: t("studentColumns.action"),
       key: "action",
       width: 130,
       align: "right",
       render: (_, record) => (
         <Button
           size="small"
-          icon={<EyeOutlined />}
+          icon={<EyeIcon />}
           onClick={() => setSelectedStudent(record)}
           style={{
             borderRadius: 4,
             fontWeight: 600,
             borderColor: token.colorText,
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
           }}
         >
-          Details
+          {t("studentColumns.details")}
         </Button>
       ),
     },
@@ -786,7 +792,7 @@ export const CourseStudentsPage: React.FC = () => {
       style={{
         minHeight: "100vh",
         backgroundColor: token.colorBgLayout, // #fcfff7 Cream
-        padding: "28px 24px 64px 24px",
+        padding: isMobile ? "12px 0 48px 0" : "28px 24px 64px 24px",
       }}
     >
       <div style={{ maxWidth: 1240, margin: "0 auto" }}>
@@ -798,17 +804,17 @@ export const CourseStudentsPage: React.FC = () => {
               title: (
                 <Link to="/teacher/courses">
                   <Space size={4}>
-                    <BookOutlined />
-                    <span>Teaching Workspace</span>
+                    <BookIcon />
+                    <span>{t("breadcrumb.workspace")}</span>
                   </Space>
                 </Link>
               ),
             },
             {
-              title: course?.title || "Course Details",
+              title: course?.title || t("breadcrumb.courseDetails"),
             },
             {
-              title: "Analytics & Learners",
+              title: t("breadcrumb.analytics"),
             },
           ]}
         />
@@ -819,8 +825,8 @@ export const CourseStudentsPage: React.FC = () => {
             backgroundColor: token.colorBgContainer,
             border: `1px solid ${token.colorBorder}`,
             borderRadius: 8,
-            padding: "24px 32px",
-            boxShadow: "1px 1px 0px 0px #262626",
+            padding: isMobile ? "20px 16px" : "24px 32px",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             marginBottom: 24,
             display: "flex",
             alignItems: "center",
@@ -829,33 +835,33 @@ export const CourseStudentsPage: React.FC = () => {
             gap: 16,
           }}
         >
-          <div>
-            <Space size="middle" align="center" style={{ marginBottom: 8 }}>
+          <div style={{ minWidth: 0 }}>
+            <Space size="middle" align="center" wrap style={{ marginBottom: 8 }}>
               <Button
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 onClick={() => navigate("/teacher/courses")}
                 style={{ borderRadius: 4 }}
               >
-                Back to Courses
+                {t("header.backToCourses")}
               </Button>
               <Tag
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 0.6,
                   textTransform: "uppercase",
-                  backgroundColor: "#dcfff1",
-                  color: "#065f46",
-                  border: "1px solid #7ee2b8",
+                  backgroundColor: "var(--c-success-bg)",
+                  color: "var(--c-success-text)",
+                  border: "1px solid var(--c-success-border)",
                 }}
               >
-                COURSE ANALYTICS
+                {t("header.badge")}
               </Tag>
             </Space>
 
             <Title
-              level={2}
+              level={1}
               style={{
                 margin: "4px 0 6px 0",
                 fontSize: 26,
@@ -863,15 +869,14 @@ export const CourseStudentsPage: React.FC = () => {
               }}
             >
               {loading && !course
-                ? "Loading Course Analytics..."
-                : course?.title || "Course Analytics"}
+                ? t("header.loadingTitle")
+                : course?.title || t("header.title")}
             </Title>
             <Paragraph
               type="secondary"
               style={{ margin: 0, fontSize: 14, maxWidth: 680 }}
             >
-              Monitor lesson-by-lesson view counts, inspect quiz average scores
-              and hardest questions, and track individual student progress.
+              {t("header.subtitle")}
             </Paragraph>
           </div>
 
@@ -879,16 +884,16 @@ export const CourseStudentsPage: React.FC = () => {
             {course && (
               <Link to={`/teacher/courses/${course.id}/builder`}>
                 <Button
-                  icon={<UnorderedListOutlined />}
+                  icon={<ListIcon />}
                   style={{ borderRadius: 4, fontWeight: 600 }}
                 >
-                  Curriculum Builder
+                  {t("header.builder")}
                 </Button>
               </Link>
             )}
 
             <Button
-              icon={<DownloadOutlined />}
+              icon={<DownloadIcon />}
               onClick={handleExportCSV}
               disabled={students.length === 0}
               style={{
@@ -896,11 +901,12 @@ export const CourseStudentsPage: React.FC = () => {
                 fontWeight: 600,
               }}
             >
-              Export CSV
+              {t("common:actions.exportCsv")}
             </Button>
 
             <Button
-              icon={<ReloadOutlined />}
+              aria-label={t("common:actions.refresh")}
+              icon={<RotateCwIcon />}
               onClick={() => void fetchCourseAnalytics()}
               loading={loading}
               style={{ borderRadius: 4 }}
@@ -910,12 +916,12 @@ export const CourseStudentsPage: React.FC = () => {
 
         {/* 2. Top 4 KPI Metric Cards */}
         <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -925,27 +931,27 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#eff6ff",
-                    border: "1px solid #bfdbfe",
+                    backgroundColor: "var(--c-info-bg)",
+                    border: "1px solid var(--c-info-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <TeamOutlined style={{ fontSize: 20, color: "#1d4ed8" }} />
+                  <UsersIcon style={{ fontSize: 20, color: "var(--c-info-text)" }} />
                 </div>
                 <div>
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
                     }}
                   >
-                    Total Learners
+                    {t("kpi.totalStudents")}
                   </Text>
                   <Title
                     level={3}
@@ -954,19 +960,22 @@ export const CourseStudentsPage: React.FC = () => {
                     {loading ? "..." : metrics.total}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {metrics.completed} graduated • {metrics.inProgress} active
+                    {t("kpi.completedActive", {
+                      completed: metrics.completed,
+                      active: metrics.inProgress,
+                    })}
                   </Text>
                 </div>
               </div>
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -976,27 +985,27 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#dcfff1",
-                    border: "1px solid #7ee2b8",
+                    backgroundColor: "var(--c-success-bg)",
+                    border: "1px solid var(--c-success-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <TrophyOutlined style={{ fontSize: 20, color: "#065f46" }} />
+                  <TrophyIcon style={{ fontSize: 20, color: "var(--c-success-text)" }} />
                 </div>
                 <div>
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
                     }}
                   >
-                    Avg. Course Progress
+                    {t("kpi.avgProgress")}
                   </Text>
                   <Title
                     level={3}
@@ -1005,20 +1014,22 @@ export const CourseStudentsPage: React.FC = () => {
                     {loading ? "..." : `${metrics.avgProgress}%`}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {metrics.totalChapters} chapters • {metrics.totalLessons}{" "}
-                    lessons
+                    {t("kpi.chaptersLessons", {
+                      chapters: metrics.totalChapters,
+                      lessons: metrics.totalLessons,
+                    })}
                   </Text>
                 </div>
               </div>
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -1028,27 +1039,27 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#fef3c7",
-                    border: "1px solid #fde68a",
+                    backgroundColor: "var(--c-warning-bg)",
+                    border: "1px solid var(--c-warning-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <AimOutlined style={{ fontSize: 20, color: "#b45309" }} />
+                  <TargetIcon style={{ fontSize: 20, color: "var(--c-warning-text)" }} />
                 </div>
                 <div>
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
                     }}
                   >
-                    Avg. Quiz Score
+                    {t("kpi.avgQuizScore")}
                   </Text>
                   <Title
                     level={3}
@@ -1062,20 +1073,25 @@ export const CourseStudentsPage: React.FC = () => {
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
                     {metrics.quizPassRate !== null
-                      ? `${metrics.quizPassRate}% pass rate (${metrics.totalQuizAttempts} tries)`
-                      : `${metrics.totalQuizzes} quizzes configured`}
+                      ? t("kpi.passRate", {
+                          rate: metrics.quizPassRate,
+                          attempts: metrics.totalQuizAttempts,
+                        })
+                      : t("kpi.quizzesConfigured", {
+                          count: metrics.totalQuizzes,
+                        })}
                   </Text>
                 </div>
               </div>
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          <Col xs={24} sm={12} lg={6}>
             <Card
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
               }}
               styles={{ body: { padding: "16px 20px" } }}
             >
@@ -1085,27 +1101,27 @@ export const CourseStudentsPage: React.FC = () => {
                     width: 42,
                     height: 42,
                     borderRadius: 6,
-                    backgroundColor: "#f3e8ff",
-                    border: "1px solid #e9d5ff",
+                    backgroundColor: "var(--c-purple-bg)",
+                    border: "1px solid var(--c-purple-border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  <CommentOutlined style={{ fontSize: 20, color: "#7e22ce" }} />
+                  <MessageCircleIcon style={{ fontSize: 20, color: "var(--c-purple-text)" }} />
                 </div>
                 <div>
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       textTransform: "uppercase",
                       display: "block",
                     }}
                   >
-                    Lesson Comments
+                    {t("kpi.lessonComments")}
                   </Text>
                   <Title
                     level={3}
@@ -1114,7 +1130,7 @@ export const CourseStudentsPage: React.FC = () => {
                     {loading ? "..." : metrics.totalComments}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    Total Q&A discussions
+                    {t("kpi.totalDiscussions")}
                   </Text>
                 </div>
               </div>
@@ -1126,6 +1142,7 @@ export const CourseStudentsPage: React.FC = () => {
         <div
           style={{
             display: "flex",
+            flexWrap: "wrap",
             gap: 12,
             marginBottom: 20,
             borderBottom: `2px solid ${token.colorBorder}`,
@@ -1134,7 +1151,7 @@ export const CourseStudentsPage: React.FC = () => {
         >
           <Button
             size="large"
-            icon={<BarChartOutlined />}
+            icon={<ChartColumnIcon />}
             onClick={() => setActiveTab("analytics")}
             style={{
               borderRadius: 4,
@@ -1143,20 +1160,20 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "analytics"
                   ? token.colorPrimary
                   : token.colorBgContainer,
-              color: token.colorText,
+              color: activeTab === "analytics" ? "var(--c-ink-fixed)" : token.colorText,
               border: `1px solid ${
                 activeTab === "analytics" ? token.colorText : token.colorBorder
               }`,
               boxShadow:
-                activeTab === "analytics" ? "2px 2px 0px 0px #262626" : "none",
+                activeTab === "analytics" ? "2px 2px 0px 0px var(--c-shadow)" : "none",
             }}
           >
-            1. Lesson & Quiz Analytics ({metrics.totalLessons})
+            {t("tabs.analytics", { total: metrics.totalLessons })}
           </Button>
 
           <Button
             size="large"
-            icon={<TeamOutlined />}
+            icon={<UsersIcon />}
             onClick={() => setActiveTab("students")}
             style={{
               borderRadius: 4,
@@ -1165,15 +1182,15 @@ export const CourseStudentsPage: React.FC = () => {
                 activeTab === "students"
                   ? token.colorPrimary
                   : token.colorBgContainer,
-              color: token.colorText,
+              color: activeTab === "students" ? "var(--c-ink-fixed)" : token.colorText,
               border: `1px solid ${
                 activeTab === "students" ? token.colorText : token.colorBorder
               }`,
               boxShadow:
-                activeTab === "students" ? "2px 2px 0px 0px #262626" : "none",
+                activeTab === "students" ? "2px 2px 0px 0px var(--c-shadow)" : "none",
             }}
           >
-            2. Enrolled Students List ({metrics.total})
+            {t("tabs.students", { total: metrics.total })}
           </Button>
         </div>
 
@@ -1190,7 +1207,7 @@ export const CourseStudentsPage: React.FC = () => {
                 borderRadius: 8,
                 padding: "14px 20px",
                 marginBottom: 20,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -1203,28 +1220,31 @@ export const CourseStudentsPage: React.FC = () => {
                 onChange={(val) => setLessonTypeFilter(val as LessonTypeFilter)}
                 options={[
                   {
-                    label: `All Lessons (${lessonTypeCounts.all})`,
+                    label: t("filters.allLessons", { total: lessonTypeCounts.all }),
                     value: "all",
                   },
                   {
-                    label: `Video Lessons (${lessonTypeCounts.video})`,
+                    label: t("filters.videoLessons", { total: lessonTypeCounts.video }),
                     value: "video",
                   },
                   {
-                    label: `Text / PDF (${lessonTypeCounts.text})`,
+                    label: t("filters.textLessons", { total: lessonTypeCounts.text }),
                     value: "text",
                   },
                   {
-                    label: `Quizzes (${lessonTypeCounts.quiz})`,
+                    label: t("filters.quizzes", { total: lessonTypeCounts.quiz }),
                     value: "quiz",
                   },
                 ]}
-                style={{ fontWeight: 600 }}
+                style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
               />
 
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Click <strong>Quiz Analytics</strong> on any quiz row to view
-                average scores, pass rates, and most-missed questions.
+                <Trans
+                  i18nKey="filters.quizHint"
+                  ns="courseStudents"
+                  components={{ b: <strong /> }}
+                />
               </Text>
             </div>
 
@@ -1233,7 +1253,7 @@ export const CourseStudentsPage: React.FC = () => {
                 style={{
                   borderRadius: 8,
                   borderColor: token.colorBorder,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
               >
                 <Skeleton active paragraph={{ rows: 6 }} />
@@ -1243,11 +1263,11 @@ export const CourseStudentsPage: React.FC = () => {
                 style={{
                   borderRadius: 8,
                   borderColor: token.colorBorder,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                   padding: 24,
                 }}
               >
-                <Empty description="No lessons match the selected filter." />
+                <EmptyState icon={<ListIcon />} description={t("empty.noLessons")} />
               </Card>
             ) : (
               <Space direction="vertical" size={20} style={{ width: "100%" }}>
@@ -1261,12 +1281,12 @@ export const CourseStudentsPage: React.FC = () => {
                             margin: 0,
                             borderRadius: 4,
                             fontWeight: 700,
-                            backgroundColor: "#262626",
+                            backgroundColor: "var(--c-ink-fixed)",
                             color: "#ffffff",
                             border: "none",
                           }}
                         >
-                          CHAPTER {chapter.order_index}
+                          {t("chapter.label", { number: chapter.order_index })}
                         </Tag>
                         <Text strong style={{ fontSize: 16 }}>
                           {chapter.title}
@@ -1275,15 +1295,14 @@ export const CourseStudentsPage: React.FC = () => {
                     }
                     extra={
                       <Text type="secondary" style={{ fontSize: 12.5 }}>
-                        {chapter.lessons.length} lesson
-                        {chapter.lessons.length === 1 ? "" : "s"}
+                        {t("chapter.lessonCount", { count: chapter.lessons.length })}
                       </Text>
                     }
                     styles={{ body: { padding: 0 } }}
                     style={{
                       borderRadius: 8,
                       borderColor: token.colorBorder,
-                      boxShadow: "1px 1px 0px 0px #262626",
+                      boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                       overflow: "hidden",
                     }}
                   >
@@ -1314,7 +1333,7 @@ export const CourseStudentsPage: React.FC = () => {
                 borderRadius: 8,
                 padding: "16px 20px",
                 marginBottom: 20,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -1328,27 +1347,29 @@ export const CourseStudentsPage: React.FC = () => {
                   setStatusFilter(val as "all" | "in_progress" | "completed")
                 }
                 options={[
-                  { label: `All Students (${metrics.total})`, value: "all" },
+                  { label: t("filters.allStudents", { total: metrics.total }), value: "all" },
                   {
-                    label: `In Progress (${metrics.inProgress + metrics.notStarted})`,
+                    label: t("filters.inProgress", {
+                      total: metrics.inProgress + metrics.notStarted,
+                    }),
                     value: "in_progress",
                   },
                   {
-                    label: `Completed (${metrics.completed})`,
+                    label: t("filters.completed", { total: metrics.completed }),
                     value: "completed",
                   },
                 ]}
-                style={{ fontWeight: 600 }}
+                style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
               />
 
               <Space size="middle">
                 <Input
                   prefix={
-                    <SearchOutlined
+                    <SearchIcon
                       style={{ color: token.colorTextSecondary }}
                     />
                   }
-                  placeholder="Search student name or email..."
+                  placeholder={t("filters.searchPlaceholder")}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   allowClear
@@ -1362,7 +1383,7 @@ export const CourseStudentsPage: React.FC = () => {
               style={{
                 borderRadius: 8,
                 borderColor: token.colorBorder,
-                boxShadow: "1px 1px 0px 0px #262626",
+                boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 backgroundColor: token.colorBgContainer,
               }}
               styles={{ body: { padding: 0 } }}
@@ -1382,16 +1403,19 @@ export const CourseStudentsPage: React.FC = () => {
                     showSizeChanger: true,
                     pageSizeOptions: ["10", "20", "50"],
                     showTotal: (total, range) =>
-                      `${range[0]}-${range[1]} of ${total} students`,
+                      t("pagination.showTotal", {
+                        from: range[0],
+                        to: range[1],
+                        total,
+                      }),
                   }}
                   locale={{
                     emptyText: (
-                      <Empty
-                        image={Empty.PRESENTED_IMAGE_SIMPLE}
+                      <EmptyState icon={<UsersIcon />}
                         description={
                           searchTerm || statusFilter !== "all" ? (
                             <Text type="secondary">
-                              No students match your filter criteria.
+                              {t("empty.noStudentsFiltered")}
                             </Text>
                           ) : (
                             <Space
@@ -1400,15 +1424,13 @@ export const CourseStudentsPage: React.FC = () => {
                               style={{ padding: "36px 0" }}
                             >
                               <Text strong style={{ fontSize: 16 }}>
-                                No students enrolled yet
+                                {t("empty.noStudents")}
                               </Text>
                               <Text
                                 type="secondary"
                                 style={{ fontSize: 14, maxWidth: 420 }}
                               >
-                                When students enroll in this course, their
-                                progress metrics and quiz scores will appear
-                                here.
+                                {t("empty.noStudentsHint")}
                               </Text>
                             </Space>
                           )

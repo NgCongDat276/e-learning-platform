@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, Typography, Tag, Button, Row, Col, Avatar, Skeleton, Empty, theme } from 'antd';
-import { PlayCircleOutlined, BookOutlined, UserOutlined } from '@ant-design/icons';
+import { Card, Typography, Tag, Button, Row, Col, Avatar, Select, theme } from 'antd';
+import { BookIcon, BookOpenIcon, CirclePlayIcon, SearchXIcon, UserIcon } from "../../../components/icons";
+import { staggerStyle } from "../../../components/Reveal";
+import { useTranslation } from 'react-i18next';
 import type { Course } from '../../../types/course.types';
-import { CURATED_COURSES } from '../data/home.data';
+import { getDegreeLabel } from '../../../constants/degree-labels';
+import { getNumberLocale } from '../../../i18n';
+import { EmptyState } from "../../../components/EmptyState";
+import { CourseCardSkeleton } from '../../../components/skeleton/CourseCardSkeleton';
+import { SkeletonRegion } from '../../../components/skeleton/SkeletonRegion';
 
 const { Title, Paragraph, Text } = Typography;
+
+// The home page only shows the most popular courses; the rest live in the catalog.
+const FEATURED_COUNT = 6;
 
 interface FeaturedCurriculaProps {
   backendCourses?: Course[];
@@ -17,32 +26,36 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
   loading = false,
 }) => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
+  const [sortBy, setSortBy] = useState<'default' | 'priceAsc' | 'priceDesc'>('default');
 
   const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
   // Prioritize real database courses if available
   const hasRealCourses = backendCourses && backendCourses.length > 0;
 
-  // Filter real courses by level if available
-  const filteredRealCourses = backendCourses.filter((course) => {
-    if (selectedLevel === 'All') return true;
-    return course.level?.toLowerCase() === selectedLevel.toLowerCase();
-  });
+  // Most enrolled courses of the chosen level, then ordered by price when asked
+  const filteredRealCourses = backendCourses
+    .filter((course) => selectedLevel === 'All' || course.level?.toLowerCase() === selectedLevel.toLowerCase())
+    .sort((a, b) => (b._count?.enrollments ?? 0) - (a._count?.enrollments ?? 0))
+    .slice(0, FEATURED_COUNT)
+    .sort((a, b) => {
+      if (sortBy === 'default') return 0;
+      const diff = (Number(a.price) || 0) - (Number(b.price) || 0);
+      return sortBy === 'priceAsc' ? diff : -diff;
+    });
 
-  // Fallback to curated mock if DB has no courses at all
-  const filteredCurated = CURATED_COURSES.filter((c) => {
-    if (selectedLevel === 'All') return true;
-    return c.level.toLowerCase() === selectedLevel.toLowerCase();
-  });
+  const getLevelLabel = (level: string) =>
+    t(`common:level.${level}`, { defaultValue: level });
 
   const formatPrice = (price: number | string | undefined) => {
     if (price === undefined || price === null || price === 0 || price === '0') {
-      return 'Free';
+      return t('featured.free');
     }
     const num = Number(price);
     if (isNaN(num)) return String(price);
-    return `${num.toLocaleString('vi-VN')} ₫`;
+    return `${num.toLocaleString(getNumberLocale())} ₫`;
   };
 
   const getFallbackThumbnail = (index: number) => {
@@ -75,34 +88,34 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
               style={{
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: 'uppercase',
                 backgroundColor: token.colorBgLayout,
                 borderColor: token.colorBorder,
               }}
             >
-              Curated Directory
+              {t('featured.kicker')}
             </Tag>
             {hasRealCourses && (
               <Tag
                 style={{
                   borderRadius: 9999,
                   fontWeight: 600,
-                  fontSize: 11,
-                  backgroundColor: '#dcfff1',
-                  color: '#065f46',
-                  borderColor: '#7ee2b8',
+                  fontSize: 12,
+                  backgroundColor: 'var(--c-success-bg)',
+                  color: 'var(--c-success-text)',
+                  borderColor: 'var(--c-success-border)',
                 }}
               >
-                ● Live Database: {backendCourses.length} Courses
+                {t('featured.liveData', { count: backendCourses.length })}
               </Tag>
             )}
           </div>
           <Title level={2} style={{ margin: 0, fontSize: 32, letterSpacing: -0.8 }}>
-            Production-Grade Curricula & Deep Dives
+            {t('featured.title')}
           </Title>
           <Text type="secondary" style={{ fontSize: 15, marginTop: 4, display: 'block' }}>
-            Rigorous vertical slices built with real-world stacks. Zero toy examples.
+            {t('featured.subtitle')}
           </Text>
         </div>
 
@@ -119,51 +132,63 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                   borderRadius: 9999,
                   border: active ? `1px solid ${token.colorText}` : `1px solid ${token.colorBorder}`,
                   backgroundColor: active ? token.colorPrimary : token.colorBgContainer,
-                  color: token.colorText,
+                  color: active ? 'var(--c-ink-fixed)' : token.colorText,
                   fontWeight: active ? 700 : 500,
                   fontSize: 13,
                   cursor: 'pointer',
-                  boxShadow: active ? '2px 2px 0 0 #262626' : 'none',
+                  boxShadow: active ? 'var(--shadow-hard)' : 'none',
                   transition: 'all 0.15s ease',
                 }}
               >
-                {lvl === 'All' ? 'All Levels' : lvl}
+                {lvl === 'All' ? t('featured.allLevels') : getLevelLabel(lvl.toLowerCase())}
               </button>
             );
           })}
+          <Select
+            value={sortBy}
+            onChange={setSortBy}
+            aria-label={t('featured.sort.label')}
+            size="middle"
+            style={{ minWidth: 168 }}
+            options={[
+              { value: 'default', label: t('featured.sort.default') },
+              { value: 'priceAsc', label: t('featured.sort.priceAsc') },
+              { value: 'priceDesc', label: t('featured.sort.priceDesc') },
+            ]}
+          />
         </div>
       </div>
 
       {/* Loading Skeleton */}
       {loading ? (
-        <Row gutter={[24, 24]}>
-          {[1, 2, 3, 4, 5, 6].map((k) => (
-            <Col xs={24} md={12} lg={8} key={k}>
-              <Card style={{ borderRadius: token.borderRadiusLG }}>
-                <Skeleton active avatar paragraph={{ rows: 3 }} />
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <SkeletonRegion>
+          <Row gutter={[24, 24]}>
+            {[1, 2, 3, 4, 5, 6].map((k) => (
+              <Col xs={24} md={12} lg={8} key={k}>
+                <CourseCardSkeleton />
+              </Col>
+            ))}
+          </Row>
+        </SkeletonRegion>
       ) : hasRealCourses ? (
         /* Real Courses from PostgreSQL Database */
         filteredRealCourses.length === 0 ? (
-          <Empty description={`No courses found for level ${selectedLevel}`} style={{ padding: '48px 0' }} />
+          <EmptyState icon={<SearchXIcon />} description={t('featured.noCoursesForLevel', { level: getLevelLabel(selectedLevel.toLowerCase()) })} style={{ padding: '48px 0' }} />
         ) : (
           <Row gutter={[24, 24]}>
             {filteredRealCourses.map((course, idx) => {
-              const levelStr = course.level?.toUpperCase() || 'BEGINNER';
+              const levelStr = getLevelLabel(course.level ?? 'beginner').toUpperCase();
               const isAdvanced = course.level === 'advanced';
               const isIntermediate = course.level === 'intermediate';
-              const instructorName = course.users?.full_name || 'Edutech Instructor';
+              const instructorName = course.users?.full_name || t('featured.defaultInstructor');
               const chaptersCount = course._count?.chapters ?? 0;
               const enrollmentsCount = course._count?.enrollments ?? 0;
               const thumbnailSrc = course.thumbnail_url || getFallbackThumbnail(idx);
 
               return (
-                <Col xs={24} md={12} lg={8} key={course.id}>
+                <Col xs={24} md={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(idx)}>
                   <Card
-                    className="card-hard-shadow"
+                    className="course-card"
                     style={{
                       backgroundColor: token.colorBgContainer,
                       borderColor: token.colorBorder,
@@ -202,7 +227,7 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
-                            filter: 'brightness(0.92)',
+                            filter: 'brightness(1)',
                             transition: 'transform 0.3s ease',
                           }}
                         />
@@ -219,11 +244,11 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                             style={{
                               borderRadius: 9999,
                               fontWeight: 700,
-                              fontSize: 11,
+                              fontSize: 12,
                               backgroundColor:
-                                isAdvanced ? '#fee2e2' : isIntermediate ? '#fef3c7' : '#dcfff1',
+                                isAdvanced ? 'var(--c-danger-bg)' : isIntermediate ? 'var(--c-warning-bg)' : 'var(--c-success-bg)',
                               color:
-                                isAdvanced ? '#991b1b' : isIntermediate ? '#92400e' : '#065f46',
+                                isAdvanced ? 'var(--c-danger-text)' : isIntermediate ? 'var(--c-warning-text)' : 'var(--c-success-text)',
                               border: '1px solid rgba(0,0,0,0.1)',
                             }}
                           >
@@ -234,13 +259,13 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 600,
-                                fontSize: 11,
-                                backgroundColor: '#ffffff',
-                                color: '#262626',
-                                border: '1px solid #262626',
+                                fontSize: 12,
+                                backgroundColor: 'var(--c-surface)',
+                                color: 'var(--c-text)',
+                                border: '1px solid var(--c-text)',
                               }}
                             >
-                              {course.status.toUpperCase()}
+                              {t(`common:courseStatus.${course.status}`, { defaultValue: course.status }).toUpperCase()}
                             </Tag>
                           )}
                         </div>
@@ -251,14 +276,16 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         level={4}
                         style={{ fontSize: 18, lineHeight: 1.35, margin: '0 0 8px 0', letterSpacing: -0.4 }}
                       >
-                        {course.title}
+                        <Link to={`/courses/${course.slug}`} className="card-link" style={{ color: 'inherit' }}>
+                          {course.title}
+                        </Link>
                       </Title>
                       <Paragraph
                         type="secondary"
                         ellipsis={{ rows: 2 }}
                         style={{ fontSize: 13, lineHeight: 1.55, marginBottom: 14 }}
                       >
-                        {course.description || 'Comprehensive curriculum with hands-on exercises and architecture.'}
+                        {course.description || t('featured.defaultDescription')}
                       </Paragraph>
 
                       {/* Instructor Info */}
@@ -266,10 +293,10 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         <Avatar
                           size={28}
                           src={course.users?.avatar_url || undefined}
-                          icon={<UserOutlined />}
+                          icon={<UserIcon />}
                           style={{
                             backgroundColor: token.colorPrimary,
-                            color: token.colorText,
+                            color: 'var(--c-ink-fixed)',
                             fontWeight: 700,
                           }}
                         >
@@ -279,8 +306,10 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                           <Text strong style={{ fontSize: 13, display: 'block', lineHeight: 1.2 }}>
                             {instructorName}
                           </Text>
-                          <Text type="secondary" style={{ fontSize: 11 }}>
-                            {course.users?.teacher_profile?.degree || 'Verified Instructor'}
+                          <Text type="secondary" style={{ fontSize: 12 }}>
+                            {(course.users?.teacher_profile?.degree &&
+                              getDegreeLabel(course.users.teacher_profile.degree)) ||
+                              t('featured.verifiedInstructor')}
                           </Text>
                         </div>
                       </div>
@@ -301,24 +330,24 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
                         <Text strong style={{ fontSize: 18, color: token.colorText, display: 'block' }}>
                           {formatPrice(course.price)}
                         </Text>
-                        <Text type="secondary" style={{ fontSize: 11 }}>
-                          <BookOutlined style={{ marginRight: 4 }} />
-                          {chaptersCount} chapters {enrollmentsCount > 0 ? `· ${enrollmentsCount} enrolled` : ''}
+                        <Text type="secondary" style={{ fontSize: 12 }}>
+                          <BookIcon style={{ marginRight: 4 }} />
+                          {t('featured.chapters', { count: chaptersCount })} {enrollmentsCount > 0 ? `· ${t('featured.enrolled', { count: enrollmentsCount })}` : ''}
                         </Text>
                       </div>
 
-                      <Link to={`/courses/${course.slug}`}>
+                      <Link to={`/courses/${course.slug}`} className="card-link-above">
                         <Button
                           type="primary"
                           size="small"
-                          icon={<PlayCircleOutlined />}
+                          icon={<CirclePlayIcon />}
                           style={{
                             fontWeight: 600,
                             borderRadius: token.borderRadius,
                             boxShadow: 'var(--shadow-hard)',
                           }}
                         >
-                          View Syllabus
+                          {t('featured.viewSyllabus')}
                         </Button>
                       </Link>
                     </div>
@@ -329,116 +358,28 @@ export const FeaturedCurricula: React.FC<FeaturedCurriculaProps> = ({
           </Row>
         )
       ) : (
-        /* Fallback to curated mock if database has 0 courses */
-        <Row gutter={[24, 24]}>
-          {filteredCurated.map((course) => (
-            <Col xs={24} md={12} lg={8} key={course.id}>
-              <Card
-                className="card-hard-shadow"
-                style={{
-                  backgroundColor: token.colorBgContainer,
-                  borderColor: token.colorBorder,
-                  borderRadius: token.borderRadiusLG,
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  overflow: 'hidden',
-                }}
-                styles={{
-                  body: {
-                    padding: '20px 22px',
-                    flex: 1,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  },
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      height: 160,
-                      width: 'calc(100% + 44px)',
-                      margin: '-20px -22px 16px -22px',
-                      overflow: 'hidden',
-                      position: 'relative',
-                      backgroundColor: '#303030',
-                    }}
-                  >
-                    <img
-                      src={course.thumbnail}
-                      alt={course.title}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        filter: 'brightness(0.92)',
-                      }}
-                    />
-                    <div style={{ position: 'absolute', top: 12, left: 12 }}>
-                      <Tag
-                        style={{
-                          borderRadius: 9999,
-                          fontWeight: 700,
-                          fontSize: 11,
-                          backgroundColor: '#ffffff',
-                          color: '#262626',
-                          border: '1px solid #262626',
-                        }}
-                      >
-                        {course.category}
-                      </Tag>
-                    </div>
-                  </div>
-
-                  <Title level={4} style={{ fontSize: 18, lineHeight: 1.35, margin: '0 0 8px 0' }}>
-                    {course.title}
-                  </Title>
-                  <Paragraph type="secondary" ellipsis={{ rows: 2 }} style={{ fontSize: 13, marginBottom: 14 }}>
-                    {course.description}
-                  </Paragraph>
-                </div>
-
-                <div
-                  style={{
-                    borderTop: `1px solid ${token.colorBorder}`,
-                    paddingTop: 14,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <Text strong style={{ fontSize: 18 }}>
-                    {course.price}
-                  </Text>
-                  <Link to={`/courses/${course.slug}`}>
-                    <Button type="primary" size="small" icon={<PlayCircleOutlined />} style={{ fontWeight: 600 }}>
-                      View Syllabus
-                    </Button>
-                  </Link>
-                </div>
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <EmptyState icon={<BookOpenIcon />} description={t('featured.empty')} style={{ padding: '48px 0' }} />
       )}
 
       {/* Bottom CTA to Full Catalog */}
       <div style={{ marginTop: 40, textAlign: 'center' }}>
-        <Link to="/courses">
+        <Link to="/courses" style={{ display: 'inline-block', maxWidth: '100%' }}>
           <Button
             size="large"
-            icon={<BookOutlined />}
+            icon={<BookIcon />}
             style={{
-              height: 48,
-              padding: '0 32px',
+              height: 'auto',
+              minHeight: 48,
+              maxWidth: '100%',
+              whiteSpace: 'normal',
+              padding: '8px 32px',
               fontWeight: 600,
               fontSize: 15,
               borderRadius: token.borderRadius,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             }}
           >
-            Browse All Courses in Catalog →
+            {t('featured.browseAll')}
           </Button>
         </Link>
       </div>

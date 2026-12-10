@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
 import { Avatar, Button, Popconfirm, Space, Tag, Typography, theme } from 'antd';
-import {
-  DeleteOutlined,
-  EditOutlined,
-  MessageOutlined,
-  SafetyCertificateOutlined,
-  UserOutlined,
-} from '@ant-design/icons';
+import { MessageSquareIcon, PencilIcon, ShieldCheckIcon, Trash2Icon, UserIcon } from "../../../../components/icons";
+import { useTranslation } from 'react-i18next';
+import i18n, { getNumberLocale } from '../../../../i18n';
 import type { LessonCommentItem } from '../../../../types/comment.types';
 import { CommentComposer } from './CommentComposer';
 
@@ -32,15 +28,15 @@ const formatRelativeTime = (isoString: string): string => {
   const date = new Date(isoString);
   const diffSeconds = Math.floor((Date.now() - date.getTime()) / 1000);
 
-  if (diffSeconds < 45) return 'Just now';
+  if (diffSeconds < 45) return i18n.t('common:time.justNow');
   const diffMinutes = Math.floor(diffSeconds / 60);
-  if (diffMinutes < 60) return `${diffMinutes}m ago`;
+  if (diffMinutes < 60) return i18n.t('common:time.minutesAgo', { count: diffMinutes });
   const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return i18n.t('common:time.hoursAgo', { count: diffHours });
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays < 7) return i18n.t('common:time.daysAgo', { count: diffDays });
 
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(getNumberLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -59,6 +55,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
   onEditSubmit,
   onDelete,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   const [isReplying, setIsReplying] = useState<boolean>(false);
@@ -139,10 +136,10 @@ export const CommentItem: React.FC<CommentItemProps> = ({
         <Avatar
           size={isReply ? 30 : 36}
           src={comment.user.avatar_url || undefined}
-          icon={!comment.user.avatar_url && !authorInitial ? <UserOutlined /> : undefined}
+          icon={!comment.user.avatar_url && !authorInitial ? <UserIcon /> : undefined}
           style={{
-            backgroundColor: comment.user.is_course_lecturer ? '#dcfff1' : '#f5f5f4',
-            color: comment.user.is_course_lecturer ? '#065f46' : token.colorText,
+            backgroundColor: comment.user.is_course_lecturer ? 'var(--c-success-bg)' : 'var(--c-surface-alt)',
+            color: comment.user.is_course_lecturer ? 'var(--c-success-text)' : token.colorText,
             fontWeight: 700,
             border: `1px solid ${
               comment.user.is_course_lecturer ? '#059669' : token.colorText
@@ -170,20 +167,20 @@ export const CommentItem: React.FC<CommentItemProps> = ({
 
             {comment.user.is_course_lecturer && (
               <Tag
-                icon={<SafetyCertificateOutlined />}
+                icon={<ShieldCheckIcon />}
                 style={{
                   margin: 0,
                   borderRadius: 9999,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   padding: '0 8px',
                   lineHeight: '18px',
-                  backgroundColor: '#dcfff1',
-                  borderColor: '#7ee2b8',
-                  color: '#065f46',
+                  backgroundColor: 'var(--c-success-bg)',
+                  borderColor: 'var(--c-success-border)',
+                  color: 'var(--c-success-text)',
                 }}
               >
-                Instructor
+                {t('common:role.lecturer')}
               </Tag>
             )}
 
@@ -192,22 +189,22 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                 style={{
                   margin: 0,
                   borderRadius: 9999,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   padding: '0 8px',
                   lineHeight: '18px',
-                  backgroundColor: '#eff6ff',
-                  borderColor: '#bfdbfe',
-                  color: '#1d4ed8',
+                  backgroundColor: 'var(--c-info-bg)',
+                  borderColor: 'var(--c-info-border)',
+                  color: 'var(--c-info-text)',
                 }}
               >
-                Admin
+                {t('common:role.admin')}
               </Tag>
             )}
 
             <Text type="secondary" style={{ fontSize: 12 }}>
               • {formatRelativeTime(comment.created_at)}
-              {isEdited ? ' (edited)' : ''}
+              {isEdited ? ` (${t('comments.edited')})` : ''}
             </Text>
           </Space>
 
@@ -216,7 +213,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
             <div style={{ marginTop: 8, marginBottom: 4 }}>
               <CommentComposer
                 initialValue={comment.content}
-                submitLabel="Save Changes"
+                submitLabel={t('comments.saveChanges')}
                 submitting={submittingEdit}
                 autoFocus
                 showCancel
@@ -246,7 +243,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               <Button
                 type="text"
                 size="small"
-                icon={<MessageOutlined style={{ fontSize: 12 }} />}
+                icon={<MessageSquareIcon style={{ fontSize: 12 }} />}
                 onClick={() => setIsReplying((prev) => !prev)}
                 style={{
                   fontSize: 12.5,
@@ -256,14 +253,14 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                   height: 24,
                 }}
               >
-                Reply
+                {t('comments.reply')}
               </Button>
 
               {canEdit && (
                 <Button
                   type="text"
                   size="small"
-                  icon={<EditOutlined style={{ fontSize: 12 }} />}
+                  icon={<PencilIcon style={{ fontSize: 12 }} />}
                   onClick={() => {
                     setIsEditing(true);
                     setIsReplying(false);
@@ -275,16 +272,16 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                     height: 24,
                   }}
                 >
-                  Edit
+                  {t('common:actions.edit')}
                 </Button>
               )}
 
               {canDelete && (
                 <Popconfirm
-                  title="Delete this comment?"
-                  description="This action cannot be undone."
-                  okText="Delete"
-                  cancelText="Cancel"
+                  title={t('comments.deleteTitle')}
+                  description={t('comments.deleteDescription')}
+                  okText={t('common:actions.delete')}
+                  cancelText={t('common:actions.cancel')}
                   okButtonProps={{
                     danger: true,
                     loading: deleting,
@@ -299,14 +296,14 @@ export const CommentItem: React.FC<CommentItemProps> = ({
                     type="text"
                     size="small"
                     danger
-                    icon={<DeleteOutlined style={{ fontSize: 12 }} />}
+                    icon={<Trash2Icon style={{ fontSize: 12 }} />}
                     style={{
                       fontSize: 12.5,
                       padding: '0 6px',
                       height: 24,
                     }}
                   >
-                    Delete
+                    {t('common:actions.delete')}
                   </Button>
                 </Popconfirm>
               )}
@@ -319,7 +316,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               style={{
                 marginTop: 12,
                 padding: '12px 14px',
-                backgroundColor: '#fcfff7',
+                backgroundColor: 'var(--c-layout)',
                 border: `1px solid ${token.colorBorder}`,
                 borderRadius: 6,
               }}
@@ -327,11 +324,11 @@ export const CommentItem: React.FC<CommentItemProps> = ({
               <CommentComposer
                 userAvatar={currentUserAvatar}
                 userName={currentUserName}
-                placeholder={`Reply to ${comment.user.full_name}...`}
+                placeholder={t('comments.replyPlaceholder', { name: comment.user.full_name })}
                 initialValue={
                   isReply ? `@${comment.user.full_name} ` : ''
                 }
-                submitLabel="Post Reply"
+                submitLabel={t('comments.postReply')}
                 submitting={submittingReply}
                 autoFocus
                 showCancel

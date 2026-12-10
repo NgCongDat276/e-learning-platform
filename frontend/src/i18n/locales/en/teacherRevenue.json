@@ -1,0 +1,93 @@
+{
+  "bank": {
+    "selectValidBank": "Please select a valid bank",
+    "updateSuccess": "Bank account updated successfully",
+    "saveFailed": "Failed to save bank account details",
+    "title": "Payout Bank Account (VietQR)",
+    "subtitle": "After approval, an administrator transfers your payout to this account via VietQR.",
+    "alert": "Enter the exact account number and the account holder name in capitals without accents (e.g. NGUYEN VAN A).",
+    "bank": "Bank",
+    "bankRequired": "Please select a bank",
+    "bankPlaceholder": "Search and select a bank (VCB, MB, Techcombank...)",
+    "accountNumber": "Account Number",
+    "accountNumberRequired": "Please enter your account number",
+    "accountNumberPattern": "Account number must contain letters and digits only",
+    "accountNumberPlaceholder": "e.g. 1012345678",
+    "accountName": "Account Holder Name (Uppercase, no accents)",
+    "accountNameRequired": "Please enter the account holder name",
+    "accountNamePlaceholder": "e.g. NGUYEN CONG DAT",
+    "save": "Save Bank Account"
+  },
+  "loadFailedLecturer": "Failed to load lecturer revenue data",
+  "loadFailed": "Failed to load revenue data",
+  "payoutStatus": {
+    "pending": "Pending Transfer",
+    "completed": "Paid",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "txType": {
+    "course_sale": "Course Sale",
+    "payout_hold": "Monthly Settlement Hold",
+    "payout_completed": "Payout Completed",
+    "payout_refund": "Balance Refund",
+    "adjustment": "Adjustment"
+  },
+  "orderColumns": {
+    "orderId": "Order ID",
+    "course": "Course",
+    "student": "Student",
+    "salePrice": "Sale Price",
+    "platformFee": "Platform Fee",
+    "netEarnings": "Net Earnings",
+    "paidAt": "Paid At"
+  },
+  "payoutColumns": {
+    "cycle": "Cycle",
+    "manual": "Manual",
+    "settlementDate": "Settlement Date",
+    "amount": "Amount",
+    "destinationBank": "Destination Bank",
+    "status": "Status",
+    "referenceNote": "Reference / Note",
+    "adminNote": "Admin: {{note}}"
+  },
+  "txColumns": {
+    "timestamp": "Timestamp",
+    "type": "Type",
+    "change": "Change",
+    "balanceAfter": "Balance After",
+    "description": "Description"
+  },
+  "page": {
+    "title": "Revenue & Lecturer Wallet",
+    "subtitle": "Track your earnings, revenue share and monthly payouts"
+  },
+  "overview": {
+    "shareRate": "Your revenue share: Lecturer {{lecturerRate}}% · Platform Fee {{platformRate}}% ({{source}})",
+    "sourceLecturer": "Custom lecturer rate",
+    "sourceGlobal": "Global default rate",
+    "autoPayout": "<b>Automatic monthly payout:</b> A balance of <b>{{amount}}</b> or more is paid out on the <b>10th of each month</b> (next payout: <b>{{nextDate}}</b>).",
+    "nextPayoutFallback": "10th of next month",
+    "noBankTitle": "Bank account not configured",
+    "noBankDesc": "Set up a payout bank account so the platform can transfer your earnings on the 10th.",
+    "setupBank": "Setup Bank"
+  },
+  "stats": {
+    "gmv": "Gross Sales (GMV)",
+    "paidOrders_other": "{{count}} paid orders",
+    "paidOrders_one": "{{count}} paid order",
+    "totalNet": "Total Net Earned",
+    "platformFeeDeducted": "Platform fee deducted: {{amount}}",
+    "available": "Available Balance",
+    "pendingTransfer": "Pending transfer: {{amount}}",
+    "totalPaidOut": "Total Paid Out",
+    "minThreshold": "Min threshold: {{amount}}"
+  },
+  "tabs": {
+    "orders": "Paid Orders ({{total}})",
+    "payouts": "Payout History ({{total}})",
+    "ledger": "Balance Ledger",
+    "bank": "Bank Account"
+  }
+}

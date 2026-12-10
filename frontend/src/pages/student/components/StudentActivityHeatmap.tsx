@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { Card, Typography, Tooltip, Skeleton, Space, theme } from 'antd';
-import { CalendarOutlined, InfoCircleOutlined, FireOutlined } from '@ant-design/icons';
+import { CalendarIcon, FlameIcon, InfoIcon } from "../../../components/icons";
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import type { StudentHeatmapData, HeatmapDayItem } from '../../../types/enrollment.types';
 
 const { Text, Title } = Typography;
@@ -11,32 +13,33 @@ interface StudentActivityHeatmapProps {
 }
 
 const LEVEL_COLORS: Record<number, string> = {
-  0: '#ebedf0', // No activity
+  0: 'var(--c-surface-sunken)', // No activity
   1: '#9be9a8', // Low
   2: '#40c463', // Medium
   3: '#30a14e', // High
   4: '#216e39', // Very high
 };
 
-const MONTH_NAMES = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
+const MONTH_KEYS = [
+  'jan',
+  'feb',
+  'mar',
+  'apr',
+  'may',
+  'jun',
+  'jul',
+  'aug',
+  'sep',
+  'oct',
+  'nov',
+  'dec',
 ];
 
 export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
   heatmap,
   loading = false,
 }) => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
 
   // Nhóm các ngày thành các tuần (mỗi tuần 7 ngày: Sun -> Sat)
@@ -74,7 +77,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         if (m !== lastMonth && (labels.length === 0 || wIndex - labels[labels.length - 1].weekIndex >= 3)) {
           labels.push({
             weekIndex: wIndex,
-            monthName: MONTH_NAMES[m],
+            monthName: t(`heatmap.months.${MONTH_KEYS[m]}`),
           });
           lastMonth = m;
         }
@@ -82,11 +85,11 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
     });
 
     return { weeks: weeksList, monthLabels: labels };
-  }, [heatmap]);
+  }, [heatmap, t]);
 
   const formatDateTooltip = (item: HeatmapDayItem) => {
     const d = new Date(item.date);
-    const dateFormatted = d.toLocaleDateString('en-US', {
+    const dateFormatted = d.toLocaleDateString(getNumberLocale(), {
       weekday: 'short',
       month: 'short',
       day: 'numeric',
@@ -94,20 +97,18 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
     });
 
     if (item.count === 0) {
-      return `${dateFormatted}: No study activity recorded`;
+      return `${dateFormatted}: ${t('heatmap.noActivity')}`;
     }
 
     const parts: string[] = [];
     if (item.lessonCount > 0) {
-      parts.push(`${item.lessonCount} ${item.lessonCount === 1 ? 'lesson' : 'lessons'}`);
+      parts.push(t('heatmap.lessonCount', { count: item.lessonCount }));
     }
     if (item.quizCount > 0) {
-      parts.push(`${item.quizCount} ${item.quizCount === 1 ? 'quiz' : 'quizzes'}`);
+      parts.push(t('heatmap.quizCount', { count: item.quizCount }));
     }
 
-    return `${dateFormatted}: ${item.count} ${
-      item.count === 1 ? 'activity' : 'activities'
-    } (${parts.join(', ')})`;
+    return `${dateFormatted}: ${t('heatmap.activityCount', { count: item.count })} (${parts.join(', ')})`;
   };
 
   if (loading || !heatmap) {
@@ -117,7 +118,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           marginBottom: 20,
         }}
         styles={{ body: { padding: '20px 24px' } }}
@@ -133,7 +134,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
       style={{
         borderRadius: 8,
         borderColor: token.colorBorder,
-        boxShadow: '1px 1px 0px 0px #262626',
+        boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         backgroundColor: token.colorBgContainer,
         marginBottom: 20,
         width: '100%',
@@ -152,13 +153,13 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CalendarOutlined style={{ fontSize: 18, color: '#15803d' }} />
+          <CalendarIcon style={{ fontSize: 18, color: 'var(--c-success-text)' }} />
           <div>
             <Title level={5} style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
-              Learning Activity Heatmap
+              {t('heatmap.title')}
             </Title>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Track your daily study consistency over the past 4 months
+              {t('heatmap.subtitle')}
             </Text>
           </div>
         </div>
@@ -169,15 +170,15 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              backgroundColor: '#f0fdf4',
-              border: '1px solid #bbf7d0',
+              backgroundColor: 'var(--c-success-bg)',
+              border: '1px solid var(--c-success-border)',
               padding: '4px 12px',
               borderRadius: 9999,
             }}
           >
-            <FireOutlined style={{ color: '#16a34a' }} />
-            <Text style={{ fontSize: 12, fontWeight: 600, color: '#166534' }}>
-              {heatmap.totalActiveDays} {heatmap.totalActiveDays === 1 ? 'active day' : 'active days'}
+            <FlameIcon style={{ color: '#16a34a' }} />
+            <Text style={{ fontSize: 12, fontWeight: 600, color: 'var(--c-success-text)' }}>
+              {t('heatmap.activeDays', { count: heatmap.totalActiveDays })}
             </Text>
           </div>
           <div
@@ -185,14 +186,14 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              backgroundColor: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              backgroundColor: 'var(--c-surface-alt)',
+              border: '1px solid var(--c-border)',
               padding: '4px 12px',
               borderRadius: 9999,
             }}
           >
-            <Text style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>
-              {heatmap.totalActivities} {heatmap.totalActivities === 1 ? 'activity' : 'activities'}
+            <Text style={{ fontSize: 12, fontWeight: 600, color: 'var(--c-text-muted)' }}>
+              {t('heatmap.activityCount', { count: heatmap.totalActivities })}
             </Text>
           </div>
         </Space>
@@ -202,6 +203,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
       <div
         style={{
           width: '100%',
+          position: 'relative',
           overflowX: 'auto',
           paddingBottom: 4,
         }}
@@ -226,7 +228,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
                   style={{
                     position: 'absolute',
                     left: `${leftPercent}%`,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 600,
                     color: token.colorTextSecondary,
                   }}
@@ -247,20 +249,20 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
                 justifyContent: 'space-between',
                 width: 24,
                 height: 105,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: 600,
-                color: token.colorTextQuaternary || '#9ca3af',
+                color: 'var(--c-text-subtle)',
                 userSelect: 'none',
                 textAlign: 'right',
                 paddingRight: 4,
               }}
             >
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>Mon</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>{t('heatmap.weekdayMon')}</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>Wed</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>{t('heatmap.weekdayWed')}</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
-              <span style={{ height: 13, lineHeight: '13px' }}>Fri</span>
+              <span style={{ height: 13, lineHeight: '13px' }}>{t('heatmap.weekdayFri')}</span>
               <span style={{ height: 13, lineHeight: '13px' }}></span>
             </div>
 
@@ -334,19 +336,19 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
           marginTop: 14,
           paddingTop: 10,
           borderTop: `1px solid ${token.colorBorderSecondary}`,
-          fontSize: 11,
+          fontSize: 12,
           color: token.colorTextSecondary,
         }}
       >
         <Space size={6}>
-          <InfoCircleOutlined style={{ fontSize: 12 }} />
+          <InfoIcon style={{ fontSize: 12 }} />
           <span>
-            Activities count toward completed video lectures, reading lessons, and quiz submissions
+            {t('heatmap.footnote')}
           </span>
         </Space>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span>Less</span>
+          <span>{t('heatmap.less')}</span>
           {[0, 1, 2, 3, 4].map((lvl) => (
             <div
               key={lvl}
@@ -359,7 +361,7 @@ export const StudentActivityHeatmap: React.FC<StudentActivityHeatmapProps> = ({
               }}
             />
           ))}
-          <span>More</span>
+          <span>{t('heatmap.more')}</span>
         </div>
       </div>
     </Card>

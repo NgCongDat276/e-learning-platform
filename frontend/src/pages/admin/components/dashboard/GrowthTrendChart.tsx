@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Card, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
-import { LineChartOutlined } from '@ant-design/icons';
+import { Card,Skeleton, Space, Tag, Typography, theme } from 'antd';
+import { ChartLineIcon } from "../../../../components/icons";
+import { useTranslation } from 'react-i18next';
 import type {
   AdminOverviewData,
   StatsGranularity,
 } from '../../../../types/admin-stats.types';
 import { formatNumber, formatVnd } from './formatters';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Text, Title } = Typography;
 
@@ -15,11 +17,11 @@ interface GrowthTrendChartProps {
   loading?: boolean;
 }
 
-const GRANULARITY_LABEL: Record<StatsGranularity, string> = {
-  hour: 'Hourly',
-  day: 'Daily',
-  week: 'Weekly',
-  month: 'Monthly',
+const GRANULARITY_LABEL_KEY: Record<StatsGranularity, string> = {
+  hour: 'trend.granularity.hour',
+  day: 'trend.granularity.day',
+  week: 'trend.granularity.week',
+  month: 'trend.granularity.month',
 };
 
 export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
@@ -27,6 +29,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
   granularity = 'day',
   loading,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
@@ -64,8 +67,8 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
     <Card
       style={{
         borderRadius: 8,
-        border: '1px solid #262626',
-        boxShadow: '2px 2px 0px 0px #262626',
+        border: '1px solid var(--c-text)',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         height: '100%',
       }}
       styles={{ body: { padding: 20 } }}
@@ -82,25 +85,25 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
       >
         <div>
           <Space size={8}>
-            <LineChartOutlined style={{ fontSize: 16, color: token.colorText }} />
+            <ChartLineIcon style={{ fontSize: 16, color: token.colorText }} />
             <Title level={5} style={{ margin: 0 }}>
-              Growth Trend
+              {t('trend.title')}
             </Title>
             <Tag
               style={{
                 borderRadius: 9999,
-                border: '1px solid #262626',
-                backgroundColor: '#fcfff7',
-                color: '#262626',
+                border: '1px solid var(--c-text)',
+                backgroundColor: 'var(--c-layout)',
+                color: 'var(--c-text)',
                 fontWeight: 500,
               }}
             >
-              {GRANULARITY_LABEL[granularity]}
+              {t(GRANULARITY_LABEL_KEY[granularity])}
             </Tag>
           </Space>
           <div>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              New enrollments vs. new users over time
+              {t('trend.subtitle')}
             </Text>
           </div>
         </div>
@@ -116,7 +119,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 backgroundColor: token.colorInfo,
               }}
             />
-            <Text style={{ fontSize: 12 }}>New Enrollments</Text>
+            <Text style={{ fontSize: 12 }}>{t('trend.newEnrollments')}</Text>
           </Space>
           <Space size={6}>
             <span
@@ -128,7 +131,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 backgroundColor: token.colorSuccess,
               }}
             />
-            <Text style={{ fontSize: 12 }}>New Users</Text>
+            <Text style={{ fontSize: 12 }}>{t('trend.newUsers')}</Text>
           </Space>
         </Space>
       </div>
@@ -136,7 +139,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : trend.length === 0 ? (
-        <Empty description="No data available for the selected range" />
+        <EmptyState icon={<ChartLineIcon />} description={t('trend.empty')} />
       ) : (
         <div style={{ position: 'relative' }}>
           <svg
@@ -194,7 +197,7 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 y1={pad.top}
                 x2={getX(hoverIdx)}
                 y2={pad.top + plotH}
-                stroke="#262626"
+                stroke="var(--c-text)"
                 strokeDasharray="3 3"
                 strokeOpacity={0.4}
               />
@@ -249,8 +252,8 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
                 marginTop: 8,
                 padding: '8px 12px',
                 borderRadius: 6,
-                backgroundColor: '#fcfff7',
-                border: '1px solid #262626',
+                backgroundColor: 'var(--c-layout)',
+                border: '1px solid var(--c-text)',
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: 16,
@@ -259,13 +262,13 @@ export const GrowthTrendChart: React.FC<GrowthTrendChartProps> = ({
             >
               <Text strong>{hovered.label}</Text>
               <Text style={{ color: token.colorInfo }}>
-                Enrollments: <strong>{formatNumber(hovered.newEnrollments)}</strong>
+                {t('trend.enrollments')}: <strong>{formatNumber(hovered.newEnrollments)}</strong>
               </Text>
               <Text style={{ color: token.colorSuccess }}>
-                New Users: <strong>{formatNumber(hovered.newUsers)}</strong>
+                {t('trend.newUsers')}: <strong>{formatNumber(hovered.newUsers)}</strong>
               </Text>
               <Text>
-                Est. Revenue: <strong>{formatVnd(hovered.estimatedRevenue)}</strong>
+                {t('trend.estimatedRevenue')}: <strong>{formatVnd(hovered.estimatedRevenue)}</strong>
               </Text>
             </div>
           )}

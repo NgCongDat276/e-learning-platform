@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Table, Tag, Typography, Space, Input, Select, Button, App } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { ReloadOutlined, SyncOutlined } from '@ant-design/icons';
+import { RefreshCwIcon, RotateCwIcon, SearchIcon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import { getAdminOrdersApi } from '../../../../api/revenue.api';
 import { syncOrderWithPayOSApi } from '../../../../api/payment.api';
 import type { OrderStatus } from '../../../../types/payment.types';
@@ -10,18 +12,18 @@ import type { AdminOrderItem } from '../../../../types/revenue.types';
 
 const { Text } = Typography;
 
-const ORDER_STATUS_TAG: Record<OrderStatus, { color: string; label: string }> = {
-  pending: { color: 'warning', label: 'Pending' },
-  paid: { color: 'success', label: 'Paid' },
-  cancelled: { color: 'default', label: 'Cancelled' },
-  expired: { color: 'error', label: 'Expired' },
-  refunded: { color: 'purple', label: 'Refunded' },
+const ORDER_STATUS_TAG: Record<OrderStatus, { color: string; labelKey: string }> = {
+  pending: { color: 'warning', labelKey: 'orders.status.pending' },
+  paid: { color: 'success', labelKey: 'orders.status.paid' },
+  cancelled: { color: 'default', labelKey: 'orders.status.cancelled' },
+  expired: { color: 'error', labelKey: 'orders.status.expired' },
+  refunded: { color: 'purple', labelKey: 'orders.status.refunded' },
 };
 
-const SOURCE_LABEL: Record<string, string> = {
-  global: 'Global',
-  lecturer: 'Lecturer',
-  course: 'Course',
+const SOURCE_LABEL_KEY: Record<string, string> = {
+  global: 'orders.source.global',
+  lecturer: 'orders.source.lecturer',
+  course: 'orders.source.course',
 };
 
 interface AdminOrdersTabProps {
@@ -31,6 +33,7 @@ interface AdminOrdersTabProps {
 export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
   onOrderSynced,
 }) => {
+  const { t } = useTranslation('adminFinance');
   const { message } = App.useApp();
   const [orders, setOrders] = useState<AdminOrderItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -55,12 +58,12 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           setTotal(res.pagination?.total || res.data.length);
         }
       } catch {
-        message.error('Failed to load orders');
+        message.error(t('orders.loadError'));
       } finally {
         setLoading(false);
       }
     },
-    [page, status, search, message]
+    [page, status, search, message, t]
   );
 
   useEffect(() => {
@@ -78,7 +81,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
           setTotal(res.pagination?.total || res.data.length);
         }
       } catch {
-        if (!ignore) message.error('Failed to load orders');
+        if (!ignore) message.error(t('orders.loadError'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -87,7 +90,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
     return () => {
       ignore = true;
     };
-  }, [page, status, search, message]);
+  }, [page, status, search, message, t]);
 
   const handleSync = async (orderCode: number) => {
     setSyncingCode(orderCode);
@@ -95,7 +98,10 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       const res = await syncOrderWithPayOSApi(orderCode);
       if (res.success && res.data) {
         message.success(
-          `Order #${orderCode} synced: ${res.data.status.toUpperCase()}`
+          t('orders.syncSuccess', {
+            orderCode,
+            status: t(ORDER_STATUS_TAG[res.data.status].labelKey),
+          })
         );
         await fetchOrders();
         if (res.data.status === 'paid' && onOrderSynced) {
@@ -106,34 +112,34 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to sync with PayOS');
+        message.error(t('orders.syncError'));
       }
     } finally {
       setSyncingCode(null);
     }
   };
 
-  const formatVnd = (v: number) => `${v.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (v: number) => `${v.toLocaleString(getNumberLocale())} ₫`;
 
   const columns: ColumnsType<AdminOrderItem> = [
     {
-      title: 'Order ID',
+      title: t('orders.columns.orderId'),
       dataIndex: 'orderCode',
       render: (c: number) => <Text strong>#{c}</Text>,
     },
     {
-      title: 'Course & Lecturer',
+      title: t('orders.columns.courseAndLecturer'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>{r.course.title}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Lecturer: {r.lecturer.fullName}
+            {t('orders.lecturer')}: {r.lecturer.fullName}
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Student',
+      title: t('orders.columns.student'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text>{r.buyer.fullName}</Text>
@@ -144,60 +150,62 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       ),
     },
     {
-      title: 'Amount (GMV)',
+      title: t('orders.columns.amount'),
       dataIndex: 'grossAmount',
       align: 'right',
       render: (v: number) => <Text strong>{formatVnd(v)}</Text>,
     },
     {
-      title: 'Revenue Split (Admin / Lecturer)',
+      title: t('orders.columns.revenueSplit'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text style={{ fontSize: 12 }}>
-            Admin ({r.platformFeeRate}%):{' '}
-            <Text strong style={{ color: '#2563eb' }}>
+            {t('orders.admin', { rate: r.platformFeeRate })}:{' '}
+            <Text strong style={{ color: 'var(--c-info-text)' }}>
               {formatVnd(r.platformFeeAmount)}
             </Text>
           </Text>
           <Text style={{ fontSize: 12 }}>
-            Lecturer: <Text strong style={{ color: '#059669' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
-            <Tag style={{ borderRadius: 9999, fontSize: 10 }}>
-              {SOURCE_LABEL[r.commissionSource] || r.commissionSource}
+            {t('orders.lecturer')}: <Text strong style={{ color: 'var(--c-success-text)' }}>{formatVnd(r.lecturerNetAmount)}</Text>{' '}
+            <Tag style={{ borderRadius: 9999, fontSize: 12 }}>
+              {SOURCE_LABEL_KEY[r.commissionSource]
+                ? t(SOURCE_LABEL_KEY[r.commissionSource])
+                : r.commissionSource}
             </Tag>
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Status',
+      title: t('orders.columns.status'),
       dataIndex: 'status',
       render: (st: OrderStatus) => {
         const cfg = ORDER_STATUS_TAG[st];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Timestamp',
+      title: t('orders.columns.timestamp'),
       render: (_, r) =>
-        new Date(r.paidAt || r.createdAt).toLocaleString('en-GB'),
+        new Date(r.paidAt || r.createdAt).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Reconciliation',
+      title: t('orders.columns.reconciliation'),
       align: 'right',
       render: (_, r) =>
         r.status === 'pending' || r.status === 'expired' ? (
           <Button
             size="small"
-            icon={<SyncOutlined spin={syncingCode === r.orderCode} />}
+            icon={<RefreshCwIcon spin={syncingCode === r.orderCode} />}
             loading={syncingCode === r.orderCode}
             onClick={() => void handleSync(r.orderCode)}
             style={{ borderRadius: 4 }}
           >
-            Sync PayOS
+            {t('orders.syncPayos')}
           </Button>
         ) : (
           <Text type="secondary" style={{ fontSize: 12 }}>
@@ -220,8 +228,10 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
       >
         <Space wrap>
           <Input.Search
+            enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+            aria-label={t('orders.searchPlaceholder')}
             allowClear
-            placeholder="Search order ID, email, course..."
+            placeholder={t('orders.searchPlaceholder')}
             style={{ width: 280 }}
             onSearch={(val) => {
               setSearch(val);
@@ -229,8 +239,9 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
             }}
           />
           <Select
+            aria-label={t('orders.statusFilterPlaceholder')}
             allowClear
-            placeholder="Filter by status"
+            placeholder={t('orders.statusFilterPlaceholder')}
             style={{ width: 170 }}
             value={status}
             onChange={(val) => {
@@ -238,19 +249,19 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
               setPage(1);
             }}
             options={[
-              { value: 'paid', label: 'Paid' },
-              { value: 'pending', label: 'Pending' },
-              { value: 'expired', label: 'Expired' },
-              { value: 'cancelled', label: 'Cancelled' },
+              { value: 'paid', label: t('orders.status.paid') },
+              { value: 'pending', label: t('orders.status.pending') },
+              { value: 'expired', label: t('orders.status.expired') },
+              { value: 'cancelled', label: t('orders.status.cancelled') },
             ]}
           />
         </Space>
         <Button
-          icon={<ReloadOutlined />}
+          icon={<RotateCwIcon />}
           onClick={() => void fetchOrders()}
           style={{ borderRadius: 4 }}
         >
-          Refresh
+          {t('common:actions.refresh')}
         </Button>
       </div>
 

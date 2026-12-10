@@ -12,15 +12,9 @@ import {
   theme,
   App,
 } from 'antd';
-import {
-  DollarOutlined,
-  PercentageOutlined,
-  BankOutlined,
-  RiseOutlined,
-  ReloadOutlined,
-  ShoppingCartOutlined,
-  WalletOutlined,
-} from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import { DollarSignIcon, LandmarkIcon, PercentIcon, RotateCwIcon, ShoppingCartIcon, TrendingUpIcon, WalletIcon } from "../../components/icons";
+import { getNumberLocale } from '../../i18n';
 import { getAdminFinanceSummaryApi } from '../../api/revenue.api';
 import type { AdminFinanceSummary } from '../../types/revenue.types';
 import { AdminOrdersTab } from './components/finance/AdminOrdersTab';
@@ -30,6 +24,7 @@ import { AdminPayoutsTab } from './components/finance/AdminPayoutsTab';
 const { Title, Text } = Typography;
 
 export const AdminFinancePage: React.FC = () => {
+  const { t } = useTranslation('adminFinance');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -43,11 +38,11 @@ export const AdminFinancePage: React.FC = () => {
         setSummary(res.data);
       }
     } catch {
-      message.error('Failed to load finance summary');
+      message.error(t('page.loadError'));
     } finally {
       setLoading(false);
     }
-  }, [message]);
+  }, [message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -58,7 +53,7 @@ export const AdminFinancePage: React.FC = () => {
           setSummary(res.data);
         }
       } catch {
-        if (!ignore) message.error('Failed to load finance summary');
+        if (!ignore) message.error(t('page.loadError'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -67,9 +62,9 @@ export const AdminFinancePage: React.FC = () => {
     return () => {
       ignore = true;
     };
-  }, [message]);
+  }, [message, t]);
 
-  const formatVnd = (v: number) => `${v.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (v: number) => `${v.toLocaleString(getNumberLocale())} ₫`;
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
@@ -98,23 +93,23 @@ export const AdminFinancePage: React.FC = () => {
         }}
       >
         <Space align="center">
-          <DollarOutlined style={{ fontSize: 26 }} />
+          <DollarSignIcon style={{ fontSize: 26 }} />
           <div>
-            <Title level={3} style={{ margin: 0 }}>
-              Finance & Settlement Management
+            <Title level={1} style={{ margin: 0, fontSize: 24 }}>
+              {t('page.title')}
             </Title>
             <Text type="secondary">
-              PayOS revenue, Admin / Lecturer profit sharing settings, and payout approvals
+              {t('page.subtitle')}
             </Text>
           </div>
         </Space>
 
         <Button
-          icon={<ReloadOutlined />}
+          icon={<RotateCwIcon />}
           onClick={() => void fetchSummary()}
           style={{ borderRadius: 4 }}
         >
-          Refresh Data
+          {t('page.refresh')}
         </Button>
       </div>
 
@@ -123,14 +118,16 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <RiseOutlined /> Total Platform GMV
+                <TrendingUpIcon /> {t('cards.gmv')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(summary?.allTime.grossRevenue || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Last 30 days: {formatVnd(summary?.period.grossRevenue || 0)} (
-                {summary?.period.paidOrdersCount || 0} orders)
+                {t('cards.gmvPeriod', {
+                  amount: formatVnd(summary?.period.grossRevenue || 0),
+                  count: summary?.period.paidOrdersCount || 0,
+                })}
               </Text>
             </Space>
           </Card>
@@ -140,13 +137,13 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <DollarOutlined /> Admin Net Profit
+                <DollarSignIcon /> {t('cards.adminProfit')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-info-text)' }}>
                 {formatVnd(summary?.allTime.adminProfit || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Last 30 days: {formatVnd(summary?.period.adminProfit || 0)}
+                {t('cards.last30Days', { amount: formatVnd(summary?.period.adminProfit || 0) })}
               </Text>
             </Space>
           </Card>
@@ -156,13 +153,13 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <WalletOutlined /> Lecturer Earnings
+                <WalletIcon /> {t('cards.lecturerEarnings')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-success-text)' }}>
                 {formatVnd(summary?.allTime.lecturerNet || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Last 30 days: {formatVnd(summary?.period.lecturerNet || 0)}
+                {t('cards.last30Days', { amount: formatVnd(summary?.period.lecturerNet || 0) })}
               </Text>
             </Space>
           </Card>
@@ -172,13 +169,13 @@ export const AdminFinancePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> Pending Payout Requests
+                <LandmarkIcon /> {t('cards.pendingPayouts')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#f59e0b' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-warning-text)' }}>
                 {formatVnd(summary?.pendingPayouts.totalAmount || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {summary?.pendingPayouts.count || 0} requests awaiting transfer
+                {t('cards.pendingPayoutsCount', { count: summary?.pendingPayouts.count || 0 })}
               </Text>
             </Space>
           </Card>
@@ -193,7 +190,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'orders',
               label: (
                 <span>
-                  <ShoppingCartOutlined /> All Orders
+                  <ShoppingCartIcon /> {t('tabs.orders')}
                 </span>
               ),
               children: <AdminOrdersTab onOrderSynced={() => void fetchSummary()} />,
@@ -202,8 +199,8 @@ export const AdminFinancePage: React.FC = () => {
               key: 'payouts',
               label: (
                 <Space size={6}>
-                  <BankOutlined />
-                  <span>Payout Approvals (VietQR)</span>
+                  <LandmarkIcon />
+                  <span>{t('tabs.payouts')}</span>
                   {(summary?.pendingPayouts.count || 0) > 0 && (
                     <Badge count={summary?.pendingPayouts.count} />
                   )}
@@ -215,7 +212,7 @@ export const AdminFinancePage: React.FC = () => {
               key: 'commission',
               label: (
                 <span>
-                  <PercentageOutlined /> Commission Settings
+                  <PercentIcon /> {t('tabs.commission')}
                 </span>
               ),
               children: <CommissionSettingsTab />,

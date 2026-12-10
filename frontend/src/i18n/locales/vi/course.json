@@ -1,0 +1,101 @@
+{
+  "free": "Miễn phí",
+  "chapters_other": "{{count}} chương",
+  "lessons_other": "{{count}} bài học",
+  "enrolled_other": "{{count}} đã đăng ký",
+  "catalog": {
+    "loadFailed": "Không thể tải danh mục khóa học",
+    "kicker": "Danh mục khóa học",
+    "title": "Khám phá khóa học <hl>kỹ thuật</hl>",
+    "subtitle": "Học công nghệ đang dùng thật qua bài tập thực hành, từ giảng viên đã xác minh.",
+    "searchPlaceholder": "Tìm theo tiêu đề hoặc chủ đề...",
+    "allLevels": "Mọi cấp độ",
+    "allPricing": "Mọi mức giá",
+    "freeOnly": "Chỉ miễn phí",
+    "paidOnly": "Chỉ có phí",
+    "sort": {
+      "latest": "Sắp xếp: Mới nhất",
+      "oldest": "Sắp xếp: Cũ nhất",
+      "priceAsc": "Giá: Thấp đến cao",
+      "priceDesc": "Giá: Cao đến thấp"
+    },
+    "resetFilters": "Đặt lại bộ lọc",
+    "showing": "Hiển thị <strong>{{shown}}</strong> / <strong>{{total}}</strong> khóa học",
+    "activeFilters": "Bộ lọc đang dùng",
+    "noResults": {
+      "title": "Không tìm thấy khóa học phù hợp",
+      "hint": "Thử đổi từ khóa, cấp độ hoặc xóa bộ lọc giá."
+    },
+    "clearAllFilters": "Xóa tất cả bộ lọc",
+    "verifiedLecturer": "Giảng viên đã xác minh",
+    "defaultDescription": "Khóa học có bài tập thực hành và dự án hoàn chỉnh.",
+    "courseAuthor": "Tác giả khóa học",
+    "details": "Xem nội dung"
+  },
+  "detail": {
+    "loadFailed": "Không thể tải thông tin khóa học",
+    "selfPaced": "Tự học theo tốc độ riêng",
+    "duration": {
+      "hours": "{{hours}} giờ",
+      "hoursMinutes": "{{hours}} giờ {{minutes}} phút",
+      "minutes": "{{minutes}} phút"
+    },
+    "signInToEnroll": "Đăng nhập để đăng ký khóa học này",
+    "paymentOrderFailed": "Không thể tạo đơn thanh toán. Vui lòng thử lại.",
+    "enrollSuccess": "Đăng ký thành công! Chào mừng bạn.",
+    "enrollFailed": "Không thể đăng ký khóa học. Vui lòng thử lại.",
+    "notFound": {
+      "title": "Không tìm thấy khóa học",
+      "description": "Khóa học này có thể đã bị đổi tên, gỡ bỏ hoặc chưa xuất bản."
+    },
+    "backToCatalog": "Quay lại danh mục",
+    "verifiedLecturer": "Giảng viên đã xác minh",
+    "breadcrumbHome": "Trang chủ",
+    "breadcrumbCourses": "Khóa học",
+    "draftPreview": "Xem trước bản nháp",
+    "slugLabel": "Đường dẫn:",
+    "defaultDescription": "Khóa học có bài tập thực hành và dự án hoàn chỉnh.",
+    "courseInstructor": "Giảng viên khóa học",
+    "stats": {
+      "chapter_other": "chương",
+      "lesson_other": "bài học",
+      "enrolled": "học viên"
+    },
+    "syllabus": {
+      "title": "Nội dung khóa học",
+      "drafting": "Giảng viên đang soạn nội dung.",
+      "chapterLabel": "Chương {{number}}: {{title}}",
+      "minutes_other": "{{count}} phút",
+      "noLessons": "Chương này chưa có bài học nào."
+    },
+    "instructorProfile": "Hồ sơ giảng viên",
+    "leadInstructor": "Giảng viên chính",
+    "specialist": "Chuyên gia về {{expertise}}",
+    "defaultBio": "Giảng viên tâm huyết, xây dựng khóa học sát thực tế.",
+    "enrollment": {
+      "instructorView": "Chế độ giảng viên",
+      "enrolled": "Đã đăng ký",
+      "percentCompleted": "Hoàn thành {{percent}}%",
+      "lessonsCompleted": "Đã hoàn thành {{completed}}/{{total}} bài học"
+    },
+    "pricing": {
+      "oneTime": "Thanh toán một lần · Truy cập trọn đời",
+      "payos": "PayOS · Thanh toán nhanh qua VietQR"
+    },
+    "cta": {
+      "enterClassroom": "Vào lớp học (Giảng viên)",
+      "review": "Ôn lại khóa học",
+      "continue": "Tiếp tục học",
+      "signInToBuy": "Đăng nhập để mua · {{price}}",
+      "buy": "Mua khóa học · {{price}}",
+      "signInToEnrollFree": "Đăng nhập để đăng ký miễn phí",
+      "enrollFree": "Đăng ký học miễn phí"
+    },
+    "checklist": {
+      "lifetimeAccess": "Truy cập trọn đời tất cả bài học",
+      "exercises": "Bài tập thực hành và mã mẫu",
+      "record": "Ghi nhận hoàn thành khóa học",
+      "selfPaced": "Học theo tốc độ riêng trên mọi thiết bị"
+    }
+  }
+}

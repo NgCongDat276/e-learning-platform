@@ -1,14 +1,8 @@
 import React from 'react';
 import { Card, Typography, Progress, Button, Tag, Space, Skeleton, theme } from 'antd';
-import {
-  PlayCircleOutlined,
-  PlayCircleFilled,
-  RightOutlined,
-  BookOutlined,
-  QuestionCircleOutlined,
-  ClockCircleOutlined,
-} from '@ant-design/icons';
+import { BookIcon, ChevronRightIcon, CircleHelpIcon, CirclePlayFilledIcon, CirclePlayIcon, ClockIcon } from "../../../components/icons";
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { QuickResumeLastLesson } from '../../../types/enrollment.types';
 
 const { Title, Text } = Typography;
@@ -29,6 +23,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
   lastLesson,
   loading = false,
 }) => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
   const navigate = useNavigate();
 
@@ -39,7 +34,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           marginBottom: 24,
         }}
         styles={{ body: { padding: '18px 24px' } }}
@@ -57,11 +52,11 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
   const renderLessonTypeIcon = (type: string) => {
     switch (type) {
       case 'video':
-        return <PlayCircleOutlined style={{ color: '#2563eb' }} />;
+        return <CirclePlayIcon style={{ color: 'var(--c-info-text)' }} />;
       case 'quiz':
-        return <QuestionCircleOutlined style={{ color: '#7c3aed' }} />;
+        return <CircleHelpIcon style={{ color: '#7c3aed' }} />;
       default:
-        return <BookOutlined style={{ color: '#16a34a' }} />;
+        return <BookIcon style={{ color: '#16a34a' }} />;
     }
   };
 
@@ -74,8 +69,8 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
       style={{
         borderRadius: 8,
         borderColor: token.colorBorder,
-        boxShadow: '2px 2px 0px 0px #262626',
-        backgroundColor: '#f8fafc',
+        boxShadow: '2px 2px 0px 0px var(--c-shadow)',
+        backgroundColor: 'var(--c-surface-alt)',
         marginBottom: 24,
         position: 'relative',
         overflow: 'hidden',
@@ -100,8 +95,8 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               height: 56,
               borderRadius: 6,
               overflow: 'hidden',
-              backgroundColor: '#e2e8f0',
-              border: '1px solid #cbd5e1',
+              backgroundColor: 'var(--c-surface-sunken)',
+              border: '1px solid var(--c-border)',
               flexShrink: 0,
               position: 'relative',
               display: 'flex',
@@ -116,7 +111,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             ) : (
-              <BookOutlined style={{ fontSize: 24, color: '#64748b' }} />
+              <BookIcon style={{ fontSize: 24, color: 'var(--c-text-subtle)' }} />
             )}
             <div
               style={{
@@ -126,7 +121,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 backgroundColor: 'rgba(0, 0, 0, 0.75)',
                 color: '#fff',
                 borderRadius: 3,
-                fontSize: 10,
+                fontSize: 12,
                 padding: '1px 4px',
                 display: 'flex',
                 alignItems: 'center',
@@ -144,20 +139,20 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0.5,
                   textTransform: 'uppercase',
-                  backgroundColor: '#dcfff1',
-                  color: '#065f46',
-                  border: '1px solid #7ee2b8',
+                  backgroundColor: 'var(--c-success-bg)',
+                  color: 'var(--c-success-text)',
+                  border: '1px solid var(--c-success-border)',
                   margin: 0,
                 }}
               >
                 {lastLesson.isCompleted
-                  ? 'COURSE COMPLETED'
+                  ? t('quickResume.courseCompleted')
                   : lastLesson.isNextLesson
-                  ? 'UP NEXT'
-                  : 'IN PROGRESS'}
+                  ? t('quickResume.upNext')
+                  : t('quickResume.inProgress')}
               </Tag>
               <Text type="secondary" style={{ fontSize: 12 }} ellipsis>
                 {lastLesson.courseTitle}
@@ -184,9 +179,9 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               </Text>
               {hasWatched && (
                 <Space size={4}>
-                  <ClockCircleOutlined style={{ fontSize: 11, color: token.colorTextSecondary }} />
-                  <Text type="secondary" style={{ fontSize: 11 }}>
-                    Paused at: {formatSeconds(lastLesson.lastWatchedPosition)}
+                  <ClockIcon style={{ fontSize: 12, color: token.colorTextSecondary }} />
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {t('quickResume.pausedAt', { time: formatSeconds(lastLesson.lastWatchedPosition) })}
                   </Text>
                 </Space>
               )}
@@ -209,11 +204,11 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: 11,
+                fontSize: 12,
                 marginBottom: 2,
               }}
             >
-              <Text type="secondary">Course Progress</Text>
+              <Text type="secondary">{t('quickResume.courseProgress')}</Text>
               <Text strong>{lastLesson.progressPercent}%</Text>
             </div>
             <Progress
@@ -221,7 +216,7 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               showInfo={false}
               size="small"
               strokeColor="#10b981"
-              trailColor="#e2e8f0"
+              trailColor="var(--c-border)"
             />
           </div>
 
@@ -229,16 +224,16 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
           <Button
             type="primary"
             size="large"
-            icon={<PlayCircleFilled style={{ color: '#262626' }} />}
+            icon={<CirclePlayFilledIcon style={{ color: 'var(--c-ink-fixed)' }} />}
             onClick={() => navigate(lastLesson.resumeUrl)}
             style={{
               backgroundColor: '#a3e635', // Primary CTA Lime Sprint
-              borderColor: '#262626',
-              color: '#262626', // STRICT RULE: MUST BE DARK/INK, NEVER WHITE
+              borderColor: 'var(--c-text)',
+              color: 'var(--c-ink-fixed)', // STRICT RULE: MUST BE DARK/INK, NEVER WHITE
               fontWeight: 700,
               fontSize: 14,
               borderRadius: 4,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               height: 40,
               padding: '0 20px',
               display: 'inline-flex',
@@ -246,8 +241,8 @@ export const StudentQuickResumeBanner: React.FC<StudentQuickResumeBannerProps> =
               gap: 8,
             }}
           >
-            {lastLesson.isCompleted ? 'Review Lesson' : 'Resume Learning'}
-            <RightOutlined style={{ fontSize: 12 }} />
+            {lastLesson.isCompleted ? t('quickResume.reviewLesson') : t('quickResume.resumeLearning')}
+            <ChevronRightIcon style={{ fontSize: 12 }} />
           </Button>
         </div>
       </div>

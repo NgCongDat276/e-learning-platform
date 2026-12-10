@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { App, Button, Empty, Skeleton, Space, Tag, Typography, theme } from 'antd';
-import { CommentOutlined, DownOutlined } from '@ant-design/icons';
+import { App, Button,Skeleton, Space, Tag, Typography, theme } from 'antd';
+import { ChevronDownIcon, MessageCircleIcon } from "../../../../components/icons";
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../context/useAuth';
 import { useSocket } from '../../../../context/useSocket';
 import {
@@ -12,6 +13,7 @@ import {
 import type { LessonCommentItem } from '../../../../types/comment.types';
 import { CommentComposer } from './CommentComposer';
 import { CommentItem } from './CommentItem';
+import { EmptyState } from "../../../../components/EmptyState";
 
 const { Title, Text } = Typography;
 
@@ -24,6 +26,7 @@ const PAGE_LIMIT = 15;
 export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
   lessonId,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const { user } = useAuth();
@@ -60,13 +63,13 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
           setTotalPages(res.pagination?.totalPages ?? 1);
         }
       } catch {
-        message.error('Failed to load lesson discussions');
+        message.error(t('comments.loadError'));
       } finally {
         setLoading(false);
         setLoadingMore(false);
       }
     },
-    [lessonId, message]
+    [lessonId, message, t]
   );
 
   // Reset & reload whenever lessonId changes
@@ -220,12 +223,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await createLessonCommentApi(lessonId, { content });
       if (res.success && res.data) {
         applyCreatedComment(res.data);
-        message.success('Comment posted');
+        message.success(t('comments.posted'));
         return true;
       }
       return false;
     } catch {
-      message.error('Failed to post comment');
+      message.error(t('comments.postError'));
       return false;
     } finally {
       setPostingRoot(false);
@@ -245,12 +248,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
 
       if (res.success && res.data) {
         applyCreatedComment(res.data);
-        message.success('Reply posted');
+        message.success(t('comments.replyPosted'));
         return true;
       }
       return false;
     } catch {
-      message.error('Failed to post reply');
+      message.error(t('comments.replyError'));
       return false;
     }
   };
@@ -264,12 +267,12 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await updateCommentApi(commentId, { content });
       if (res.success && res.data) {
         applyUpdatedComment(res.data);
-        message.success('Comment updated');
+        message.success(t('comments.updated'));
         return true;
       }
       return false;
     } catch {
-      message.error('Failed to update comment');
+      message.error(t('comments.updateError'));
       return false;
     }
   };
@@ -280,10 +283,10 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
       const res = await deleteCommentApi(commentId);
       if (res.success) {
         applyDeletedComment(commentId);
-        message.success('Comment deleted');
+        message.success(t('comments.deleted'));
       }
     } catch {
-      message.error('Failed to delete comment');
+      message.error(t('comments.deleteError'));
     }
   };
 
@@ -294,7 +297,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         padding: '28px 32px',
         borderRadius: 8,
         border: `1px solid ${token.colorBorder}`,
-        boxShadow: '1px 1px 0px 0px #262626',
+        boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         marginTop: 28,
       }}
     >
@@ -312,7 +315,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         }}
       >
         <Space size={10} align="center">
-          <CommentOutlined
+          <MessageCircleIcon
             style={{
               fontSize: 20,
               color: token.colorText,
@@ -327,7 +330,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
               color: token.colorText,
             }}
           >
-            Lesson Discussion & Q&A
+            {t('comments.title')}
           </Title>
           <Tag
             style={{
@@ -336,7 +339,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
               fontWeight: 700,
               fontSize: 12,
               padding: '1px 10px',
-              backgroundColor: '#f5f5f4',
+              backgroundColor: 'var(--c-surface-alt)',
               borderColor: token.colorBorder,
               color: token.colorText,
             }}
@@ -346,7 +349,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         </Space>
 
         <Text type="secondary" style={{ fontSize: 13 }}>
-          Have a question about this lesson? Discuss with your instructor and peers.
+          {t('comments.subtitle')}
         </Text>
       </div>
 
@@ -360,8 +363,8 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         <CommentComposer
           userAvatar={user?.avatar_url}
           userName={user?.full_name}
-          placeholder="Ask a question, share a tip, or discuss key takeaways from this lesson..."
-          submitLabel="Post Comment"
+          placeholder={t('comments.rootPlaceholder')}
+          submitLabel={t('comments.postComment')}
           submitting={postingRoot}
           onSubmit={handleCreateRootComment}
         />
@@ -375,11 +378,10 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
         </div>
       ) : comments.length === 0 ? (
         <div style={{ padding: '36px 16px 20px 16px' }}>
-          <Empty
-            image={Empty.PRESENTED_IMAGE_SIMPLE}
+          <EmptyState icon={<MessageCircleIcon />}
             description={
               <Text type="secondary" style={{ fontSize: 14 }}>
-                No questions or comments for this lesson yet. Be the first to start the discussion!
+                {t('comments.empty')}
               </Text>
             }
           />
@@ -405,7 +407,7 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
           {page < totalPages && (
             <div style={{ textAlign: 'center', marginTop: 20 }}>
               <Button
-                icon={<DownOutlined />}
+                icon={<ChevronDownIcon />}
                 loading={loadingMore}
                 onClick={() => void fetchComments(page + 1, true)}
                 style={{
@@ -413,10 +415,10 @@ export const LessonCommentsSection: React.FC<LessonCommentsSectionProps> = ({
                   fontWeight: 600,
                   borderColor: token.colorText,
                   color: token.colorText,
-                  boxShadow: '1px 1px 0px 0px #262626',
+                  boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                 }}
               >
-                Load More Discussions
+                {t('comments.loadMore')}
               </Button>
             </div>
           )}

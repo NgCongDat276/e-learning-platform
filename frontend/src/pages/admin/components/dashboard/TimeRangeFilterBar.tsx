@@ -1,7 +1,8 @@
 import React from 'react';
 import { Button, DatePicker, Space, Typography, theme } from 'antd';
-import { CalendarOutlined, ReloadOutlined } from '@ant-design/icons';
+import { CalendarIcon, RotateCwIcon } from "../../../../components/icons";
 import dayjs, { Dayjs } from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
@@ -17,10 +18,10 @@ interface TimeRangeFilterBarProps {
   onRefresh: () => void;
 }
 
-const PRESETS: Array<{ key: Exclude<PresetKey, 'custom'>; label: string }> = [
-  { key: '1d', label: '1 Day' },
-  { key: '7d', label: '7 Days' },
-  { key: '30d', label: '30 Days' },
+const PRESETS: Array<{ key: Exclude<PresetKey, 'custom'>; labelKey: string }> = [
+  { key: '1d', labelKey: 'timeRange.presets.1d' },
+  { key: '7d', labelKey: 'timeRange.presets.7d' },
+  { key: '30d', labelKey: 'timeRange.presets.30d' },
 ];
 
 export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
@@ -31,6 +32,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
   onChangeRange,
   onRefresh,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
 
   return (
@@ -54,12 +56,12 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
               style={{
                 borderRadius: 4,
                 fontWeight: isActive ? 600 : 500,
-                borderColor: isActive ? '#262626' : token.colorBorder,
-                color: '#262626',
-                boxShadow: isActive ? '2px 2px 0px 0px #262626' : 'none',
+                borderColor: isActive ? 'var(--c-text)' : token.colorBorder,
+                color: isActive ? 'var(--c-ink-fixed)' : 'var(--c-text)',
+                boxShadow: isActive ? '2px 2px 0px 0px var(--c-shadow)' : 'none',
               }}
             >
-              {preset.label}
+              {t(preset.labelKey)}
             </Button>
           );
         })}
@@ -69,7 +71,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
         value={range}
         allowClear={false}
         format="DD/MM/YYYY"
-        suffixIcon={<CalendarOutlined />}
+        suffixIcon={<CalendarIcon />}
         disabledDate={(current) => current && current > dayjs().endOf('day')}
         onChange={(dates) => {
           if (dates && dates[0] && dates[1]) {
@@ -83,7 +85,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
       />
 
       <Button
-        icon={<ReloadOutlined spin={loading} />}
+        icon={<RotateCwIcon spin={loading} />}
         onClick={onRefresh}
         style={{
           borderRadius: 4,
@@ -91,7 +93,7 @@ export const TimeRangeFilterBar: React.FC<TimeRangeFilterBarProps> = ({
           color: token.colorText,
         }}
       >
-        <Text style={{ fontSize: 13 }}>Refresh</Text>
+        <Text style={{ fontSize: 13 }}>{t('timeRange.refresh')}</Text>
       </Button>
     </div>
   );

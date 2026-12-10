@@ -17,7 +17,8 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
 
     const socketInstance = io(SOCKET_URL, {
-      auth: { token },
+      // Đọc token mới nhất mỗi lần (tự) kết nối lại, vì access token có thể đã được làm mới
+      auth: (cb) => cb({ token: localStorage.getItem('accessToken') }),
       withCredentials: true,
       transports: ['websocket', 'polling'],
     });

@@ -9,35 +9,36 @@ import {
   Button,
   Tag,
   Pagination,
-  Empty,
-  Skeleton,
   Avatar,
   Space,
   theme,
   App,
 } from 'antd';
-import {
-  SearchOutlined,
-  BookOutlined,
-  UserOutlined,
-  ArrowRightOutlined,
-  ReloadOutlined,
-  FilterOutlined,
-} from '@ant-design/icons';
+import { ArrowRightIcon, BookIcon, BookOpenIcon, FilterIcon, RotateCwIcon, SearchIcon, SearchXIcon, UserIcon } from "../../components/icons";
+import { staggerStyle } from "../../components/Reveal";
 import { Link, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
 import { getCoursesListApi } from '../../api/course.api';
+import { getDegreeLabel } from '../../constants/degree-labels';
+import { getNumberLocale } from '../../i18n';
 import type {
   Course,
   CourseLevel,
   CoursesListQuery,
 } from '../../types/course.types';
+import { EmptyState } from "../../components/EmptyState";
+import { LearningStreakBanner } from './components/LearningStreakBanner';
+import { PageMascot } from '../../components/PageMascot';
+import { CourseCardSkeleton } from '../../components/skeleton/CourseCardSkeleton';
+import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
 
 export const CourseCatalogPage: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('course');
   const { message } = App.useApp();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -107,13 +108,13 @@ export const CourseCatalogPage: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Failed to load courses catalog');
+          message.error(t('catalog.loadFailed'));
         }
       } finally {
         setLoading(false);
       }
     },
-    [pageSize, message]
+    [pageSize, message, t]
   );
 
   // Sync state to URL and fetch
@@ -159,11 +160,11 @@ export const CourseCatalogPage: React.FC = () => {
 
   const formatPrice = (price: number | string | undefined) => {
     if (price === undefined || price === null || price === 0 || price === '0') {
-      return 'Free';
+      return t('free');
     }
     const num = Number(price);
     if (isNaN(num)) return String(price);
-    return `${num.toLocaleString('vi-VN')} ₫`;
+    return `${num.toLocaleString(getNumberLocale())} ₫`;
   };
 
   // Filter client-side for priceType (if chosen)
@@ -180,30 +181,30 @@ export const CourseCatalogPage: React.FC = () => {
         return (
           <Tag
             style={{
-              backgroundColor: '#fee2e2',
-              color: '#991b1b',
-              border: '1px solid #fca5a5',
+              backgroundColor: 'var(--c-danger-bg)',
+              color: 'var(--c-danger-text)',
+              border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
             }}
           >
-            Advanced
+            {t('common:level.advanced')}
           </Tag>
         );
       case 'intermediate':
         return (
           <Tag
             style={{
-              backgroundColor: '#fef3c7',
-              color: '#92400e',
-              border: '1px solid #fcd34d',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
+              border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
             }}
           >
-            Intermediate
+            {t('common:level.intermediate')}
           </Tag>
         );
       case 'beginner':
@@ -211,15 +212,15 @@ export const CourseCatalogPage: React.FC = () => {
         return (
           <Tag
             style={{
-              backgroundColor: '#dcfff1',
-              color: '#065f46',
-              border: '1px solid #7ee2b8',
+              backgroundColor: 'var(--c-success-bg)',
+              color: 'var(--c-success-text)',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
             }}
           >
-            Beginner
+            {t('common:level.beginner')}
           </Tag>
         );
     }
@@ -227,17 +228,20 @@ export const CourseCatalogPage: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: 48 }}>
+      <LearningStreakBanner />
       {/* 1. Header Banner */}
       <div
         style={{
+          position: 'relative',
           marginBottom: 32,
           padding: '28px 32px',
           backgroundColor: token.colorBgContainer,
           borderRadius: 8,
           border: `1px solid ${token.colorBorder}`,
-          boxShadow: '1px 1px 0px 0px #262626',
+          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
         }}
       >
+        <PageMascot />
         <Space direction="vertical" size="small" style={{ width: '100%' }}>
           <Tag
             style={{
@@ -246,23 +250,23 @@ export const CourseCatalogPage: React.FC = () => {
               borderColor: token.colorBorder,
               borderRadius: 9999,
               fontWeight: 700,
-              fontSize: 11,
+              fontSize: 12,
               textTransform: 'uppercase',
               letterSpacing: 0.5,
               padding: '2px 10px',
             }}
           >
-            Curriculum Directory
+            <BookOpenIcon style={{ marginRight: 4 }} />
+            {t('catalog.kicker')}
           </Tag>
-          <Title level={2} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
-            Explore Verified Engineering Courses
+          <Title level={1} style={{ margin: '4px 0 0 0', letterSpacing: -0.6 }}>
+            <Trans i18nKey="catalog.title" ns="course" components={{ hl: <mark className="hl-block hl-block-sm" /> }} />
           </Title>
           <Paragraph
             type="secondary"
             style={{ fontSize: 15, margin: 0, maxWidth: 680, lineHeight: 1.5 }}
           >
-            Master production-grade stacks with rigorous vertical curricula, architectural
-            deep-dives, and hands-on exercises built by certified practitioners.
+            {t('catalog.subtitle')}
           </Paragraph>
         </Space>
       </div>
@@ -281,9 +285,10 @@ export const CourseCatalogPage: React.FC = () => {
           {/* Keyword Search */}
           <Col xs={24} md={10} lg={8}>
             <Input
+              aria-label={t('catalog.searchPlaceholder')}
               size="middle"
-              prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
-              placeholder="Search by title or topic..."
+              prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
+              placeholder={t('catalog.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onPressEnter={() => triggerSearch(1, searchTerm, selectedLevel, selectedSort)}
@@ -295,6 +300,7 @@ export const CourseCatalogPage: React.FC = () => {
           {/* Level Filter */}
           <Col xs={12} sm={8} md={5} lg={4}>
             <Select
+              aria-label={t('common:filters.level')}
               style={{ width: '100%', borderRadius: 4 }}
               value={selectedLevel}
               onChange={(val) => {
@@ -302,29 +308,31 @@ export const CourseCatalogPage: React.FC = () => {
                 triggerSearch(1, searchTerm, val, selectedSort);
               }}
             >
-              <Option value="all">All Levels</Option>
-              <Option value="beginner">Beginner</Option>
-              <Option value="intermediate">Intermediate</Option>
-              <Option value="advanced">Advanced</Option>
+              <Option value="all">{t('catalog.allLevels')}</Option>
+              <Option value="beginner">{t('common:level.beginner')}</Option>
+              <Option value="intermediate">{t('common:level.intermediate')}</Option>
+              <Option value="advanced">{t('common:level.advanced')}</Option>
             </Select>
           </Col>
 
           {/* Price Filter */}
           <Col xs={12} sm={8} md={4} lg={4}>
             <Select
+              aria-label={t('common:filters.price')}
               style={{ width: '100%', borderRadius: 4 }}
               value={priceType}
               onChange={(val) => setPriceType(val)}
             >
-              <Option value="all">All Pricing</Option>
-              <Option value="free">Free Only</Option>
-              <Option value="paid">Paid Only</Option>
+              <Option value="all">{t('catalog.allPricing')}</Option>
+              <Option value="free">{t('catalog.freeOnly')}</Option>
+              <Option value="paid">{t('catalog.paidOnly')}</Option>
             </Select>
           </Col>
 
           {/* Sort Selector */}
           <Col xs={16} sm={8} md={5} lg={5}>
             <Select
+              aria-label={t('common:filters.sort')}
               style={{ width: '100%', borderRadius: 4 }}
               value={selectedSort}
               onChange={(val) => {
@@ -332,10 +340,10 @@ export const CourseCatalogPage: React.FC = () => {
                 triggerSearch(1, searchTerm, selectedLevel, val);
               }}
             >
-              <Option value="latest">Sort: Newest First</Option>
-              <Option value="oldest">Sort: Oldest First</Option>
-              <Option value="price_asc">Price: Low to High</Option>
-              <Option value="price_desc">Price: High to Low</Option>
+              <Option value="latest">{t('catalog.sort.latest')}</Option>
+              <Option value="oldest">{t('catalog.sort.oldest')}</Option>
+              <Option value="price_asc">{t('catalog.sort.priceAsc')}</Option>
+              <Option value="price_desc">{t('catalog.sort.priceDesc')}</Option>
             </Select>
           </Col>
 
@@ -344,23 +352,23 @@ export const CourseCatalogPage: React.FC = () => {
             <Space size="small">
               {/* <Button
                 type="primary"
-                icon={<SearchOutlined />}
+                icon={<SearchIcon />}
                 onClick={() => triggerSearch(1, searchTerm, selectedLevel, selectedSort)}
                 style={{
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
                   fontWeight: 600,
-                  boxShadow: '1px 1px 0px 0px #262626',
+                  boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                   borderRadius: 4,
                 }}
               >
                 Search
               </Button> */}
               <Button
-                icon={<ReloadOutlined />}
+                icon={<RotateCwIcon />}
                 onClick={handleResetFilters}
-                title="Reset Filters"
+                title={t('catalog.resetFilters')}
                 style={{ borderRadius: 4 }}
               />
             </Space>
@@ -380,17 +388,21 @@ export const CourseCatalogPage: React.FC = () => {
           }}
         >
           <Text type="secondary">
-            Showing <Text strong>{displayedCourses.length}</Text> courses (Total available:{' '}
-            <Text strong>{totalCount}</Text>)
+            <Trans
+              i18nKey="catalog.showing"
+              ns="course"
+              values={{ shown: displayedCourses.length, total: totalCount }}
+              components={{ strong: <Text strong /> }}
+            />
           </Text>
           {(searchTerm || selectedLevel !== 'all' || priceType !== 'all') && (
             <Tag
-              icon={<FilterOutlined />}
+              icon={<FilterIcon />}
               closable
               onClose={handleResetFilters}
               style={{ borderRadius: 9999, margin: 0 }}
             >
-              Active Filters Applied
+              {t('catalog.activeFilters')}
             </Tag>
           )}
         </div>
@@ -398,22 +410,15 @@ export const CourseCatalogPage: React.FC = () => {
 
       {/* 3. Courses Grid / Loading / Empty */}
       {loading ? (
-        <Row gutter={[24, 24]}>
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Col xs={24} sm={12} lg={8} key={i}>
-              <Card
-                style={{
-                  borderRadius: 8,
-                  borderColor: token.colorBorder,
-                  backgroundColor: token.colorBgContainer,
-                }}
-              >
-                <Skeleton.Image style={{ width: '100%', height: 160, marginBottom: 16 }} active />
-                <Skeleton active paragraph={{ rows: 3 }} />
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <SkeletonRegion>
+          <Row gutter={[24, 24]}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Col xs={24} sm={12} lg={8} key={i}>
+                <CourseCardSkeleton />
+              </Col>
+            ))}
+          </Row>
+        </SkeletonRegion>
       ) : displayedCourses.length === 0 ? (
         <div
           style={{
@@ -424,14 +429,14 @@ export const CourseCatalogPage: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          <Empty
+          <EmptyState icon={<SearchXIcon />}
             description={
               <Space direction="vertical" size="small">
                 <Text strong style={{ fontSize: 16 }}>
-                  No courses found matching your criteria
+                  {t('catalog.noResults.title')}
                 </Text>
                 <Text type="secondary">
-                  Try adjusting your keywords, switching levels, or clearing price filters.
+                  {t('catalog.noResults.hint')}
                 </Text>
               </Space>
             }
@@ -441,29 +446,29 @@ export const CourseCatalogPage: React.FC = () => {
               onClick={handleResetFilters}
               style={{
                 backgroundColor: token.colorPrimary,
-                color: token.colorText,
+                color: 'var(--c-ink-fixed)',
                 border: `1px solid ${token.colorText}`,
                 fontWeight: 600,
                 marginTop: 8,
               }}
             >
-              Clear All Filters
+              {t('catalog.clearAllFilters')}
             </Button>
-          </Empty>
+          </EmptyState>
         </div>
       ) : (
         <Row gutter={[24, 24]}>
           {displayedCourses.map((course, index) => {
             const thumbnailSrc =
               course.thumbnail_url || fallbackThumbnails[index % fallbackThumbnails.length];
-            const instructorName = course.users?.full_name || 'Verified Lecturer';
+            const instructorName = course.users?.full_name || t('catalog.verifiedLecturer');
             const chaptersCount = course._count?.chapters ?? 0;
             const studentsCount = course._count?.enrollments ?? 0;
 
             return (
-              <Col xs={24} sm={12} lg={8} key={course.id}>
+              <Col xs={24} sm={12} lg={8} key={course.id} className="stagger-item" style={staggerStyle(index)}>
                 <Card
-                  hoverable
+                  className="course-card"
                   style={{
                     height: '100%',
                     borderRadius: 8,
@@ -502,7 +507,7 @@ export const CourseCatalogPage: React.FC = () => {
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
-                          filter: 'brightness(0.95)',
+                          filter: 'brightness(1)',
                           transition: 'transform 0.3s ease',
                         }}
                       />
@@ -531,6 +536,7 @@ export const CourseCatalogPage: React.FC = () => {
                     >
                       <Link
                         to={`/courses/${course.slug}`}
+                        className="card-link"
                         style={{ color: token.colorText, textDecoration: 'none' }}
                       >
                         {course.title}
@@ -543,8 +549,7 @@ export const CourseCatalogPage: React.FC = () => {
                       ellipsis={{ rows: 2 }}
                       style={{ fontSize: 13, lineHeight: 1.55, marginBottom: 14 }}
                     >
-                      {course.description ||
-                        'Comprehensive vertical curriculum with real-world stacks and architectural deep dives.'}
+                      {course.description || t('catalog.defaultDescription')}
                     </Paragraph>
 
                     {/* Instructor meta */}
@@ -559,10 +564,10 @@ export const CourseCatalogPage: React.FC = () => {
                       <Avatar
                         size={28}
                         src={course.users?.avatar_url || undefined}
-                        icon={<UserOutlined />}
+                        icon={<UserIcon />}
                         style={{
                           backgroundColor: token.colorPrimary,
-                          color: token.colorText,
+                          color: 'var(--c-ink-fixed)',
                           fontWeight: 700,
                         }}
                       >
@@ -572,8 +577,10 @@ export const CourseCatalogPage: React.FC = () => {
                         <Text strong style={{ fontSize: 13, display: 'block', lineHeight: 1.2 }}>
                           {instructorName}
                         </Text>
-                        <Text type="secondary" style={{ fontSize: 11 }}>
-                          {course.users?.teacher_profile?.degree || 'Course Author'}
+                        <Text type="secondary" style={{ fontSize: 12 }}>
+                          {(course.users?.teacher_profile?.degree &&
+                            getDegreeLabel(course.users.teacher_profile.degree)) ||
+                            t('catalog.courseAuthor')}
                         </Text>
                       </div>
                     </div>
@@ -595,27 +602,27 @@ export const CourseCatalogPage: React.FC = () => {
                         {formatPrice(course.price)}
                       </Text>
                       <Text type="secondary" style={{ fontSize: 12 }}>
-                        <BookOutlined style={{ marginRight: 4 }} />
-                        {chaptersCount} chapters
-                        {studentsCount > 0 ? ` · ${studentsCount} enrolled` : ''}
+                        <BookIcon style={{ marginRight: 4 }} />
+                        {t('chapters', { count: chaptersCount })}
+                        {studentsCount > 0 ? ` · ${t('enrolled', { count: studentsCount })}` : ''}
                       </Text>
                     </div>
 
-                    <Link to={`/courses/${course.slug}`}>
+                    <Link to={`/courses/${course.slug}`} className="card-link-above">
                       <Button
                         type="primary"
                         size="small"
-                        icon={<ArrowRightOutlined />}
+                        icon={<ArrowRightIcon />}
                         style={{
                           fontWeight: 600,
                           borderRadius: 4,
                           backgroundColor: token.colorPrimary,
-                          color: token.colorText,
+                          color: 'var(--c-ink-fixed)',
                           border: `1px solid ${token.colorText}`,
-                          boxShadow: '1px 1px 0px 0px #262626',
+                          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                         }}
                       >
-                        Details
+                        {t('catalog.details')}
                       </Button>
                     </Link>
                   </div>

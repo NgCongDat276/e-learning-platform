@@ -1,0 +1,107 @@
+{
+  "free": "Free",
+  "chapters_one": "{{count}} chapter",
+  "chapters_other": "{{count}} chapters",
+  "lessons_one": "{{count}} lesson",
+  "lessons_other": "{{count}} lessons",
+  "enrolled_one": "{{count}} enrolled",
+  "enrolled_other": "{{count}} enrolled",
+  "catalog": {
+    "loadFailed": "Failed to load courses catalog",
+    "kicker": "Course Catalog",
+    "title": "Explore <hl>Engineering</hl> Courses",
+    "subtitle": "Learn tools used in production through hands-on exercises, from verified instructors.",
+    "searchPlaceholder": "Search by title or topic...",
+    "allLevels": "All Levels",
+    "allPricing": "All Pricing",
+    "freeOnly": "Free Only",
+    "paidOnly": "Paid Only",
+    "sort": {
+      "latest": "Sort: Newest First",
+      "oldest": "Sort: Oldest First",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low"
+    },
+    "resetFilters": "Reset Filters",
+    "showing": "Showing <strong>{{shown}}</strong> of <strong>{{total}}</strong> courses",
+    "activeFilters": "Active filters",
+    "noResults": {
+      "title": "No matching courses",
+      "hint": "Try different keywords or levels, or clear the price filter."
+    },
+    "clearAllFilters": "Clear All Filters",
+    "verifiedLecturer": "Verified Lecturer",
+    "defaultDescription": "A course with hands-on exercises and a complete project.",
+    "courseAuthor": "Course Author",
+    "details": "View course"
+  },
+  "detail": {
+    "loadFailed": "Failed to load course details",
+    "selfPaced": "Self-paced",
+    "duration": {
+      "hours": "{{hours}}h",
+      "hoursMinutes": "{{hours}}h {{minutes}}m",
+      "minutes": "{{minutes}} minutes"
+    },
+    "signInToEnroll": "Please sign in to enroll in this course",
+    "paymentOrderFailed": "Failed to create payment order. Please try again.",
+    "enrollSuccess": "You're enrolled! Welcome aboard.",
+    "enrollFailed": "Failed to enroll in course. Please try again.",
+    "notFound": {
+      "title": "Course Not Found",
+      "description": "This course may have been renamed, removed or not published yet."
+    },
+    "backToCatalog": "Back to Catalog",
+    "verifiedLecturer": "Verified Lecturer",
+    "breadcrumbHome": "Home",
+    "breadcrumbCourses": "Courses",
+    "draftPreview": "Draft Preview",
+    "slugLabel": "Slug:",
+    "defaultDescription": "A course with hands-on exercises and a complete project.",
+    "courseInstructor": "Course Instructor",
+    "stats": {
+      "chapter_one": "Chapter",
+      "chapter_other": "Chapters",
+      "lesson_one": "Lesson",
+      "lesson_other": "Lessons",
+      "enrolled": "Students"
+    },
+    "syllabus": {
+      "title": "Course Content",
+      "drafting": "The instructor is still writing this course.",
+      "chapterLabel": "Chapter {{number}}: {{title}}",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "noLessons": "No lessons added to this chapter yet."
+    },
+    "instructorProfile": "Instructor Profile",
+    "leadInstructor": "Lead Instructor",
+    "specialist": "Specialist in {{expertise}}",
+    "defaultBio": "A dedicated instructor building practical, real-world courses.",
+    "enrollment": {
+      "instructorView": "Instructor View",
+      "enrolled": "Enrolled",
+      "percentCompleted": "{{percent}}% Completed",
+      "lessonsCompleted": "{{completed}} of {{total}} lessons completed"
+    },
+    "pricing": {
+      "oneTime": "One-time purchase · Full lifetime access",
+      "payos": "PayOS · VietQR Instant Checkout"
+    },
+    "cta": {
+      "enterClassroom": "Enter Classroom (Instructor)",
+      "review": "Review Course",
+      "continue": "Continue Learning",
+      "signInToBuy": "Sign in to Buy · {{price}}",
+      "buy": "Buy Course · {{price}}",
+      "signInToEnrollFree": "Sign In To Enroll Free",
+      "enrollFree": "Enroll For Free"
+    },
+    "checklist": {
+      "lifetimeAccess": "Full lifetime access to all lessons",
+      "exercises": "Hands-on exercises & code samples",
+      "record": "Course completion record",
+      "selfPaced": "Self-paced learning on any device"
+    }
+  }
+}

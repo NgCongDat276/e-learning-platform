@@ -1,10 +1,12 @@
 import React from 'react';
 import { Typography, theme } from 'antd';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import { CircleHelpIcon } from "../../../../components/icons";
+import { useTranslation } from 'react-i18next';
 
 const { Title, Paragraph } = Typography;
 
 export const QuizNotConfigured: React.FC = () => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   return (
@@ -19,22 +21,21 @@ export const QuizNotConfigured: React.FC = () => {
         marginBottom: 24,
       }}
     >
-      <QuestionCircleOutlined
+      <CircleHelpIcon
         style={{
           fontSize: 44,
-          color: '#f59e0b',
+          color: 'var(--c-warning-text)',
           marginBottom: 16,
         }}
       />
       <Title level={3} style={{ margin: '0 0 10px 0', fontSize: 22 }}>
-        Assessment Pending Configuration
+        {t('quiz.notConfigured.title')}
       </Title>
       <Paragraph
         type="secondary"
         style={{ maxWidth: 560, margin: '0 auto', fontSize: 14, lineHeight: 1.6 }}
       >
-        The lecturer has not configured question rules or added question banks for this quiz
-        lesson yet. Please check back later or proceed with the curriculum walkthrough.
+        {t('quiz.notConfigured.description')}
       </Paragraph>
     </div>
   );

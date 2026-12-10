@@ -20,20 +20,10 @@ import {
   Descriptions,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import {
-  UserOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  ClockCircleOutlined,
-  LinkOutlined,
-  EyeOutlined,
-  CheckOutlined,
-  StopOutlined,
-  FilePdfOutlined,
-} from '@ant-design/icons';
+import { BanIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ClockIcon, EyeIcon, FileTextIcon, Link2Icon, RotateCwIcon, SearchIcon, UserIcon } from "../../../components/icons";
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../i18n';
 import {
   getLecturerRequestsApi,
   getLecturerRequestsStatsApi,
@@ -55,6 +45,7 @@ interface LecturerRequestsTabProps {
 }
 
 export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStatsChange }) => {
+  const { t } = useTranslation('adminLecturerRequests');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -146,13 +137,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Failed to fetch lecturer applications');
+          message.error(t('loadError'));
         }
       } finally {
         setLoading(false);
       }
     },
-    [pagination.page, pagination.limit, searchKeyword, statusFilter, message]
+    [pagination.page, pagination.limit, searchKeyword, statusFilter, message, t]
   );
 
   useEffect(() => {
@@ -193,10 +184,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
     try {
       const res = await reviewLecturerRequestApi(record.id, {
         status: 'approved',
-        note: 'Approved by Administrator',
+        note: t('approveDefaultNote'),
       });
       if (res.success) {
-        message.success(`Approved! ${record.candidate.full_name} is now a Lecturer.`);
+        message.success(t('approveSuccess', { name: record.candidate.full_name }));
         fetchRequests(pagination.page, pagination.limit, searchKeyword, statusFilter);
         fetchStats();
         if (onStatsChange) onStatsChange();
@@ -205,7 +196,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to approve application');
+        message.error(t('approveError'));
       }
     } finally {
       setReviewingId(null);
@@ -226,10 +217,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
     try {
       const res = await reviewLecturerRequestApi(rejectTargetRequest.id, {
         status: 'rejected',
-        note: rejectNote.trim() || 'Application was not approved at this time.',
+        note: rejectNote.trim() || t('rejectDefaultNote'),
       });
       if (res.success) {
-        message.info(`Application for ${rejectTargetRequest.candidate.full_name} was rejected.`);
+        message.info(t('rejectInfo', { name: rejectTargetRequest.candidate.full_name }));
         setRejectModalOpen(false);
         fetchRequests(pagination.page, pagination.limit, searchKeyword, statusFilter);
         fetchStats();
@@ -239,7 +230,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to reject application');
+        message.error(t('rejectError'));
       }
     } finally {
       setSubmittingReject(false);
@@ -257,49 +248,49 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       case 'pending':
         return (
           <Tag
-            icon={<ClockCircleOutlined />}
+            icon={<ClockIcon />}
             style={{
-              backgroundColor: '#fef3c7',
-              color: '#b45309',
-              border: '1px solid #fcd34d',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
+              border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Pending Review
+            {t('status.pending')}
           </Tag>
         );
       case 'approved':
         return (
           <Tag
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             style={{
-              backgroundColor: '#dcfff1',
-              color: '#059669',
-              border: '1px solid #7ee2b8',
+              backgroundColor: 'var(--c-success-bg)',
+              color: 'var(--c-success-text)',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Approved
+            {t('status.approved')}
           </Tag>
         );
       case 'rejected':
         return (
           <Tag
-            icon={<CloseCircleOutlined />}
+            icon={<CircleXIcon />}
             style={{
-              backgroundColor: '#fee2e2',
-              color: '#ef4444',
-              border: '1px solid #fca5a5',
+              backgroundColor: 'var(--c-danger-bg)',
+              color: 'var(--c-danger-text)',
+              border: '1px solid var(--c-danger-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Rejected
+            {t('status.rejected')}
           </Tag>
         );
     }
@@ -307,7 +298,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
 
   const columns: ColumnsType<LecturerRequest> = [
     {
-      title: 'Applicant',
+      title: t('columns.applicant'),
       key: 'applicant',
       minWidth: 250,
       render: (_, record) => (
@@ -315,13 +306,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Avatar
             size={42}
             src={record.candidate.avatar_url}
-            icon={<UserOutlined />}
+            icon={<UserIcon />}
             style={{
-              backgroundColor: '#e0e7ff',
-              color: '#3730a3',
+              backgroundColor: 'var(--c-info-bg)',
+              color: 'var(--c-info-text)',
               fontWeight: 700,
               border: `1px solid ${token.colorBorder}`,
-              boxShadow: '1px 1px 0 0 #262626',
+              boxShadow: '1px 1px 0 0 var(--c-shadow)',
             }}
           >
             {record.candidate.full_name?.charAt(0).toUpperCase()}
@@ -338,7 +329,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       ),
     },
     {
-      title: 'Academic & Expertise',
+      title: t('columns.credentials'),
       key: 'credentials',
       width: 250,
       render: (_, record) => (
@@ -358,30 +349,30 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             </Tag>
           ) : (
             <Text type="secondary" style={{ fontSize: 12 }}>
-              No degree provided
+              {t('noDegree')}
             </Text>
           )}
           <Text type="secondary" style={{ fontSize: 12 }} ellipsis={{ tooltip: record.candidate.expertise || '' }}>
-            {record.candidate.expertise || 'No expertise specified'}
+            {record.candidate.expertise || t('noExpertise')}
           </Text>
           {record.candidate.cv_url && (
             <Button
               type="link"
               size="small"
-              icon={<FilePdfOutlined />}
+              icon={<FileTextIcon />}
               href={record.candidate.cv_url}
               target="_blank"
               rel="noopener noreferrer"
               style={{ padding: 0, height: 'auto', fontSize: 12, color: token.colorInfo }}
             >
-              View CV Document <LinkOutlined style={{ fontSize: 10 }} />
+              {t('viewCv')} <Link2Icon style={{ fontSize: 12 }} />
             </Button>
           )}
         </Space>
       ),
     },
     {
-      title: 'Applied Date',
+      title: t('columns.appliedDate'),
       dataIndex: 'created_at',
       key: 'created_at',
       width: 130,
@@ -390,9 +381,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         const d = new Date(dateStr);
         return (
           <Text style={{ fontSize: 13 }}>
-            {d.toLocaleDateString('en-GB', {
+            {d.toLocaleDateString(getNumberLocale(), {
               day: '2-digit',
-              month: 'short',
+              month: '2-digit',
               year: 'numeric',
             })}
           </Text>
@@ -400,34 +391,34 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       },
     },
     {
-      title: 'Status',
+      title: t('columns.status'),
       dataIndex: 'status',
       key: 'status',
       width: 140,
       render: (status: LecturerRequestStatus) => renderStatusTag(status),
     },
     {
-      title: 'Review Audit',
+      title: t('columns.reviewAudit'),
       key: 'review_audit',
       width: 180,
       render: (_, record) => {
         if (record.status === 'pending') {
           return (
             <Text type="secondary" style={{ fontSize: 12, fontStyle: 'italic' }}>
-              Awaiting decision
+              {t('awaitingDecision')}
             </Text>
           );
         }
         return (
           <Space direction="vertical" size={2}>
             <Text style={{ fontSize: 12 }}>
-              by <Text strong>{record.reviewer?.full_name || 'Admin'}</Text>
+              {t('reviewedBy')} <Text strong>{record.reviewer?.full_name || t('common:role.admin')}</Text>
             </Text>
             {record.reviewed_at && (
-              <Text type="secondary" style={{ fontSize: 11 }}>
-                {new Date(record.reviewed_at).toLocaleDateString('en-GB', {
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                {new Date(record.reviewed_at).toLocaleDateString(getNumberLocale(), {
                   day: '2-digit',
-                  month: 'short',
+                  month: '2-digit',
                   year: 'numeric',
                 })}
               </Text>
@@ -448,7 +439,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
       },
     },
     {
-      title: 'Actions',
+      title: t('columns.actions'),
       key: 'actions',
       width: 180,
       render: (_, record) => {
@@ -458,10 +449,11 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         return (
           <Space size="small">
             {/* View Full Profile */}
-            <Tooltip title="View Candidate Profile & Background">
+            <Tooltip title={t('actions.viewProfile')}>
               <Button
+                aria-label={t('actions.viewProfile')}
                 size="small"
-                icon={<EyeOutlined />}
+                icon={<EyeIcon />}
                 onClick={() => handleOpenDetail(record)}
                 style={{ borderRadius: 4 }}
               />
@@ -471,30 +463,31 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <>
                 {/* Approve */}
                 <Popconfirm
-                  title="Approve this application?"
-                  description="The user will be promoted to Lecturer and granted full teaching access."
-                  okText="Approve"
-                  cancelText="Cancel"
+                  title={t('approveConfirm.title')}
+                  description={t('approveConfirm.listDescription')}
+                  okText={t('approveConfirm.ok')}
+                  cancelText={t('common:actions.cancel')}
                   okButtonProps={{
                     style: {
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: 'var(--c-ink-fixed)',
                       border: `1px solid ${token.colorText}`,
-                      boxShadow: '1px 1px 0 0 #262626',
+                      boxShadow: '1px 1px 0 0 var(--c-shadow)',
                       fontWeight: 600,
                     },
                   }}
                   onConfirm={() => handleApprove(record)}
                 >
-                  <Tooltip title="Approve & Grant Lecturer Role">
+                  <Tooltip title={t('actions.approveAndGrant')}>
                     <Button
+                      aria-label={t('actions.approveAndGrant')}
                       size="small"
                       loading={isActionLoading}
-                      icon={<CheckOutlined />}
+                      icon={<CheckIcon />}
                       style={{
                         borderRadius: 4,
                         borderColor: '#059669',
-                        color: '#059669',
+                        color: 'var(--c-success-text)',
                         fontWeight: 600,
                       }}
                     />
@@ -502,11 +495,12 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 </Popconfirm>
 
                 {/* Reject */}
-                <Tooltip title="Reject Application">
+                <Tooltip title={t('actions.reject')}>
                   <Button
+                    aria-label={t('actions.reject')}
                     size="small"
                     danger
-                    icon={<StopOutlined />}
+                    icon={<BanIcon />}
                     onClick={() => handleOpenRejectModal(record)}
                     style={{ borderRadius: 4 }}
                   />
@@ -529,15 +523,15 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Pending Reviews
+                {t('status.pending')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#f59e0b' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-warning-text)' }}>
                 {stats.pending}
               </Title>
             </Space>
@@ -549,15 +543,15 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Approved
+                {t('status.approved')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-success-text)' }}>
                 {stats.approved}
               </Title>
             </Space>
@@ -569,15 +563,15 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Rejected
+                {t('status.rejected')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#ef4444' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-danger-text)' }}>
                 {stats.rejected}
               </Title>
             </Space>
@@ -589,13 +583,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Total Submissions
+                {t('metrics.total')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.total}
@@ -611,7 +605,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '2px 2px 0 0 #262626',
+          boxShadow: '2px 2px 0 0 var(--c-shadow)',
           backgroundColor: token.colorBgContainer,
         }}
         styles={{ body: { padding: 24 } }}
@@ -626,8 +620,8 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
           <Col xs={24} md={16}>
             <Space wrap size="middle">
               <Input
-                placeholder="Search applicant name or email..."
-                prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+                placeholder={t('searchPlaceholder')}
+                prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onPressEnter={handleSearch}
@@ -639,10 +633,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 onChange={(val) => setStatusFilter(val)}
                 style={{ width: 170, borderRadius: 4 }}
               >
-                <Option value="pending">Pending Only</Option>
-                <Option value="approved">Approved</Option>
-                <Option value="rejected">Rejected</Option>
-                <Option value="all">All Applications</Option>
+                <Option value="pending">{t('filter.pendingOnly')}</Option>
+                <Option value="approved">{t('status.approved')}</Option>
+                <Option value="rejected">{t('status.rejected')}</Option>
+                <Option value="all">{t('filter.all')}</Option>
               </Select>
               <Button
                 type="primary"
@@ -650,29 +644,33 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 style={{
                   borderRadius: 4,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,
                 }}
               >
-                Filter
+                {t('filter.apply')}
               </Button>
               {(searchKeyword || statusFilter !== 'pending') && (
                 <Button
-                  icon={<ReloadOutlined />}
+                  icon={<RotateCwIcon />}
                   onClick={handleReset}
                   style={{ borderRadius: 4 }}
                 >
-                  Reset
+                  {t('filter.reset')}
                 </Button>
               )}
             </Space>
           </Col>
           <Col xs={24} md={8} style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Displaying <Text strong>{requests.length}</Text> of <Text strong>{pagination.total}</Text>{' '}
-              applications
+              <Trans
+                i18nKey="displaying"
+                ns="adminLecturerRequests"
+                values={{ shown: requests.length, total: pagination.total }}
+                components={{ bold: <Text strong /> }}
+              />
             </Text>
           </Col>
         </Row>
@@ -689,7 +687,11 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             total: pagination.total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '20', '50'],
-            showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} applications`,
+            showTotal: (total, range) => t('paginationTotal', {
+              from: range[0],
+              to: range[1],
+              count: total,
+            }),
           }}
           onChange={handleTableChange}
           scroll={{ x: 900 }}
@@ -705,14 +707,14 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         open={rejectModalOpen}
         title={
           <Space align="center">
-            <StopOutlined style={{ color: token.colorError }} />
-            <Text strong>Reject Lecturer Application</Text>
+            <BanIcon style={{ color: token.colorError }} />
+            <Text strong>{t('rejectModal.title')}</Text>
           </Space>
         }
         onCancel={() => setRejectModalOpen(false)}
         footer={[
           <Button key="cancel" onClick={() => setRejectModalOpen(false)} style={{ borderRadius: 4 }}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>,
           <Button
             key="confirm"
@@ -722,25 +724,26 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             onClick={handleConfirmReject}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Confirm Rejection
+            {t('rejectModal.confirm')}
           </Button>,
         ]}
         destroyOnClose
       >
         <Paragraph type="secondary" style={{ fontSize: 14, marginTop: 8 }}>
-          Are you sure you want to decline the lecturer application for{' '}
-          <Text strong style={{ color: token.colorText }}>
-            {rejectTargetRequest?.candidate.full_name}
-          </Text>
-          ? The candidate will remain a Student.
+          <Trans
+            i18nKey="rejectModal.confirmText"
+            ns="adminLecturerRequests"
+            values={{ name: rejectTargetRequest?.candidate.full_name }}
+            components={{ candidate: <Text strong style={{ color: token.colorText }} /> }}
+          />
         </Paragraph>
         <div style={{ marginTop: 16 }}>
           <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 6 }}>
-            Rejection Feedback Note (Optional):
+            {t('rejectModal.noteLabel')}
           </Text>
           <TextArea
             rows={3}
-            placeholder="e.g. CV document is inaccessible, or qualifications do not meet current subject standards."
+            placeholder={t('rejectModal.notePlaceholder')}
             value={rejectNote}
             onChange={(e) => setRejectNote(e.target.value)}
             style={{ borderRadius: 4 }}
@@ -755,9 +758,9 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
         open={detailDrawerOpen}
         title={
           <Space align="center">
-            <UserOutlined style={{ color: token.colorPrimary }} />
+            <UserIcon style={{ color: token.colorPrimary }} />
             <Text strong style={{ fontSize: 16 }}>
-              Lecturer Application Details
+              {t('drawer.title')}
             </Text>
           </Space>
         }
@@ -781,13 +784,13 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
               <Avatar
                 size={56}
                 src={selectedRequest.candidate.avatar_url}
-                icon={<UserOutlined />}
+                icon={<UserIcon />}
                 style={{
-                  backgroundColor: '#e0e7ff',
-                  color: '#3730a3',
+                  backgroundColor: 'var(--c-info-bg)',
+                  color: 'var(--c-info-text)',
                   fontSize: 22,
                   fontWeight: 700,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                 }}
               >
                 {selectedRequest.candidate.full_name?.charAt(0).toUpperCase()}
@@ -807,35 +810,35 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
 
             {/* Academic Information */}
             <Descriptions
-              title={<Text strong style={{ fontSize: 14 }}>Academic & Credentials</Text>}
+              title={<Text strong style={{ fontSize: 14 }}>{t('drawer.academic')}</Text>}
               bordered
               column={1}
               size="small"
               styles={{ label: { width: 140, fontWeight: 600 } }}
             >
-              <Descriptions.Item label="Highest Degree">
+              <Descriptions.Item label={t('drawer.highestDegree')}>
                 {selectedRequest.candidate.degree || '—'}
               </Descriptions.Item>
-              <Descriptions.Item label="Primary Expertise">
+              <Descriptions.Item label={t('drawer.primaryExpertise')}>
                 {selectedRequest.candidate.expertise || '—'}
               </Descriptions.Item>
-              <Descriptions.Item label="Certifications">
+              <Descriptions.Item label={t('drawer.certifications')}>
                 {selectedRequest.candidate.certificates || '—'}
               </Descriptions.Item>
-              <Descriptions.Item label="CV Document">
+              <Descriptions.Item label={t('drawer.cvDocument')}>
                 {selectedRequest.candidate.cv_url ? (
                   <Button
                     type="link"
-                    icon={<FilePdfOutlined />}
+                    icon={<FileTextIcon />}
                     href={selectedRequest.candidate.cv_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ padding: 0 }}
                   >
-                    Open Document Link <LinkOutlined />
+                    {t('drawer.openDocument')} <Link2Icon />
                   </Button>
                 ) : (
-                  <Text type="secondary">No link provided</Text>
+                  <Text type="secondary">{t('drawer.noLink')}</Text>
                 )}
               </Descriptions.Item>
             </Descriptions>
@@ -843,7 +846,7 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             {/* Biography */}
             <div>
               <Text strong style={{ fontSize: 14, display: 'block', marginBottom: 8 }}>
-                Professional Biography
+                {t('drawer.biography')}
               </Text>
               <Paragraph
                 style={{
@@ -855,33 +858,33 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                   lineHeight: 1.6,
                 }}
               >
-                {selectedRequest.candidate.bio || 'The applicant has not provided a biography yet.'}
+                {selectedRequest.candidate.bio || t('drawer.noBiography')}
               </Paragraph>
             </div>
 
             {/* Application Audit */}
             <Descriptions
-              title={<Text strong style={{ fontSize: 14 }}>Application Timeline</Text>}
+              title={<Text strong style={{ fontSize: 14 }}>{t('drawer.timeline')}</Text>}
               bordered
               column={1}
               size="small"
               styles={{ label: { width: 140, fontWeight: 600 } }}
             >
-              <Descriptions.Item label="Submitted On">
-                {new Date(selectedRequest.created_at).toLocaleString('en-GB')}
+              <Descriptions.Item label={t('drawer.submittedOn')}>
+                {new Date(selectedRequest.created_at).toLocaleString(getNumberLocale())}
               </Descriptions.Item>
               {selectedRequest.reviewed_at && (
-                <Descriptions.Item label="Reviewed On">
-                  {new Date(selectedRequest.reviewed_at).toLocaleString('en-GB')}
+                <Descriptions.Item label={t('drawer.reviewedOn')}>
+                  {new Date(selectedRequest.reviewed_at).toLocaleString(getNumberLocale())}
                 </Descriptions.Item>
               )}
               {selectedRequest.reviewer && (
-                <Descriptions.Item label="Reviewed By">
+                <Descriptions.Item label={t('drawer.reviewedBy')}>
                   {selectedRequest.reviewer.full_name} ({selectedRequest.reviewer.email})
                 </Descriptions.Item>
               )}
               {selectedRequest.note && (
-                <Descriptions.Item label="Review Note">
+                <Descriptions.Item label={t('drawer.reviewNote')}>
                   {selectedRequest.note}
                 </Descriptions.Item>
               )}
@@ -891,10 +894,10 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
             {selectedRequest.status === 'pending' && (
               <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
                 <Popconfirm
-                  title="Approve this application?"
-                  description="Candidate will be given Lecturer privileges immediately."
-                  okText="Approve"
-                  cancelText="Cancel"
+                  title={t('approveConfirm.title')}
+                  description={t('approveConfirm.drawerDescription')}
+                  okText={t('approveConfirm.ok')}
+                  cancelText={t('common:actions.cancel')}
                   onConfirm={() => {
                     handleApprove(selectedRequest);
                     setDetailDrawerOpen(false);
@@ -902,29 +905,29 @@ export const LecturerRequestsTab: React.FC<LecturerRequestsTabProps> = ({ onStat
                 >
                   <Button
                     type="primary"
-                    icon={<CheckOutlined />}
+                    icon={<CheckIcon />}
                     style={{
                       flex: 1,
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: 'var(--c-ink-fixed)',
                       border: `1px solid ${token.colorText}`,
-                      boxShadow: '1px 1px 0 0 #262626',
+                      boxShadow: '1px 1px 0 0 var(--c-shadow)',
                       fontWeight: 600,
                     }}
                   >
-                    Approve Application
+                    {t('drawer.approve')}
                   </Button>
                 </Popconfirm>
                 <Button
                   danger
-                  icon={<StopOutlined />}
+                  icon={<BanIcon />}
                   onClick={() => {
                     setDetailDrawerOpen(false);
                     handleOpenRejectModal(selectedRequest);
                   }}
                   style={{ flex: 1, borderRadius: 4, fontWeight: 600 }}
                 >
-                  Reject Application
+                  {t('drawer.reject')}
                 </Button>
               </div>
             )}

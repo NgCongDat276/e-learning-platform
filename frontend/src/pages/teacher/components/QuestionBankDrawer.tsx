@@ -6,7 +6,6 @@ import {
   Space,
   Tag,
   Card,
-  Empty,
   Spin,
   Popconfirm,
   Modal,
@@ -20,16 +19,9 @@ import {
   theme,
   message,
 } from 'antd';
-import {
-  DatabaseOutlined,
-  PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  ArrowLeftOutlined,
-  CheckCircleOutlined,
-  FolderOpenOutlined,
-  FileAddOutlined,
-} from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../i18n';
+import { ArrowLeftIcon, CircleCheckIcon, CircleHelpIcon, DatabaseIcon, FilePlusIcon, FolderOpenIcon, PencilIcon, PlusIcon, Trash2Icon } from "../../../components/icons";
 import {
   getCourseQuestionBanksApi,
   getQuestionBankByIdApi,
@@ -48,6 +40,7 @@ import type {
   QuestionType,
   QuestionDifficulty,
 } from '../../../types/quiz.types';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
@@ -65,6 +58,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
   courseId,
   courseTitle,
 }) => {
+  const { t } = useTranslation('questionBank');
   const { token } = theme.useToken();
 
   // Primary list state
@@ -98,11 +92,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         setBanks(res.data);
       }
     } catch {
-      message.error('Failed to load question banks');
+      message.error(t('loadBanksFailed'));
     } finally {
       setLoadingBanks(false);
     }
-  }, [courseId]);
+  }, [courseId, t]);
 
   useEffect(() => {
     if (!open || !courseId) return;
@@ -114,7 +108,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         }
       })
       .catch(() => {
-        if (isMounted) message.error('Failed to load question banks');
+        if (isMounted) message.error(i18n.t('questionBank:loadBanksFailed'));
       })
       .finally(() => {
         if (isMounted) setLoadingBanks(false);
@@ -134,7 +128,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         setSelectedBank(res.data);
       }
     } catch {
-      message.error('Failed to load bank questions');
+      message.error(t('loadQuestionsFailed'));
     } finally {
       setLoadingDetail(false);
     }
@@ -167,7 +161,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       if (bankToEdit) {
         const res = await updateQuestionBankApi(bankToEdit.id, values);
         if (res.success) {
-          message.success('Question bank updated successfully');
+          message.success(t('bankUpdateSuccess'));
           setBankModalOpen(false);
           await fetchBanks();
           if (selectedBank?.id === bankToEdit.id) {
@@ -177,14 +171,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       } else {
         const res = await createQuestionBankApi(courseId, values);
         if (res.success) {
-          message.success('Question bank created successfully');
+          message.success(t('bankCreateSuccess'));
           setBankModalOpen(false);
           await fetchBanks();
         }
       }
     } catch (err: unknown) {
       if (err && typeof err === 'object' && 'errorFields' in err) return;
-      message.error('Error saving question bank');
+      message.error(t('bankSaveError'));
     } finally {
       setSavingBank(false);
     }
@@ -195,14 +189,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
     try {
       const res = await deleteQuestionBankApi(bankId);
       if (res.success) {
-        message.success('Question bank deleted successfully');
+        message.success(t('bankDeleteSuccess'));
         if (selectedBank?.id === bankId) {
           setSelectedBank(null);
         }
         await fetchBanks();
       }
     } catch {
-      message.error('Failed to delete question bank');
+      message.error(t('bankDeleteFailed'));
     }
   };
 
@@ -258,11 +252,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       ).length;
 
       if (values.question_type === 'single_choice' && correctCount !== 1) {
-        message.error('Single choice questions must have exactly 1 correct answer.');
+        message.error(t('singleChoiceRule'));
         return;
       }
       if (values.question_type === 'multiple_choice' && correctCount < 1) {
-        message.error('Multiple choice questions must have at least 1 correct answer.');
+        message.error(t('multipleChoiceRule'));
         return;
       }
 
@@ -286,7 +280,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
 
         const res = await updateBankQuestionApi(questionToEdit.id, payload);
         if (res.success) {
-          message.success('Question updated successfully');
+          message.success(t('questionUpdateSuccess'));
           setQuestionModalOpen(false);
           await fetchBankDetail(selectedBank.id);
           await fetchBanks();
@@ -309,7 +303,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
 
         const res = await createBankQuestionApi(selectedBank.id, payload);
         if (res.success) {
-          message.success('Question created successfully');
+          message.success(t('questionCreateSuccess'));
           setQuestionModalOpen(false);
           await fetchBankDetail(selectedBank.id);
           await fetchBanks();
@@ -317,7 +311,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       }
     } catch (err: unknown) {
       if (err && typeof err === 'object' && 'errorFields' in err) return;
-      message.error('Error saving question');
+      message.error(t('questionSaveError'));
     } finally {
       setSavingQuestion(false);
     }
@@ -328,12 +322,12 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
     try {
       const res = await deleteBankQuestionApi(questionId);
       if (res.success) {
-        message.success('Question deleted successfully');
+        message.success(t('questionDeleteSuccess'));
         await fetchBankDetail(selectedBank.id);
         await fetchBanks();
       }
     } catch {
-      message.error('Failed to delete question');
+      message.error(t('questionDeleteFailed'));
     }
   };
 
@@ -342,10 +336,10 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       <Drawer
         title={
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <DatabaseOutlined style={{ fontSize: 20, color: token.colorPrimary }} />
+            <DatabaseIcon style={{ fontSize: 20, color: token.colorPrimary }} />
             <div>
               <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-                Course Question Banks
+                {t('title')}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
                 {courseTitle}
@@ -361,34 +355,34 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
           !selectedBank ? (
             <Button
               type="primary"
-              icon={<PlusOutlined />}
+              icon={<PlusIcon />}
               onClick={handleOpenCreateBank}
               style={{
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary,
-                color: '#262626',
-                borderColor: '#262626',
+                color: 'var(--c-ink-fixed)',
+                borderColor: 'var(--c-ink-fixed)',
                 boxShadow: 'var(--shadow-hard)',
               }}
             >
-              New Question Bank
+              {t('newBank')}
             </Button>
           ) : (
             <Button
               type="primary"
-              icon={<PlusOutlined />}
+              icon={<PlusIcon />}
               onClick={handleOpenCreateQuestion}
               style={{
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary,
-                color: '#262626',
-                borderColor: '#262626',
+                color: 'var(--c-ink-fixed)',
+                borderColor: 'var(--c-ink-fixed)',
                 boxShadow: 'var(--shadow-hard)',
               }}
             >
-              Add Question
+              {t('addQuestion')}
             </Button>
           )
         }
@@ -403,25 +397,25 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 <Spin size="large" />
               </div>
             ) : banks.length === 0 ? (
-              <Empty
-                description="No Question Banks created for this course yet."
+              <EmptyState icon={<DatabaseIcon />}
+                description={t('noBanks')}
                 style={{ margin: '60px 0' }}
               >
                 <Button
                   type="primary"
-                  icon={<PlusOutlined />}
+                  icon={<PlusIcon />}
                   onClick={handleOpenCreateBank}
                   style={{
                     borderRadius: 4,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: '#262626',
-                    borderColor: '#262626',
+                    color: 'var(--c-ink-fixed)',
+                    borderColor: 'var(--c-ink-fixed)',
                   }}
                 >
-                  Create Your First Bank
+                  {t('createFirstBank')}
                 </Button>
-              </Empty>
+              </EmptyState>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {banks.map((bank) => (
@@ -433,7 +427,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       border: `1px solid ${token.colorBorder}`,
                       borderRadius: 8,
                       padding: '20px 24px',
-                      boxShadow: '1px 1px 0px 0px #262626',
+                      boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -447,14 +441,14 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                           width: 44,
                           height: 44,
                           borderRadius: 6,
-                          backgroundColor: '#ecfccb',
-                          border: '1px solid #bef264',
+                          backgroundColor: 'var(--c-success-bg)',
+                          border: '1px solid var(--c-success-border)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}
                       >
-                        <FolderOpenOutlined style={{ fontSize: 22, color: '#3f6212' }} />
+                        <FolderOpenIcon style={{ fontSize: 22, color: 'var(--c-success-text)' }} />
                       </div>
 
                       <div>
@@ -466,12 +460,12 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             style={{
                               borderRadius: 9999,
                               fontWeight: 700,
-                              fontSize: 11,
-                              backgroundColor: '#f4f4f5',
+                              fontSize: 12,
+                              backgroundColor: 'var(--c-surface-alt)',
                               border: 'none',
                             }}
                           >
-                            {bank.questions_count || 0} Questions
+                            {t('questionsCount', { count: bank.questions_count || 0 })}
                           </Tag>
                         </div>
                         {bank.description && (
@@ -488,28 +482,30 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
 
                     {/* Actions */}
                     <Space size="small" onClick={(e) => e.stopPropagation()}>
-                      <Tooltip title="Edit Bank Info">
+                      <Tooltip title={t('editBankInfo')}>
                         <Button
+                          aria-label={t('editBankInfo')}
                           size="small"
-                          icon={<EditOutlined />}
+                          icon={<PencilIcon />}
                           onClick={(e) => handleOpenEditBank(bank, e)}
                           style={{ borderRadius: 4 }}
                         />
                       </Tooltip>
 
                       <Popconfirm
-                        title="Delete question bank?"
-                        description="All questions in this bank will be permanently removed."
+                        title={t('deleteBankTitle')}
+                        description={t('deleteBankDesc')}
                         onConfirm={(e) => void handleDeleteBank(bank.id, e)}
-                        okText="Delete"
-                        cancelText="Cancel"
+                        okText={t('common:actions.delete')}
+                        cancelText={t('common:actions.cancel')}
                         okButtonProps={{ danger: true }}
                       >
-                        <Tooltip title="Delete Bank">
+                        <Tooltip title={t('deleteBank')}>
                           <Button
+                            aria-label={t('deleteBank')}
                             size="small"
                             danger
-                            icon={<DeleteOutlined />}
+                            icon={<Trash2Icon />}
                             style={{ borderRadius: 4 }}
                           />
                         </Tooltip>
@@ -537,15 +533,18 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
               }}
             >
               <Button
-                icon={<ArrowLeftOutlined />}
+                icon={<ArrowLeftIcon />}
                 onClick={() => setSelectedBank(null)}
                 style={{ borderRadius: 4, fontWeight: 600 }}
               >
-                Back to All Banks
+                {t('backToBanks')}
               </Button>
 
               <Text strong style={{ fontSize: 16 }}>
-                {selectedBank.title} ({selectedBank.bank_questions?.length || 0} Questions)
+                {t('bankHeading', {
+                  title: selectedBank.title,
+                  count: selectedBank.bank_questions?.length || 0,
+                })}
               </Text>
             </div>
 
@@ -554,25 +553,25 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                 <Spin size="large" />
               </div>
             ) : !selectedBank.bank_questions || selectedBank.bank_questions.length === 0 ? (
-              <Empty
-                description="This bank has no questions yet."
+              <EmptyState icon={<CircleHelpIcon />}
+                description={t('noQuestions')}
                 style={{ margin: '60px 0' }}
               >
                 <Button
                   type="primary"
-                  icon={<FileAddOutlined />}
+                  icon={<FilePlusIcon />}
                   onClick={handleOpenCreateQuestion}
                   style={{
                     borderRadius: 4,
                     fontWeight: 700,
                     backgroundColor: token.colorPrimary,
-                    color: '#262626',
-                    borderColor: '#262626',
+                    color: 'var(--c-ink-fixed)',
+                    borderColor: 'var(--c-ink-fixed)',
                   }}
                 >
-                  Create First Question
+                  {t('createFirstQuestion')}
                 </Button>
-              </Empty>
+              </EmptyState>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {selectedBank.bank_questions.map((q, idx) => (
@@ -583,7 +582,7 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       border: `1px solid ${token.colorBorder}`,
                       borderRadius: 8,
                       backgroundColor: token.colorBgContainer,
-                      boxShadow: '1px 1px 0px 0px #262626',
+                      boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                     }}
                     title={
                       <div
@@ -596,22 +595,22 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                       >
                         <Space size="small">
                           <Text strong style={{ fontSize: 13 }}>
-                            Q{idx + 1}.
+                            {t('questionNumber', { number: idx + 1 })}
                           </Text>
                           <Tag
                             style={{
                               borderRadius: 9999,
                               fontWeight: 700,
-                              fontSize: 10,
+                              fontSize: 12,
                               textTransform: 'uppercase',
                               backgroundColor:
-                                q.question_type === 'single_choice' ? '#eff6ff' : '#faf5ff',
+                                q.question_type === 'single_choice' ? 'var(--c-info-bg)' : 'var(--c-purple-bg)',
                               color:
-                                q.question_type === 'single_choice' ? '#1d4ed8' : '#7e22ce',
+                                q.question_type === 'single_choice' ? 'var(--c-info-text)' : 'var(--c-purple-text)',
                               border: 'none',
                             }}
                           >
-                            {q.question_type === 'single_choice' ? 'Single Choice' : 'Multiple'}
+                            {q.question_type === 'single_choice' ? t('typeTagSingle') : t('typeTagMultiple')}
                           </Tag>
                           <Tag
                             color={
@@ -621,32 +620,34 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                                   ? 'error'
                                   : 'warning'
                             }
-                            style={{ borderRadius: 9999, fontWeight: 700, fontSize: 10 }}
+                            style={{ borderRadius: 9999, fontWeight: 700, fontSize: 12 }}
                           >
-                            {q.difficulty}
+                            {t(`difficulty.${q.difficulty}`, { defaultValue: q.difficulty })}
                           </Tag>
-                          <Tag style={{ borderRadius: 9999, fontSize: 10 }}>{q.points} pt</Tag>
+                          <Tag style={{ borderRadius: 9999, fontSize: 12 }}>{t('points', { points: q.points })}</Tag>
                         </Space>
 
                         <Space size="small">
                           <Button
                             size="small"
-                            icon={<EditOutlined />}
+                            aria-label={t('common:actions.edit')}
+                            icon={<PencilIcon />}
                             onClick={() => handleOpenEditQuestion(q)}
                             style={{ borderRadius: 4 }}
                           />
                           <Popconfirm
-                            title="Delete this question?"
-                            description="Are you sure you want to delete this question?"
+                            title={t('deleteQuestionTitle')}
+                            description={t('deleteQuestionDesc')}
                             onConfirm={() => void handleDeleteQuestion(q.id)}
-                            okText="Delete"
-                            cancelText="Cancel"
+                            okText={t('common:actions.delete')}
+                            cancelText={t('common:actions.cancel')}
                             okButtonProps={{ danger: true }}
                           >
                             <Button
                               size="small"
                               danger
-                              icon={<DeleteOutlined />}
+                              aria-label={t('common:actions.delete')}
+                              icon={<Trash2Icon />}
                               style={{ borderRadius: 4 }}
                             />
                           </Popconfirm>
@@ -669,8 +670,8 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                             justifyContent: 'space-between',
                             padding: '6px 12px',
                             borderRadius: 4,
-                            backgroundColor: opt.is_correct ? '#f0fdf4' : token.colorBgLayout,
-                            border: `1px solid ${opt.is_correct ? '#bbf7d0' : token.colorBorderSecondary}`,
+                            backgroundColor: opt.is_correct ? 'var(--c-success-bg)' : token.colorBgLayout,
+                            border: `1px solid ${opt.is_correct ? 'var(--c-success-border)' : token.colorBorderSecondary}`,
                           }}
                         >
                           <Text style={{ fontSize: 13, color: token.colorText }}>
@@ -678,11 +679,11 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                           </Text>
                           {opt.is_correct && (
                             <Tag
-                              icon={<CheckCircleOutlined />}
+                              icon={<CircleCheckIcon />}
                               color="success"
-                              style={{ borderRadius: 4, fontSize: 11 }}
+                              style={{ borderRadius: 4, fontSize: 12 }}
                             >
-                              Correct
+                              {t('correct')}
                             </Tag>
                           )}
                         </div>
@@ -700,17 +701,18 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       {/* MODAL 1: CREATE / EDIT QUESTION BANK */}
       {/* ========================================================= */}
       <Modal
-        title={bankToEdit ? 'Edit Question Bank' : 'Create New Question Bank'}
+        title={bankToEdit ? t('editBankTitle') : t('createBankTitle')}
         open={bankModalOpen}
         onCancel={() => setBankModalOpen(false)}
         onOk={() => void handleSaveBank()}
         confirmLoading={savingBank}
-        okText="Save Bank"
+        okText={t('saveBank')}
+        cancelText={t('common:actions.cancel')}
         okButtonProps={{
           style: {
             backgroundColor: token.colorPrimary,
-            color: '#262626',
-            borderColor: '#262626',
+            color: 'var(--c-ink-fixed)',
+            borderColor: 'var(--c-ink-fixed)',
             fontWeight: 700,
           },
         }}
@@ -719,16 +721,16 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         <Form form={bankForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
             name="title"
-            label={<Text strong>Bank Title</Text>}
-            rules={[{ required: true, message: 'Please enter question bank title' }]}
+            label={<Text strong>{t('bankTitle')}</Text>}
+            rules={[{ required: true, message: t('bankTitleRequired') }]}
           >
-            <Input placeholder="e.g. JavaScript Async & Promises Pool" style={{ borderRadius: 4 }} />
+            <Input placeholder={t('bankTitlePlaceholder')} style={{ borderRadius: 4 }} />
           </Form.Item>
 
-          <Form.Item name="description" label={<Text strong>Description</Text>}>
+          <Form.Item name="description" label={<Text strong>{t('description')}</Text>}>
             <Input.TextArea
               rows={3}
-              placeholder="Topic focus, level overview..."
+              placeholder={t('descriptionPlaceholder')}
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
@@ -739,18 +741,19 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
       {/* MODAL 2: CREATE / EDIT QUESTION & OPTIONS */}
       {/* ========================================================= */}
       <Modal
-        title={questionToEdit ? 'Edit Bank Question' : 'Add New Question'}
+        title={questionToEdit ? t('editQuestionTitle') : t('addQuestionTitle')}
         open={questionModalOpen}
         onCancel={() => setQuestionModalOpen(false)}
         onOk={() => void handleSaveQuestion()}
         confirmLoading={savingQuestion}
         width={720}
-        okText="Save Question"
+        okText={t('saveQuestion')}
+        cancelText={t('common:actions.cancel')}
         okButtonProps={{
           style: {
             backgroundColor: token.colorPrimary,
-            color: '#262626',
-            borderColor: '#262626',
+            color: 'var(--c-ink-fixed)',
+            borderColor: 'var(--c-ink-fixed)',
             fontWeight: 700,
           },
         }}
@@ -759,12 +762,12 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
         <Form form={questionForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
             name="content"
-            label={<Text strong>Question Content</Text>}
-            rules={[{ required: true, message: 'Please enter question text' }]}
+            label={<Text strong>{t('questionContent')}</Text>}
+            rules={[{ required: true, message: t('questionContentRequired') }]}
           >
             <Input.TextArea
               rows={3}
-              placeholder="Enter the full question prompt..."
+              placeholder={t('questionContentPlaceholder')}
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
@@ -772,37 +775,42 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
             <Form.Item
               name="question_type"
-              label={<Text strong>Question Type</Text>}
+              label={<Text strong>{t('questionType')}</Text>}
               rules={[{ required: true }]}
             >
               <Select
                 onChange={(val: QuestionType) => setSelectedQuestionType(val)}
                 style={{ borderRadius: 4 }}
               >
-                <Option value="single_choice">Single Choice</Option>
-                <Option value="multiple_choice">Multiple Choice</Option>
+                <Option value="single_choice">{t('typeOptionSingle')}</Option>
+                <Option value="multiple_choice">{t('typeOptionMultiple')}</Option>
               </Select>
             </Form.Item>
 
-            <Form.Item name="difficulty" label={<Text strong>Difficulty</Text>}>
+            <Form.Item name="difficulty" label={<Text strong>{t('difficultyLabel')}</Text>}>
               <Select style={{ borderRadius: 4 }}>
-                <Option value="easy">Easy</Option>
-                <Option value="medium">Medium</Option>
-                <Option value="hard">Hard</Option>
+                <Option value="easy">{t('difficulty.easy')}</Option>
+                <Option value="medium">{t('difficulty.medium')}</Option>
+                <Option value="hard">{t('difficulty.hard')}</Option>
               </Select>
             </Form.Item>
 
-            <Form.Item name="points" label={<Text strong>Points</Text>}>
+            <Form.Item name="points" label={<Text strong>{t('pointsLabel')}</Text>}>
               <InputNumber min={1} max={100} style={{ width: '100%', borderRadius: 4 }} />
             </Form.Item>
 
-            <Form.Item name="topic" label={<Text strong>Topic Tag</Text>}>
+            <Form.Item name="topic" label={<Text strong>{t('topicTag')}</Text>}>
               <Input placeholder="General" style={{ borderRadius: 4 }} />
             </Form.Item>
           </div>
 
           <Title level={5} style={{ marginTop: 12, marginBottom: 8, fontSize: 14 }}>
-            Choice Options ({selectedQuestionType === 'single_choice' ? 'Pick 1 correct answer' : 'Select all correct answers'})
+            {t('optionsTitle', {
+              hint:
+                selectedQuestionType === 'single_choice'
+                  ? t('optionsHintSingle')
+                  : t('optionsHintMultiple'),
+            })}
           </Title>
 
           <Form.List name="options">
@@ -855,17 +863,18 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                     <Form.Item
                       {...restField}
                       name={[name, 'content']}
-                      rules={[{ required: true, message: 'Option content required' }]}
+                      rules={[{ required: true, message: t('optionRequired') }]}
                       style={{ flex: 1, marginBottom: 0 }}
                     >
-                      <Input placeholder={`Option ${idx + 1} content...`} style={{ borderRadius: 4 }} />
+                      <Input placeholder={t('optionPlaceholder', { number: idx + 1 })} style={{ borderRadius: 4 }} />
                     </Form.Item>
 
                     {fields.length > 2 && (
                       <Button
                         type="text"
                         danger
-                        icon={<DeleteOutlined />}
+                        aria-label={t('common:actions.delete')}
+                        icon={<Trash2Icon />}
                         onClick={() => remove(name)}
                         size="small"
                       />
@@ -877,10 +886,10 @@ export const QuestionBankDrawer: React.FC<QuestionBankDrawerProps> = ({
                   <Button
                     type="dashed"
                     onClick={() => add({ content: '', is_correct: false })}
-                    icon={<PlusOutlined />}
+                    icon={<PlusIcon />}
                     style={{ borderRadius: 4 }}
                   >
-                    Add Option Choice
+                    {t('addOption')}
                   </Button>
                 )}
               </div>

@@ -1,0 +1,92 @@
+{
+  "bank": {
+    "selectValidBank": "Vui lòng chọn ngân hàng hợp lệ",
+    "updateSuccess": "Cập nhật tài khoản ngân hàng thành công",
+    "saveFailed": "Không thể lưu thông tin tài khoản ngân hàng",
+    "title": "Tài khoản nhận chi trả (VietQR)",
+    "subtitle": "Sau khi duyệt, quản trị viên sẽ chuyển khoản chi trả vào tài khoản này qua VietQR.",
+    "alert": "Nhập đúng số tài khoản và tên chủ tài khoản viết hoa, không dấu (ví dụ: NGUYEN VAN A).",
+    "bank": "Ngân hàng",
+    "bankRequired": "Vui lòng chọn ngân hàng",
+    "bankPlaceholder": "Tìm và chọn ngân hàng (VCB, MB, Techcombank...)",
+    "accountNumber": "Số tài khoản",
+    "accountNumberRequired": "Vui lòng nhập số tài khoản",
+    "accountNumberPattern": "Số tài khoản chỉ được chứa chữ cái và chữ số",
+    "accountNumberPlaceholder": "VD: 1012345678",
+    "accountName": "Tên chủ tài khoản (viết hoa, không dấu)",
+    "accountNameRequired": "Vui lòng nhập tên chủ tài khoản",
+    "accountNamePlaceholder": "VD: NGUYEN CONG DAT",
+    "save": "Lưu tài khoản ngân hàng"
+  },
+  "loadFailedLecturer": "Không thể tải dữ liệu doanh thu giảng viên",
+  "loadFailed": "Không thể tải dữ liệu doanh thu",
+  "payoutStatus": {
+    "pending": "Chờ chuyển khoản",
+    "completed": "Đã chi trả",
+    "rejected": "Đã từ chối",
+    "cancelled": "Đã hủy"
+  },
+  "txType": {
+    "course_sale": "Bán khóa học",
+    "payout_hold": "Tạm giữ để quyết toán tháng",
+    "payout_completed": "Chi trả hoàn tất",
+    "payout_refund": "Hoàn lại số dư",
+    "adjustment": "Điều chỉnh"
+  },
+  "orderColumns": {
+    "orderId": "Mã đơn hàng",
+    "course": "Khóa học",
+    "student": "Học viên",
+    "salePrice": "Giá bán",
+    "platformFee": "Phí nền tảng",
+    "netEarnings": "Thu nhập ròng",
+    "paidAt": "Thời điểm thanh toán"
+  },
+  "payoutColumns": {
+    "cycle": "Kỳ chi trả",
+    "manual": "Thủ công",
+    "settlementDate": "Ngày quyết toán",
+    "amount": "Số tiền",
+    "destinationBank": "Ngân hàng nhận tiền",
+    "status": "Trạng thái",
+    "referenceNote": "Mã tham chiếu / Ghi chú",
+    "adminNote": "Quản trị viên: {{note}}"
+  },
+  "txColumns": {
+    "timestamp": "Thời gian",
+    "type": "Loại giao dịch",
+    "change": "Biến động",
+    "balanceAfter": "Số dư sau giao dịch",
+    "description": "Mô tả"
+  },
+  "page": {
+    "title": "Doanh thu & Ví giảng viên",
+    "subtitle": "Theo dõi thu nhập, tỷ lệ chia sẻ doanh thu và các kỳ chi trả hàng tháng"
+  },
+  "overview": {
+    "shareRate": "Tỷ lệ chia sẻ doanh thu của bạn: Giảng viên {{lecturerRate}}% · Phí nền tảng {{platformRate}}% ({{source}})",
+    "sourceLecturer": "Tỷ lệ riêng của giảng viên",
+    "sourceGlobal": "Tỷ lệ mặc định chung",
+    "autoPayout": "<b>Chi trả tự động hàng tháng:</b> Số dư từ <b>{{amount}}</b> sẽ được chuyển vào <b>ngày 10 hàng tháng</b> (kỳ tiếp theo: <b>{{nextDate}}</b>).",
+    "nextPayoutFallback": "ngày 10 tháng sau",
+    "noBankTitle": "Chưa cấu hình tài khoản ngân hàng",
+    "noBankDesc": "Hãy thiết lập tài khoản nhận chi trả để nền tảng chuyển thu nhập cho bạn vào ngày 10.",
+    "setupBank": "Thiết lập ngân hàng"
+  },
+  "stats": {
+    "gmv": "Tổng doanh số (GMV)",
+    "paidOrders_other": "{{count}} đơn hàng đã thanh toán",
+    "totalNet": "Tổng thu nhập ròng",
+    "platformFeeDeducted": "Phí nền tảng đã trừ: {{amount}}",
+    "available": "Số dư khả dụng",
+    "pendingTransfer": "Đang chờ chuyển khoản: {{amount}}",
+    "totalPaidOut": "Tổng đã chi trả",
+    "minThreshold": "Ngưỡng tối thiểu: {{amount}}"
+  },
+  "tabs": {
+    "orders": "Đơn hàng đã thanh toán ({{total}})",
+    "payouts": "Lịch sử chi trả ({{total}})",
+    "ledger": "Sổ biến động số dư",
+    "bank": "Tài khoản ngân hàng"
+  }
+}

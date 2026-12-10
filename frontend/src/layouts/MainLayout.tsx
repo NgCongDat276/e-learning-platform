@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Layout,
   Typography,
@@ -10,31 +11,32 @@ import {
   theme,
   Menu,
   Button,
+  Drawer,
 } from "antd";
 import type { MenuProps } from "antd";
-import {
-  BookOutlined,
-  UserOutlined,
-  LogoutOutlined,
-  DashboardOutlined,
-  AppstoreOutlined,
-  TeamOutlined,
-  ReadOutlined,
-  CreditCardOutlined,
-  WalletOutlined,
-  DollarOutlined,
-} from "@ant-design/icons";
+import { BookIcon, BookOpenIcon, CircleHelpIcon, CreditCardIcon, DollarSignIcon, LayoutDashboardIcon, LayoutGridIcon, LogOutIcon, MenuIcon, UserIcon, UsersIcon, WalletIcon } from "../components/icons";
 import { useAuth } from "../context/useAuth";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { NotificationBell } from "../components/NotificationBell";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { SkipLink } from "../components/SkipLink";
+import { ThesisBadge } from "../components/ThesisBadge";
 
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
 
 export const MainLayout: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation("layout");
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const isMobile = useIsMobile();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const openMenu = () => setMenuOpen(true);
+  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
     logout();
@@ -43,6 +45,9 @@ export const MainLayout: React.FC = () => {
 
   const isAdmin = user?.role?.toLowerCase() === "admin";
   const isLecturer = user?.role?.toLowerCase() === "lecturer";
+  const roleLabel = user?.role
+    ? t(`common:role.${user.role.toLowerCase()}`, { defaultValue: user.role })
+    : "";
 
   const userMenuItems: MenuProps["items"] = [
     {
@@ -61,23 +66,23 @@ export const MainLayout: React.FC = () => {
               <Tag
                 style={{
                   borderRadius: 9999,
-                  fontSize: 10,
+                  fontSize: 12,
                   textTransform: "uppercase",
                   fontWeight: 700,
                   border: `1px solid ${token.colorBorder}`,
                   backgroundColor: isAdmin
-                    ? "#fef08a"
+                    ? "var(--c-warning-bg)"
                     : isLecturer
-                      ? "#e0e7ff"
-                      : "#f5f5f5",
+                      ? "var(--c-info-bg)"
+                      : "var(--c-surface-sunken)",
                   color: isAdmin
-                    ? "#713f12"
+                    ? "var(--c-warning-text)"
                     : isLecturer
-                      ? "#3730a3"
+                      ? "var(--c-info-text)"
                       : token.colorTextSecondary,
                 }}
               >
-                {user.role}
+                {roleLabel}
               </Tag>
             </div>
           )}
@@ -87,35 +92,35 @@ export const MainLayout: React.FC = () => {
     { type: "divider" },
     {
       key: "profile",
-      icon: <UserOutlined />,
-      label: <Link to="/profile">My Profile</Link>,
+      icon: <UserIcon />,
+      label: <Link to="/profile">{t("userMenu.profile")}</Link>,
     },
     {
       key: "my-courses",
-      icon: <ReadOutlined />,
-      label: <Link to="/my-courses">My Courses</Link>,
+      icon: <BookOpenIcon />,
+      label: <Link to="/my-courses">{t("nav.myCourses")}</Link>,
     },
     {
       key: "my-orders",
-      icon: <CreditCardOutlined />,
-      label: <Link to="/my-orders">My Orders</Link>,
+      icon: <CreditCardIcon />,
+      label: <Link to="/my-orders">{t("userMenu.myOrders")}</Link>,
     },
     ...(isAdmin
       ? [
           {
             key: "admin-dashboard",
-            icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Admin Dashboard</Link>,
+            icon: <LayoutDashboardIcon />,
+            label: <Link to="/admin/dashboard">{t("userMenu.adminDashboard")}</Link>,
           },
           {
             key: "admin-users",
-            icon: <TeamOutlined />,
-            label: <Link to="/admin/users">User Management</Link>,
+            icon: <UsersIcon />,
+            label: <Link to="/admin/users">{t("nav.userManagement")}</Link>,
           },
           {
             key: "admin-finance",
-            icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Finance & Payouts</Link>,
+            icon: <DollarSignIcon />,
+            label: <Link to="/admin/finance">{t("nav.financePayouts")}</Link>,
           },
         ]
       : []),
@@ -123,13 +128,13 @@ export const MainLayout: React.FC = () => {
       ? [
           {
             key: "teacher-courses",
-            icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Teaching Workspace</Link>,
+            icon: <LayoutDashboardIcon />,
+            label: <Link to="/teacher/courses">{t("nav.teachingWorkspace")}</Link>,
           },
           {
             key: "teacher-revenue",
-            icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Revenue & Wallet</Link>,
+            icon: <WalletIcon />,
+            label: <Link to="/teacher/revenue">{t("nav.revenueWallet")}</Link>,
           },
         ]
       : []),
@@ -137,29 +142,34 @@ export const MainLayout: React.FC = () => {
     {
       key: "logout",
       danger: true,
-      icon: <LogoutOutlined />,
-      label: "Sign Out",
+      icon: <LogOutIcon />,
+      label: t("userMenu.signOut"),
       onClick: handleLogout,
     },
   ];
 
   const navMenuItems: MenuProps["items"] = [
-    {
-      key: "/",
-      icon: <AppstoreOutlined />,
-      label: <Link to="/">Home</Link>,
-    },
+    // Signed-in users land on the courses page, so "Home" is only for guests
+    ...(isAuthenticated
+      ? []
+      : [
+          {
+            key: "/",
+            icon: <LayoutGridIcon />,
+            label: <Link to="/">{t("nav.home")}</Link>,
+          },
+        ]),
     {
       key: "/courses",
-      icon: <BookOutlined />,
-      label: <Link to="/courses">Courses</Link>,
+      icon: <BookIcon />,
+      label: <Link to="/courses">{t("nav.courses")}</Link>,
     },
     ...(isAuthenticated
       ? [
           {
             key: "/my-courses",
-            icon: <ReadOutlined />,
-            label: <Link to="/my-courses">My Courses</Link>,
+            icon: <BookOpenIcon />,
+            label: <Link to="/my-courses">{t("nav.myCourses")}</Link>,
           },
         ]
       : []),
@@ -167,13 +177,13 @@ export const MainLayout: React.FC = () => {
       ? [
           {
             key: "/teacher/courses",
-            icon: <DashboardOutlined />,
-            label: <Link to="/teacher/courses">Teaching Workspace</Link>,
+            icon: <LayoutDashboardIcon />,
+            label: <Link to="/teacher/courses">{t("nav.teachingWorkspace")}</Link>,
           },
           {
             key: "/teacher/revenue",
-            icon: <WalletOutlined />,
-            label: <Link to="/teacher/revenue">Revenue & Wallet</Link>,
+            icon: <WalletIcon />,
+            label: <Link to="/teacher/revenue">{t("nav.revenueWallet")}</Link>,
           },
         ]
       : []),
@@ -181,27 +191,34 @@ export const MainLayout: React.FC = () => {
       ? [
           {
             key: "/admin/dashboard",
-            icon: <DashboardOutlined />,
-            label: <Link to="/admin/dashboard">Dashboard</Link>,
+            icon: <LayoutDashboardIcon />,
+            label: <Link to="/admin/dashboard">{t("nav.dashboard")}</Link>,
           },
           {
             key: "/admin/users",
-            icon: <TeamOutlined />,
-            label: <Link to="/admin/users">User Management</Link>,
+            icon: <UsersIcon />,
+            label: <Link to="/admin/users">{t("nav.userManagement")}</Link>,
           },
           {
             key: "/admin/finance",
-            icon: <DollarOutlined />,
-            label: <Link to="/admin/finance">Finance & Payouts</Link>,
+            icon: <DollarSignIcon />,
+            label: <Link to="/admin/finance">{t("nav.financePayouts")}</Link>,
           },
         ]
       : []),
+    {
+      key: "/faq",
+      icon: <CircleHelpIcon />,
+      label: <Link to="/faq">{t("nav.faq")}</Link>,
+    },
   ];
 
   return (
     <Layout
+      className="paper-bg"
       style={{ minHeight: "100vh", backgroundColor: token.colorBgLayout }}
     >
+      <SkipLink />
       {/* Top Header */}
       <Header
         style={{
@@ -210,7 +227,7 @@ export const MainLayout: React.FC = () => {
           zIndex: 100,
           backgroundColor: token.colorBgContainer,
           borderBottom: `1px solid ${token.colorBorder}`,
-          padding: "0 28px",
+          padding: isMobile ? "0 16px" : "0 28px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -221,7 +238,7 @@ export const MainLayout: React.FC = () => {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 28,
+            gap: isMobile ? 12 : 28,
             flex: 1,
             minWidth: 0,
           }}
@@ -236,7 +253,7 @@ export const MainLayout: React.FC = () => {
             }}
           >
             <Space size="small" align="center">
-              <BookOutlined style={{ fontSize: 22, color: token.colorText }} />
+              <BookIcon style={{ fontSize: 22, color: token.colorText }} />
               <Text
                 strong
                 style={{
@@ -249,7 +266,7 @@ export const MainLayout: React.FC = () => {
                 <span
                   style={{
                     color: token.colorPrimary,
-                    background: token.colorText,
+                    background: "var(--c-ink-fixed)",
                     padding: "2px 6px",
                     borderRadius: 4,
                     fontSize: 13,
@@ -262,35 +279,41 @@ export const MainLayout: React.FC = () => {
             </Space>
           </Link>
 
-          <Menu
-            mode="horizontal"
-            disabledOverflow={true}
-            selectedKeys={[location.pathname]}
-            items={navMenuItems}
-            style={{
-              borderBottom: "none",
-              backgroundColor: "transparent",
-              flex: 1,
-              minWidth: 0,
-            }}
-          />
+          {!isMobile && (
+            <Menu
+              mode="horizontal"
+              selectedKeys={[location.pathname]}
+              items={navMenuItems}
+              style={{
+                borderBottom: "none",
+                backgroundColor: "transparent",
+                flex: 1,
+                minWidth: 0,
+              }}
+            />
+          )}
         </div>
 
         {/* User Dropdown or Guest Auth Buttons */}
         {isAuthenticated && user ? (
-          <Space size="middle" align="center">
-            <Tag
-              style={{
-                textTransform: "uppercase",
-                fontWeight: 600,
-                fontSize: 11,
-                borderRadius: 9999,
-                backgroundColor: token.colorBgLayout,
-                borderColor: token.colorBorder,
-              }}
-            >
-              {user.role}
-            </Tag>
+          <Space size={isMobile ? "small" : "middle"} align="center">
+            {!isMobile && (
+              <Tag
+                style={{
+                  textTransform: "uppercase",
+                  fontWeight: 600,
+                  fontSize: 12,
+                  borderRadius: 9999,
+                  backgroundColor: token.colorBgLayout,
+                  borderColor: token.colorBorder,
+                }}
+              >
+                {roleLabel}
+              </Tag>
+            )}
+
+            {!isMobile && <LanguageSwitcher />}
+            {!isMobile && <ThemeToggle />}
 
             <NotificationBell />
 
@@ -309,13 +332,13 @@ export const MainLayout: React.FC = () => {
                   borderRadius: token.borderRadius,
                   border: `1px solid ${token.colorBorder}`,
                   backgroundColor: token.colorBgContainer,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                 }}
               >
                 <Avatar
                   style={{
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: "var(--c-ink-fixed)",
                     fontWeight: 700,
                   }}
                   src={user.avatar_url || undefined}
@@ -323,17 +346,37 @@ export const MainLayout: React.FC = () => {
                 >
                   {user.full_name?.charAt(0).toUpperCase() || "U"}
                 </Avatar>
-                <Text strong style={{ fontSize: 13 }}>
-                  {user.full_name}
-                </Text>
+                {!isMobile && (
+                  <Text strong style={{ fontSize: 13 }}>
+                    {user.full_name}
+                  </Text>
+                )}
               </div>
             </Dropdown>
+
+            {isMobile && (
+              <Button
+                type="text"
+                aria-label={t("menu")}
+                icon={<MenuIcon />}
+                onClick={openMenu}
+              />
+            )}
           </Space>
+        ) : isMobile ? (
+          <Button
+            type="text"
+            aria-label={t("menu")}
+            icon={<MenuIcon />}
+            onClick={openMenu}
+          />
         ) : (
           <Space size="small">
+            <LanguageSwitcher />
+            <ThemeToggle />
             <Link to="/login">
               <Button style={{ fontWeight: 600, borderRadius: 4 }}>
-                Sign In
+                {t("auth.signIn")}
               </Button>
             </Link>
             <Link to="/register">
@@ -342,30 +385,74 @@ export const MainLayout: React.FC = () => {
                 style={{
                   fontWeight: 600,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: "var(--c-ink-fixed)",
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: "1px 1px 0px 0px #262626",
+                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
                   borderRadius: 4,
                 }}
               >
-                Get Started
+                {t("auth.getStarted")}
               </Button>
             </Link>
           </Space>
         )}
       </Header>
 
+      {/* Mobile navigation drawer */}
+      <Drawer
+        open={menuOpen}
+        onClose={closeMenu}
+        placement="right"
+        size={280}
+        title="EDUTECH LMS"
+        styles={{ body: { padding: 0 } }}
+      >
+        <Menu
+          mode="inline"
+          selectedKeys={[location.pathname]}
+          items={navMenuItems}
+          onClick={closeMenu}
+          style={{ borderInlineEnd: "none" }}
+        />
+        <div style={{ padding: "8px 16px", display: "flex", alignItems: "center", gap: 12 }}>
+          <LanguageSwitcher />
+          <ThemeToggle />
+        </div>
+        {!isAuthenticated && (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              padding: 16,
+            }}
+          >
+            <Link to="/login" onClick={closeMenu}>
+              <Button block>{t("auth.signIn")}</Button>
+            </Link>
+            <Link to="/register" onClick={closeMenu}>
+              <Button type="primary" block>
+                {t("auth.getStarted")}
+              </Button>
+            </Link>
+          </div>
+        )}
+      </Drawer>
+
       {/* Main Body */}
       <Content
+        id="main-content"
         style={{
           maxWidth: 1160,
           width: "100%",
           margin: "0 auto",
-          padding: "32px 24px",
+          padding: isMobile ? "16px" : "32px 24px",
           flex: 1,
         }}
       >
-        <Outlet />
+        <div key={location.pathname} className="page-enter">
+          <Outlet />
+        </div>
       </Content>
 
       {/* Footer */}
@@ -379,10 +466,10 @@ export const MainLayout: React.FC = () => {
           fontSize: 13,
         }}
       >
-        <Text type="secondary">
-          EDUTECH LMS © 2026. Editorial Broadsheet Design System & Ant Design
-          Tokens.
-        </Text>
+        <div className="footer-bottom footer-bottom-center">
+          <Text type="secondary">{t("footer.copyright")}</Text>
+          <ThesisBadge />
+        </div>
       </Footer>
     </Layout>
   );

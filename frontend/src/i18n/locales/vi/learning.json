@@ -1,0 +1,164 @@
+{
+  "comments": {
+    "composerPlaceholder": "Đặt câu hỏi hoặc chia sẻ suy nghĩ của bạn...",
+    "postComment": "Đăng bình luận",
+    "submitHint": "Nhấn <key1>Ctrl</key1> + <key2>Enter</key2> để gửi",
+    "edited": "đã chỉnh sửa",
+    "saveChanges": "Lưu thay đổi",
+    "reply": "Trả lời",
+    "deleteTitle": "Xóa bình luận này?",
+    "deleteDescription": "Hành động này không thể hoàn tác.",
+    "replyPlaceholder": "Trả lời {{name}}...",
+    "postReply": "Đăng trả lời",
+    "loadError": "Không thể tải phần thảo luận",
+    "posted": "Đã đăng bình luận",
+    "postError": "Không thể đăng bình luận",
+    "replyPosted": "Đã đăng trả lời",
+    "replyError": "Không thể đăng trả lời",
+    "updated": "Đã cập nhật bình luận",
+    "updateError": "Không thể cập nhật bình luận",
+    "deleted": "Đã xóa bình luận",
+    "deleteError": "Không thể xóa bình luận",
+    "title": "Thảo luận và hỏi đáp",
+    "subtitle": "Có thắc mắc? Hỏi giảng viên và các bạn học.",
+    "rootPlaceholder": "Đặt câu hỏi hoặc chia sẻ mẹo về bài học...",
+    "empty": "Chưa có bình luận nào. Hãy là người đầu tiên!",
+    "loadMore": "Tải thêm thảo luận"
+  },
+  "page": {
+    "loadError": "Không thể tải nội dung khóa học",
+    "lessonCompleted": "Đã hoàn thành bài học! Bạn làm tốt lắm.",
+    "updateCompletionError": "Không thể cập nhật trạng thái hoàn thành bài học",
+    "selfPaced": "Tự học theo tốc độ riêng",
+    "minutes_other": "{{count}} phút",
+    "accessRestrictedTitle": "Bạn chưa đăng ký khóa học",
+    "accessRestrictedSubtitle": "Hãy đăng ký khóa học này để vào học.",
+    "goToCourseEnroll": "Đến trang khóa học để đăng ký",
+    "notFoundTitle": "Không tìm thấy nội dung khóa học",
+    "notFoundSubtitle": "Khóa học này không tồn tại hoặc chưa được xuất bản.",
+    "browseOtherCourses": "Xem các khóa học khác",
+    "loadingLesson": "Đang tải bài học..."
+  },
+  "quiz": {
+    "engine": {
+      "loadError": "Không thể tải thông tin bài kiểm tra",
+      "timeExpired": "Đã hết giờ! Bài làm đang được nộp tự động...",
+      "startAttemptFailed": "Không thể bắt đầu lượt làm bài",
+      "startError": "Không thể bắt đầu bài kiểm tra",
+      "resumeError": "Không thể tiếp tục bài đang làm dở",
+      "reviewLoadError": "Không thể tải phần xem lại bài kiểm tra",
+      "attemptResultError": "Không thể tải kết quả lượt làm bài",
+      "passedMessage": "Chúc mừng! Bạn đã đạt bài kiểm tra",
+      "submittedMessage": "Đã nộp bài. Xem điểm của bạn bên dưới.",
+      "submitFailed": "Không thể nộp bài kiểm tra",
+      "submitError": "Không thể nộp bài kiểm tra"
+    },
+    "loading": {
+      "text": "Đang tải bài kiểm tra..."
+    },
+    "notConfigured": {
+      "title": "Bài kiểm tra đang chờ thiết lập",
+      "description": "Giảng viên chưa thiết lập câu hỏi cho bài kiểm tra này. Hãy quay lại sau hoặc học bài khác."
+    },
+    "overview": {
+      "tag": "Bài kiểm tra",
+      "passedBadge": "Đã đạt ✓",
+      "resumeInProgress": "Tiếp tục bài đang làm",
+      "retake": "Làm lại",
+      "start": "Bắt đầu làm bài",
+      "attemptsLimitReached": "Đã hết số lượt làm bài",
+      "passingBenchmark": "Điểm đạt",
+      "passingScore": "{{score}}% điểm",
+      "allocatedDuration": "Thời gian làm bài",
+      "minutes_other": "{{count}} phút",
+      "unlimited": "Không giới hạn",
+      "attemptsAllowance": "Số lượt làm bài",
+      "attemptsTimes_other": "{{count}} lượt",
+      "attemptsRemaining_other": "(còn {{count}} lượt)",
+      "bestRecord": "Điểm cao nhất",
+      "noBestScore": "Chưa có",
+      "previousAttempts": "Các lượt làm bài trước",
+      "attemptNumber": "Lượt làm #{{number}}",
+      "statusInProgress": "ĐANG LÀM",
+      "statusPassed": "ĐẠT",
+      "statusFailed": "CHƯA ĐẠT",
+      "submittedAt": "{{date}} lúc {{time}}",
+      "review": "Xem lại",
+      "resume": "Tiếp tục"
+    },
+    "grid": {
+      "title_other": "Danh sách câu hỏi ({{count}} câu)"
+    },
+    "review": {
+      "passedTitle": "Bạn đã đạt bài kiểm tra!",
+      "failedTitle": "Chưa đạt điểm yêu cầu",
+      "passedDescription": "Làm tốt lắm! Trạng thái hoàn thành của bạn đã được cập nhật.",
+      "failedDescription": "Xem lại các câu sai bên dưới, ôn bài rồi làm lại khi sẵn sàng.",
+      "passingBenchmark": "(Điểm đạt: {{score}}%)",
+      "backToHub": "Quay lại trang bài kiểm tra",
+      "retake": "Làm lại",
+      "breakdownTitle": "Chi tiết từng câu",
+      "question": "Câu hỏi {{number}}",
+      "correct": "ĐÚNG",
+      "incorrect": "SAI",
+      "earned_other": "Đạt được: {{earned}} / {{count}} điểm",
+      "yourCorrectAnswer": "Bạn chọn đúng ✓",
+      "yourSelection": "Bạn đã chọn ✕",
+      "correctAnswer": "Đáp án đúng"
+    },
+    "taking": {
+      "questionProgress": "Câu hỏi {{current}}/{{total}}",
+      "answered": "Đã trả lời {{answered}}/{{total}}",
+      "singleChoice": "Một đáp án",
+      "multipleChoice": "Nhiều đáp án đúng",
+      "points_other": "{{count}} điểm",
+      "submitTitle": "Nộp bài kiểm tra",
+      "submitUnanswered": "Bạn mới trả lời {{answered}}/{{total}} câu hỏi. Nộp bài ngay?",
+      "submitConfirm": "Bạn chắc chắn muốn nộp bài?",
+      "submitOk": "Nộp bài",
+      "submitCancel": "Tiếp tục làm bài",
+      "submit": "Nộp bài"
+    }
+  },
+  "header": {
+    "backToHome": "Về trang chủ",
+    "lessonsProgress": "{{completed}}/{{total}} bài học ({{percent}}%)",
+    "completed": "Hoàn thành",
+    "inProgress": "Đang học",
+    "allCompletedCongrats": "Chúc mừng! Bạn đã hoàn thành tất cả bài học.",
+    "expandSidebar": "Mở danh sách nội dung",
+    "collapseSidebar": "Thu gọn thanh bên"
+  },
+  "footer": {
+    "previousLesson": "Bài học trước",
+    "next": "Tiếp theo: {{title}}",
+    "curriculumComplete": "Đã hoàn thành khóa học!"
+  },
+  "sidebar": {
+    "title": "Nội dung khóa học",
+    "chapterCount_other": "{{count}} chương",
+    "lessonCount_other": "{{count}} bài học",
+    "chapterLabel": "Chương {{number}}: {{title}}",
+    "chapterCompleted": "{{completed}}/{{total}} đã hoàn thành",
+    "quiz": "Bài kiểm tra",
+    "read": "Đọc"
+  },
+  "lessonContent": {
+    "typeVideo": "Bài học video",
+    "typeText": "Bài học văn bản",
+    "typeQuiz": "Bài kiểm tra",
+    "chapter": "Chương",
+    "assessmentPassed": "Đã đạt bài kiểm tra",
+    "completed": "Hoàn thành",
+    "markCompleted": "Đánh dấu hoàn thành",
+    "walkthroughTitle": "Ghi chú bài giảng",
+    "documentTitle": "Tài liệu và slide bài học (PDF)",
+    "documentHosting": "Lưu trên Cloudflare R2",
+    "openPdf": "Mở tài liệu PDF"
+  },
+  "video": {
+    "notAttachedTitle": "Chưa có video",
+    "notAttachedDescription": "Giảng viên chưa tải video lên cho bài học này.",
+    "unsupported": "Trình duyệt của bạn không hỗ trợ phát video."
+  }
+}

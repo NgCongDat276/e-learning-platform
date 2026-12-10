@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Input, Space, Table, Tag, Typography, theme } from 'antd';
+import { Button, Input, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from "../../../../components/icons";
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getAdminLecturerStatsApi } from '../../../../api/admin-stats.api';
 import type {
   LecturerStatsItem,
@@ -21,6 +22,7 @@ interface LecturerStatsTableProps {
 export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
   timeRange,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -66,7 +68,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
 
   const columns: ColumnsType<LecturerStatsItem> = [
     {
-      title: 'Lecturer',
+      title: t('lecturerStats.columns.lecturer'),
       dataIndex: 'fullName',
       key: 'fullName',
       render: (_, record) => (
@@ -81,18 +83,18 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       ),
     },
     {
-      title: 'Expertise',
+      title: t('lecturerStats.columns.expertise'),
       dataIndex: 'expertise',
       key: 'expertise',
       render: (val: string | null) =>
         val ? (
           <Tag style={{ borderRadius: 9999 }}>{val}</Tag>
         ) : (
-          <Text type="secondary">Not updated</Text>
+          <Text type="secondary">{t('lecturerStats.notUpdated')}</Text>
         ),
     },
     {
-      title: 'Published Courses',
+      title: t('lecturerStats.columns.publishedCourses'),
       dataIndex: 'publishedCourses',
       key: 'publishedCourses',
       sorter: true,
@@ -105,7 +107,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       ),
     },
     {
-      title: 'Enrollments (Period)',
+      title: t('courseStats.columns.enrollmentsInPeriod'),
       dataIndex: 'enrollmentsInPeriod',
       key: 'enrollmentsInPeriod',
       sorter: true,
@@ -115,7 +117,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Total Students',
+      title: t('courseStats.columns.totalStudents'),
       dataIndex: 'totalStudents',
       key: 'totalStudents',
       sorter: true,
@@ -124,7 +126,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => formatNumber(val),
     },
     {
-      title: 'Est. Revenue',
+      title: t('courseStats.columns.estimatedRevenue'),
       dataIndex: 'estimatedRevenue',
       key: 'estimatedRevenue',
       sorter: true,
@@ -133,7 +135,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
       render: (val: number) => formatVnd(val),
     },
     {
-      title: 'Avg. Completion',
+      title: t('lecturerStats.columns.avgCompletion'),
       dataIndex: 'completionRate',
       key: 'completionRate',
       sorter: true,
@@ -151,7 +153,8 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Space wrap>
         <Input.Search
-          placeholder="Search by name, email, or expertise..."
+          enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+          placeholder={t('lecturerStats.searchPlaceholder')}
           allowClear
           value={searchInput}
           onChange={(e) => {
@@ -165,7 +168,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
             setSearch(val.trim());
             setPage(1);
           }}
-          prefix={<SearchOutlined />}
+          prefix={<SearchIcon />}
           style={{ width: 290 }}
         />
       </Space>
@@ -183,7 +186,7 @@ export const LecturerStatsTable: React.FC<LecturerStatsTableProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Total ${total} lecturers`,
+          showTotal: (total) => t('lecturerStats.total', { count: total }),
         }}
       />
     </div>

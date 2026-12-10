@@ -1,0 +1,139 @@
+{
+  "page": {
+    "title": "Platform Analytics & Overview",
+    "subtitle": "Track users, courses, enrollments and learning quality",
+    "tabs": {
+      "courses": "Course Statistics",
+      "lecturers": "Lecturer Statistics"
+    }
+  },
+  "growth": {
+    "new": "New"
+  },
+  "common": {
+    "notAvailable": "N/A"
+  },
+  "timeRange": {
+    "presets": {
+      "1d": "1 Day",
+      "7d": "7 Days",
+      "30d": "30 Days"
+    },
+    "refresh": "Refresh"
+  },
+  "kpi": {
+    "users": {
+      "title": "Users",
+      "detail": "+{{newInPeriod}} new in period · {{students}} Students / {{lecturers}} Lecturers"
+    },
+    "courses": {
+      "title": "Courses",
+      "newBadge": "+{{newInPeriod}} new",
+      "detail": "{{published}} Published · {{draft}} Draft · {{hidden}} Hidden"
+    },
+    "enrollments": {
+      "title": "Enrollments",
+      "detail": "Total {{total}} · Completion:"
+    },
+    "revenue": {
+      "title": "Est. Revenue",
+      "detail_one": "From {{formatted}} paid enrollment",
+      "detail_other": "From {{formatted}} paid enrollments"
+    },
+    "pending": {
+      "title": "Pending Actions",
+      "badge": "Pending",
+      "detail": "{{requests}} lecturer requests · {{comments}} comments"
+    }
+  },
+  "breakdown": {
+    "title": "System Breakdown",
+    "subtitle": "User role distribution & course levels",
+    "coursesByLevel": "Courses by Level",
+    "courseCount_one": "{{count}} course ({{pct}}%)",
+    "courseCount_other": "{{count}} courses ({{pct}}%)"
+  },
+  "pendingRequests": {
+    "title": "Pending Lecturer Applications",
+    "reviewNow": "Review Now",
+    "empty": "No pending lecturer applications"
+  },
+  "trend": {
+    "granularity": {
+      "hour": "Hourly",
+      "day": "Daily",
+      "week": "Weekly",
+      "month": "Monthly"
+    },
+    "title": "Growth Trend",
+    "subtitle": "New enrollments vs. new users over time",
+    "newEnrollments": "New Enrollments",
+    "newUsers": "New Users",
+    "empty": "No data available for the selected range",
+    "enrollments": "Enrollments",
+    "estimatedRevenue": "Est. Revenue"
+  },
+  "rankings": {
+    "empty": "No published courses have reached {{min}} enrollments yet",
+    "completed": "completed",
+    "highest": {
+      "title": "Top Completion Rate",
+      "subtitle": "Top {{limit}} published courses ({{min}}+ enrollments)"
+    },
+    "lowest": {
+      "title": "Needs Improvement",
+      "subtitle": "Lowest {{limit}} completion rates ({{min}}+ enrollments)"
+    }
+  },
+  "courseStats": {
+    "columns": {
+      "course": "Course",
+      "status": "Status",
+      "price": "Price",
+      "enrollmentsInPeriod": "Enrollments (Period)",
+      "totalStudents": "Total Students",
+      "estimatedRevenue": "Est. Revenue",
+      "completion": "Completion",
+      "comments": "Comments"
+    },
+    "instructor": "Instructor",
+    "free": "Free",
+    "searchPlaceholder": "Search course or instructor...",
+    "levelPlaceholder": "Level",
+    "total_one": "Total {{count}} course",
+    "total_other": "Total {{count}} courses"
+  },
+  "lecturerStats": {
+    "columns": {
+      "lecturer": "Lecturer",
+      "expertise": "Expertise",
+      "publishedCourses": "Published Courses",
+      "avgCompletion": "Avg. Completion"
+    },
+    "notUpdated": "Not updated",
+    "searchPlaceholder": "Search by name, email, or expertise...",
+    "total_one": "Total {{count}} lecturer",
+    "total_other": "Total {{count}} lecturers"
+  },
+  "learningQuality": {
+    "lessonType": {
+      "video": "Video Lessons",
+      "quiz": "Quiz Lessons",
+      "text": "Text Lessons"
+    },
+    "columns": {
+      "quizLesson": "Quiz / Lesson",
+      "passingScore": "Passing Score",
+      "attemptsInPeriod": "Attempts (Period)"
+    },
+    "course": "Course",
+    "points_one": "{{count}} pt",
+    "points_other": "{{count}} pts",
+    "passRate": "Pass Rate",
+    "avgScore": "Avg. Score",
+    "quizSubmissions": "Quiz Submissions",
+    "searchPlaceholder": "Search by quiz, lesson, or course...",
+    "total_one": "Total {{count}} quiz",
+    "total_other": "Total {{count}} quizzes"
+  }
+}

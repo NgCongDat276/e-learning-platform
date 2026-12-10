@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import i18n from '../i18n';
 import type { User, LoginRequest, RegisterRequest } from '../types/auth.types';
 import { loginApi, registerApi, getMeApi } from '../api/auth.api';
 import { AuthContext, type AuthContextType } from './auth.context';
@@ -65,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('refreshToken', res.data.refreshToken);
       setUser(res.data.user);
     } else {
-      throw new Error(res.message || 'Sign in failed');
+      throw new Error(res.message || i18n.t('layout:auth.loginFailed'));
     }
   };
 
@@ -77,7 +78,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('refreshToken', res.data.refreshToken);
       setUser(res.data.user);
     } else {
-      throw new Error(res.message || 'Registration failed');
+      throw new Error(res.message || i18n.t('layout:auth.registerFailed'));
     }
   };
 

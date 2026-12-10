@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 import { Typography, Space, Button, Tag, theme } from "antd";
-import {
-  CheckCircleFilled,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  FileTextOutlined,
-} from "@ant-design/icons";
+import { CircleCheckIcon, ClockIcon, FileTextIcon } from "../../../components/icons";
+import { useTranslation } from "react-i18next";
 import type {
   ClassroomLesson,
   ClassroomChapter,
@@ -14,6 +10,12 @@ import { QuizEngine } from "./quizz_lesson";
 import { LessonCommentsSection } from "./comments";
 
 const { Title, Text, Paragraph } = Typography;
+
+const LESSON_TYPE_LABEL_KEYS: Record<string, string> = {
+  video: "lessonContent.typeVideo",
+  text: "lessonContent.typeText",
+  quiz: "lessonContent.typeQuiz",
+};
 
 interface LessonContentProps {
   lesson: ClassroomLesson;
@@ -30,6 +32,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
   onToggleComplete,
   formatDuration,
 }) => {
+  const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const [takingQuizLessonId, setTakingQuizLessonId] = useState<string | null>(
     null
@@ -59,35 +62,37 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 textTransform: "uppercase",
                 backgroundColor:
                   lesson.lesson_type === "video"
-                    ? "#eff6ff"
+                    ? "var(--c-info-bg)"
                     : lesson.lesson_type === "quiz"
-                      ? "#fef3c7"
-                      : "#f0fdf4",
+                      ? "var(--c-warning-bg)"
+                      : "var(--c-success-bg)",
                 color:
                   lesson.lesson_type === "video"
-                    ? "#1d4ed8"
+                    ? "var(--c-info-text)"
                     : lesson.lesson_type === "quiz"
-                      ? "#b45309"
-                      : "#15803d",
+                      ? "var(--c-warning-text)"
+                      : "var(--c-success-text)",
                 border: `1px solid ${
                   lesson.lesson_type === "video"
-                    ? "#bfdbfe"
+                    ? "var(--c-info-border)"
                     : lesson.lesson_type === "quiz"
-                      ? "#fde68a"
-                      : "#bbf7d0"
+                      ? "var(--c-warning-border)"
+                      : "var(--c-success-border)"
                 }`,
               }}
             >
-              {lesson.lesson_type} Lesson
+              {LESSON_TYPE_LABEL_KEYS[lesson.lesson_type]
+                ? t(LESSON_TYPE_LABEL_KEYS[lesson.lesson_type])
+                : lesson.lesson_type}
             </Tag>
 
             {chapter && (
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Chapter:{" "}
+                {t("lessonContent.chapter")}:{" "}
                 <Text strong style={{ color: token.colorText }}>
                   {chapter.title}
                 </Text>
@@ -96,7 +101,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
 
             {lesson.duration_seconds ? (
               <Space size={4}>
-                <ClockCircleOutlined
+                <ClockIcon
                   style={{ color: token.colorTextSecondary, fontSize: 12 }}
                 />
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -107,7 +112,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
           </Space>
 
           <Title
-            level={2}
+            level={1}
             style={{ margin: 0, fontSize: 26, letterSpacing: -0.5 }}
           >
             {lesson.title}
@@ -123,16 +128,16 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 fontWeight: 600,
                 fontSize: 13,
                 padding: "6px 14px",
-                backgroundColor: "#dcfff1",
-                border: "1px solid #7ee2b8",
-                color: "#065f46",
+                backgroundColor: "var(--c-success-bg)",
+                border: "1px solid var(--c-success-border)",
+                color: "var(--c-success-text)",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
               }}
             >
-              <CheckCircleFilled style={{ color: "#059669" }} />
-              Assessment Passed
+              <CircleCheckIcon style={{ color: "var(--c-success-text)" }} />
+              {t("lessonContent.assessmentPassed")}
             </Tag>
           ) : null
         ) : (
@@ -141,9 +146,9 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             loading={togglingCompletion}
             icon={
               lesson.is_completed ? (
-                <CheckCircleFilled style={{ color: "#059669" }} />
+                <CircleCheckIcon style={{ color: "var(--c-success-text)" }} />
               ) : (
-                <CheckCircleOutlined />
+                <CircleCheckIcon />
               )
             }
             onClick={onToggleComplete}
@@ -151,14 +156,14 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               borderRadius: 4,
               fontWeight: 600,
               backgroundColor: lesson.is_completed
-                ? "#dcfff1"
+                ? "var(--c-success-bg)"
                 : token.colorBgContainer,
-              borderColor: lesson.is_completed ? "#7ee2b8" : token.colorBorder,
-              color: lesson.is_completed ? "#065f46" : token.colorText,
-              boxShadow: "1px 1px 0px 0px #262626",
+              borderColor: lesson.is_completed ? "var(--c-success-border)" : token.colorBorder,
+              color: lesson.is_completed ? "var(--c-success-text)" : token.colorText,
+              boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             }}
           >
-            {lesson.is_completed ? "Completed" : "Mark As Completed"}
+            {lesson.is_completed ? t("lessonContent.completed") : t("lessonContent.markCompleted")}
           </Button>
         )}
       </div>
@@ -171,7 +176,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             padding: "28px 32px",
             borderRadius: 8,
             border: `1px solid ${token.colorBorder}`,
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             marginBottom: 24,
           }}
         >
@@ -184,7 +189,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
               letterSpacing: -0.3,
             }}
           >
-            Lesson Walkthrough & Lecture Notes
+            {t("lessonContent.walkthroughTitle")}
           </Title>
           <Paragraph
             style={{
@@ -211,7 +216,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: "1px 1px 0px 0px #262626",
+            boxShadow: "1px 1px 0px 0px var(--c-shadow)",
             marginBottom: 24,
           }}
         >
@@ -221,14 +226,14 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 width: 44,
                 height: 44,
                 borderRadius: 6,
-                backgroundColor: "#dcfff1",
-                border: "1px solid #7ee2b8",
+                backgroundColor: "var(--c-success-bg)",
+                border: "1px solid var(--c-success-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <FileTextOutlined style={{ fontSize: 22, color: "#065f46" }} />
+              <FileTextIcon style={{ fontSize: 22, color: "var(--c-success-text)" }} />
             </div>
             <div>
               <Text
@@ -239,10 +244,10 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                   color: token.colorText,
                 }}
               >
-                Lesson Document & Slides (PDF)
+                {t("lessonContent.documentTitle")}
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Hosted on Cloudflare R2 High-speed Edge Storage
+                {t("lessonContent.documentHosting")}
               </Text>
             </div>
           </div>
@@ -258,12 +263,12 @@ export const LessonContent: React.FC<LessonContentProps> = ({
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: token.colorPrimary, // #a3e635
-                color: token.colorText, // #262626
+                color: "var(--c-ink-fixed)", // #262626
                 border: `1px solid ${token.colorText}`,
                 boxShadow: "var(--shadow-hard)",
               }}
             >
-              Open PDF Document
+              {t("lessonContent.openPdf")}
             </Button>
           </a>
         </div>

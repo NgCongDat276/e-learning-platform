@@ -14,17 +14,10 @@ import {
   theme,
   App,
 } from 'antd';
+import { Trans, useTranslation } from 'react-i18next';
+import i18n, { getNumberLocale } from '../../i18n';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  DollarOutlined,
-  WalletOutlined,
-  BankOutlined,
-  HistoryOutlined,
-  ReloadOutlined,
-  RiseOutlined,
-  CheckCircleOutlined,
-  CalendarOutlined,
-} from '@ant-design/icons';
+import { CalendarIcon, CircleCheckIcon, DollarSignIcon, HistoryIcon, LandmarkIcon, RotateCwIcon, TrendingUpIcon, WalletIcon } from "../../components/icons";
 import {
   getLecturerPaidOrdersApi,
   getLecturerPayoutsApi,
@@ -44,22 +37,23 @@ import { BankAccountFormCard } from './components/BankAccountFormCard';
 
 const { Title, Text } = Typography;
 
-const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; label: string }> = {
-  pending: { color: 'warning', label: 'Pending Transfer' },
-  completed: { color: 'success', label: 'Paid' },
-  rejected: { color: 'error', label: 'Rejected' },
-  cancelled: { color: 'default', label: 'Cancelled' },
+const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; labelKey: string }> = {
+  pending: { color: 'warning', labelKey: 'payoutStatus.pending' },
+  completed: { color: 'success', labelKey: 'payoutStatus.completed' },
+  rejected: { color: 'error', labelKey: 'payoutStatus.rejected' },
+  cancelled: { color: 'default', labelKey: 'payoutStatus.cancelled' },
 };
 
-const TX_TYPE_TAG: Record<WalletTxType, { color: string; label: string }> = {
-  course_sale: { color: 'success', label: 'Course Sale' },
-  payout_hold: { color: 'warning', label: 'Monthly Settlement Hold' },
-  payout_completed: { color: 'blue', label: 'Payout Completed' },
-  payout_refund: { color: 'cyan', label: 'Balance Refund' },
-  adjustment: { color: 'purple', label: 'Adjustment' },
+const TX_TYPE_TAG: Record<WalletTxType, { color: string; labelKey: string }> = {
+  course_sale: { color: 'success', labelKey: 'txType.course_sale' },
+  payout_hold: { color: 'warning', labelKey: 'txType.payout_hold' },
+  payout_completed: { color: 'blue', labelKey: 'txType.payout_completed' },
+  payout_refund: { color: 'cyan', labelKey: 'txType.payout_refund' },
+  adjustment: { color: 'purple', labelKey: 'txType.adjustment' },
 };
 
 export const TeacherRevenuePage: React.FC = () => {
+  const { t } = useTranslation('teacherRevenue');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -103,12 +97,12 @@ export const TeacherRevenuePage: React.FC = () => {
           setTxTotal(txRes.pagination?.total || txRes.data.length);
         }
       } catch {
-        message.error('Failed to load lecturer revenue data');
+        message.error(t('loadFailedLecturer'));
       } finally {
         setLoading(false);
       }
     },
-    [ordersPage, payoutsPage, txPage, message]
+    [ordersPage, payoutsPage, txPage, message, t]
   );
 
   useEffect(() => {
@@ -136,7 +130,7 @@ export const TeacherRevenuePage: React.FC = () => {
           setTxTotal(txRes.pagination?.total || txRes.data.length);
         }
       } catch {
-        if (!ignore) message.error('Failed to load revenue data');
+        if (!ignore) message.error(i18n.t('teacherRevenue:loadFailed'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -147,7 +141,7 @@ export const TeacherRevenuePage: React.FC = () => {
     };
   }, [message]);
 
-  const formatVnd = (val: number) => `${val.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (val: number) => `${val.toLocaleString(getNumberLocale())} ₫`;
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
@@ -157,16 +151,16 @@ export const TeacherRevenuePage: React.FC = () => {
 
   const orderColumns: ColumnsType<LecturerPaidOrderItem> = [
     {
-      title: 'Order ID',
+      title: t('orderColumns.orderId'),
       dataIndex: 'orderCode',
       render: (c: number) => <Text strong>#{c}</Text>,
     },
     {
-      title: 'Course',
+      title: t('orderColumns.course'),
       render: (_, r) => <Text strong>{r.course.title}</Text>,
     },
     {
-      title: 'Student',
+      title: t('orderColumns.student'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text>{r.buyer.fullName}</Text>
@@ -177,13 +171,13 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Sale Price',
+      title: t('orderColumns.salePrice'),
       dataIndex: 'grossAmount',
       align: 'right',
       render: (v: number) => formatVnd(v),
     },
     {
-      title: 'Platform Fee',
+      title: t('orderColumns.platformFee'),
       align: 'right',
       render: (_, r) => (
         <Text type="secondary">
@@ -192,26 +186,26 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Net Earnings',
+      title: t('orderColumns.netEarnings'),
       dataIndex: 'lecturerNetAmount',
       align: 'right',
       render: (v: number) => (
-        <Text strong style={{ color: '#059669' }}>
+        <Text strong style={{ color: 'var(--c-success-text)' }}>
           +{formatVnd(v)}
         </Text>
       ),
     },
     {
-      title: 'Paid At',
+      title: t('orderColumns.paidAt'),
       dataIndex: 'paidAt',
       render: (d: string | null) =>
-        d ? new Date(d).toLocaleString('en-GB') : '-',
+        d ? new Date(d).toLocaleString(getNumberLocale()) : '-',
     },
   ];
 
   const payoutColumns: ColumnsType<PayoutRequestItem> = [
     {
-      title: 'Cycle',
+      title: t('payoutColumns.cycle'),
       dataIndex: 'cycleMonth',
       render: (cycle: string | null | undefined) =>
         cycle ? (
@@ -219,22 +213,22 @@ export const TeacherRevenuePage: React.FC = () => {
             {cycle}
           </Tag>
         ) : (
-          <Text type="secondary">Manual</Text>
+          <Text type="secondary">{t('payoutColumns.manual')}</Text>
         ),
     },
     {
-      title: 'Settlement Date',
+      title: t('payoutColumns.settlementDate'),
       dataIndex: 'createdAt',
-      render: (d: string) => new Date(d).toLocaleString('en-GB'),
+      render: (d: string) => new Date(d).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Amount',
+      title: t('payoutColumns.amount'),
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => <Text strong>{formatVnd(v)}</Text>,
     },
     {
-      title: 'Destination Bank',
+      title: t('payoutColumns.destinationBank'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>
@@ -247,25 +241,25 @@ export const TeacherRevenuePage: React.FC = () => {
       ),
     },
     {
-      title: 'Status',
+      title: t('payoutColumns.status'),
       dataIndex: 'status',
       render: (status: PayoutStatus) => {
         const cfg = PAYOUT_STATUS_TAG[status];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Reference / Note',
+      title: t('payoutColumns.referenceNote'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           {r.transactionReference && <Text code>{r.transactionReference}</Text>}
           {r.adminNote && (
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Admin: {r.adminNote}
+              {t('payoutColumns.adminNote', { note: r.adminNote })}
             </Text>
           )}
           {!r.transactionReference && !r.adminNote && <Text type="secondary">-</Text>}
@@ -276,43 +270,43 @@ export const TeacherRevenuePage: React.FC = () => {
 
   const txColumns: ColumnsType<WalletTransactionItem> = [
     {
-      title: 'Timestamp',
+      title: t('txColumns.timestamp'),
       dataIndex: 'createdAt',
-      render: (d: string) => new Date(d).toLocaleString('en-GB'),
+      render: (d: string) => new Date(d).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Type',
+      title: t('txColumns.type'),
       dataIndex: 'type',
       render: (type: WalletTxType) => {
         const cfg = TX_TYPE_TAG[type];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Change',
+      title: t('txColumns.change'),
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => (
         <Text
           strong
-          style={{ color: v > 0 ? '#059669' : v < 0 ? '#ef4444' : '#525252' }}
+          style={{ color: v > 0 ? '#059669' : v < 0 ? '#ef4444' : 'var(--c-text-muted)' }}
         >
           {v > 0 ? `+${formatVnd(v)}` : formatVnd(v)}
         </Text>
       ),
     },
     {
-      title: 'Balance After',
+      title: t('txColumns.balanceAfter'),
       dataIndex: 'balanceAfter',
       align: 'right',
       render: (v: number) => formatVnd(v),
     },
     {
-      title: 'Description',
+      title: t('txColumns.description'),
       dataIndex: 'description',
     },
   ];
@@ -340,23 +334,23 @@ export const TeacherRevenuePage: React.FC = () => {
         }}
       >
         <Space align="center">
-          <WalletOutlined style={{ fontSize: 26 }} />
+          <WalletIcon style={{ fontSize: 26 }} />
           <div>
-            <Title level={3} style={{ margin: 0 }}>
-              Revenue & Lecturer Wallet
+            <Title level={1} style={{ margin: 0, fontSize: 24 }}>
+              {t('page.title')}
             </Title>
             <Text type="secondary">
-              Track course sales earnings, revenue sharing rate, and monthly payouts
+              {t('page.subtitle')}
             </Text>
           </div>
         </Space>
 
         <Button
-          icon={<ReloadOutlined />}
+          icon={<RotateCwIcon />}
           onClick={() => void loadAll()}
           style={{ borderRadius: 4 }}
         >
-          Refresh
+          {t('common:actions.refresh')}
         </Button>
       </div>
 
@@ -365,15 +359,17 @@ export const TeacherRevenuePage: React.FC = () => {
           <Alert
             type="success"
             showIcon
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             message={
               <Text strong>
-                Your revenue share: Lecturer {overview.commission.lecturerShareRate}% · Platform Fee{' '}
-                {overview.commission.platformFeeRate}% (
-                {overview.commission.source === 'lecturer'
-                  ? 'Custom lecturer rate'
-                  : 'Global default rate'}
-                )
+                {t('overview.shareRate', {
+                  lecturerRate: overview.commission.lecturerShareRate,
+                  platformRate: overview.commission.platformFeeRate,
+                  source:
+                    overview.commission.source === 'lecturer'
+                      ? t('overview.sourceLecturer')
+                      : t('overview.sourceGlobal'),
+                })}
               </Text>
             }
             style={{ borderRadius: 8 }}
@@ -382,13 +378,18 @@ export const TeacherRevenuePage: React.FC = () => {
           <Alert
             type="info"
             showIcon
-            icon={<CalendarOutlined />}
+            icon={<CalendarIcon />}
             message={
               <Text>
-                <Text strong>Automatic Monthly Payout:</Text> Balances of at least{' '}
-                <Text strong>{formatVnd(overview.minPayoutAmount)}</Text> are automatically settled on the{' '}
-                <Text strong>10th of every month</Text> (Next payout cycle:{' '}
-                <Text strong>{overview.payoutSchedule?.nextPayoutDate || '10th of next month'}</Text>).
+                <Trans
+                  i18nKey="overview.autoPayout"
+                  ns="teacherRevenue"
+                  values={{
+                    amount: formatVnd(overview.minPayoutAmount),
+                    nextDate: overview.payoutSchedule?.nextPayoutDate || t('overview.nextPayoutFallback'),
+                  }}
+                  components={{ b: <Text strong /> }}
+                />
               </Text>
             }
             style={{ borderRadius: 8 }}
@@ -398,8 +399,8 @@ export const TeacherRevenuePage: React.FC = () => {
             <Alert
               type="warning"
               showIcon
-              message="Bank account not configured"
-              description="Please configure your payout bank account so the platform can automatically transfer your earnings on the 10th."
+              message={t('overview.noBankTitle')}
+              description={t('overview.noBankDesc')}
               action={
                 <Button
                   size="small"
@@ -407,13 +408,13 @@ export const TeacherRevenuePage: React.FC = () => {
                   onClick={() => setActiveTab('bank')}
                   style={{
                     backgroundColor: '#a3e635',
-                    borderColor: '#262626',
-                    color: '#262626',
+                    borderColor: 'var(--c-ink-fixed)',
+                    color: 'var(--c-ink-fixed)',
                     fontWeight: 600,
                     borderRadius: 4,
                   }}
                 >
-                  Setup Bank
+                  {t('overview.setupBank')}
                 </Button>
               }
               style={{ borderRadius: 8 }}
@@ -427,13 +428,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <RiseOutlined /> Gross Sales (GMV)
+                <TrendingUpIcon /> {t('stats.gmv')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.totalGrossRevenue || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {overview?.paidOrdersCount || 0} paid orders
+                {t('stats.paidOrders', { count: overview?.paidOrdersCount || 0 })}
               </Text>
             </Space>
           </Card>
@@ -442,13 +443,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <DollarOutlined /> Total Net Earned
+                <DollarSignIcon /> {t('stats.totalNet')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#2563eb' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-info-text)' }}>
                 {formatVnd(wallet?.totalNetEarned || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Platform fee deducted: {formatVnd(wallet?.totalPlatformFee || 0)}
+                {t('stats.platformFeeDeducted', { amount: formatVnd(wallet?.totalPlatformFee || 0) })}
               </Text>
             </Space>
           </Card>
@@ -457,13 +458,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <WalletOutlined /> Available Balance
+                <WalletIcon /> {t('stats.available')}
               </Text>
-              <Title level={3} style={{ margin: 0, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, color: 'var(--c-success-text)' }}>
                 {formatVnd(wallet?.availableBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Pending transfer: {formatVnd(wallet?.pendingPayoutBalance || 0)}
+                {t('stats.pendingTransfer', { amount: formatVnd(wallet?.pendingPayoutBalance || 0) })}
               </Text>
             </Space>
           </Card>
@@ -472,13 +473,13 @@ export const TeacherRevenuePage: React.FC = () => {
           <Card style={cardStyle}>
             <Space direction="vertical" size={4}>
               <Text type="secondary">
-                <BankOutlined /> Total Paid Out
+                <LandmarkIcon /> {t('stats.totalPaidOut')}
               </Text>
               <Title level={3} style={{ margin: 0 }}>
                 {formatVnd(wallet?.withdrawnBalance || 0)}
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Min threshold: {formatVnd(overview?.minPayoutAmount || 100000)}
+                {t('stats.minThreshold', { amount: formatVnd(overview?.minPayoutAmount || 100000) })}
               </Text>
             </Space>
           </Card>
@@ -494,7 +495,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'orders',
               label: (
                 <span>
-                  <DollarOutlined /> Paid Orders ({ordersTotal})
+                  <DollarSignIcon /> {t('tabs.orders', { total: ordersTotal })}
                 </span>
               ),
               children: (
@@ -519,7 +520,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'payouts',
               label: (
                 <span>
-                  <WalletOutlined /> Payout History ({payoutsTotal})
+                  <WalletIcon /> {t('tabs.payouts', { total: payoutsTotal })}
                 </span>
               ),
               children: (
@@ -544,7 +545,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'ledger',
               label: (
                 <span>
-                  <HistoryOutlined /> Balance Ledger
+                  <HistoryIcon /> {t('tabs.ledger')}
                 </span>
               ),
               children: (
@@ -569,7 +570,7 @@ export const TeacherRevenuePage: React.FC = () => {
               key: 'bank',
               label: (
                 <span>
-                  <BankOutlined /> Bank Account
+                  <LandmarkIcon /> {t('tabs.bank')}
                 </span>
               ),
               children: (

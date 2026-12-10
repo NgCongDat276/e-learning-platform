@@ -1,12 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Card, Col, Row, Space, Tabs, Typography, theme } from 'antd';
-import {
-  BarChartOutlined,
-  BookOutlined,
-  // CheckSquareOutlined,
-  TeamOutlined,
-} from '@ant-design/icons';
+import { BookIcon, ChartColumnIcon, UsersIcon } from "../../components/icons";
 import dayjs, { Dayjs } from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAdminOverviewStatsApi } from '../../api/admin-stats.api';
 import {
@@ -20,6 +16,7 @@ import { RecentPendingRequestsCard } from './components/dashboard/RecentPendingR
 import { CourseStatsTable } from './components/dashboard/CourseStatsTable';
 import { LecturerStatsTable } from './components/dashboard/LecturerStatsTable';
 import { CourseCompletionRankings } from './components/dashboard/CourseCompletionRankings';
+import { useIsMobile } from '../../hooks/useIsMobile';
 // import { LearningQualityTab } from './components/dashboard/LearningQualityTab';
 
 const { Title, Paragraph } = Typography;
@@ -36,8 +33,10 @@ function getPresetRange(preset: Exclude<PresetKey, 'custom'>): [Dayjs, Dayjs] {
 }
 
 export const AdminDashboardPage: React.FC = () => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const queryClient = useQueryClient();
+  const isMobile = useIsMobile();
 
   const [activePreset, setActivePreset] = useState<PresetKey>('30d');
   const [dateRange, setDateRange] = useState<[Dayjs, Dayjs]>(() =>
@@ -87,7 +86,7 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: 1360, margin: '0 auto', padding: '24px 20px' }}>
+    <div style={{ maxWidth: 1360, margin: '0 auto', padding: isMobile ? '8px 0 24px' : '24px 20px' }}>
       {/* Header + Filter */}
       <div
         style={{
@@ -101,13 +100,13 @@ export const AdminDashboardPage: React.FC = () => {
       >
         <div>
           <Space size={10} align="center">
-            <BarChartOutlined style={{ fontSize: 24, color: token.colorText }} />
-            <Title level={2} style={{ margin: 0 }}>
-              Platform Analytics &amp; Overview
+            <ChartColumnIcon style={{ fontSize: 24, color: token.colorText }} />
+            <Title level={1} style={{ margin: 0 }}>
+              {t('page.title')}
             </Title>
           </Space>
           <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>
-            Track user growth, course performance, enrollments, and learning quality
+            {t('page.subtitle')}
           </Paragraph>
         </div>
 
@@ -157,8 +156,8 @@ export const AdminDashboardPage: React.FC = () => {
       <Card
         style={{
           borderRadius: 8,
-          border: '1px solid #262626',
-          boxShadow: '2px 2px 0px 0px #262626',
+          border: '1px solid var(--c-text)',
+          boxShadow: '2px 2px 0px 0px var(--c-shadow)',
         }}
         styles={{ body: { padding: '12px 20px 20px 20px' } }}
       >
@@ -169,8 +168,8 @@ export const AdminDashboardPage: React.FC = () => {
               key: 'courses',
               label: (
                 <Space size={6}>
-                  <BookOutlined />
-                  <span>Course Statistics</span>
+                  <BookIcon />
+                  <span>{t('page.tabs.courses')}</span>
                 </Space>
               ),
               children: <CourseStatsTable timeRange={timeRangeQuery} />,
@@ -179,8 +178,8 @@ export const AdminDashboardPage: React.FC = () => {
               key: 'lecturers',
               label: (
                 <Space size={6}>
-                  <TeamOutlined />
-                  <span>Lecturer Statistics</span>
+                  <UsersIcon />
+                  <span>{t('page.tabs.lecturers')}</span>
                 </Space>
               ),
               children: <LecturerStatsTable timeRange={timeRangeQuery} />,
@@ -189,7 +188,7 @@ export const AdminDashboardPage: React.FC = () => {
             //   key: 'learning-quality',
             //   label: (
             //     <Space size={6}>
-            //       <CheckSquareOutlined />
+            //       <SquareCheckIcon />
             //       <span>Chất lượng Quiz &amp; Tiến độ</span>
             //     </Space>
             //   ),

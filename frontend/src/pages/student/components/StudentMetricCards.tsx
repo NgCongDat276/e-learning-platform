@@ -1,11 +1,8 @@
 import React from 'react';
 import { Row, Col, Card, Typography, Skeleton, theme } from 'antd';
-import {
-  FireFilled,
-  ClockCircleOutlined,
-  CheckCircleFilled,
-  TrophyOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, ClockIcon, FlameFilledIcon, TrophyIcon } from "../../../components/icons";
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../i18n';
 import type { StudentLearningMetrics } from '../../../types/enrollment.types';
 
 const { Text, Title } = Typography;
@@ -16,29 +13,30 @@ interface StudentMetricCardsProps {
 }
 
 const formatWatchTime = (totalSeconds: number): string => {
-  if (!totalSeconds || totalSeconds <= 0) return '0h';
+  if (!totalSeconds || totalSeconds <= 0) return i18n.t('student:metricCards.watchTimeZero');
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
 
   if (hours === 0) {
-    return `${minutes}m`;
+    return i18n.t('student:metricCards.watchTimeMinutes', { minutes });
   }
   if (minutes === 0) {
-    return `${hours}h`;
+    return i18n.t('student:metricCards.watchTimeHours', { hours });
   }
-  return `${hours}h ${minutes}m`;
+  return i18n.t('student:metricCards.watchTimeHoursMinutes', { hours, minutes });
 };
 
 export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
   metrics,
   loading = false,
 }) => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 8,
     borderColor: token.colorBorder,
-    boxShadow: '1px 1px 0px 0px #262626',
+    boxShadow: '1px 1px 0px 0px var(--c-shadow)',
     backgroundColor: token.colorBgContainer,
     height: '100%',
   };
@@ -47,7 +45,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
     return (
       <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
         {[1, 2, 3, 4].map((i) => (
-          <Col xs={12} sm={6} key={i}>
+          <Col xs={24} sm={12} md={6} key={i}>
             <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
               <Skeleton active paragraph={{ rows: 1 }} />
             </Card>
@@ -62,7 +60,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
   return (
     <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
       {/* 1. Learning Streak */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -70,8 +68,8 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 width: 44,
                 height: 44,
                 borderRadius: 8,
-                backgroundColor: '#fff7ed',
-                border: '1px solid #ffedd5',
+                backgroundColor: 'var(--c-warning-bg)',
+                border: '1px solid var(--c-warning-border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -80,7 +78,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <FireFilled />
+              <FlameFilledIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -93,7 +91,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Current Streak
+                {t('metricCards.streak')}
               </Text>
               <Title
                 level={3}
@@ -107,15 +105,15 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               >
                 {streakDays}{' '}
                 <span style={{ fontSize: 13, fontWeight: 500 }}>
-                  {streakDays === 1 ? 'day' : 'days'} 🔥
+                  {t('metricCards.streakUnit', { count: streakDays })}
                 </span>
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                {streakDays > 0 ? 'Keep the momentum going!' : 'Start learning today!'}
+                {streakDays > 0 ? t('metricCards.streakKeepGoing') : t('metricCards.streakStartToday')}
               </Text>
             </div>
           </div>
@@ -123,7 +121,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
       </Col>
 
       {/* 2. Total Study Time */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -131,8 +129,8 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 width: 44,
                 height: 44,
                 borderRadius: 8,
-                backgroundColor: '#f0fdf4',
-                border: '1px solid #dcfce7',
+                backgroundColor: 'var(--c-success-bg)',
+                border: '1px solid var(--c-success-border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -141,7 +139,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <ClockCircleOutlined />
+              <ClockIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -154,7 +152,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Study Time
+                {t('metricCards.studyTime')}
               </Text>
               <Title
                 level={3}
@@ -170,10 +168,10 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Lectures & quizzes
+                {t('metricCards.studyTimeHint')}
               </Text>
             </div>
           </div>
@@ -181,7 +179,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
       </Col>
 
       {/* 3. Lessons Completed */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -189,17 +187,17 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 width: 44,
                 height: 44,
                 borderRadius: 8,
-                backgroundColor: '#eff6ff',
-                border: '1px solid #dbeafe',
+                backgroundColor: 'var(--c-info-bg)',
+                border: '1px solid var(--c-info-border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#2563eb',
+                color: 'var(--c-info-text)',
                 fontSize: 22,
                 flexShrink: 0,
               }}
             >
-              <CheckCircleFilled />
+              <CircleCheckIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -212,7 +210,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Lessons Mastered
+                {t('metricCards.lessonsMastered')}
               </Text>
               <Title
                 level={3}
@@ -231,10 +229,10 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                {metrics.completionRate}% overall completion
+                {t('metricCards.overallCompletion', { rate: metrics.completionRate })}
               </Text>
             </div>
           </div>
@@ -242,7 +240,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
       </Col>
 
       {/* 4. Average Quiz Score */}
-      <Col xs={12} sm={6}>
+      <Col xs={24} sm={12} md={6}>
         <Card bordered style={cardStyle} styles={{ body: { padding: '16px 20px' } }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
@@ -250,8 +248,8 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 width: 44,
                 height: 44,
                 borderRadius: 8,
-                backgroundColor: '#f5f3ff',
-                border: '1px solid #ede9fe',
+                backgroundColor: 'var(--c-purple-bg)',
+                border: '1px solid var(--c-purple-border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -260,7 +258,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                 flexShrink: 0,
               }}
             >
-              <TrophyOutlined />
+              <TrophyIcon />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <Text
@@ -273,7 +271,7 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
                   display: 'block',
                 }}
               >
-                Average Quiz Score
+                {t('metricCards.averageQuizScore')}
               </Text>
               <Title
                 level={3}
@@ -290,10 +288,10 @@ export const StudentMetricCards: React.FC<StudentMetricCardsProps> = ({
               </Title>
               <Text
                 type="secondary"
-                style={{ fontSize: 11, display: 'block', marginTop: 2 }}
+                style={{ fontSize: 12, display: 'block', marginTop: 2 }}
                 ellipsis
               >
-                Passed {metrics.quizzesPassed} of {metrics.totalQuizzesAttempted} quizzes
+                {t('metricCards.quizzesPassed', { passed: metrics.quizzesPassed, total: metrics.totalQuizzesAttempted })}
               </Text>
             </div>
           </div>

@@ -1,0 +1,78 @@
+{
+  "messages": {
+    "profileUpdated": "Profile updated successfully!",
+    "profileUpdateError": "Failed to update profile. Please try again.",
+    "passwordChanged": "Password changed. Use your new password next time you sign in.",
+    "passwordChangeError": "Failed to change password. Please check your current password.",
+    "reapplied": "Application resubmitted for review.",
+    "reapplyError": "Failed to resubmit application. Please try again."
+  },
+  "header": {
+    "title": "Account Settings",
+    "subtitle": "Manage your profile, credentials and security."
+  },
+  "overview": {
+    "applicantPending": "Lecturer Applicant (Pending)",
+    "applicationDeclined": "Application Declined",
+    "accountActive": "Account Active"
+  },
+  "tabs": {
+    "profile": "Personal Profile",
+    "security": "Security & Password"
+  },
+  "alerts": {
+    "pendingTitle": "Lecturer Application Pending Review",
+    "pendingDescription": "An administrator is reviewing your application. You can update your credentials below while you wait.",
+    "declinedTitle": "Lecturer Application Declined",
+    "declinedDescription": "Your application wasn't approved this time.",
+    "adminFeedback": "Admin Feedback",
+    "reapplyHint": "Update your credentials and CV below, then resubmit.",
+    "reapplyConfirmTitle": "Resubmit Lecturer Application",
+    "reapplyConfirmDescription": "Have you updated your credentials and CV? Confirm to submit your application.",
+    "reapplyOk": "Yes, Re-apply",
+    "reapplyButton": "Re-apply for Lecturer",
+    "awaitingDescription": "Your application is waiting for an administrator's review. You can update your credentials below."
+  },
+  "form": {
+    "fullName": "Full Name",
+    "fullNameRequired": "Please enter your full name",
+    "fullNameMin": "Full name must be at least 2 characters",
+    "email": "Email",
+    "avatarUrl": "Avatar Image URL",
+    "avatarUrlHint": "Direct link to photo",
+    "avatarUrlInvalid": "Please enter a valid image URL (http:// or https://)",
+    "avatarUrlPlaceholder": "https://images.unsplash.com/... or cloud avatar URL",
+    "credentialsTitle": "Teaching Credentials",
+    "degree": "Highest Qualification",
+    "degreePlaceholder": "Select degree",
+    "degreeBachelor": "Bachelor's Degree",
+    "degreeEngineer": "Engineer's Degree",
+    "degreeMaster": "Master's Degree",
+    "degreeDoctorate": "Ph.D. / Doctorate",
+    "degreeProfessor": "Professor / Associate Professor",
+    "degreeIndustryExpert": "Industry Expert",
+    "expertise": "Primary Expertise",
+    "expertisePlaceholder": "e.g. AI, Fullstack, Cloud...",
+    "cvUrl": "CV or LinkedIn URL",
+    "optional": "Optional",
+    "cvUrlInvalid": "Invalid URL format",
+    "certificates": "Professional Certifications",
+    "certificatesPlaceholder": "e.g. AWS Solutions Architect, PMP...",
+    "bio": "Bio & Teaching Experience",
+    "bioPlaceholder": "Briefly describe your background, teaching philosophy, and achievements...",
+    "saveProfile": "Save Changes"
+  },
+  "password": {
+    "current": "Current Password",
+    "currentRequired": "Please enter your current password",
+    "new": "New Password",
+    "newRequired": "Please enter a new password",
+    "newMin": "New password must be at least 8 characters",
+    "newPlaceholder": "At least 8 characters",
+    "confirm": "Confirm New Password",
+    "confirmRequired": "Please confirm your new password",
+    "mismatch": "Passwords don't match",
+    "confirmPlaceholder": "Re-enter new password",
+    "update": "Update Password"
+  }
+}

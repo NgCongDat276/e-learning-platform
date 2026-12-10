@@ -1,0 +1,161 @@
+{
+  "page": {
+    "loadError": "Failed to load finance summary",
+    "title": "Finance & Settlement Management",
+    "subtitle": "PayOS revenue, revenue share settings and payout approvals",
+    "refresh": "Refresh Data"
+  },
+  "cards": {
+    "gmv": "Total Platform GMV",
+    "gmvPeriod_one": "Last 30 days: {{amount}} ({{count}} order)",
+    "gmvPeriod_other": "Last 30 days: {{amount}} ({{count}} orders)",
+    "adminProfit": "Admin Net Profit",
+    "last30Days": "Last 30 days: {{amount}}",
+    "lecturerEarnings": "Lecturer Earnings",
+    "pendingPayouts": "Pending Payout Requests",
+    "pendingPayoutsCount_one": "{{count}} request awaiting transfer",
+    "pendingPayoutsCount_other": "{{count}} requests awaiting transfer"
+  },
+  "tabs": {
+    "orders": "All Orders",
+    "payouts": "Payout Approvals (VietQR)",
+    "commission": "Commission Settings"
+  },
+  "orders": {
+    "status": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "cancelled": "Cancelled",
+      "expired": "Expired",
+      "refunded": "Refunded"
+    },
+    "source": {
+      "global": "Global",
+      "lecturer": "Lecturer",
+      "course": "Course"
+    },
+    "loadError": "Failed to load orders",
+    "syncSuccess": "Order #{{orderCode}} synced: {{status}}",
+    "syncError": "Failed to sync with PayOS",
+    "columns": {
+      "orderId": "Order ID",
+      "courseAndLecturer": "Course & Lecturer",
+      "student": "Student",
+      "amount": "Amount (GMV)",
+      "revenueSplit": "Revenue Split (Admin / Lecturer)",
+      "status": "Status",
+      "timestamp": "Timestamp",
+      "reconciliation": "Reconciliation"
+    },
+    "lecturer": "Lecturer",
+    "admin": "Admin ({{rate}}%)",
+    "syncPayos": "Sync PayOS",
+    "searchPlaceholder": "Search order ID, email, course...",
+    "statusFilterPlaceholder": "Filter by status"
+  },
+  "payouts": {
+    "status": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "loadError": "Failed to load payout requests",
+    "completeSuccess": "Payout marked as completed",
+    "completeError": "Failed to complete payout request",
+    "rejectSuccess": "Payout request rejected and balance refunded to lecturer",
+    "rejectError": "Failed to reject payout request",
+    "generateSuccess_one": "Generated {{count}} payout for {{cycleMonth}} totaling {{amount}}.",
+    "generateSuccess_other": "Generated {{count}} payouts for {{cycleMonth}} totaling {{amount}}.",
+    "generateNone": "No new eligible balances for {{cycleMonth}}{{missingBank}}.",
+    "generateMissingBank_one": " ({{count}} lecturer missing bank account)",
+    "generateMissingBank_other": " ({{count}} lecturers missing bank account)",
+    "generateError": "Failed to run monthly payout cycle",
+    "columns": {
+      "cycle": "Cycle",
+      "lecturer": "Lecturer",
+      "amount": "Amount",
+      "destinationBank": "Destination Bank",
+      "status": "Status",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "manual": "Manual",
+    "memo": "Memo",
+    "payAndApprove": "Pay & Approve",
+    "reject": "Reject",
+    "statusFilterPlaceholder": "Filter by status",
+    "runCycle": {
+      "confirmTitle": "Run Monthly Payout Cycle now?",
+      "confirmDescription": "Lecturers with a balance at or above the minimum and a valid bank account will be queued for payout.",
+      "ok": "Run Cycle",
+      "button": "Run Payout Cycle (10th)"
+    },
+    "completeModal": {
+      "title": "Scan VietQR to Pay Lecturer",
+      "instructions": "Scan the VietQR code with your banking app to transfer the exact amount, then enter the transaction reference to finish.",
+      "qrAlt": "VietQR Payout",
+      "transactionReference": "Bank Transaction Reference",
+      "transactionReferenceRequired": "Please enter the bank transaction reference",
+      "transactionReferencePlaceholder": "e.g. FT261123998811",
+      "note": "Settlement Note (Optional)",
+      "notePlaceholder": "e.g. Transferred via VCB",
+      "confirm": "Confirm Transfer Completed"
+    },
+    "rejectModal": {
+      "title": "Reject Payout Request",
+      "refundNotice": "{{amount}} will be refunded to the Available Balance of {{name}}.",
+      "lecturerFallback": "the lecturer",
+      "reason": "Rejection Reason",
+      "reasonRequired": "Please provide a rejection reason",
+      "reasonMin": "Reason must be at least 3 characters",
+      "reasonPlaceholder": "e.g. Bank account holder name mismatch...",
+      "confirm": "Confirm Rejection"
+    }
+  },
+  "commission": {
+    "loadError": "Failed to load commission settings",
+    "global": {
+      "saveSuccess": "Platform financial settings updated",
+      "saveError": "Failed to update platform settings",
+      "title": "Global Commission & System Limits",
+      "defaultFee": "Default Platform Fee (Admin): {{admin}}% · Lecturer Share: {{lecturer}}%",
+      "minPayout": "Minimum Payout Amount (VND)",
+      "orderExpiry": "VietQR Order Expiry (Minutes)",
+      "minutesUnit": "min",
+      "save": "Save Global Settings"
+    },
+    "lecturer": {
+      "resetSuccess": "Reset lecturer to global default rate",
+      "setSuccess": "Set platform fee to {{rate}}% for lecturer",
+      "updateError": "Failed to update lecturer commission rate",
+      "column": "Lecturer",
+      "customRule": "Custom: Admin {{admin}}% / Lecturer {{lecturer}}%",
+      "inheritsGlobal": "Inherits Global ({{rate}}%)",
+      "defaultPlaceholder": "Default ({{rate}}%)",
+      "cardTitle": "Custom Commission Rate by Lecturer"
+    },
+    "course": {
+      "resetSuccess": "Course reset to the lecturer or global rate",
+      "setSuccess": "Set platform fee to {{rate}}% for course",
+      "updateError": "Failed to update course commission rate",
+      "column": "Paid Course",
+      "lecturerAndPrice": "Lecturer: {{lecturer}} · Price: {{price}} ₫",
+      "overrideRule": "Course Override: Admin {{admin}}% / Lecturer {{lecturer}}%",
+      "inheritsLecturerGlobal": "Inherits Lecturer / Global",
+      "inheritPlaceholder": "Inherit",
+      "cardTitle": "Custom Commission Rate by Course"
+    },
+    "reset": "Reset",
+    "priorityNotice": "Priority: per course > per lecturer > global default. Applies to new orders only; paid orders keep their original rate.",
+    "appliedRule": "Applied Rule",
+    "customAdminFee": "Custom Admin Fee %",
+    "actions": "Actions",
+    "simulator": {
+      "title": "Revenue Split Simulator ({{price}} ₫ Course)",
+      "studentPays": "Student Pays:",
+      "adminProfit": "Admin Profit ({{rate}}%):",
+      "lecturerEarnings": "Lecturer Earnings ({{rate}}%):"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "page": {
+    "eyebrow": "Bảng quản trị • Quản lý người dùng",
+    "title": "Quản lý người dùng & đơn đăng ký",
+    "subtitle": "Quản lý tài khoản, trạng thái hoạt động và xét duyệt đơn đăng ký giảng viên.",
+    "tabs": {
+      "users": "Tất cả người dùng",
+      "lecturerRequests": "Đơn đăng ký giảng viên"
+    }
+  },
+  "directory": {
+    "loadError": "Không thể tải danh sách người dùng",
+    "cannotDeactivateSelf": "Bạn không thể khóa tài khoản của chính mình",
+    "activated": "Đã mở khóa người dùng \"{{name}}\".",
+    "deactivated": "Đã khóa người dùng \"{{name}}\".",
+    "updateStatusError": "Không thể cập nhật trạng thái người dùng",
+    "columns": {
+      "profile": "Hồ sơ người dùng",
+      "role": "Vai trò",
+      "professionalInfo": "Thông tin chuyên môn",
+      "joinedDate": "Ngày tham gia",
+      "status": "Trạng thái",
+      "action": "Thao tác"
+    },
+    "you": "Bạn",
+    "noExpertise": "Chưa cung cấp chuyên môn",
+    "active": "Hoạt động",
+    "suspended": "Bị khóa",
+    "cannotChangeOwnStatus": "Bạn không thể thay đổi trạng thái tài khoản của chính mình",
+    "currentUser": "Người dùng hiện tại",
+    "confirm": {
+      "activateTitle": "Mở khóa tài khoản này?",
+      "deactivateTitle": "Khóa tài khoản này?",
+      "activateDescription": "Người dùng sẽ có thể đăng nhập và sử dụng nền tảng.",
+      "deactivateDescription": "Người dùng sẽ tạm thời bị chặn đăng nhập."
+    },
+    "activate": "Mở khóa",
+    "deactivate": "Khóa",
+    "metrics": {
+      "total": "Tổng số tài khoản",
+      "activeInView": "Đang hoạt động (trong danh sách)",
+      "lecturersInView": "Giảng viên (trong danh sách)",
+      "studentsInView": "Học viên (trong danh sách)"
+    },
+    "searchPlaceholder": "Tìm theo tên hoặc email...",
+    "roleFilter": {
+      "all": "Tất cả vai trò",
+      "student": "Học viên",
+      "lecturer": "Giảng viên",
+      "admin": "Quản trị viên"
+    },
+    "filter": "Lọc",
+    "reset": "Đặt lại",
+    "displaying": "Hiển thị <bold>{{shown}}</bold> / <bold>{{total}}</bold> tài khoản",
+    "paginationTotal_other": "{{from}}-{{to}} / {{count}} người dùng"
+  }
+}

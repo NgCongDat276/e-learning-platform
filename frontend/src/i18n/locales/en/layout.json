@@ -1,0 +1,56 @@
+{
+  "backToHome": "Back to Home",
+  "menu": "Menu",
+  "authLayout": {
+    "backToHome": "Back to Home"
+  },
+  "footer": {
+    "copyright": "© 2026 Edutech LMS"
+  },
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "myCourses": "My Courses",
+    "teachingWorkspace": "Teaching Workspace",
+    "revenueWallet": "Revenue & Wallet",
+    "dashboard": "Dashboard",
+    "userManagement": "User Management",
+    "financePayouts": "Finance & Payouts",
+    "faq": "FAQ"
+  },
+  "userMenu": {
+    "profile": "My Profile",
+    "myOrders": "My Orders",
+    "adminDashboard": "Admin Dashboard",
+    "signOut": "Sign Out"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "getStarted": "Get Started",
+    "loginFailed": "Sign in failed",
+    "registerFailed": "Registration failed"
+  },
+  "forbidden": {
+    "message": "You don't have permission to view this page."
+  },
+  "notFound": {
+    "message": "We couldn't find this page."
+  },
+  "realtime": {
+    "newSaleTitle": "New Sale!",
+    "newSaleDescription": "You earned {{amount}} from \"{{courseTitle}}\" (Order #{{orderCode}})."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "empty": "No notifications yet"
+  },
+  "degree": {
+    "bachelor": "Bachelor's Degree",
+    "engineer": "Engineer's Degree",
+    "master": "Master's Degree",
+    "doctorate": "Ph.D. / Doctorate",
+    "professor": "Professor / Associate Professor",
+    "industryExpert": "Industry Expert"
+  }
+}

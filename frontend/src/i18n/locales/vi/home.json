@@ -1,0 +1,221 @@
+{
+  "header": {
+    "menu": "Menu",
+    "nav": {
+      "courses": "Khóa học",
+      "teach": "Trở thành giảng viên",
+      "faq": "Hỏi đáp"
+    },
+    "applicantPending": "Đơn đang chờ duyệt",
+    "userMenu": {
+      "accountSettings": "Cài đặt tài khoản",
+      "myOrders": "Đơn hàng của tôi",
+      "adminDashboard": "Quản trị",
+      "userManagement": "Quản lý người dùng",
+      "financePayouts": "Tài chính & Chi trả",
+      "teachingWorkspace": "Không gian giảng dạy",
+      "revenueWallet": "Doanh thu & Ví",
+      "myCourses": "Khóa học của tôi",
+      "signOut": "Đăng xuất"
+    },
+    "signIn": "Đăng nhập",
+    "getStartedFree": "Bắt đầu miễn phí"
+  },
+  "hero": {
+    "kicker": "Học công nghệ thật, trong <hl>một nơi</hl>",
+    "titleLine1": "Học lập trình",
+    "titleLine2": "thực chiến",
+    "subtitle": "Không còn học lan man. Mỗi khóa là một dự án hoàn chỉnh, có <hl>bài kiểm tra sau mỗi chương</hl>, <hl>lộ trình rõ ràng</hl> và <hl>giảng viên đã xác minh</hl>.",
+    "startFree": "Bắt đầu học miễn phí",
+    "continueLearning": "Vào học tiếp",
+    "tryNow": "Làm thử ngay",
+    "teach": "Dạy trên Edutech",
+    "vetted": "<strong>100%</strong> giảng viên đã được xác minh",
+    "tryNote": "Thử ngay ở đây, không cần tài khoản"
+  },
+  "heroQuiz": {
+    "bubble": "Chọn một đáp án, đúng sai hiện ngay nhé!",
+    "bubbleDone": "Xong rồi! Xem điểm của bạn nhé.",
+    "correct": "Chính xác, giỏi lắm!",
+    "incorrect": "Chưa đúng, xem giải thích bên dưới nhé.",
+    "title": "Bài làm thử.",
+    "subtitle_other": "{{count}} câu JavaScript, không cần tài khoản",
+    "progress": "Câu {{current}}/{{total}}",
+    "doneTitle": "Bạn đúng {{score}}/{{total}} câu",
+    "doneText": "Muốn học bài bản? Khóa JavaScript Cơ Bản đang miễn phí.",
+    "doneCta": "Học JavaScript miễn phí",
+    "keys": {
+      "choose": "Chọn",
+      "retry": "Làm lại",
+      "next": "Tiếp tục",
+      "prev": "Câu trước"
+    },
+    "questions": [
+      {
+        "question": "\"5\" + 3 cho kết quả gì?",
+        "options": [
+          "\"53\"",
+          "8",
+          "NaN",
+          "Lỗi"
+        ],
+        "answer": 0,
+        "explain": "Khi một vế là chuỗi, + sẽ nối chuỗi."
+      },
+      {
+        "question": "Từ khóa nào khai báo biến không gán lại được?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "answer": 2,
+        "explain": "Biến khai báo bằng const không gán lại được."
+      },
+      {
+        "question": "typeof null trả về gì?",
+        "options": [
+          "\"null\"",
+          "\"object\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 1,
+        "explain": "Đây là một lỗi lịch sử của JavaScript, vẫn giữ đến nay."
+      },
+      {
+        "question": "[1, 2, 3].map(x => x * 2) cho kết quả?",
+        "options": [
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "12",
+          "[3, 6, 9]"
+        ],
+        "answer": 1,
+        "explain": "map tạo mảng mới từ kết quả của hàm cho từng phần tử."
+      },
+      {
+        "question": "0 === \"0\" cho kết quả gì?",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Lỗi"
+        ],
+        "answer": 1,
+        "explain": "=== so sánh cả kiểu: số khác chuỗi."
+      }
+    ],
+    "online_other": "{{count}} người đang học"
+  },
+  "metrics": {
+    "publishedCourses": "Khóa học",
+    "lessons": "Bài học",
+    "registeredUsers": "Người dùng",
+    "approvedInstructors": "Giảng viên",
+    "title": "Đang có trên Edutech."
+  },
+  "featured": {
+    "kicker": "Khóa học chọn lọc",
+    "liveData_other": "● {{count}} khóa học",
+    "title": "Khóa học sát thực tế, đi sâu vào nghề",
+    "subtitle": "Mỗi khóa là một dự án hoàn chỉnh trên công nghệ đang dùng thật.",
+    "allLevels": "Mọi cấp độ",
+    "noCoursesForLevel": "Chưa có khóa học cấp độ {{level}}",
+    "free": "Miễn phí",
+    "defaultInstructor": "Giảng viên Edutech",
+    "defaultDescription": "Khóa học có bài tập thực hành và dự án hoàn chỉnh.",
+    "verifiedInstructor": "Giảng viên đã xác minh",
+    "chapters_other": "{{count}} chương",
+    "enrolled_other": "{{count}} học viên",
+    "viewSyllabus": "Xem nội dung",
+    "empty": "Chưa có khóa học nào",
+    "browseAll": "Xem tất cả khóa học →",
+    "sort": {
+      "label": "Sắp xếp",
+      "default": "Mặc định",
+      "priceAsc": "Giá thấp đến cao",
+      "priceDesc": "Giá cao đến thấp"
+    }
+  },
+  "teach": {
+    "kicker": "Dành cho giảng viên",
+    "title": "Bạn là kỹ sư giàu kinh nghiệm hay nhà giáo?",
+    "titleAccent": "Hãy chia sẻ nghề của bạn.",
+    "description": "Đăng ký làm giảng viên, chúng tôi sẽ xem hồ sơ của bạn. Sau khi được duyệt, bạn có thể soạn khóa học và tải video lên ngay trên nền tảng.",
+    "apply": "Đăng ký giảng dạy",
+    "guidelines": "Xem hướng dẫn",
+    "steps": {
+      "1": {
+        "title": "Đăng ký và nộp hồ sơ",
+        "description": "Chọn vai trò Giảng viên khi đăng ký, rồi nộp bằng cấp, CV và lĩnh vực chuyên môn."
+      },
+      "2": {
+        "title": "Chờ xét duyệt",
+        "description": "Quản trị viên kiểm tra hồ sơ của bạn."
+      },
+      "3": {
+        "title": "Xuất bản và nhận doanh thu",
+        "description": "Soạn khóa học, tải video lên và hướng dẫn học viên."
+      },
+      "heading": "Ba bước để trở thành giảng viên"
+    }
+  },
+  "faq": {
+    "kicker": "Giải đáp",
+    "title": "Câu hỏi thường gặp",
+    "items": {
+      "1": {
+        "question": "Edutech khác gì các nền tảng video thông thường?",
+        "answer": "Mỗi khóa là một dự án hoàn chỉnh chia thành chương và bài học. Cuối chương có bài kiểm tra trắc nghiệm để bạn biết mình đã hiểu hay chưa, thay vì chỉ xem video rồi bỏ đó."
+      },
+      "2": {
+        "question": "Học có mất phí không?",
+        "answer": "Tạo tài khoản là miễn phí. Một số khóa học miễn phí, bạn đăng ký là học ngay. Khóa trả phí chỉ thanh toán một lần và học không giới hạn thời gian."
+      },
+      "3": {
+        "question": "Thanh toán khóa học như thế nào?",
+        "answer": "Bạn thanh toán qua PayOS bằng cách quét mã QR hoặc chuyển khoản ngân hàng. Thanh toán xong, khóa học được mở tự động. Đơn thanh toán có thời hạn, quá hạn thì bạn chỉ cần tạo đơn mới."
+      },
+      "4": {
+        "question": "Bài kiểm tra tính điểm như thế nào?",
+        "answer": "Mỗi bài kiểm tra có điểm đạt và số lượt làm do giảng viên đặt. Sau khi nộp, bạn thấy điểm và đáp án đúng của từng câu để ôn lại. Đạt điểm yêu cầu thì bài được tính hoàn thành."
+      },
+      "5": {
+        "question": "Tiến độ học của tôi được lưu ở đâu?",
+        "answer": "Ở mục Khóa học của tôi. Bạn thấy phần trăm hoàn thành từng khóa, bài đang học dở, thời gian học và chuỗi ngày học liên tục. Muốn học tiếp, chỉ cần bấm Tiếp tục học."
+      },
+      "6": {
+        "question": "Chưa hiểu bài thì hỏi ở đâu?",
+        "answer": "Dưới mỗi bài học có phần Thảo luận và hỏi đáp. Bạn đặt câu hỏi ở đó, giảng viên và các bạn cùng học sẽ trả lời."
+      },
+      "7": {
+        "question": "Tôi học được trên điện thoại không?",
+        "answer": "Được. Trang web hiển thị tốt trên điện thoại, máy tính bảng và máy tính. Bạn có thể đọc bài, làm bài kiểm tra và theo dõi tiến độ trên cả ba."
+      },
+      "8": {
+        "question": "Làm sao để trở thành giảng viên?",
+        "answer": "Bạn đăng ký tài khoản với vai trò giảng viên, nộp bằng cấp và hồ sơ năng lực. Quản trị viên xem xét từng đơn. Khi được duyệt, bạn tạo khóa học, theo dõi học viên và doanh thu. Sau khi trừ phí nền tảng, doanh thu vào ví của bạn và bạn gửi yêu cầu rút tiền khi cần."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Nền tảng học tập cho người làm kỹ thuật: học qua dự án thật, có kiểm tra sau mỗi chương.",
+    "copyright": "© 2026 Edutech LMS",
+    "courses": {
+      "heading": "Khóa học",
+      "all": "Tất cả khóa học"
+    },
+    "support": {
+      "heading": "Hỗ trợ",
+      "faq": "Câu hỏi thường gặp",
+      "signIn": "Đăng nhập",
+      "signUp": "Đăng ký"
+    },
+    "instructors": {
+      "heading": "Giảng viên",
+      "apply": "Trở thành giảng viên"
+    }
+  }
+}

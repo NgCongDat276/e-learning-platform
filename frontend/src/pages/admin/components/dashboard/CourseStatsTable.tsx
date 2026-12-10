@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Input, Select, Space, Table, Tag, Typography, theme } from 'antd';
+import { Button, Input, Select, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from "../../../../components/icons";
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getAdminCourseStatsApi } from '../../../../api/admin-stats.api';
 import type {
   CourseStatsItem,
@@ -18,15 +19,16 @@ interface CourseStatsTableProps {
   timeRange: TimeRangeQuery;
 }
 
-const STATUS_COLOR: Record<string, { bg: string; text: string; label: string }> = {
-  published: { bg: '#ecfdf5', text: '#059669', label: 'Published' },
-  draft: { bg: '#fef3c7', text: '#b45309', label: 'Draft' },
-  hidden: { bg: '#f5f5f5', text: '#525252', label: 'Hidden' },
+const STATUS_COLOR: Record<string, { bg: string; text: string; labelKey: string }> = {
+  published: { bg: 'var(--c-success-bg)', text: 'var(--c-success-text)', labelKey: 'common:courseStatus.published' },
+  draft: { bg: 'var(--c-warning-bg)', text: 'var(--c-warning-text)', labelKey: 'common:courseStatus.draft' },
+  hidden: { bg: 'var(--c-surface-sunken)', text: 'var(--c-text-muted)', labelKey: 'common:courseStatus.hidden' },
 };
 
 export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
   timeRange,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -76,7 +78,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
 
   const columns: ColumnsType<CourseStatsItem> = [
     {
-      title: 'Course',
+      title: t('courseStats.columns.course'),
       dataIndex: 'title',
       key: 'title',
       render: (_, record) => (
@@ -85,13 +87,13 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             {record.title}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Instructor: {record.lecturerName}
+            {t('courseStats.instructor')}: {record.lecturerName}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Status',
+      title: t('courseStats.columns.status'),
       dataIndex: 'status',
       key: 'status',
       width: 115,
@@ -107,22 +109,22 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
               fontWeight: 600,
             }}
           >
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Price',
+      title: t('courseStats.columns.price'),
       dataIndex: 'price',
       key: 'price',
       sorter: true,
       align: 'right',
       width: 120,
-      render: (val: number) => (val > 0 ? formatVnd(val) : 'Free'),
+      render: (val: number) => (val > 0 ? formatVnd(val) : t('courseStats.free')),
     },
     {
-      title: 'Enrollments (Period)',
+      title: t('courseStats.columns.enrollmentsInPeriod'),
       dataIndex: 'enrollmentsInPeriod',
       key: 'enrollmentsInPeriod',
       sorter: true,
@@ -132,7 +134,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Total Students',
+      title: t('courseStats.columns.totalStudents'),
       dataIndex: 'totalEnrollments',
       key: 'totalEnrollments',
       sorter: true,
@@ -141,7 +143,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => formatNumber(val),
     },
     {
-      title: 'Est. Revenue',
+      title: t('courseStats.columns.estimatedRevenue'),
       dataIndex: 'estimatedRevenue',
       key: 'estimatedRevenue',
       sorter: true,
@@ -150,7 +152,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       render: (val: number) => formatVnd(val),
     },
     {
-      title: 'Completion',
+      title: t('courseStats.columns.completion'),
       dataIndex: 'completionRate',
       key: 'completionRate',
       sorter: true,
@@ -163,7 +165,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       ),
     },
     {
-      title: 'Comments',
+      title: t('courseStats.columns.comments'),
       dataIndex: 'commentsCount',
       key: 'commentsCount',
       sorter: true,
@@ -178,7 +180,9 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
       <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
         <Space wrap>
           <Input.Search
-            placeholder="Search course or instructor..."
+            enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+            aria-label={t('courseStats.searchPlaceholder')}
+            placeholder={t('courseStats.searchPlaceholder')}
             allowClear
             value={searchInput}
             onChange={(e) => {
@@ -192,11 +196,12 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
               setSearch(val.trim());
               setPage(1);
             }}
-            prefix={<SearchOutlined />}
+            prefix={<SearchIcon />}
             style={{ width: 260 }}
           />
           <Select
-            placeholder="Status"
+            aria-label={t('courseStats.columns.status')}
+            placeholder={t('courseStats.columns.status')}
             allowClear
             value={status}
             onChange={(val) => {
@@ -205,13 +210,14 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             }}
             style={{ width: 140 }}
             options={[
-              { label: 'Published', value: 'published' },
-              { label: 'Draft', value: 'draft' },
-              { label: 'Hidden', value: 'hidden' },
+              { label: t('common:courseStatus.published'), value: 'published' },
+              { label: t('common:courseStatus.draft'), value: 'draft' },
+              { label: t('common:courseStatus.hidden'), value: 'hidden' },
             ]}
           />
           <Select
-            placeholder="Level"
+            aria-label={t('courseStats.levelPlaceholder')}
+            placeholder={t('courseStats.levelPlaceholder')}
             allowClear
             value={level}
             onChange={(val) => {
@@ -220,9 +226,9 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
             }}
             style={{ width: 145 }}
             options={[
-              { label: 'Beginner', value: 'beginner' },
-              { label: 'Intermediate', value: 'intermediate' },
-              { label: 'Advanced', value: 'advanced' },
+              { label: t('common:level.beginner'), value: 'beginner' },
+              { label: t('common:level.intermediate'), value: 'intermediate' },
+              { label: t('common:level.advanced'), value: 'advanced' },
             ]}
           />
         </Space>
@@ -241,7 +247,7 @@ export const CourseStatsTable: React.FC<CourseStatsTableProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Total ${total} courses`,
+          showTotal: (total) => t('courseStats.total', { count: total }),
         }}
       />
     </div>

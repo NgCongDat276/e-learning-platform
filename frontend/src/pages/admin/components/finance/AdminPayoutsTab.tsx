@@ -15,14 +15,10 @@ import {
   App,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  QrcodeOutlined,
-  ReloadOutlined,
-  ThunderboltOutlined,
-} from '@ant-design/icons';
+import { CircleCheckIcon, CircleXIcon, QrCodeIcon, RotateCwIcon, ZapIcon } from "../../../../components/icons";
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import {
   completeAdminPayoutApi,
   generateAdminPayoutCycleApi,
@@ -36,11 +32,11 @@ import type {
 
 const { Text, Title } = Typography;
 
-const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; label: string }> = {
-  pending: { color: 'warning', label: 'Pending' },
-  completed: { color: 'success', label: 'Completed' },
-  rejected: { color: 'error', label: 'Rejected' },
-  cancelled: { color: 'default', label: 'Cancelled' },
+const PAYOUT_STATUS_TAG: Record<PayoutStatus, { color: string; labelKey: string }> = {
+  pending: { color: 'warning', labelKey: 'payouts.status.pending' },
+  completed: { color: 'success', labelKey: 'payouts.status.completed' },
+  rejected: { color: 'error', labelKey: 'payouts.status.rejected' },
+  cancelled: { color: 'default', labelKey: 'payouts.status.cancelled' },
 };
 
 interface AdminPayoutsTabProps {
@@ -50,6 +46,7 @@ interface AdminPayoutsTabProps {
 export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
   onPayoutUpdated,
 }) => {
+  const { t } = useTranslation('adminFinance');
   const { message } = App.useApp();
 
   const [payouts, setPayouts] = useState<PayoutRequestItem[]>([]);
@@ -77,11 +74,11 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         setTotal(res.pagination?.total || res.data.length);
       }
     } catch {
-      message.error('Failed to load payout requests');
+      message.error(t('payouts.loadError'));
     } finally {
       setLoading(false);
     }
-  }, [page, status, message]);
+  }, [page, status, message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -93,7 +90,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
           setTotal(res.pagination?.total || res.data.length);
         }
       } catch {
-        if (!ignore) message.error('Failed to load payout requests');
+        if (!ignore) message.error(t('payouts.loadError'));
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -102,7 +99,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
     return () => {
       ignore = true;
     };
-  }, [page, status, message]);
+  }, [page, status, message, t]);
 
   const handleCompleteSubmit = async (values: {
     transactionReference: string;
@@ -116,7 +113,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         adminNote: values.adminNote?.trim() || undefined,
       });
       if (res.success) {
-        message.success('Payout marked as completed');
+        message.success(t('payouts.completeSuccess'));
         setSelectedPayout(null);
         setModalMode(null);
         completeForm.resetFields();
@@ -127,7 +124,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to complete payout request');
+        message.error(t('payouts.completeError'));
       }
     } finally {
       setSubmitting(false);
@@ -142,7 +139,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         adminNote: values.adminNote.trim(),
       });
       if (res.success) {
-        message.success('Payout request rejected and balance refunded to lecturer');
+        message.success(t('payouts.rejectSuccess'));
         setSelectedPayout(null);
         setModalMode(null);
         rejectForm.resetFields();
@@ -153,7 +150,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to reject payout request');
+        message.error(t('payouts.rejectError'));
       }
     } finally {
       setSubmitting(false);
@@ -168,15 +165,21 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         const d = res.data;
         if (d.createdCount > 0) {
           message.success(
-            `Generated ${d.createdCount} payout(s) for ${d.cycleMonth} totaling ${d.totalAmount.toLocaleString('vi-VN')} ₫.`
+            t('payouts.generateSuccess', {
+              count: d.createdCount,
+              cycleMonth: d.cycleMonth,
+              amount: `${d.totalAmount.toLocaleString(getNumberLocale())} ₫`,
+            })
           );
         } else {
           message.info(
-            `No new eligible balances for ${d.cycleMonth}${
-              d.skippedMissingBankCount > 0
-                ? ` (${d.skippedMissingBankCount} lecturer(s) missing bank account)`
-                : ''
-            }.`
+            t('payouts.generateNone', {
+              cycleMonth: d.cycleMonth,
+              missingBank:
+                d.skippedMissingBankCount > 0
+                  ? t('payouts.generateMissingBank', { count: d.skippedMissingBankCount })
+                  : '',
+            })
           );
         }
         await fetchPayouts();
@@ -186,18 +189,18 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to run monthly payout cycle');
+        message.error(t('payouts.generateError'));
       }
     } finally {
       setGeneratingCycle(false);
     }
   };
 
-  const formatVnd = (v: number) => `${v.toLocaleString('vi-VN')} ₫`;
+  const formatVnd = (v: number) => `${v.toLocaleString(getNumberLocale())} ₫`;
 
   const columns: ColumnsType<PayoutRequestItem> = [
     {
-      title: 'Cycle',
+      title: t('payouts.columns.cycle'),
       dataIndex: 'cycleMonth',
       render: (cycle: string | null | undefined) =>
         cycle ? (
@@ -205,14 +208,14 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             {cycle}
           </Tag>
         ) : (
-          <Text type="secondary">Manual</Text>
+          <Text type="secondary">{t('payouts.manual')}</Text>
         ),
     },
     {
-      title: 'Lecturer',
+      title: t('payouts.columns.lecturer'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
-          <Text strong>{r.lecturer?.fullName || 'Lecturer'}</Text>
+          <Text strong>{r.lecturer?.fullName || t('payouts.columns.lecturer')}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
             {r.lecturer?.email}
           </Text>
@@ -220,47 +223,47 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       ),
     },
     {
-      title: 'Amount',
+      title: t('payouts.columns.amount'),
       dataIndex: 'amount',
       align: 'right',
       render: (v: number) => (
-        <Text strong style={{ color: '#059669' }}>
+        <Text strong style={{ color: 'var(--c-success-text)' }}>
           {formatVnd(v)}
         </Text>
       ),
     },
     {
-      title: 'Destination Bank',
+      title: t('payouts.columns.destinationBank'),
       render: (_, r) => (
         <Space direction="vertical" size={0}>
           <Text strong>
             {r.bankName} · {r.bankAccountNumber}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            {r.bankAccountName} · Memo: <Text code>{r.transferContent}</Text>
+            {r.bankAccountName} · {t('payouts.memo')}: <Text code>{r.transferContent}</Text>
           </Text>
         </Space>
       ),
     },
     {
-      title: 'Status',
+      title: t('payouts.columns.status'),
       dataIndex: 'status',
       render: (st: PayoutStatus) => {
         const cfg = PAYOUT_STATUS_TAG[st];
         return (
           <Tag color={cfg.color} style={{ borderRadius: 9999, fontWeight: 600 }}>
-            {cfg.label}
+            {t(cfg.labelKey)}
           </Tag>
         );
       },
     },
     {
-      title: 'Created At',
+      title: t('payouts.columns.createdAt'),
       dataIndex: 'createdAt',
-      render: (d: string) => new Date(d).toLocaleString('en-GB'),
+      render: (d: string) => new Date(d).toLocaleString(getNumberLocale()),
     },
     {
-      title: 'Actions',
+      title: t('payouts.columns.actions'),
       align: 'right',
       render: (_, r) =>
         r.status === 'pending' ? (
@@ -268,32 +271,32 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Button
               size="small"
               type="primary"
-              icon={<QrcodeOutlined />}
+              icon={<QrCodeIcon />}
               onClick={() => {
                 setSelectedPayout(r);
                 setModalMode('complete');
               }}
               style={{
                 backgroundColor: '#a3e635',
-                borderColor: '#262626',
-                color: '#262626',
+                borderColor: 'var(--c-text)',
+                color: 'var(--c-ink-fixed)',
                 fontWeight: 600,
                 borderRadius: 4,
               }}
             >
-              Pay & Approve
+              {t('payouts.payAndApprove')}
             </Button>
             <Button
               size="small"
               danger
-              icon={<CloseCircleOutlined />}
+              icon={<CircleXIcon />}
               onClick={() => {
                 setSelectedPayout(r);
                 setModalMode('reject');
               }}
               style={{ borderRadius: 4 }}
             >
-              Reject
+              {t('payouts.reject')}
             </Button>
           </Space>
         ) : (
@@ -322,7 +325,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
       >
         <Select
           allowClear
-          placeholder="Filter by status"
+          placeholder={t('payouts.statusFilterPlaceholder')}
           style={{ width: 200 }}
           value={status}
           onChange={(val) => {
@@ -330,43 +333,43 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             setPage(1);
           }}
           options={[
-            { value: 'pending', label: 'Pending' },
-            { value: 'completed', label: 'Completed' },
-            { value: 'rejected', label: 'Rejected' },
-            { value: 'cancelled', label: 'Cancelled' },
+            { value: 'pending', label: t('payouts.status.pending') },
+            { value: 'completed', label: t('payouts.status.completed') },
+            { value: 'rejected', label: t('payouts.status.rejected') },
+            { value: 'cancelled', label: t('payouts.status.cancelled') },
           ]}
         />
 
         <Space>
           <Popconfirm
-            title="Run Monthly Payout Cycle now?"
-            description="All lecturers with available balance >= minimum threshold and valid bank account will be queued for payout."
+            title={t('payouts.runCycle.confirmTitle')}
+            description={t('payouts.runCycle.confirmDescription')}
             onConfirm={() => void handleGenerateCycle()}
-            okText="Run Cycle"
-            cancelText="Cancel"
+            okText={t('payouts.runCycle.ok')}
+            cancelText={t('common:actions.cancel')}
           >
             <Button
               type="primary"
-              icon={<ThunderboltOutlined />}
+              icon={<ZapIcon />}
               loading={generatingCycle}
               style={{
                 backgroundColor: '#a3e635',
-                borderColor: '#262626',
-                color: '#262626',
+                borderColor: 'var(--c-text)',
+                color: 'var(--c-ink-fixed)',
                 fontWeight: 700,
                 borderRadius: 4,
-                boxShadow: '2px 2px 0 0 #262626',
+                boxShadow: '2px 2px 0 0 var(--c-shadow)',
               }}
             >
-              Run Payout Cycle (10th)
+              {t('payouts.runCycle.button')}
             </Button>
           </Popconfirm>
           <Button
-            icon={<ReloadOutlined />}
+            icon={<RotateCwIcon />}
             onClick={() => void fetchPayouts()}
             style={{ borderRadius: 4 }}
           >
-            Refresh
+            {t('common:actions.refresh')}
           </Button>
         </Space>
       </div>
@@ -395,8 +398,8 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         width={520}
         title={
           <Space>
-            <CheckCircleOutlined style={{ color: '#059669' }} />
-            <span>Scan VietQR to Pay Lecturer</span>
+            <CircleCheckIcon style={{ color: 'var(--c-success-text)' }} />
+            <span>{t('payouts.completeModal.title')}</span>
           </Space>
         }
       >
@@ -405,15 +408,15 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Alert
               type="info"
               showIcon
-              message="Scan the VietQR code below with your banking app to transfer the exact amount, then enter the bank transaction reference to complete."
+              message={t('payouts.completeModal.instructions')}
               style={{ marginBottom: 16, borderRadius: 6 }}
             />
 
             <div
               style={{
                 textAlign: 'center',
-                background: '#fcfff7',
-                border: '1.5px solid #262626',
+                background: 'var(--c-layout)',
+                border: '1.5px solid var(--c-text)',
                 borderRadius: 8,
                 padding: 16,
                 marginBottom: 16,
@@ -421,16 +424,16 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             >
               <img
                 src={selectedPayout.vietqrUrl}
-                alt="VietQR Payout"
+                alt={t('payouts.completeModal.qrAlt')}
                 style={{
                   maxWidth: 260,
                   width: '100%',
                   borderRadius: 8,
-                  border: '1px solid #e5e5e5',
+                  border: '1px solid var(--c-border)',
                   background: '#ffffff',
                 }}
               />
-              <Title level={4} style={{ margin: '10px 0 2px 0', color: '#059669' }}>
+              <Title level={4} style={{ margin: '10px 0 2px 0', color: 'var(--c-success-text)' }}>
                 {formatVnd(selectedPayout.amount)}
               </Title>
               <Text strong>
@@ -438,7 +441,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
               </Text>
               <br />
               <Text type="secondary">
-                {selectedPayout.bankAccountName} · Memo:{' '}
+                {selectedPayout.bankAccountName} · {t('payouts.memo')}:{' '}
                 <Text code>{selectedPayout.transferContent}</Text>
               </Text>
             </div>
@@ -452,15 +455,15 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             >
               <Form.Item
                 name="transactionReference"
-                label="Bank Transaction Reference"
+                label={t('payouts.completeModal.transactionReference')}
                 rules={[
-                  { required: true, message: 'Please enter the bank transaction reference' },
+                  { required: true, message: t('payouts.completeModal.transactionReferenceRequired') },
                 ]}
               >
-                <Input placeholder="e.g. FT261123998811" style={{ borderRadius: 4 }} />
+                <Input placeholder={t('payouts.completeModal.transactionReferencePlaceholder')} style={{ borderRadius: 4 }} />
               </Form.Item>
-              <Form.Item name="adminNote" label="Settlement Note (Optional)">
-                <Input.TextArea rows={2} placeholder="e.g. Transferred via VCB" />
+              <Form.Item name="adminNote" label={t('payouts.completeModal.note')}>
+                <Input.TextArea rows={2} placeholder={t('payouts.completeModal.notePlaceholder')} />
               </Form.Item>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                 <Button
@@ -470,7 +473,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                   }}
                   style={{ borderRadius: 4 }}
                 >
-                  Close
+                  {t('common:actions.close')}
                 </Button>
                 <Button
                   type="primary"
@@ -478,13 +481,13 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                   loading={submitting}
                   style={{
                     backgroundColor: '#a3e635',
-                    borderColor: '#262626',
-                    color: '#262626',
+                    borderColor: 'var(--c-text)',
+                    color: 'var(--c-ink-fixed)',
                     fontWeight: 700,
                     borderRadius: 4,
                   }}
                 >
-                  Confirm Transfer Completed
+                  {t('payouts.completeModal.confirm')}
                 </Button>
               </div>
             </Form>
@@ -501,8 +504,8 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
         footer={null}
         title={
           <Space>
-            <CloseCircleOutlined style={{ color: '#ef4444' }} />
-            <span>Reject Payout Request</span>
+            <CircleXIcon style={{ color: 'var(--c-danger-text)' }} />
+            <span>{t('payouts.rejectModal.title')}</span>
           </Space>
         }
       >
@@ -511,20 +514,23 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
             <Alert
               type="warning"
               showIcon
-              message={`${formatVnd(selectedPayout.amount)} will be refunded to the Available Balance of ${selectedPayout.lecturer?.fullName || 'the lecturer'}.`}
+              message={t('payouts.rejectModal.refundNotice', {
+                amount: formatVnd(selectedPayout.amount),
+                name: selectedPayout.lecturer?.fullName || t('payouts.rejectModal.lecturerFallback'),
+              })}
               style={{ marginBottom: 16, borderRadius: 6 }}
             />
             <Form.Item
               name="adminNote"
-              label="Rejection Reason"
+              label={t('payouts.rejectModal.reason')}
               rules={[
-                { required: true, message: 'Please provide a rejection reason' },
-                { min: 3, message: 'Reason must be at least 3 characters' },
+                { required: true, message: t('payouts.rejectModal.reasonRequired') },
+                { min: 3, message: t('payouts.rejectModal.reasonMin') },
               ]}
             >
               <Input.TextArea
                 rows={3}
-                placeholder="e.g. Bank account holder name mismatch..."
+                placeholder={t('payouts.rejectModal.reasonPlaceholder')}
               />
             </Form.Item>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
@@ -535,7 +541,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                 }}
                 style={{ borderRadius: 4 }}
               >
-                Close
+                {t('common:actions.close')}
               </Button>
               <Button
                 danger
@@ -544,7 +550,7 @@ export const AdminPayoutsTab: React.FC<AdminPayoutsTabProps> = ({
                 loading={submitting}
                 style={{ borderRadius: 4 }}
               >
-                Confirm Rejection
+                {t('payouts.rejectModal.confirm')}
               </Button>
             </div>
           </Form>

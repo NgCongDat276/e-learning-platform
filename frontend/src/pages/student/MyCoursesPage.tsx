@@ -11,26 +11,16 @@ import {
   Button,
   Space,
   Avatar,
-  Empty,
   Skeleton,
   Segmented,
   Tooltip,
   theme,
   App,
 } from 'antd';
-import {
-  PlayCircleOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  TrophyOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  UserOutlined,
-  ArrowRightOutlined,
-  InfoCircleOutlined,
-  CompassOutlined,
-} from '@ant-design/icons';
+import { ArrowRightIcon, BookOpenIcon, CircleCheckIcon, CirclePlayIcon, ClockIcon, CompassIcon, InfoIcon, RotateCwIcon, SearchIcon, SearchXIcon, TrophyIcon, UserIcon } from "../../components/icons";
+import { staggerStyle } from "../../components/Reveal";
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { isAxiosError } from 'axios';
 import {
   getMyEnrolledCoursesApi,
@@ -45,6 +35,8 @@ import {
   StudentActivityHeatmap,
   StudentQuickResumeBanner,
 } from './components';
+import { useIsMobile } from '../../hooks/useIsMobile';
+import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -57,9 +49,11 @@ const fallbackThumbnails = [
 ];
 
 export const MyCoursesPage: React.FC = () => {
+  const { t } = useTranslation('student');
   const { token } = theme.useToken();
   const { message } = App.useApp();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   // Data states
   const [courses, setCourses] = useState<MyEnrolledCourse[]>([]);
@@ -86,9 +80,9 @@ export const MyCoursesPage: React.FC = () => {
       })
       .catch((err: unknown) => {
         if (isAxiosError(err)) {
-          message.error(err.response?.data?.message || 'Failed to load your enrolled courses');
+          message.error(err.response?.data?.message || t('myCourses.loadError'));
         } else {
-          message.error('An unexpected error occurred while loading your courses');
+          message.error(t('myCourses.unexpectedError'));
         }
       })
       .finally(() => setLoading(false));
@@ -105,7 +99,7 @@ export const MyCoursesPage: React.FC = () => {
       .finally(() => setStatsLoading(false));
 
     await Promise.allSettled([coursesPromise, statsPromise]);
-  }, [message]);
+  }, [message, t]);
 
   useEffect(() => {
     let ignore = false;
@@ -170,9 +164,9 @@ export const MyCoursesPage: React.FC = () => {
   // Render course level badge
   const renderLevelBadge = (level?: string | null) => {
     const config: Record<string, { label: string; bg: string; color: string; border: string }> = {
-      beginner: { label: 'Beginner', bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' },
-      intermediate: { label: 'Intermediate', bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
-      advanced: { label: 'Advanced', bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' },
+      beginner: { label: t('common:level.beginner'), bg: 'var(--c-success-bg)', color: 'var(--c-success-text)', border: 'var(--c-success-border)' },
+      intermediate: { label: t('common:level.intermediate'), bg: 'var(--c-info-bg)', color: 'var(--c-info-text)', border: 'var(--c-info-border)' },
+      advanced: { label: t('common:level.advanced'), bg: 'var(--c-danger-bg)', color: 'var(--c-danger-text)', border: 'var(--c-danger-border)' },
     };
 
     const cur = config[level || 'beginner'] || config.beginner;
@@ -181,7 +175,7 @@ export const MyCoursesPage: React.FC = () => {
         style={{
           borderRadius: 9999,
           fontWeight: 600,
-          fontSize: 11,
+          fontSize: 12,
           textTransform: 'uppercase',
           letterSpacing: 0.5,
           backgroundColor: cur.bg,
@@ -199,8 +193,7 @@ export const MyCoursesPage: React.FC = () => {
     <div
       style={{
         minHeight: '100vh',
-        backgroundColor: token.colorBgLayout, // #fcfff7 Cream
-        padding: '36px 24px 64px 24px',
+        padding: isMobile ? '16px 0 48px 0' : '36px 24px 64px 24px',
       }}
     >
       <div style={{ maxWidth: 1240, margin: '0 auto' }}>
@@ -210,8 +203,8 @@ export const MyCoursesPage: React.FC = () => {
             backgroundColor: token.colorBgContainer,
             border: `1px solid ${token.colorBorder}`,
             borderRadius: 8,
-            padding: '28px 32px',
-            boxShadow: '1px 1px 0px 0px #262626',
+            padding: isMobile ? '20px 16px' : '28px 32px',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             marginBottom: 28,
             display: 'flex',
             alignItems: 'center',
@@ -221,40 +214,39 @@ export const MyCoursesPage: React.FC = () => {
           }}
         >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
               <Tag
                 style={{
                   borderRadius: 9999,
                   fontWeight: 700,
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 0.6,
                   textTransform: 'uppercase',
-                  backgroundColor: '#dcfff1',
-                  color: '#065f46',
-                  border: '1px solid #7ee2b8',
+                  backgroundColor: 'var(--c-success-bg)',
+                  color: 'var(--c-success-text)',
+                  border: '1px solid var(--c-success-border)',
                 }}
               >
-                STUDENT WORKSPACE
+                {t('myCourses.workspaceTag')}
               </Tag>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Continuous Learning Portal
+                {t('myCourses.portalSubtitle')}
               </Text>
             </div>
-            <Title level={2} style={{ margin: 0, fontSize: 28, letterSpacing: -0.6 }}>
-              My Enrolled Courses
+            <Title level={1} style={{ margin: 0, fontSize: 28, letterSpacing: -0.6 }}>
+              {t('myCourses.title')}
             </Title>
             <Paragraph
               type="secondary"
               style={{ margin: '6px 0 0 0', fontSize: 14, maxWidth: 640 }}
             >
-              Resume your active coursework, monitor your completion metrics, and revisit completed
-              materials at your own pace.
+              {t('myCourses.description')}
             </Paragraph>
           </div>
 
           <Space size="middle">
             <Button
-              icon={<CompassOutlined />}
+              icon={<CompassIcon />}
               onClick={() => navigate('/courses')}
               style={{
                 borderRadius: 4,
@@ -262,10 +254,11 @@ export const MyCoursesPage: React.FC = () => {
                 borderColor: token.colorBorder,
               }}
             >
-              Browse Catalog
+              {t('myCourses.browseCatalog')}
             </Button>
             <Button
-              icon={<ReloadOutlined />}
+              aria-label={t('common:actions.refresh')}
+              icon={<RotateCwIcon />}
               onClick={() => void fetchPageData()}
               loading={loading || statsLoading}
               style={{ borderRadius: 4 }}
@@ -299,7 +292,7 @@ export const MyCoursesPage: React.FC = () => {
             borderRadius: 8,
             padding: '16px 20px',
             marginBottom: 24,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -312,18 +305,19 @@ export const MyCoursesPage: React.FC = () => {
             value={statusFilter}
             onChange={(val) => setStatusFilter(val as 'all' | 'in_progress' | 'completed')}
             options={[
-              { label: `All Courses (${stats.total})`, value: 'all' },
-              { label: `In Progress (${stats.inProgress})`, value: 'in_progress' },
-              { label: `Completed (${stats.completed})`, value: 'completed' },
+              { label: t('myCourses.filterAll', { count: stats.total }), value: 'all' },
+              { label: t('myCourses.filterInProgress', { count: stats.inProgress }), value: 'in_progress' },
+              { label: t('myCourses.filterCompleted', { count: stats.completed }), value: 'completed' },
             ]}
-            style={{ fontWeight: 600 }}
+            style={{ fontWeight: 600, maxWidth: "100%", overflowX: "auto" }}
           />
 
           {/* Search & Sort inputs */}
           <Space size="middle" wrap>
             <Input
-              prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
-              placeholder="Search enrolled courses..."
+              aria-label={t('myCourses.searchPlaceholder')}
+              prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
+              placeholder={t('myCourses.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               allowClear
@@ -331,13 +325,14 @@ export const MyCoursesPage: React.FC = () => {
             />
 
             <Select
+              aria-label={t('common:filters.sort')}
               value={sortBy}
               onChange={(val) => setSortBy(val)}
               style={{ width: 180 }}
               options={[
-                { label: 'Recently Enrolled', value: 'recent' },
-                { label: 'Highest Progress', value: 'progress_desc' },
-                { label: 'Alphabetical', value: 'alphabetical' },
+                { label: t('myCourses.sortRecent'), value: 'recent' },
+                { label: t('myCourses.sortProgress'), value: 'progress_desc' },
+                { label: t('myCourses.sortAlphabetical'), value: 'alphabetical' },
               ]}
             />
           </Space>
@@ -352,7 +347,7 @@ export const MyCoursesPage: React.FC = () => {
                   style={{
                     borderRadius: 8,
                     borderColor: token.colorBorder,
-                    boxShadow: '1px 1px 0px 0px #262626',
+                    boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Skeleton.Image style={{ width: '100%', height: 160, marginBottom: 16 }} active />
@@ -369,50 +364,48 @@ export const MyCoursesPage: React.FC = () => {
               backgroundColor: token.colorBgContainer,
               borderRadius: 8,
               border: `1px solid ${token.colorBorder}`,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             }}
           >
             {courses.length === 0 ? (
-              <Empty
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
+              <EmptyState icon={<BookOpenIcon />}
                 description={
                   <Space direction="vertical" size={6} style={{ maxWidth: 440 }}>
                     <Text strong style={{ fontSize: 17 }}>
-                      You haven't enrolled in any courses yet
+                      {t('myCourses.emptyTitle')}
                     </Text>
                     <Text type="secondary" style={{ fontSize: 14 }}>
-                      Start your learning path by exploring our library of web development, AI, and
-                      software architecture courses.
+                      {t('myCourses.emptyDescription')}
                     </Text>
                   </Space>
                 }
               >
                 <Button
                   type="primary"
-                  icon={<CompassOutlined />}
+                  icon={<CompassIcon />}
                   onClick={() => navigate('/courses')}
                   style={{
                     marginTop: 12,
                     backgroundColor: token.colorPrimary,
-                    color: token.colorText,
+                    color: 'var(--c-ink-fixed)',
                     border: `1px solid ${token.colorText}`,
                     fontWeight: 700,
                     borderRadius: 4,
                     boxShadow: 'var(--shadow-hard)',
                   }}
                 >
-                  Browse Course Catalog
+                  {t('myCourses.viewCatalog')}
                 </Button>
-              </Empty>
+              </EmptyState>
             ) : (
-              <Empty
+              <EmptyState icon={<SearchXIcon />}
                 description={
                   <Space direction="vertical" size={6}>
                     <Text strong style={{ fontSize: 16 }}>
-                      No enrolled courses match your search or filter
+                      {t('myCourses.noMatchTitle')}
                     </Text>
                     <Text type="secondary">
-                      Try searching with different keywords or switch the filter tab.
+                      {t('myCourses.noMatchDescription')}
                     </Text>
                   </Space>
                 }
@@ -424,9 +417,9 @@ export const MyCoursesPage: React.FC = () => {
                   }}
                   style={{ borderRadius: 4, marginTop: 8 }}
                 >
-                  Reset Filters
+                  {t('myCourses.resetFilters')}
                 </Button>
-              </Empty>
+              </EmptyState>
             )}
           </div>
         ) : (
@@ -439,9 +432,9 @@ export const MyCoursesPage: React.FC = () => {
               const classroomLink = `/courses/${course.slug}/learn`;
 
               return (
-                <Col xs={24} sm={12} lg={8} key={item.id}>
+                <Col xs={24} sm={12} lg={8} key={item.id} className="stagger-item" style={staggerStyle(index)}>
                   <Card
-                    hoverable
+                    className="course-card"
                     style={{
                       height: '100%',
                       borderRadius: 8,
@@ -449,7 +442,7 @@ export const MyCoursesPage: React.FC = () => {
                       backgroundColor: token.colorBgContainer,
                       display: 'flex',
                       flexDirection: 'column',
-                      boxShadow: '1px 1px 0px 0px #262626',
+                      boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                       transition: 'all 0.2s ease',
                     }}
                     styles={{
@@ -471,7 +464,7 @@ export const MyCoursesPage: React.FC = () => {
                           margin: '-20px -20px 16px -20px',
                           overflow: 'hidden',
                           position: 'relative',
-                          backgroundColor: '#262626',
+                          backgroundColor: 'var(--c-ink-fixed)',
                         }}
                       >
                         <img
@@ -481,7 +474,7 @@ export const MyCoursesPage: React.FC = () => {
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
-                            filter: 'brightness(0.95)',
+                            filter: 'brightness(1)',
                           }}
                         />
 
@@ -508,40 +501,40 @@ export const MyCoursesPage: React.FC = () => {
                         >
                           {isCompleted ? (
                             <Tag
-                              icon={<CheckCircleFilled />}
+                              icon={<CircleCheckIcon />}
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 700,
-                                fontSize: 11,
-                                backgroundColor: '#dcfff1',
-                                color: '#065f46',
-                                border: '1px solid #7ee2b8',
+                                fontSize: 12,
+                                backgroundColor: 'var(--c-success-bg)',
+                                color: 'var(--c-success-text)',
+                                border: '1px solid var(--c-success-border)',
                                 margin: 0,
                               }}
                             >
-                              Completed
+                              {t('myCourses.statusCompleted')}
                             </Tag>
                           ) : (
                             <Tag
-                              icon={<ClockCircleOutlined />}
+                              icon={<ClockIcon />}
                               style={{
                                 borderRadius: 9999,
                                 fontWeight: 700,
-                                fontSize: 11,
-                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                fontSize: 12,
+                                backgroundColor: 'color-mix(in srgb, var(--c-surface) 95%, transparent)',
                                 color: token.colorText,
                                 border: `1px solid ${token.colorBorder}`,
                                 margin: 0,
                               }}
                             >
-                              In Progress
+                              {t('myCourses.statusInProgress')}
                             </Tag>
                           )}
                         </div>
                       </div>
 
                       {/* Course Title */}
-                      <Link to={classroomLink}>
+                      <Link to={classroomLink} className="card-link">
                         <Title
                           level={4}
                           ellipsis={{ rows: 2 }}
@@ -570,11 +563,11 @@ export const MyCoursesPage: React.FC = () => {
                         <Avatar
                           size={24}
                           src={course.instructor?.avatar_url || undefined}
-                          icon={<UserOutlined />}
-                          style={{ backgroundColor: '#e5e7eb', color: '#4b5563' }}
+                          icon={<UserIcon />}
+                          style={{ backgroundColor: 'var(--c-surface-sunken)', color: 'var(--c-text-muted)' }}
                         />
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          {course.instructor?.full_name || 'Verified Lecturer'}
+                          {course.instructor?.full_name || t('myCourses.verifiedLecturer')}
                         </Text>
                       </div>
 
@@ -598,9 +591,9 @@ export const MyCoursesPage: React.FC = () => {
                           }}
                         >
                           <Text type="secondary">
-                            {completedLessons}/{totalLessons} Lessons Done
+                            {t('myCourses.lessonsDone', { completed: completedLessons, total: totalLessons })}
                           </Text>
-                          <Text strong style={{ color: isCompleted ? '#059669' : token.colorText }}>
+                          <Text strong style={{ color: isCompleted ? 'var(--c-success-text)' : token.colorText }}>
                             {progressPercent}%
                           </Text>
                         </div>
@@ -624,8 +617,9 @@ export const MyCoursesPage: React.FC = () => {
                       }}
                     >
                       <Button
+                        className="card-link-above"
                         type="primary"
-                        icon={isCompleted ? <TrophyOutlined /> : <PlayCircleOutlined />}
+                        icon={isCompleted ? <TrophyIcon /> : <CirclePlayIcon />}
                         onClick={() => navigate(classroomLink)}
                         style={{
                           flex: 1,
@@ -633,23 +627,24 @@ export const MyCoursesPage: React.FC = () => {
                           borderRadius: 4,
                           fontWeight: 700,
                           backgroundColor: isCompleted ? '#059669' : token.colorPrimary,
-                          color: isCompleted ? '#ffffff' : token.colorText,
+                          color: isCompleted ? '#ffffff' : 'var(--c-ink-fixed)',
                           border: `1px solid ${token.colorText}`,
-                          boxShadow: '1px 1px 0px 0px #262626',
+                          boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           gap: 6,
                         }}
                       >
-                        {isCompleted ? 'Review Course' : 'Continue Learning'}
-                        <ArrowRightOutlined style={{ fontSize: 12 }} />
+                        {isCompleted ? t('myCourses.reviewCourse') : t('myCourses.continueLearning')}
+                        <ArrowRightIcon style={{ fontSize: 12 }} />
                       </Button>
 
-                      <Tooltip title="View Course Overview">
-                        <Link to={`/courses/${course.slug}`}>
+                      <Tooltip title={t('myCourses.viewOverview')}>
+                        <Link to={`/courses/${course.slug}`} className="card-link-above">
                           <Button
-                            icon={<InfoCircleOutlined />}
+                            aria-label={t('myCourses.viewOverview')}
+                            icon={<InfoIcon />}
                             style={{
                               borderRadius: 4,
                               height: 38,

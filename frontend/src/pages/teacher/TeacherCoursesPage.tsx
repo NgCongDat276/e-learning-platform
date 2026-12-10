@@ -17,23 +17,11 @@ import {
   theme,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import {
-  PlusOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  BookOutlined,
-  TeamOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  EyeOutlined,
-  GlobalOutlined,
-  StopOutlined,
-  UnorderedListOutlined,
-} from '@ant-design/icons';
+import { BanIcon, BookIcon, CircleCheckIcon, ClockIcon, EyeIcon, GlobeIcon, ListIcon, PencilIcon, PlusIcon, RotateCwIcon, SearchIcon, Trash2Icon, UsersIcon } from "../../components/icons";
 import { Link } from 'react-router-dom';
 import { isAxiosError } from 'axios';
+import { Trans, useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../i18n';
 import {
   getMyTeachingCoursesApi,
   updateCourseStatusApi,
@@ -51,6 +39,7 @@ const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
 
 export const TeacherCoursesPage: React.FC = () => {
+  const { t } = useTranslation('teacherCourses');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -122,13 +111,13 @@ export const TeacherCoursesPage: React.FC = () => {
         if (isAxiosError(error) && error.response?.data?.message) {
           message.error(error.response.data.message);
         } else {
-          message.error('Failed to fetch teaching courses');
+          message.error(t('list.fetchFailed'));
         }
       } finally {
         setLoading(false);
       }
     },
-    [pagination.page, pagination.limit, searchKeyword, levelFilter, statusFilter, message]
+    [pagination.page, pagination.limit, searchKeyword, levelFilter, statusFilter, message, t]
   );
 
   useEffect(() => {
@@ -197,8 +186,8 @@ export const TeacherCoursesPage: React.FC = () => {
       if (res.success) {
         message.success(
           nextStatus === 'published'
-            ? `Course "${course.title}" has been published!`
-            : `Course "${course.title}" moved to draft.`
+            ? t('list.publishedMsg', { title: course.title })
+            : t('list.draftedMsg', { title: course.title })
         );
         setCourses((prev) =>
           prev.map((c) => (c.id === course.id ? { ...c, status: nextStatus } : c))
@@ -208,7 +197,7 @@ export const TeacherCoursesPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to change course status');
+        message.error(t('list.statusFailed'));
       }
     } finally {
       setActionLoadingId(null);
@@ -221,7 +210,7 @@ export const TeacherCoursesPage: React.FC = () => {
     try {
       const res = await deleteCourseApi(course.id);
       if (res.success) {
-        message.success(`Course "${course.title}" was deleted.`);
+        message.success(t('list.deletedMsg', { title: course.title }));
         setCourses((prev) => prev.filter((c) => c.id !== course.id));
         setPagination((prev) => ({ ...prev, total: Math.max(0, prev.total - 1) }));
       }
@@ -229,7 +218,7 @@ export const TeacherCoursesPage: React.FC = () => {
       if (isAxiosError(error) && error.response?.data?.message) {
         message.error(error.response.data.message);
       } else {
-        message.error('Failed to delete course');
+        message.error(t('list.deleteFailed'));
       }
     } finally {
       setActionLoadingId(null);
@@ -249,25 +238,25 @@ export const TeacherCoursesPage: React.FC = () => {
       case 'published':
         return (
           <Tag
-            icon={<CheckCircleOutlined />}
+            icon={<CircleCheckIcon />}
             style={{
-              backgroundColor: '#dcfff1',
-              color: '#059669',
-              border: '1px solid #7ee2b8',
+              backgroundColor: 'var(--c-success-bg)',
+              color: 'var(--c-success-text)',
+              border: '1px solid var(--c-success-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Published
+            {t('common:courseStatus.published')}
           </Tag>
         );
       case 'hidden':
         return (
           <Tag
-            icon={<StopOutlined />}
+            icon={<BanIcon />}
             style={{
-              backgroundColor: '#f5f5f5',
+              backgroundColor: 'var(--c-surface-sunken)',
               color: token.colorTextSecondary,
               border: `1px solid ${token.colorBorder}`,
               borderRadius: 9999,
@@ -275,24 +264,24 @@ export const TeacherCoursesPage: React.FC = () => {
               padding: '2px 8px',
             }}
           >
-            Hidden
+            {t('common:courseStatus.hidden')}
           </Tag>
         );
       case 'draft':
       default:
         return (
           <Tag
-            icon={<ClockCircleOutlined />}
+            icon={<ClockIcon />}
             style={{
-              backgroundColor: '#fef3c7',
-              color: '#b45309',
-              border: '1px solid #fde68a',
+              backgroundColor: 'var(--c-warning-bg)',
+              color: 'var(--c-warning-text)',
+              border: '1px solid var(--c-warning-border)',
               borderRadius: 9999,
               fontWeight: 600,
               padding: '2px 8px',
             }}
           >
-            Draft
+            {t('common:courseStatus.draft')}
           </Tag>
         );
     }
@@ -301,18 +290,18 @@ export const TeacherCoursesPage: React.FC = () => {
   const renderLevelTag = (level: CourseLevel) => {
     switch (level) {
       case 'advanced':
-        return <Tag color="purple">Advanced</Tag>;
+        return <Tag color="purple">{t('common:level.advanced')}</Tag>;
       case 'intermediate':
-        return <Tag color="blue">Intermediate</Tag>;
+        return <Tag color="blue">{t('common:level.intermediate')}</Tag>;
       case 'beginner':
       default:
-        return <Tag color="green">Beginner</Tag>;
+        return <Tag color="green">{t('common:level.beginner')}</Tag>;
     }
   };
 
   const columns: ColumnsType<Course> = [
     {
-      title: 'Course Overview',
+      title: t('list.colCourse'),
       key: 'course',
       render: (_, record) => (
         <Space size="middle" align="start">
@@ -327,7 +316,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 borderRadius: 4,
                 border: `1px solid ${token.colorBorder}`,
               }}
-              fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='10' fill='%23999' dominant-baseline='middle' text-anchor='middle'%3ENo Cover%3C/text%3E%3C/svg%3E"
+              fallback={`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='10' fill='%23999' dominant-baseline='middle' text-anchor='middle'%3E${t('list.noCover')}%3C/text%3E%3C/svg%3E`}
               preview={false}
             />
           ) : (
@@ -336,7 +325,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 width: 100,
                 height: 60,
                 borderRadius: 4,
-                backgroundColor: '#f5f5f5',
+                backgroundColor: 'var(--c-surface-sunken)',
                 border: `1px solid ${token.colorBorder}`,
                 display: 'flex',
                 alignItems: 'center',
@@ -344,7 +333,7 @@ export const TeacherCoursesPage: React.FC = () => {
                 flexShrink: 0,
               }}
             >
-              <BookOutlined style={{ fontSize: 24, color: token.colorTextSecondary }} />
+              <BookIcon style={{ fontSize: 24, color: token.colorTextSecondary }} />
             </div>
           )}
           <div>
@@ -362,7 +351,7 @@ export const TeacherCoursesPage: React.FC = () => {
       ),
     },
     {
-      title: 'Price',
+      title: t('list.colPrice'),
       dataIndex: 'price',
       key: 'price',
       width: 140,
@@ -371,13 +360,13 @@ export const TeacherCoursesPage: React.FC = () => {
         if (numPrice === 0) {
           return (
             <Tag color="cyan" style={{ borderRadius: 9999, fontWeight: 600 }}>
-              Free
+              {t('list.free')}
             </Tag>
           );
         }
         return (
           <Text strong style={{ fontSize: 14 }}>
-            {new Intl.NumberFormat('vi-VN', {
+            {new Intl.NumberFormat(getNumberLocale(), {
               style: 'currency',
               currency: 'VND',
             }).format(numPrice)}
@@ -386,19 +375,24 @@ export const TeacherCoursesPage: React.FC = () => {
       },
     },
     {
-      title: 'Curriculum & Students',
+      title: t('list.colStats'),
       key: 'stats',
       width: 180,
       render: (_, record) => (
         <Space direction="vertical" size={2}>
           <Space size="small">
-            <BookOutlined style={{ color: token.colorTextSecondary }} />
+            <BookIcon style={{ color: token.colorTextSecondary }} />
             <Text style={{ fontSize: 13 }}>
-              <Text strong>{record._count?.chapters || 0}</Text> chapters
+              <Trans
+                i18nKey="list.chapters"
+                ns="teacherCourses"
+                count={record._count?.chapters || 0}
+                components={{ b: <Text strong /> }}
+              />
             </Text>
           </Space>
           <Space size="small">
-            <Tooltip title="Click to view enrolled students roster">
+            <Tooltip title={t('list.viewRosterTooltip')}>
               <Link
                 to={`/teacher/courses/${record.id}/students`}
                 style={{
@@ -408,9 +402,14 @@ export const TeacherCoursesPage: React.FC = () => {
                   color: token.colorText,
                 }}
               >
-                <TeamOutlined style={{ color: token.colorTextSecondary }} />
+                <UsersIcon style={{ color: token.colorTextSecondary }} />
                 <Text style={{ fontSize: 13, textDecoration: 'underline' }}>
-                  <Text strong>{record._count?.enrollments || 0}</Text> students
+                  <Trans
+                    i18nKey="list.students"
+                    ns="teacherCourses"
+                    count={record._count?.enrollments || 0}
+                    components={{ b: <Text strong /> }}
+                  />
                 </Text>
               </Link>
             </Tooltip>
@@ -419,14 +418,14 @@ export const TeacherCoursesPage: React.FC = () => {
       ),
     },
     {
-      title: 'Status',
+      title: t('list.colStatus'),
       dataIndex: 'status',
       key: 'status',
       width: 130,
       render: (status: CourseStatus) => renderStatusTag(status),
     },
     {
-      title: 'Actions',
+      title: t('list.colActions'),
       key: 'actions',
       width: 250,
       render: (_, record) => {
@@ -436,29 +435,40 @@ export const TeacherCoursesPage: React.FC = () => {
         return (
           <Space size="small">
             {/* View live/preview */}
-            <Tooltip title="Preview Course Page">
+            <Tooltip title={t('list.previewTooltip')}>
               <Link to={`/courses/${record.slug}`} target="_blank">  
-                <Button size="small" icon={<EyeOutlined />} style={{ borderRadius: 4 }} />
+                <Button
+                  size="small"
+                  aria-label={t('list.previewTooltip')}
+                  icon={<EyeIcon />}
+                  style={{ borderRadius: 4 }}
+                />
               </Link>
             </Tooltip>
 
             {/* Curriculum Builder */}
-            <Tooltip title="Curriculum Builder (Chapters & Lessons)">
+            <Tooltip title={t('list.builderTooltip')}>
               <Link to={`/teacher/courses/${record.id}/builder`}>
-                <Button size="small" icon={<UnorderedListOutlined />} style={{ borderRadius: 4 }} />
+                <Button
+                  size="small"
+                  aria-label={t('list.builderTooltip')}
+                  icon={<ListIcon />}
+                  style={{ borderRadius: 4 }}
+                />
               </Link>
             </Tooltip>
 
             {/* View Enrolled Students & Progress */}
-            <Tooltip title="View Enrolled Students & Learning Progress">
+            <Tooltip title={t('list.studentsTooltip')}>
               <Link to={`/teacher/courses/${record.id}/students`}>
                 <Button
                   size="small"
-                  icon={<TeamOutlined />}
+                  aria-label={t('list.studentsTooltip')}
+                  icon={<UsersIcon />}
                   style={{
                     borderRadius: 4,
-                    backgroundColor: '#f0fdf4',
-                    borderColor: '#bbf7d0',
+                    backgroundColor: 'var(--c-success-bg)',
+                    borderColor: 'var(--c-success-border)',
                     color: '#16a34a',
                   }}
                 />
@@ -466,10 +476,11 @@ export const TeacherCoursesPage: React.FC = () => {
             </Tooltip>
 
             {/* Edit details */}
-            <Tooltip title="Edit Course Details">
+            <Tooltip title={t('list.editTooltip')}>
               <Button
+                aria-label={t('list.editTooltip')}
                 size="small"
-                icon={<EditOutlined />}
+                icon={<PencilIcon />}
                 onClick={() => handleOpenEditModal(record)}
                 style={{ borderRadius: 4 }}
               />
@@ -477,30 +488,31 @@ export const TeacherCoursesPage: React.FC = () => {
 
             {/* Toggle Published / Draft */}
             <Popconfirm
-              title={willPublish ? 'Publish this course?' : 'Move course to draft?'}
+              title={willPublish ? t('list.publishConfirmTitle') : t('list.draftConfirmTitle')}
               description={
                 willPublish
-                  ? 'Students will be able to discover and enroll in this course.'
-                  : 'The course will be hidden from the public catalog.'
+                  ? t('list.publishConfirmDesc')
+                  : t('list.draftConfirmDesc')
               }
-              okText={willPublish ? 'Publish' : 'Draft'}
-              cancelText="Cancel"
+              okText={willPublish ? t('list.publish') : t('common:courseStatus.draft')}
+              cancelText={t('common:actions.cancel')}
               okButtonProps={{
                 style: willPublish
                   ? {
                       backgroundColor: token.colorPrimary,
-                      color: token.colorText,
+                      color: 'var(--c-ink-fixed)',
                       border: `1px solid ${token.colorText}`,
                     }
                   : undefined,
               }}
               onConfirm={() => handleToggleStatus(record)}
             >
-              <Tooltip title={willPublish ? 'Publish to Catalog' : 'Unpublish to Draft'}>
+              <Tooltip title={willPublish ? t('list.publishTooltip') : t('list.unpublishTooltip')}>
                 <Button
+                  aria-label={willPublish ? t('list.publishTooltip') : t('list.unpublishTooltip')}
                   size="small"
                   loading={isActionLoading}
-                  icon={willPublish ? <GlobalOutlined /> : <ClockCircleOutlined />}
+                  icon={willPublish ? <GlobeIcon /> : <ClockIcon />}
                   style={{
                     borderRadius: 4,
                     borderColor: willPublish ? '#059669' : undefined,
@@ -512,19 +524,20 @@ export const TeacherCoursesPage: React.FC = () => {
 
             {/* Delete Course */}
             <Popconfirm
-              title="Delete this course?"
-              description="This action cannot be undone. Only courses with 0 enrollments can be deleted."
-              okText="Delete"
-              cancelText="Cancel"
+              title={t('list.deleteConfirmTitle')}
+              description={t('list.deleteConfirmDesc')}
+              okText={t('common:actions.delete')}
+              cancelText={t('common:actions.cancel')}
               okButtonProps={{ danger: true }}
               onConfirm={() => handleDeleteCourse(record)}
             >
-              <Tooltip title="Delete Course">
+              <Tooltip title={t('list.deleteTooltip')}>
                 <Button
+                  aria-label={t('list.deleteTooltip')}
                   size="small"
                   danger
                   loading={isActionLoading}
-                  icon={<DeleteOutlined />}
+                  icon={<Trash2Icon />}
                   style={{ borderRadius: 4 }}
                 />
               </Tooltip>
@@ -544,7 +557,7 @@ export const TeacherCoursesPage: React.FC = () => {
             width: 64,
             height: 64,
             borderRadius: '50%',
-            backgroundColor: '#f5f5f5',
+            backgroundColor: 'var(--c-surface-sunken)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -552,35 +565,35 @@ export const TeacherCoursesPage: React.FC = () => {
             border: `1px solid ${token.colorBorder}`,
           }}
         >
-          <BookOutlined style={{ fontSize: 28, color: token.colorTextSecondary }} />
+          <BookIcon style={{ fontSize: 28, color: token.colorTextSecondary }} />
         </div>
         <Title level={4} style={{ margin: '0 0 8px', color: token.colorText }}>
-          {isFiltered ? 'No courses match your filters' : 'No courses created yet'}
+          {isFiltered ? t('list.emptyFilteredTitle') : t('list.emptyTitle')}
         </Title>
         <Paragraph type="secondary" style={{ maxWidth: 420, margin: '0 auto 16px' }}>
           {isFiltered
-            ? 'Try adjusting your search keyword or changing the level and status filters.'
-            : 'Start building your curriculum today. Create your first course to begin teaching students.'}
+            ? t('list.emptyFilteredDesc')
+            : t('list.emptyDesc')}
         </Paragraph>
         {isFiltered ? (
           <Button onClick={handleResetFilters} style={{ borderRadius: 4 }}>
-            Clear All Filters
+            {t('list.clearFilters')}
           </Button>
         ) : (
           <Button
             type="primary"
-            icon={<PlusOutlined />}
+            icon={<PlusIcon />}
             onClick={handleOpenCreateModal}
             style={{
               backgroundColor: token.colorPrimary,
-              color: token.colorText,
+              color: 'var(--c-ink-fixed)',
               border: `1px solid ${token.colorText}`,
               borderRadius: 4,
               fontWeight: 600,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
             }}
           >
-            Create First Course
+            {t('list.createFirst')}
           </Button>
         )}
       </div>
@@ -588,7 +601,7 @@ export const TeacherCoursesPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '16px 24px 48px' }}>
+    <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 40 }}>
       {/* Header Banner */}
       <div
         style={{
@@ -602,7 +615,7 @@ export const TeacherCoursesPage: React.FC = () => {
       >
         <div>
           <Space direction="horizontal" size="small" style={{ marginBottom: 6 }}>
-            <BookOutlined style={{ color: token.colorPrimary, fontSize: 18 }} />
+            <BookIcon style={{ color: token.colorPrimary, fontSize: 18 }} />
             <Text
               strong
               style={{
@@ -612,11 +625,11 @@ export const TeacherCoursesPage: React.FC = () => {
                 color: token.colorTextSecondary,
               }}
             >
-              Teacher Portal • Curriculum Studio
+              {t('list.eyebrow')}
             </Text>
           </Space>
           <Title
-            level={2}
+            level={1}
             style={{
               margin: 0,
               fontSize: 32,
@@ -624,7 +637,7 @@ export const TeacherCoursesPage: React.FC = () => {
               color: token.colorText,
             }}
           >
-            My Teaching Courses
+            {t('list.pageTitle')}
           </Title>
           <Paragraph
             type="secondary"
@@ -635,29 +648,28 @@ export const TeacherCoursesPage: React.FC = () => {
               maxWidth: 700,
             }}
           >
-            Create, manage, and publish your educational courses. Organize chapters, track enrolled
-            learners, and fine-tune your syllabus.
+            {t('list.pageSubtitle')}
           </Paragraph>
         </div>
 
         {/* Primary CTA: Create Course */}
         <Button
           type="primary"
-          icon={<PlusOutlined />}
+          icon={<PlusIcon />}
           size="large"
           onClick={handleOpenCreateModal}
           style={{
             backgroundColor: token.colorPrimary,
-            color: token.colorText,
+            color: 'var(--c-ink-fixed)',
             border: `1px solid ${token.colorText}`,
             borderRadius: 4,
             fontWeight: 700,
-            boxShadow: '2px 2px 0 0 #262626',
+            boxShadow: '2px 2px 0 0 var(--c-shadow)',
             height: 44,
             padding: '0 20px',
           }}
         >
-          Create New Course
+          {t('list.createNew')}
         </Button>
       </div>
 
@@ -669,13 +681,15 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Total Courses
+                <BookIcon style={{ marginRight: 6 }} />
+                {t('list.statTotal')}
               </Text>
               <Title level={3} style={{ margin: 0, fontSize: 28, color: token.colorText }}>
                 {stats.total}
@@ -690,15 +704,17 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Published in View
+                <CircleCheckIcon style={{ marginRight: 6 }} />
+                {t('list.statPublished')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#059669' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-success-text)' }}>
                 {stats.published}
               </Title>
             </Space>
@@ -711,15 +727,17 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Drafts in View
+                <PencilIcon style={{ marginRight: 6 }} />
+                {t('list.statDrafts')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#b45309' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-warning-text)' }}>
                 {stats.drafts}
               </Title>
             </Space>
@@ -732,15 +750,17 @@ export const TeacherCoursesPage: React.FC = () => {
             style={{
               borderRadius: 8,
               borderColor: token.colorBorder,
-              boxShadow: '2px 2px 0 0 #262626',
+              boxShadow: '2px 2px 0 0 var(--c-shadow)',
+              height: '100%',
             }}
             styles={{ body: { padding: '16px 20px' } }}
           >
             <Space direction="vertical" size={2}>
               <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
-                Total Learners
+                <UsersIcon style={{ marginRight: 6 }} />
+                {t('list.statStudents')}
               </Text>
-              <Title level={3} style={{ margin: 0, fontSize: 28, color: '#4f46e5' }}>
+              <Title level={3} style={{ margin: 0, fontSize: 28, color: 'var(--c-indigo-text)' }}>
                 {stats.students}
               </Title>
             </Space>
@@ -754,7 +774,7 @@ export const TeacherCoursesPage: React.FC = () => {
         style={{
           borderRadius: 8,
           borderColor: token.colorBorder,
-          boxShadow: '2px 2px 0 0 #262626',
+          boxShadow: '2px 2px 0 0 var(--c-shadow)',
           backgroundColor: token.colorBgContainer,
         }}
         styles={{ body: { padding: 24 } }}
@@ -769,8 +789,9 @@ export const TeacherCoursesPage: React.FC = () => {
           <Col xs={24} lg={18}>
             <Space wrap size="middle">
               <Input
-                placeholder="Search course title or description..."
-                prefix={<SearchOutlined style={{ color: token.colorTextSecondary }} />}
+                aria-label={t('list.searchPlaceholder')}
+                placeholder={t('list.searchPlaceholder')}
+                prefix={<SearchIcon style={{ color: token.colorTextSecondary }} />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onPressEnter={handleSearch}
@@ -779,25 +800,27 @@ export const TeacherCoursesPage: React.FC = () => {
               />
 
               <Select
+                aria-label={t('common:filters.level')}
                 value={levelFilter}
                 onChange={(val) => setLevelFilter(val)}
                 style={{ width: 150, borderRadius: 4 }}
               >
-                <Option value="all">All Levels</Option>
-                <Option value="beginner">Beginner</Option>
-                <Option value="intermediate">Intermediate</Option>
-                <Option value="advanced">Advanced</Option>
+                <Option value="all">{t('list.allLevels')}</Option>
+                <Option value="beginner">{t('common:level.beginner')}</Option>
+                <Option value="intermediate">{t('common:level.intermediate')}</Option>
+                <Option value="advanced">{t('common:level.advanced')}</Option>
               </Select>
 
               <Select
+                aria-label={t('common:filters.status')}
                 value={statusFilter}
                 onChange={(val) => setStatusFilter(val)}
                 style={{ width: 140, borderRadius: 4 }}
               >
-                <Option value="all">All Statuses</Option>
-                <Option value="published">Published</Option>
-                <Option value="draft">Draft</Option>
-                <Option value="hidden">Hidden</Option>
+                <Option value="all">{t('list.allStatuses')}</Option>
+                <Option value="published">{t('common:courseStatus.published')}</Option>
+                <Option value="draft">{t('common:courseStatus.draft')}</Option>
+                <Option value="hidden">{t('common:courseStatus.hidden')}</Option>
               </Select>
 
               <Button
@@ -806,22 +829,22 @@ export const TeacherCoursesPage: React.FC = () => {
                 style={{
                   borderRadius: 4,
                   backgroundColor: token.colorPrimary,
-                  color: token.colorText,
+                  color: 'var(--c-ink-fixed)',
                   border: `1px solid ${token.colorText}`,
-                  boxShadow: '1px 1px 0 0 #262626',
+                  boxShadow: '1px 1px 0 0 var(--c-shadow)',
                   fontWeight: 600,
                 }}
               >
-                Filter
+                {t('list.filter')}
               </Button>
 
               {(searchKeyword || levelFilter !== 'all' || statusFilter !== 'all') && (
                 <Button
-                  icon={<ReloadOutlined />}
+                  icon={<RotateCwIcon />}
                   onClick={handleResetFilters}
                   style={{ borderRadius: 4 }}
                 >
-                  Reset
+                  {t('list.reset')}
                 </Button>
               )}
             </Space>
@@ -829,8 +852,12 @@ export const TeacherCoursesPage: React.FC = () => {
 
           <Col xs={24} lg={6} style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Showing <Text strong>{courses.length}</Text> of <Text strong>{pagination.total}</Text>{' '}
-              courses
+              <Trans
+                i18nKey="list.showing"
+                ns="teacherCourses"
+                values={{ shown: courses.length, total: pagination.total }}
+                components={{ b: <Text strong /> }}
+              />
             </Text>
           </Col>
         </Row>
@@ -848,7 +875,8 @@ export const TeacherCoursesPage: React.FC = () => {
             total: pagination.total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '20'],
-            showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} courses`,
+            showTotal: (total, range) =>
+              t('list.showTotal', { from: range[0], to: range[1], total }),
           }}
           onChange={handleTableChange}
           scroll={{ x: 800 }}

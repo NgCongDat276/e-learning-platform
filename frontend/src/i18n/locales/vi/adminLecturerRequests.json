@@ -1,0 +1,76 @@
+{
+  "loadError": "Không thể tải danh sách đơn đăng ký giảng viên",
+  "approveDefaultNote": "Đã được quản trị viên duyệt",
+  "approveSuccess": "Đã duyệt! {{name}} hiện là giảng viên.",
+  "approveError": "Không thể duyệt đơn đăng ký",
+  "rejectDefaultNote": "Đơn đăng ký chưa được chấp thuận vào thời điểm này.",
+  "rejectInfo": "Đã từ chối đơn đăng ký của {{name}}.",
+  "rejectError": "Không thể từ chối đơn đăng ký",
+  "status": {
+    "pending": "Chờ duyệt",
+    "approved": "Đã duyệt",
+    "rejected": "Từ chối"
+  },
+  "columns": {
+    "applicant": "Ứng viên",
+    "credentials": "Học vấn & Chuyên môn",
+    "appliedDate": "Ngày đăng ký",
+    "status": "Trạng thái",
+    "reviewAudit": "Lịch sử xét duyệt",
+    "actions": "Thao tác"
+  },
+  "noDegree": "Chưa cung cấp học vị",
+  "noExpertise": "Chưa cung cấp chuyên môn",
+  "viewCv": "Xem tài liệu CV",
+  "awaitingDecision": "Đang chờ quyết định",
+  "reviewedBy": "bởi",
+  "actions": {
+    "viewProfile": "Xem hồ sơ & lý lịch ứng viên",
+    "approveAndGrant": "Duyệt & cấp vai trò giảng viên",
+    "reject": "Từ chối đơn đăng ký"
+  },
+  "approveConfirm": {
+    "title": "Duyệt đơn đăng ký này?",
+    "listDescription": "Người dùng sẽ trở thành giảng viên và có đầy đủ quyền giảng dạy.",
+    "drawerDescription": "Ứng viên sẽ được cấp quyền giảng viên ngay lập tức.",
+    "ok": "Duyệt"
+  },
+  "metrics": {
+    "total": "Tổng số đơn"
+  },
+  "searchPlaceholder": "Tìm theo tên hoặc email ứng viên...",
+  "filter": {
+    "pendingOnly": "Chỉ chờ duyệt",
+    "all": "Tất cả đơn",
+    "apply": "Lọc",
+    "reset": "Đặt lại"
+  },
+  "displaying": "Hiển thị <bold>{{shown}}</bold> / <bold>{{total}}</bold> đơn đăng ký",
+  "paginationTotal_other": "{{from}}-{{to}} / {{count}} đơn đăng ký",
+  "rejectModal": {
+    "title": "Từ chối đơn đăng ký giảng viên",
+    "confirm": "Xác nhận từ chối",
+    "confirmText": "Từ chối đơn giảng viên của <candidate>{{name}}</candidate>? Họ vẫn là học viên.",
+    "noteLabel": "Ghi chú phản hồi khi từ chối (không bắt buộc):",
+    "notePlaceholder": "Ví dụ: Không mở được CV, hoặc bằng cấp chưa đáp ứng tiêu chuẩn."
+  },
+  "drawer": {
+    "title": "Chi tiết đơn đăng ký giảng viên",
+    "academic": "Học vấn & Chứng chỉ",
+    "highestDegree": "Học vị cao nhất",
+    "primaryExpertise": "Chuyên môn chính",
+    "certifications": "Chứng chỉ",
+    "cvDocument": "Tài liệu CV",
+    "openDocument": "Mở liên kết tài liệu",
+    "noLink": "Chưa cung cấp liên kết",
+    "biography": "Tiểu sử nghề nghiệp",
+    "noBiography": "Ứng viên chưa cung cấp tiểu sử.",
+    "timeline": "Tiến trình xử lý đơn",
+    "submittedOn": "Ngày nộp",
+    "reviewedOn": "Ngày xét duyệt",
+    "reviewedBy": "Người xét duyệt",
+    "reviewNote": "Ghi chú xét duyệt",
+    "approve": "Duyệt đơn đăng ký",
+    "reject": "Từ chối đơn đăng ký"
+  }
+}

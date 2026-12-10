@@ -12,6 +12,7 @@ import type {
   QueryCoursesInput,
 } from "./courses.schema";
 import { generateUniqueSlug } from "../../common/utils/slug.util";
+import { getOnlineUserCount } from "../../common/socket/socket";
 
 export class CoursesService {
   /**
@@ -53,6 +54,7 @@ export class CoursesService {
       totalUsers,
       totalLessons,
       approvedLecturers,
+      onlineUsers: getOnlineUserCount(),
     };
   }
 

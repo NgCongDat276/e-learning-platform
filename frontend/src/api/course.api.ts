@@ -7,8 +7,17 @@ import type {
   CreateCourseRequest,
   UpdateCourseRequest,
   UpdateCourseStatusRequest,
+  PublicMetricsResponse,
 } from '../types/course.types';
 import type { ApiResponse } from '../types/api';
+
+/**
+ * 0. Lấy số liệu công khai của nền tảng cho trang chủ
+ */
+export const getPublicMetricsApi = async (): Promise<PublicMetricsResponse> => {
+  const response = (await axiosClient.get('/courses/public-metrics')) as unknown as PublicMetricsResponse;
+  return response;
+};
 
 /**
  * 1. Lấy danh sách khóa học công khai cho học viên (Public Catalog)

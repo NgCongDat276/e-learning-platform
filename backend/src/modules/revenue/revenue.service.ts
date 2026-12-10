@@ -469,18 +469,19 @@ export class RevenueService {
           return null;
         }
 
-        const balanceAfter = available - amount;
-        const pendingAfter = Number(freshWallet.pending_payout_balance) + amount;
         const now = new Date();
 
-        await tx.lecturer_wallets.update({
+        // Trừ/cộng nguyên tử để đơn bán phát sinh cùng lúc không bị ghi đè
+        const heldWallet = await tx.lecturer_wallets.update({
           where: { id: freshWallet.id },
           data: {
-            available_balance: new Prisma.Decimal(balanceAfter),
-            pending_payout_balance: new Prisma.Decimal(pendingAfter),
+            available_balance: { decrement: amount },
+            pending_payout_balance: { increment: amount },
             updated_at: now,
           },
         });
+        const balanceAfter = Number(heldWallet.available_balance);
+        const balanceBefore = balanceAfter + amount;
 
         const created = await tx.payout_requests.create({
           data: {
@@ -510,7 +511,7 @@ export class RevenueService {
             lecturer_id: w.lecturer_id,
             type: wallet_tx_type.payout_hold,
             amount: new Prisma.Decimal(-amount),
-            balance_before: new Prisma.Decimal(available),
+            balance_before: new Prisma.Decimal(balanceBefore),
             balance_after: new Prisma.Decimal(balanceAfter),
             payout_request_id: created.id,
             description: `Monthly payout cycle ${cycleMonth}: held ${amount.toLocaleString("en-US")} VND (${transferContent})`,
@@ -1001,26 +1002,17 @@ export class RevenueService {
         },
       });
 
-      const wallet = await tx.lecturer_wallets.findUniqueOrThrow({
-        where: { id: payout.wallet_id },
-      });
-
       const amount = Number(payout.amount);
-      const pendingAfter = Math.max(
-        0,
-        Number(wallet.pending_payout_balance) - amount,
-      );
-      const withdrawnAfter = Number(wallet.withdrawn_balance) + amount;
-      const available = Number(wallet.available_balance);
 
-      await tx.lecturer_wallets.update({
-        where: { id: wallet.id },
+      const wallet = await tx.lecturer_wallets.update({
+        where: { id: payout.wallet_id },
         data: {
-          pending_payout_balance: new Prisma.Decimal(pendingAfter),
-          withdrawn_balance: new Prisma.Decimal(withdrawnAfter),
+          pending_payout_balance: { decrement: amount },
+          withdrawn_balance: { increment: amount },
           updated_at: now,
         },
       });
+      const available = Number(wallet.available_balance);
 
       await tx.wallet_transactions.create({
         data: {
@@ -1094,26 +1086,18 @@ export class RevenueService {
         },
       });
 
-      const wallet = await tx.lecturer_wallets.findUniqueOrThrow({
-        where: { id: payout.wallet_id },
-      });
-
       const amount = Number(payout.amount);
-      const balanceBefore = Number(wallet.available_balance);
-      const balanceAfter = balanceBefore + amount;
-      const pendingAfter = Math.max(
-        0,
-        Number(wallet.pending_payout_balance) - amount,
-      );
 
-      await tx.lecturer_wallets.update({
-        where: { id: wallet.id },
+      const wallet = await tx.lecturer_wallets.update({
+        where: { id: payout.wallet_id },
         data: {
-          available_balance: new Prisma.Decimal(balanceAfter),
-          pending_payout_balance: new Prisma.Decimal(pendingAfter),
+          available_balance: { increment: amount },
+          pending_payout_balance: { decrement: amount },
           updated_at: now,
         },
       });
+      const balanceAfter = Number(wallet.available_balance);
+      const balanceBefore = balanceAfter - amount;
 
       await tx.wallet_transactions.create({
         data: {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Avatar, Button, Input, Space, Typography, theme } from 'antd';
-import { SendOutlined, UserOutlined } from '@ant-design/icons';
+import { SendIcon, UserIcon } from "../../../../components/icons";
+import { Trans, useTranslation } from 'react-i18next';
 
 const { TextArea } = Input;
 const { Text } = Typography;
@@ -22,9 +23,9 @@ export interface CommentComposerProps {
 export const CommentComposer: React.FC<CommentComposerProps> = ({
   userAvatar,
   userName,
-  placeholder = 'Ask a question or share your thoughts on this lesson...',
+  placeholder,
   initialValue = '',
-  submitLabel = 'Post Comment',
+  submitLabel,
   submitting = false,
   autoFocus = false,
   showCancel = false,
@@ -32,6 +33,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
   onSubmit,
   onCancel,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
   const [content, setContent] = useState<string>(initialValue);
 
@@ -67,9 +69,9 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
         <Avatar
           size={compact ? 32 : 38}
           src={userAvatar || undefined}
-          icon={!userAvatar && !userInitial ? <UserOutlined /> : undefined}
+          icon={!userAvatar && !userInitial ? <UserIcon /> : undefined}
           style={{
-            backgroundColor: '#fef9c3',
+            backgroundColor: 'var(--c-warning-bg)',
             color: token.colorText,
             fontWeight: 700,
             border: `1px solid ${token.colorText}`,
@@ -83,10 +85,11 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <TextArea
+          aria-label={placeholder ?? t('comments.composerPlaceholder')}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t('comments.composerPlaceholder')}
           autoFocus={autoFocus}
           maxLength={2000}
           autoSize={{ minRows: compact ? 2 : 3, maxRows: 8 }}
@@ -97,7 +100,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
             fontSize: 14,
             lineHeight: 1.6,
             padding: '10px 12px',
-            backgroundColor: '#fcfff7',
+            backgroundColor: 'var(--c-layout)',
             color: token.colorText,
           }}
         />
@@ -113,7 +116,11 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
           }}
         >
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Press <Text keyboard>Ctrl</Text> + <Text keyboard>Enter</Text> to submit
+            <Trans
+              i18nKey="comments.submitHint"
+              ns="learning"
+              components={{ key1: <Text keyboard />, key2: <Text keyboard /> }}
+            />
           </Text>
 
           <Space size={8}>
@@ -129,14 +136,14 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
                   color: token.colorTextSecondary,
                 }}
               >
-                Cancel
+                {t('common:actions.cancel')}
               </Button>
             )}
 
             <Button
               type="primary"
               size={compact ? 'small' : 'middle'}
-              icon={<SendOutlined />}
+              icon={<SendIcon />}
               loading={submitting}
               disabled={!trimmed}
               onClick={() => void handleSubmit()}
@@ -144,12 +151,12 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
                 borderRadius: 4,
                 fontWeight: 700,
                 backgroundColor: trimmed ? token.colorPrimary : undefined,
-                color: trimmed ? token.colorText : undefined,
+                color: trimmed ? 'var(--c-ink-fixed)' : undefined,
                 border: trimmed ? `1px solid ${token.colorText}` : undefined,
-                boxShadow: trimmed ? '2px 2px 0px 0px #262626' : 'none',
+                boxShadow: trimmed ? '2px 2px 0px 0px var(--c-shadow)' : 'none',
               }}
             >
-              {submitLabel}
+              {submitLabel ?? t('comments.postComment')}
             </Button>
           </Space>
         </div>

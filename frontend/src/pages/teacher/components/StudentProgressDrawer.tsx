@@ -9,23 +9,16 @@ import {
   Tag,
   Avatar,
   Progress,
-  Empty,
   theme,
 } from 'antd';
-import {
-  UserOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  PlayCircleOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  CloseCircleFilled,
-  MinusCircleOutlined,
-} from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../i18n';
+import { CircleCheckIcon, CircleHelpIcon, CircleMinusIcon, CirclePlayIcon, CircleXIcon, ClockIcon, FileTextIcon, ListIcon, UserIcon } from "../../../components/icons";
 import type {
   CourseStudentItem,
   StudentLessonBreakdownItem,
 } from '../../../types/enrollment.types';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Text } = Typography;
 
@@ -36,11 +29,11 @@ export interface StudentProgressDrawerProps {
 }
 
 const formatWatchTime = (seconds: number): string => {
-  if (!seconds || seconds <= 0) return '0m';
+  if (!seconds || seconds <= 0) return i18n.t('courseStudents:watchTime.zero');
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  if (mins === 0) return `${secs}s`;
-  return `${mins}m ${secs}s`;
+  if (mins === 0) return i18n.t('courseStudents:watchTime.seconds', { secs });
+  return i18n.t('courseStudents:watchTime.minutesSeconds', { mins, secs });
 };
 
 export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
@@ -48,6 +41,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
   studentItem,
   onClose,
 }) => {
+  const { t } = useTranslation('courseStudents');
   const { token } = theme.useToken();
 
   // Gom các bài học theo Chương
@@ -79,7 +73,7 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
   const { student } = studentItem;
   const initial = student.full_name
     ? student.full_name.charAt(0).toUpperCase()
-    : 'S';
+    : t('drawer.initialFallback');
 
   return (
     <Drawer
@@ -88,9 +82,9 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
           <Avatar
             size={42}
             src={student.avatar_url || undefined}
-            icon={!student.avatar_url ? <UserOutlined /> : undefined}
+            icon={!student.avatar_url ? <UserIcon /> : undefined}
             style={{
-              backgroundColor: '#fef9c3',
+              backgroundColor: 'var(--c-warning-bg)',
               color: token.colorText,
               border: `1px solid ${token.colorText}`,
               fontWeight: 700,
@@ -131,18 +125,18 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorText}`,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               <Text
                 type="secondary"
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   textTransform: 'uppercase',
                 }}
               >
-                Course Completion
+                {t('drawer.courseCompletion')}
               </Text>
               <Title level={3} style={{ margin: '4px 0 4px 0' }}>
                 {studentItem.progressPercent}%
@@ -157,9 +151,11 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                     : token.colorPrimary
                 }
               />
-              <Text type="secondary" style={{ fontSize: 11.5 }}>
-                {studentItem.completedLessons} of {studentItem.totalLessons}{' '}
-                lessons completed
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                {t('drawer.lessonsCompleted', {
+                  completed: studentItem.completedLessons,
+                  total: studentItem.totalLessons,
+                })}
               </Text>
             </Card>
           </Col>
@@ -170,18 +166,18 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorText}`,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               <Text
                 type="secondary"
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   textTransform: 'uppercase',
                 }}
               >
-                Avg. Quiz Score
+                {t('drawer.avgQuizScore')}
               </Text>
               <Title
                 level={3}
@@ -199,9 +195,11 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                   ? `${studentItem.avgQuizScore}%`
                   : '—'}
               </Title>
-              <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Passed {studentItem.passedQuizzesCount ?? 0} /{' '}
-                {studentItem.totalQuizzesCount ?? 0} quizzes
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                {t('studentColumns.passedOf', {
+                  passed: studentItem.passedQuizzesCount ?? 0,
+                  total: studentItem.totalQuizzesCount ?? 0,
+                })}
               </Text>
             </Card>
           </Col>
@@ -212,24 +210,24 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorText}`,
-                boxShadow: '2px 2px 0px 0px #262626',
+                boxShadow: '2px 2px 0px 0px var(--c-shadow)',
               }}
             >
               <Text
                 type="secondary"
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   textTransform: 'uppercase',
                 }}
               >
-                Quiz Submissions
+                {t('drawer.quizSubmissions')}
               </Text>
               <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                 {studentItem.totalQuizAttempts ?? 0}
               </Title>
-              <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Total graded attempts
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                {t('drawer.totalGraded')}
               </Text>
             </Card>
           </Col>
@@ -237,32 +235,32 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
 
         {/* 2. Lesson-by-Lesson Breakdown */}
         {groupedChapters.length === 0 ? (
-          <Empty description="No curriculum lessons found." />
+          <EmptyState icon={<ListIcon />} description={t('drawer.noLessons')} />
         ) : (
           groupedChapters.map((ch, chIdx) => (
             <Card
               key={ch.chapterId}
               title={
                 <Text strong style={{ fontSize: 14.5 }}>
-                  Chapter {chIdx + 1}: {ch.chapterTitle}
+                  {t('drawer.chapterTitle', { number: chIdx + 1, title: ch.chapterTitle })}
                 </Text>
               }
               styles={{ body: { padding: '8px 18px' } }}
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorBorder}`,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
               {ch.items.map((item, idx) => {
                 const isLast = idx === ch.items.length - 1;
                 const typeIcon =
                   item.lessonType === 'video' ? (
-                    <PlayCircleOutlined style={{ color: '#2563eb' }} />
+                    <CirclePlayIcon style={{ color: 'var(--c-info-text)' }} />
                   ) : item.lessonType === 'quiz' ? (
-                    <QuestionCircleOutlined style={{ color: '#d97706' }} />
+                    <CircleHelpIcon style={{ color: 'var(--c-warning-text)' }} />
                   ) : (
-                    <FileTextOutlined style={{ color: '#059669' }} />
+                    <FileTextIcon style={{ color: 'var(--c-success-text)' }} />
                   );
 
                 return (
@@ -298,8 +296,10 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         {item.lessonType === 'video' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.lastWatchedPosition > 0
-                              ? `Watched up to ${formatWatchTime(item.lastWatchedPosition)}`
-                              : 'Not watched yet'}
+                              ? t('drawer.watchedUpTo', {
+                                  value: formatWatchTime(item.lastWatchedPosition),
+                                })
+                              : t('drawer.notWatched')}
                             {item.durationSeconds > 0
                               ? ` / ${formatWatchTime(item.durationSeconds)}`
                               : ''}
@@ -309,14 +309,17 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                         {item.lessonType === 'quiz' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.quizAttemptsCount > 0
-                              ? `${item.quizAttemptsCount} attempt(s) • Best Score: ${item.quizBestScore}%`
-                              : 'No quiz attempt submitted yet'}
+                              ? t('drawer.quizAttempts', {
+                                  count: item.quizAttemptsCount,
+                                  score: item.quizBestScore,
+                                })
+                              : t('drawer.noQuizAttempt')}
                           </Text>
                         )}
 
                         {item.lessonType === 'text' && (
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Reading & Document Lesson
+                            {t('drawer.textLesson')}
                           </Text>
                         )}
                       </div>
@@ -327,82 +330,82 @@ export const StudentProgressDrawer: React.FC<StudentProgressDrawerProps> = ({
                       {item.lessonType === 'quiz' ? (
                         item.quizAttemptsCount === 0 ? (
                           <Tag
-                            icon={<MinusCircleOutlined />}
+                            icon={<CircleMinusIcon />}
                             style={{
                               margin: 0,
                               borderRadius: 9999,
                               color: token.colorTextSecondary,
                             }}
                           >
-                            Not Attempted
+                            {t('drawer.notAttempted')}
                           </Tag>
                         ) : item.quizPassed ? (
                           <Tag
-                            icon={<CheckCircleFilled />}
+                            icon={<CircleCheckIcon />}
                             style={{
                               margin: 0,
                               borderRadius: 9999,
                               fontWeight: 600,
-                              backgroundColor: '#dcfff1',
-                              borderColor: '#7ee2b8',
-                              color: '#065f46',
+                              backgroundColor: 'var(--c-success-bg)',
+                              borderColor: 'var(--c-success-border)',
+                              color: 'var(--c-success-text)',
                             }}
                           >
-                            Passed ({item.quizBestScore}%)
+                            {t('drawer.passed', { score: item.quizBestScore })}
                           </Tag>
                         ) : (
                           <Tag
-                            icon={<CloseCircleFilled />}
+                            icon={<CircleXIcon />}
                             style={{
                               margin: 0,
                               borderRadius: 9999,
                               fontWeight: 600,
-                              backgroundColor: '#fef2f2',
-                              borderColor: '#fecaca',
-                              color: '#b91c1c',
+                              backgroundColor: 'var(--c-danger-bg)',
+                              borderColor: 'var(--c-danger-border)',
+                              color: 'var(--c-danger-text)',
                             }}
                           >
-                            Failed ({item.quizBestScore}%)
+                            {t('drawer.failed', { score: item.quizBestScore })}
                           </Tag>
                         )
                       ) : item.isCompleted ? (
                         <Tag
-                          icon={<CheckCircleFilled />}
+                          icon={<CircleCheckIcon />}
                           style={{
                             margin: 0,
                             borderRadius: 9999,
                             fontWeight: 600,
-                            backgroundColor: '#dcfff1',
-                            borderColor: '#7ee2b8',
-                            color: '#065f46',
+                            backgroundColor: 'var(--c-success-bg)',
+                            borderColor: 'var(--c-success-border)',
+                            color: 'var(--c-success-text)',
                           }}
                         >
-                          Completed
+                          {t('status.completed')}
                         </Tag>
                       ) : item.lastWatchedPosition > 0 ? (
                         <Tag
-                          icon={<ClockCircleOutlined />}
+                          icon={<ClockIcon />}
                           style={{
                             margin: 0,
                             borderRadius: 9999,
                             fontWeight: 600,
-                            backgroundColor: '#fef9c3',
-                            borderColor: '#fde047',
-                            color: '#854d0e',
+                            backgroundColor: 'var(--c-warning-bg)',
+                            borderColor: 'var(--c-warning-border)',
+                            color: 'var(--c-warning-text)',
                           }}
                         >
-                          In Progress
+                          {t('status.inProgress')}
                         </Tag>
                       ) : (
                         <Tag
-                          icon={<MinusCircleOutlined />}
+                          icon={<CircleMinusIcon />}
                           style={{
                             margin: 0,
                             borderRadius: 9999,
                             color: token.colorTextSecondary,
                           }}
                         >
-                          Not Started
+                          {t('status.notStarted')}
                         </Tag>
                       )}
                     </div>

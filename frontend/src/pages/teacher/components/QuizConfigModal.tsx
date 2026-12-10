@@ -15,14 +15,9 @@ import {
   message,
   Spin,
 } from "antd";
-import {
-  SettingOutlined,
-  PlusOutlined,
-  DeleteOutlined,
-  SaveOutlined,
-  BookOutlined,
-  ClockCircleOutlined,
-} from "@ant-design/icons";
+import { useTranslation } from "react-i18next";
+import i18n from "../../../i18n";
+import { BookIcon, ClockIcon, PlusIcon, SaveIcon, SettingsIcon, Trash2Icon } from "../../../components/icons";
 import {
   getLessonQuizApi,
   upsertLessonQuizApi,
@@ -54,6 +49,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
   courseId,
   onSuccess,
 }) => {
+  const { t } = useTranslation("quizConfig");
   const { token } = theme.useToken();
   const [form] = Form.useForm();
 
@@ -102,8 +98,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           // Default values for newly configured quiz
           form.setFieldsValue({
             title: lessonTitle,
-            description:
-              "Reinforce chapter concepts with this assessment check.",
+            description: i18n.t("quizConfig:defaultDescription"),
             passing_score: 60,
             time_limit_minutes: 15,
             max_attempts: 1,
@@ -116,7 +111,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       })
       .catch(() => {
         if (isMounted)
-          message.error("Failed to load quiz settings or question banks");
+          message.error(i18n.t("quizConfig:loadFailed"));
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -138,9 +133,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       for (const r of rules) {
         const key = `${r.bank_id}_${r.difficulty || "any"}_${r.topic || "all"}`;
         if (seen.has(key)) {
-          message.error(
-            "Duplicate rules detected! Please merge or use distinct topic/difficulty for the same bank.",
-          );
+          message.error(t("duplicateRules"));
           return;
         }
         seen.add(key);
@@ -168,11 +161,11 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
 
       const res = await upsertLessonQuizApi(lessonId, payload);
       if (res.success) {
-        message.success("Quiz assessment configuration saved successfully!");
+        message.success(t("saveSuccess"));
         if (onSuccess) onSuccess();
         onClose();
       } else {
-        message.error(res.message || "Failed to save quiz configuration");
+        message.error(res.message || t("saveFailed"));
       }
     } catch (err: any) {
       if (err && typeof err === "object" && "errorFields" in err) {
@@ -181,7 +174,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       const apiMessage =
         err?.response?.data?.message ||
         err?.message ||
-        "Error saving quiz settings";
+        t("saveError");
       message.error(apiMessage);
     } finally {
       setSaving(false);
@@ -197,18 +190,18 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               width: 32,
               height: 32,
               borderRadius: 4,
-              backgroundColor: "#eff6ff",
-              border: "1px solid #bfdbfe",
+              backgroundColor: "var(--c-info-bg)",
+              border: "1px solid var(--c-info-border)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <SettingOutlined style={{ color: "#2563eb", fontSize: 16 }} />
+            <SettingsIcon style={{ color: "var(--c-info-text)", fontSize: 16 }} />
           </div>
           <div>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-              Configure Quiz Assessment
+              {t("title")}
             </Title>
             <Text type="secondary" style={{ fontSize: 12 }}>
               {lessonTitle}
@@ -221,24 +214,24 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
       width={720}
       footer={[
         <Button key="cancel" onClick={onClose} style={{ borderRadius: 4 }}>
-          Cancel
+          {t("common:actions.cancel")}
         </Button>,
         <Button
           key="save"
           type="primary"
-          icon={<SaveOutlined />}
+          icon={<SaveIcon />}
           loading={saving}
           onClick={() => void handleSave()}
           style={{
             borderRadius: 4,
             fontWeight: 700,
             backgroundColor: token.colorPrimary,
-            color: "#262626",
-            borderColor: "#262626",
+            color: "var(--c-ink-fixed)",
+            borderColor: "var(--c-ink-fixed)",
             boxShadow: "var(--shadow-hard)",
           }}
         >
-          Save Assessment Rules
+          {t("saveRules")}
         </Button>,
       ]}
       destroyOnClose
@@ -247,7 +240,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
         <div style={{ textAlign: "center", padding: "40px 0" }}>
           <Spin size="large" />
           <Paragraph type="secondary" style={{ marginTop: 12 }}>
-            Loading quiz configuration & banks...
+            {t("loading")}
           </Paragraph>
         </div>
       ) : (
@@ -255,24 +248,24 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           {/* General Metadata */}
           <Form.Item
             name="title"
-            label={<Text strong>Assessment Title</Text>}
+            label={<Text strong>{t("quizTitle")}</Text>}
             rules={[
-              { required: true, message: "Please enter assessment title" },
+              { required: true, message: t("quizTitleRequired") },
             ]}
           >
             <Input
-              placeholder="e.g. Diagnostic JavaScript Mastery Check"
+              placeholder={t("quizTitlePlaceholder")}
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
 
           <Form.Item
             name="description"
-            label={<Text strong>Assessment Instructions / Overview</Text>}
+            label={<Text strong>{t("instructions")}</Text>}
           >
             <Input.TextArea
               rows={2}
-              placeholder="Instructions shown to students before beginning..."
+              placeholder={t("instructionsPlaceholder")}
               style={{ borderRadius: 4 }}
             />
           </Form.Item>
@@ -288,8 +281,8 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           >
             <Form.Item
               name="passing_score"
-              label={<Text strong>Passing Score (%)</Text>}
-              rules={[{ required: true, message: "Required" }]}
+              label={<Text strong>{t("passingScore")}</Text>}
+              rules={[{ required: true, message: t("required") }]}
             >
               <InputNumber
                 min={1}
@@ -303,13 +296,13 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               name="time_limit_minutes"
               label={
                 <Text strong>
-                  <ClockCircleOutlined style={{ marginRight: 4 }} /> Time Limit
-                  (Min)
+                  <ClockIcon style={{ marginRight: 4 }} />{" "}
+                  {t("timeLimit")}
                 </Text>
               }
               extra={
-                <Text type="secondary" style={{ fontSize: 11 }}>
-                  0 = Untimed
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  {t("timeLimitHint")}
                 </Text>
               }
             >
@@ -317,16 +310,16 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                 min={0}
                 max={300}
                 style={{ width: "100%", borderRadius: 4 }}
-                addonAfter="min"
+                addonAfter={t("minutesUnit")}
               />
             </Form.Item>
 
             <Form.Item
               name="max_attempts"
-              label={<Text strong>Allowed Attempts</Text>}
+              label={<Text strong>{t("allowedAttempts")}</Text>}
               extra={
-                <Text type="secondary" style={{ fontSize: 11 }}>
-                  0 = Unlimited
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  {t("attemptsHint")}
                 </Text>
               }
             >
@@ -360,11 +353,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             >
               <div>
                 <Text strong style={{ display: "block", fontSize: 14 }}>
-                  Randomize Question Sequence
+                  {t("shuffleQuestions")}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Shuffle the order of questions for each student attempt to
-                  minimize plagiarism
+                  {t("shuffleQuestionsHint")}
                 </Text>
               </div>
               <Form.Item
@@ -387,10 +379,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             >
               <div>
                 <Text strong style={{ display: "block", fontSize: 14 }}>
-                  Randomize Choice Options
+                  {t("shuffleOptions")}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Shuffle multiple-choice option items per question
+                  {t("shuffleOptionsHint")}
                 </Text>
               </div>
               <Form.Item name="shuffle_options" valuePropName="checked" noStyle>
@@ -409,11 +401,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
             >
               <div>
                 <Text strong style={{ display: "block", fontSize: 14 }}>
-                  Reveal Correct Answers on Completion
+                  {t("showCorrect")}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Allow students to review correct options and concept keys
-                  after submission
+                  {t("showCorrectHint")}
                 </Text>
               </div>
               <Form.Item
@@ -429,9 +420,9 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
           {/* Question Rules Section */}
           <Divider titlePlacement="start" style={{ margin: "16px 0 20px 0" }}>
             <Space size="small">
-              <BookOutlined style={{ color: token.colorPrimary }} />
+              <BookIcon style={{ color: token.colorPrimary }} />
               <Text strong style={{ fontSize: 14 }}>
-                Question Sourcing Rules (from Question Banks)
+                {t("rulesTitle")}
               </Text>
             </Space>
           </Divider>
@@ -441,25 +432,24 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
               style={{
                 padding: "20px",
                 textAlign: "center",
-                backgroundColor: "#fffbeb",
-                border: "1px solid #fde68a",
+                backgroundColor: "var(--c-warning-bg)",
+                border: "1px solid var(--c-warning-border)",
                 borderRadius: 6,
                 marginBottom: 16,
               }}
             >
               <Text
                 style={{
-                  color: "#92400e",
+                  color: "var(--c-warning-text)",
                   fontSize: 13,
                   display: "block",
                   marginBottom: 6,
                 }}
               >
-                ⚠️ No Question Banks created for this course yet!
+                {t("noBanksTitle")}
               </Text>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Please create a Question Bank from the "Question Banks" button
-                in the Curriculum Builder header before binding specific rules.
+                {t("noBanksHint")}
               </Text>
             </div>
           ) : null}
@@ -482,16 +472,16 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                       <Button
                         type="text"
                         danger
-                        icon={<DeleteOutlined />}
+                        icon={<Trash2Icon />}
                         onClick={() => remove(name)}
                         size="small"
                       >
-                        Remove Rule
+                        {t("removeRule")}
                       </Button>
                     }
                     title={
                       <Text strong style={{ fontSize: 13 }}>
-                        Rule #{name + 1}
+                        {t("ruleNumber", { number: name + 1 })}
                       </Text>
                     }
                   >
@@ -514,13 +504,13 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "bank_id"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Target Bank</Text>
+                            <Text style={{ fontSize: 12 }}>{t("targetBank")}</Text>
                           }
-                          rules={[{ required: true, message: "Bank required" }]}
+                          rules={[{ required: true, message: t("bankRequired") }]}
                           style={{ marginBottom: 0 }}
                         >
                           <Select
-                            placeholder="Select bank"
+                            placeholder={t("selectBank")}
                             style={{ borderRadius: 4 }}
                             onChange={() => {
                               form.setFieldValue(
@@ -531,7 +521,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           >
                             {banks.map((b) => (
                               <Option key={b.id} value={b.id}>
-                                {b.title} ({b.questions_count || 0} Qs)
+                                {t("bankOption", { title: b.title, questions: b.questions_count || 0 })}
                               </Option>
                             ))}
                           </Select>
@@ -562,13 +552,13 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                                 label={
                                   <Space size={4}>
                                     <Text style={{ fontSize: 12 }}>
-                                      Topic / Category
+                                      {t("topic")}
                                     </Text>
                                     <Text
                                       type="secondary"
-                                      style={{ fontSize: 11 }}
+                                      style={{ fontSize: 12 }}
                                     >
-                                      (Optional)
+                                      {t("optional")}
                                     </Text>
                                   </Space>
                                 }
@@ -577,19 +567,19 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                                 <Select
                                   placeholder={
                                     !currentBankId
-                                      ? "Select bank first"
+                                      ? t("selectBankFirst")
                                       : bankTopics.length === 0
-                                        ? "All Topics (No tags in bank)"
-                                        : "All Topics (or select topic)"
+                                        ? t("allTopicsNoTags")
+                                        : t("allTopics")
                                   }
                                   allowClear
                                   showSearch
                                   disabled={!currentBankId}
                                   style={{ borderRadius: 4 }}
                                 >
-                                  {bankTopics.map((t) => (
-                                    <Option key={t} value={t}>
-                                      {t}
+                                  {bankTopics.map((topic) => (
+                                    <Option key={topic} value={topic}>
+                                      {topic}
                                     </Option>
                                   ))}
                                 </Select>
@@ -611,18 +601,18 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "difficulty"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Difficulty</Text>
+                            <Text style={{ fontSize: 12 }}>{t("difficulty")}</Text>
                           }
                           style={{ marginBottom: 0 }}
                         >
                           <Select
-                            placeholder="Any Level"
+                            placeholder={t("anyLevel")}
                             allowClear
                             style={{ borderRadius: 4 }}
                           >
-                            <Option value="easy">Easy</Option>
-                            <Option value="medium">Medium</Option>
-                            <Option value="hard">Hard</Option>
+                            <Option value="easy">{t("difficultyEasy")}</Option>
+                            <Option value="medium">{t("difficultyMedium")}</Option>
+                            <Option value="hard">{t("difficultyHard")}</Option>
                           </Select>
                         </Form.Item>
 
@@ -630,10 +620,10 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "question_count"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Question Count</Text>
+                            <Text style={{ fontSize: 12 }}>{t("questionCount")}</Text>
                           }
                           rules={[
-                            { required: true, message: "Count required" },
+                            { required: true, message: t("countRequired") },
                           ]}
                           style={{ marginBottom: 0 }}
                         >
@@ -648,7 +638,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                           {...restField}
                           name={[name, "points_per_question"]}
                           label={
-                            <Text style={{ fontSize: 12 }}>Pts / Question</Text>
+                            <Text style={{ fontSize: 12 }}>{t("pointsPerQuestion")}</Text>
                           }
                           style={{ marginBottom: 0 }}
                         >
@@ -673,7 +663,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                       topic: undefined,
                     })
                   }
-                  icon={<PlusOutlined />}
+                  icon={<PlusIcon />}
                   disabled={banks.length === 0}
                   style={{
                     borderRadius: 4,
@@ -681,7 +671,7 @@ export const QuizConfigModal: React.FC<QuizConfigModalProps> = ({
                     fontWeight: 600,
                   }}
                 >
-                  Add Question Bank Sourcing Rule
+                  {t("addRule")}
                 </Button>
               </div>
             )}

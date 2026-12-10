@@ -1,0 +1,58 @@
+{
+  "page": {
+    "eyebrow": "Admin Console • User Management",
+    "title": "User Management & Applications",
+    "subtitle": "Manage accounts, activation status and lecturer applications.",
+    "tabs": {
+      "users": "All Users",
+      "lecturerRequests": "Lecturer Applications"
+    }
+  },
+  "directory": {
+    "loadError": "Failed to fetch users list",
+    "cannotDeactivateSelf": "You cannot deactivate your own account",
+    "activated": "User \"{{name}}\" has been activated.",
+    "deactivated": "User \"{{name}}\" has been deactivated.",
+    "updateStatusError": "Failed to update user status",
+    "columns": {
+      "profile": "User Profile",
+      "role": "Role",
+      "professionalInfo": "Professional Info",
+      "joinedDate": "Joined Date",
+      "status": "Status",
+      "action": "Action"
+    },
+    "you": "You",
+    "noExpertise": "No expertise specified",
+    "active": "Active",
+    "suspended": "Suspended",
+    "cannotChangeOwnStatus": "You cannot change the status of your own account",
+    "currentUser": "Current User",
+    "confirm": {
+      "activateTitle": "Activate this account?",
+      "deactivateTitle": "Suspend this account?",
+      "activateDescription": "The user will be able to log in and use the platform.",
+      "deactivateDescription": "The user will be temporarily blocked from signing in."
+    },
+    "activate": "Activate",
+    "deactivate": "Suspend",
+    "metrics": {
+      "total": "Total Accounts",
+      "activeInView": "Active in View",
+      "lecturersInView": "Lecturers in View",
+      "studentsInView": "Students in View"
+    },
+    "searchPlaceholder": "Search by name or email...",
+    "roleFilter": {
+      "all": "All Roles",
+      "student": "Students",
+      "lecturer": "Lecturers",
+      "admin": "Admins"
+    },
+    "filter": "Filter",
+    "reset": "Reset",
+    "displaying": "Displaying <bold>{{shown}}</bold> of <bold>{{total}}</bold> accounts",
+    "paginationTotal_one": "{{from}}-{{to}} of {{count}} user",
+    "paginationTotal_other": "{{from}}-{{to}} of {{count}} users"
+  }
+}

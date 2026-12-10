@@ -1,0 +1,148 @@
+{
+  "watchTime": {
+    "zero": "0m",
+    "seconds": "{{secs}}s",
+    "minutesSeconds": "{{mins}}m {{secs}}s"
+  },
+  "drawer": {
+    "initialFallback": "S",
+    "courseCompletion": "Course Completion",
+    "lessonsCompleted": "{{completed}} of {{total}} lessons completed",
+    "avgQuizScore": "Avg. Quiz Score",
+    "quizSubmissions": "Quiz Submissions",
+    "totalGraded": "Total graded attempts",
+    "noLessons": "No curriculum lessons found.",
+    "chapterTitle": "Chapter {{number}}: {{title}}",
+    "watchedUpTo": "Watched up to {{value}}",
+    "notWatched": "Not watched yet",
+    "quizAttempts_other": "{{count}} attempts • Best Score: {{score}}%",
+    "quizAttempts_one": "{{count}} attempt • Best Score: {{score}}%",
+    "noQuizAttempt": "No quiz attempt submitted yet",
+    "textLesson": "Reading & Document Lesson",
+    "notAttempted": "Not Attempted",
+    "passed": "Passed ({{score}}%)",
+    "failed": "Failed ({{score}}%)"
+  },
+  "selfPaced": "Self-paced",
+  "minutes_other": "{{count}} min",
+  "minutes_one": "{{count}} min",
+  "loadFailed": "Failed to load course analytics and students",
+  "unexpectedError": "An unexpected error occurred while loading data",
+  "export": {
+    "noData": "No student records to export",
+    "success": "Course report exported as CSV successfully"
+  },
+  "csv": {
+    "studentId": "Student ID",
+    "fullName": "Full Name",
+    "email": "Email",
+    "enrolledDate": "Enrolled Date",
+    "completedLessons": "Completed Lessons",
+    "totalLessons": "Total Lessons",
+    "progress": "Progress (%)",
+    "avgQuizScore": "Avg Quiz Score (%)",
+    "passedQuizzes": "Passed Quizzes",
+    "status": "Status",
+    "none": "N/A"
+  },
+  "status": {
+    "completed": "Completed",
+    "inProgress": "In Progress",
+    "notStarted": "Not Started"
+  },
+  "lessonType": {
+    "video": "Video",
+    "quiz": "Quiz",
+    "text": "Text"
+  },
+  "lessonColumns": {
+    "lesson": "Lesson",
+    "quizRules": "Passing score: {{passingScore}}% • Max attempts: {{maxAttempts}}",
+    "duration": "Duration: {{value}}",
+    "type": "Type",
+    "views": "Student Views / Participation",
+    "students": "students",
+    "submissions_other": "{{count}} total submissions",
+    "submissions_one": "{{count}} total submission",
+    "markedCompleted_other": "{{count}} marked completed",
+    "markedCompleted_one": "{{count}} marked completed",
+    "completionRate": "Completion Rate",
+    "finished": "{{completed}}/{{total}} finished",
+    "details": "Detailed Metrics & Quiz Insights",
+    "avgScore": "Avg Score: {{value}}",
+    "passRate": "Pass Rate: {{value}}",
+    "quizAnalytics": "Quiz Analytics",
+    "avgWatch": "Avg. Watch: {{percent}}%",
+    "comments_other": "{{count}} comments",
+    "comments_one": "{{count}} comment"
+  },
+  "studentColumns": {
+    "student": "Student",
+    "enrolledLastActive": "Enrolled & Last Active",
+    "activity": "Active: {{value}}",
+    "lessonProgress": "Lesson Progress",
+    "lessonsOf": "{{completed}}/{{total}} lessons",
+    "quizPerformance": "Quiz Performance",
+    "noQuizzes": "No quizzes in course",
+    "avg": "Avg: {{value}}%",
+    "notAttempted": "Not attempted",
+    "passedOf": "Passed {{passed}} / {{total}} quizzes",
+    "status": "Status",
+    "action": "Action",
+    "details": "Details"
+  },
+  "breadcrumb": {
+    "workspace": "Teaching Workspace",
+    "courseDetails": "Course Details",
+    "analytics": "Analytics & Learners"
+  },
+  "header": {
+    "backToCourses": "Back to Courses",
+    "badge": "COURSE ANALYTICS",
+    "loadingTitle": "Loading Course Analytics...",
+    "title": "Course Analytics",
+    "subtitle": "See views per lesson, quiz average scores and hardest questions, plus each student’s progress.",
+    "builder": "Curriculum Builder"
+  },
+  "kpi": {
+    "totalStudents": "Total Learners",
+    "completedActive": "{{completed}} graduated • {{active}} active",
+    "avgProgress": "Avg. Course Progress",
+    "chaptersLessons": "{{chapters}} chapters • {{lessons}} lessons",
+    "avgQuizScore": "Avg. Quiz Score",
+    "passRate": "{{rate}}% pass rate ({{attempts}} tries)",
+    "quizzesConfigured_other": "{{count}} quizzes configured",
+    "quizzesConfigured_one": "{{count}} quiz configured",
+    "lessonComments": "Lesson Comments",
+    "totalDiscussions": "Total Q&A discussions"
+  },
+  "tabs": {
+    "analytics": "1. Lesson & Quiz Analytics ({{total}})",
+    "students": "2. Enrolled Students List ({{total}})"
+  },
+  "filters": {
+    "allLessons": "All Lessons ({{total}})",
+    "videoLessons": "Video Lessons ({{total}})",
+    "textLessons": "Text / PDF ({{total}})",
+    "quizzes": "Quizzes ({{total}})",
+    "quizHint": "Click <b>Quiz Analytics</b> on a quiz row to see average scores, pass rates and the most-missed questions.",
+    "allStudents": "All Students ({{total}})",
+    "inProgress": "In Progress ({{total}})",
+    "completed": "Completed ({{total}})",
+    "searchPlaceholder": "Search student name or email..."
+  },
+  "empty": {
+    "noLessons": "No lessons match the selected filter.",
+    "noStudentsFiltered": "No students match your filter criteria.",
+    "noStudents": "No students enrolled yet",
+    "noStudentsHint": "Once students enroll, their progress and quiz scores will appear here."
+  },
+  "chapter": {
+    "label": "CHAPTER {{number}}",
+    "lessonCount_other": "{{count}} lessons",
+    "lessonCount_one": "{{count}} lesson"
+  },
+  "pagination": {
+    "showTotal": "{{from}}-{{to}} of {{total}} students"
+  }
+}

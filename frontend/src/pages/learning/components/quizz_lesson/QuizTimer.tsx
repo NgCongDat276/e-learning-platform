@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography } from 'antd';
-import { ClockCircleOutlined } from '@ant-design/icons';
+import { ClockIcon } from "../../../../components/icons";
 import type { QuizTimerProps } from './types';
 
 const { Text } = Typography;
@@ -18,13 +18,13 @@ export const QuizTimer: React.FC<QuizTimerProps> = ({ remainingSeconds, formatTi
         gap: 8,
         padding: '6px 14px',
         borderRadius: 9999,
-        backgroundColor: isUrgent ? '#fef2f2' : '#f0fdf4',
-        border: `1px solid ${isUrgent ? '#fecaca' : '#bbf7d0'}`,
+        backgroundColor: isUrgent ? 'var(--c-danger-bg)' : 'var(--c-success-bg)',
+        border: `1px solid ${isUrgent ? 'var(--c-danger-border)' : 'var(--c-success-border)'}`,
       }}
     >
-      <ClockCircleOutlined
+      <ClockIcon
         style={{
-          color: isUrgent ? '#dc2626' : '#166534',
+          color: isUrgent ? 'var(--c-danger-text)' : 'var(--c-success-text)',
           fontSize: 16,
         }}
       />
@@ -33,7 +33,7 @@ export const QuizTimer: React.FC<QuizTimerProps> = ({ remainingSeconds, formatTi
         style={{
           fontSize: 16,
           fontFamily: 'monospace',
-          color: isUrgent ? '#dc2626' : '#166534',
+          color: isUrgent ? 'var(--c-danger-text)' : 'var(--c-success-text)',
         }}
       >
         {formatTime(remainingSeconds)}

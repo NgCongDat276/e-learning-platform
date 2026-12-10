@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { Typography } from "antd";
-import { PlayCircleOutlined } from "@ant-design/icons";
+import { CirclePlayIcon } from "../../../components/icons";
+import { useTranslation } from "react-i18next";
 import type { ClassroomLesson } from "../../../types/enrollment.types";
 
 const { Title, Text } = Typography;
@@ -16,6 +17,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   onEnded,
   onSaveProgress,
 }) => {
+  const { t } = useTranslation("learning");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastSavedTimeRef = useRef<number>(0);
 
@@ -71,14 +73,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           color: "#a3a3a3",
         }}
       >
-        <PlayCircleOutlined
+        <CirclePlayIcon
           style={{ fontSize: 52, color: "#525252", marginBottom: 16 }}
         />
         <Title level={4} style={{ color: "#d4d4d4", margin: "0 0 8px 0" }}>
-          Video Media Not Attached
+          {t("video.notAttachedTitle")}
         </Title>
         <Text style={{ color: "#737373", fontSize: 13 }}>
-          The instructor has not uploaded a video file for this lesson yet.
+          {t("video.notAttachedDescription")}
         </Text>
       </div>
     );
@@ -118,7 +120,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         }}
       >
         <source src={lesson.content_url} />
-        Your browser does not support the video tag.
+        {t("video.unsupported")}
       </video>
     </div>
   );

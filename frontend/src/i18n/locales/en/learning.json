@@ -1,0 +1,173 @@
+{
+  "comments": {
+    "composerPlaceholder": "Ask a question or share your thoughts on this lesson...",
+    "postComment": "Post Comment",
+    "submitHint": "Press <key1>Ctrl</key1> + <key2>Enter</key2> to submit",
+    "edited": "edited",
+    "saveChanges": "Save Changes",
+    "reply": "Reply",
+    "deleteTitle": "Delete this comment?",
+    "deleteDescription": "This action cannot be undone.",
+    "replyPlaceholder": "Reply to {{name}}...",
+    "postReply": "Post Reply",
+    "loadError": "Failed to load lesson discussions",
+    "posted": "Comment posted",
+    "postError": "Failed to post comment",
+    "replyPosted": "Reply posted",
+    "replyError": "Failed to post reply",
+    "updated": "Comment updated",
+    "updateError": "Failed to update comment",
+    "deleted": "Comment deleted",
+    "deleteError": "Failed to delete comment",
+    "title": "Discussion & Q&A",
+    "subtitle": "Questions? Ask your instructor and classmates.",
+    "rootPlaceholder": "Ask a question or share a tip about this lesson...",
+    "empty": "No comments yet. Be the first!",
+    "loadMore": "Load More Discussions"
+  },
+  "page": {
+    "loadError": "Failed to load the course",
+    "lessonCompleted": "Lesson completed! Awesome progress.",
+    "updateCompletionError": "Failed to update lesson completion status",
+    "selfPaced": "Self-paced",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "accessRestrictedTitle": "Enrollment Required",
+    "accessRestrictedSubtitle": "Enroll in this course to access the classroom.",
+    "goToCourseEnroll": "Go to Course Page to Enroll",
+    "notFoundTitle": "Course Not Found",
+    "notFoundSubtitle": "This course doesn't exist or isn't published yet.",
+    "browseOtherCourses": "Browse Other Courses",
+    "loadingLesson": "Loading lesson..."
+  },
+  "quiz": {
+    "engine": {
+      "loadError": "Failed to load quiz details",
+      "timeExpired": "Time has expired! Submitting your assessment automatically...",
+      "startAttemptFailed": "Could not start quiz attempt",
+      "startError": "Error starting quiz",
+      "resumeError": "Failed to resume ongoing quiz",
+      "reviewLoadError": "Could not load quiz review",
+      "attemptResultError": "Failed to fetch attempt results",
+      "passedMessage": "Congratulations! You passed the assessment!",
+      "submittedMessage": "Assessment submitted. Review your score below.",
+      "submitFailed": "Failed to submit quiz",
+      "submitError": "Error submitting assessment"
+    },
+    "loading": {
+      "text": "Loading quiz..."
+    },
+    "notConfigured": {
+      "title": "Quiz Not Ready",
+      "description": "The instructor hasn't set up questions for this quiz yet. Check back later or continue with other lessons."
+    },
+    "overview": {
+      "tag": "Quiz",
+      "passedBadge": "Passed ✓",
+      "resumeInProgress": "Resume In-Progress Quiz",
+      "retake": "Retake Quiz",
+      "start": "Start Quiz",
+      "attemptsLimitReached": "No attempts left",
+      "passingBenchmark": "Passing Score",
+      "passingScore": "{{score}}% Score",
+      "allocatedDuration": "Time Limit",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "unlimited": "Unlimited",
+      "attemptsAllowance": "Attempts",
+      "attemptsTimes_one": "{{count}} attempt",
+      "attemptsTimes_other": "{{count}} attempts",
+      "attemptsRemaining_one": "({{count}} remaining)",
+      "attemptsRemaining_other": "({{count}} remaining)",
+      "bestRecord": "Best Score",
+      "noBestScore": "N/A",
+      "previousAttempts": "Previous Attempts",
+      "attemptNumber": "Attempt #{{number}}",
+      "statusInProgress": "IN PROGRESS",
+      "statusPassed": "PASSED",
+      "statusFailed": "NOT PASSED",
+      "submittedAt": "{{date}} at {{time}}",
+      "review": "Review",
+      "resume": "Resume"
+    },
+    "grid": {
+      "title_one": "Questions ({{count}})",
+      "title_other": "Questions ({{count}})"
+    },
+    "review": {
+      "passedTitle": "You passed!",
+      "failedTitle": "Not passed yet",
+      "passedDescription": "Well done! Your completion status has been updated.",
+      "failedDescription": "Review the questions you missed, go over the lesson notes and retake the quiz when you're ready.",
+      "passingBenchmark": "(Passing score: {{score}}%)",
+      "backToHub": "Back to Quiz",
+      "retake": "Retake Quiz",
+      "breakdownTitle": "Question Breakdown",
+      "question": "Question {{number}}",
+      "correct": "CORRECT",
+      "incorrect": "INCORRECT",
+      "earned_one": "Earned: {{earned}} / {{count}} pt",
+      "earned_other": "Earned: {{earned}} / {{count}} pt",
+      "yourCorrectAnswer": "Your Correct Answer ✓",
+      "yourSelection": "Your Selection ✕",
+      "correctAnswer": "Correct Answer"
+    },
+    "taking": {
+      "questionProgress": "Question {{current}} of {{total}}",
+      "answered": "{{answered}}/{{total}} Answered",
+      "singleChoice": "Single Choice",
+      "multipleChoice": "Multiple Choice (Select all that apply)",
+      "points_one": "{{count}} Point",
+      "points_other": "{{count}} Points",
+      "submitTitle": "Submit Quiz",
+      "submitUnanswered": "You have answered {{answered}}/{{total}} questions. Submit now?",
+      "submitConfirm": "Submit your quiz now?",
+      "submitOk": "Yes, Submit",
+      "submitCancel": "Keep Working",
+      "submit": "Submit Quiz"
+    }
+  },
+  "header": {
+    "backToHome": "Back to dashboard",
+    "lessonsProgress": "{{completed}}/{{total}} Lessons ({{percent}}%)",
+    "completed": "Completed",
+    "inProgress": "In Progress",
+    "allCompletedCongrats": "Congratulations! You have completed all lessons.",
+    "expandSidebar": "Expand Curriculum Sidebar",
+    "collapseSidebar": "Collapse Sidebar"
+  },
+  "footer": {
+    "previousLesson": "Previous Lesson",
+    "next": "Next: {{title}}",
+    "curriculumComplete": "Curriculum Complete!"
+  },
+  "sidebar": {
+    "title": "Course Content",
+    "chapterCount_one": "{{count}} chapter",
+    "chapterCount_other": "{{count}} chapters",
+    "lessonCount_one": "{{count}} lesson",
+    "lessonCount_other": "{{count}} lessons",
+    "chapterLabel": "Chapter {{number}}: {{title}}",
+    "chapterCompleted": "{{completed}}/{{total}} completed",
+    "quiz": "Quiz",
+    "read": "Read"
+  },
+  "lessonContent": {
+    "typeVideo": "Video Lesson",
+    "typeText": "Text Lesson",
+    "typeQuiz": "Quiz Lesson",
+    "chapter": "Chapter",
+    "assessmentPassed": "Assessment Passed",
+    "completed": "Completed",
+    "markCompleted": "Mark As Completed",
+    "walkthroughTitle": "Lecture Notes",
+    "documentTitle": "Lesson Document & Slides (PDF)",
+    "documentHosting": "Hosted on Cloudflare R2",
+    "openPdf": "Open PDF Document"
+  },
+  "video": {
+    "notAttachedTitle": "No Video Yet",
+    "notAttachedDescription": "The instructor has not uploaded a video file for this lesson yet.",
+    "unsupported": "Your browser does not support the video tag."
+  }
+}

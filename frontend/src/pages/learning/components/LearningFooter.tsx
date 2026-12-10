@@ -1,10 +1,7 @@
 import React from 'react';
 import { Button, theme } from 'antd';
-import {
-  LeftOutlined,
-  RightOutlined,
-  TrophyOutlined,
-} from '@ant-design/icons';
+import { ChevronLeftIcon, ChevronRightIcon, TrophyIcon } from "../../../components/icons";
+import { useTranslation } from 'react-i18next';
 import type { ClassroomLesson } from '../../../types/enrollment.types';
 
 interface LearningFooterProps {
@@ -18,6 +15,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
   nextLesson,
   onSelectLesson,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   return (
@@ -39,7 +37,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
       {/* Previous Lesson */}
       {prevLesson ? (
         <Button
-          icon={<LeftOutlined />}
+          icon={<ChevronLeftIcon />}
           onClick={() => onSelectLesson(prevLesson)}
           style={{
             borderRadius: 4,
@@ -47,10 +45,10 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             borderColor: token.colorBorder,
             color: token.colorText,
             fontWeight: 600,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
           }}
         >
-          Previous Lesson
+          {t('footer.previousLesson')}
         </Button>
       ) : (
         <div />
@@ -60,12 +58,12 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
       {nextLesson ? (
         <Button
           type="primary"
-          icon={<RightOutlined />}
+          icon={<ChevronRightIcon />}
           onClick={() => onSelectLesson(nextLesson)}
           style={{
             borderRadius: 4,
             backgroundColor: token.colorPrimary, // #a3e635
-            color: token.colorText, // #262626
+            color: 'var(--c-ink-fixed)', // #262626
             border: `1px solid ${token.colorText}`,
             fontWeight: 700,
             boxShadow: 'var(--shadow-hard)',
@@ -73,16 +71,16 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             padding: '0 20px',
           }}
         >
-          Next: {nextLesson.title}
+          {t('footer.next', { title: nextLesson.title })}
         </Button>
       ) : (
         <Button
           type="primary"
-          icon={<TrophyOutlined />}
+          icon={<TrophyIcon />}
           style={{
             borderRadius: 4,
             backgroundColor: token.colorPrimary,
-            color: token.colorText,
+            color: 'var(--c-ink-fixed)',
             border: `1px solid ${token.colorText}`,
             fontWeight: 700,
             boxShadow: 'var(--shadow-hard)',
@@ -90,7 +88,7 @@ export const LearningFooter: React.FC<LearningFooterProps> = ({
             padding: '0 20px',
           }}
         >
-          Curriculum Complete!
+          {t('footer.curriculumComplete')}
         </Button>
       )}
     </footer>

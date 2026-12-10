@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Form, Input, Button, Card, Typography, Alert, App, theme } from 'antd';
-import { MailOutlined, LockOutlined, ArrowRightOutlined, LoginOutlined } from '@ant-design/icons';
+import { ArrowRightIcon, LockIcon, LogInIcon, MailIcon } from "../../components/icons";
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { PageMascot } from '../../components/PageMascot';
 import { useAuth } from '../../context/useAuth';
 import type { LoginRequest } from '../../types/auth.types';
 import type { ApiResponse } from '../../types/api';
@@ -11,6 +13,7 @@ const { Title, Text, Paragraph } = Typography;
 
 export const LoginPage: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('auth');
   const { login } = useAuth();
   const navigate = useNavigate();
   const { message } = App.useApp();
@@ -29,10 +32,10 @@ export const LoginPage: React.FC = () => {
         password: values.password,
       });
 
-      message.success('Sign in successful! Welcome back.');
+      message.success(t('login.success'));
       navigate('/');
     } catch (error: unknown) {
-      let msg = 'Sign in failed. Please check your email or password.';
+      let msg = t('login.failed');
       if (isAxiosError<ApiResponse>(error)) {
         msg = error.response?.data?.message || error.message || msg;
       } else if (error instanceof Error) {
@@ -47,6 +50,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <Card
+      className="auth-card"
       style={{
         width: '100%',
         maxWidth: 460,
@@ -59,6 +63,7 @@ export const LoginPage: React.FC = () => {
         body: { padding: '36px 32px' },
       }}
     >
+      <PageMascot placement="peek" />
       {/* Header Form */}
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
         <div
@@ -68,21 +73,21 @@ export const LoginPage: React.FC = () => {
             borderRadius: 8,
             backgroundColor: token.colorPrimary,
             border: `1px solid ${token.colorText}`,
-            boxShadow: '1px 1px 0px 0px #262626',
+            boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: 12,
           }}
         >
-          <LoginOutlined style={{ fontSize: 24, color: token.colorText }} />
+          <LogInIcon style={{ fontSize: 24, color: 'var(--c-ink-fixed)' }} />
         </div>
 
-        <Title level={2} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
-          Sign In
+        <Title level={1} style={{ fontSize: 26, margin: '0 0 6px 0', letterSpacing: -0.5 }}>
+          {t('login.title')}
         </Title>
         <Paragraph type="secondary" style={{ fontSize: 14, margin: 0 }}>
-          Enter your credentials to continue your learning journey
+          {t('login.subtitle')}
         </Paragraph>
       </div>
 
@@ -109,16 +114,16 @@ export const LoginPage: React.FC = () => {
         requiredMark={false}
       >
         <Form.Item
-          label={<Text strong>Email Address</Text>}
+          label={<Text strong>{t('fields.email')}</Text>}
           name="email"
           rules={[
-            { required: true, message: 'Please enter your email address' },
-            { type: 'email', message: 'Please enter a valid email address' },
+            { required: true, message: t('validation.emailRequired') },
+            { type: 'email', message: t('validation.emailInvalid') },
           ]}
         >
           <Input
             size="large"
-            prefix={<MailOutlined style={{ color: token.colorTextSecondary }} />}
+            prefix={<MailIcon style={{ color: token.colorTextSecondary }} />}
             placeholder="example@domain.com"
             autoComplete="email"
             style={{ borderRadius: token.borderRadius }}
@@ -126,54 +131,28 @@ export const LoginPage: React.FC = () => {
         </Form.Item>
 
         <Form.Item
-          label={<Text strong>Password</Text>}
+          label={<Text strong>{t('fields.password')}</Text>}
           name="password"
-          rules={[{ required: true, message: 'Please enter your password' }]}
+          rules={[{ required: true, message: t('validation.passwordRequired') }]}
         >
           <Input.Password
             size="large"
-            prefix={<LockOutlined style={{ color: token.colorTextSecondary }} />}
+            prefix={<LockIcon style={{ color: token.colorTextSecondary }} />}
             placeholder="••••••••"
             autoComplete="current-password"
             style={{ borderRadius: token.borderRadius }}
           />
         </Form.Item>
 
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            alignItems: 'center',
-            marginBottom: 24,
-          }}
-        >
-          {/* <Form.Item name="remember" valuePropName="checked" noStyle>
-            <Checkbox style={{ fontSize: 13, color: token.colorTextSecondary }}>
-              Remember me
-            </Checkbox>
-          </Form.Item> */}
-
-          <Link
-            to="/forgot-password"
-            style={{
-              fontSize: 13,
-              color: token.colorText,
-              textDecoration: 'underline',
-              fontWeight: 500,
-            }}
-          >
-            Forgot password?
-          </Link>
-        </div>
-
         <Form.Item style={{ marginBottom: 20 }}>
           <Button
             type="primary"
             htmlType="submit"
             size="large"
+            className="hero-btn"
             block
             loading={loading}
-            icon={<ArrowRightOutlined />}
+            icon={<ArrowRightIcon />}
             iconPosition="end"
             style={{
               height: 46,
@@ -181,7 +160,7 @@ export const LoginPage: React.FC = () => {
               fontWeight: 600,
             }}
           >
-            Sign In
+            {t('login.submit')}
           </Button>
         </Form.Item>
       </Form>
@@ -195,7 +174,7 @@ export const LoginPage: React.FC = () => {
           fontSize: 14,
         }}
       >
-        <Text type="secondary">Don't have an account on EDUTECH? </Text>
+        <Text type="secondary">{t('login.noAccount')} </Text>
         <Link
           to="/register"
           style={{
@@ -204,7 +183,7 @@ export const LoginPage: React.FC = () => {
             textDecoration: 'underline',
           }}
         >
-          Sign up now
+          {t('login.signUpNow')}
         </Link>
       </div>
     </Card>

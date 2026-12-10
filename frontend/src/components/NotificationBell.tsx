@@ -1,26 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Badge,
   Button,
-  Empty,
   Popover,
   Spin,
   Typography,
   theme,
 } from 'antd';
-import {
-  BellOutlined,
-  BookOutlined,
-  CheckOutlined,
-  DollarOutlined,
-  MessageOutlined,
-  SafetyCertificateOutlined,
-  ShoppingCartOutlined,
-  UserAddOutlined,
-  WalletOutlined,
-} from '@ant-design/icons';
+import { BellIcon, BookIcon, CheckIcon, DollarSignIcon, MessageSquareIcon, ShieldCheckIcon, ShoppingCartIcon, UserPlusIcon, WalletIcon } from "./icons";
 import {
   getNotificationsApi,
   markAllNotificationsReadApi,
@@ -32,6 +22,8 @@ import type {
   NotificationsListData,
   NotificationType,
 } from '../types/notification.types';
+import i18n, { getNumberLocale } from '../i18n';
+import { EmptyState } from "../components/EmptyState";
 
 const { Text } = Typography;
 
@@ -39,39 +31,40 @@ const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
 
 function formatRelativeTime(isoDate: string): string {
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
-  if (diffSec < 60) return 'Just now';
+  if (diffSec < 60) return i18n.t('common:time.justNow');
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffMin < 60) return i18n.t('common:time.minutesAgo', { count: diffMin });
   const diffHours = Math.floor(diffMin / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return i18n.t('common:time.hoursAgo', { count: diffHours });
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 7) return `${diffDays}d ago`;
-  return new Date(isoDate).toLocaleDateString('vi-VN');
+  if (diffDays < 7) return i18n.t('common:time.daysAgo', { count: diffDays });
+  return new Date(isoDate).toLocaleDateString(getNumberLocale());
 }
 
 function getNotificationIcon(type: NotificationType): React.ReactNode {
   switch (type) {
     case 'order_paid':
-      return <ShoppingCartOutlined style={{ color: '#059669' }} />;
+      return <ShoppingCartIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'course_sale':
-      return <DollarOutlined style={{ color: '#059669' }} />;
+      return <DollarSignIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'course_enrolled':
-      return <BookOutlined style={{ color: '#059669' }} />;
+      return <BookIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'payout_requested':
     case 'payout_reviewed':
-      return <WalletOutlined style={{ color: '#2563eb' }} />;
+      return <WalletIcon style={{ color: 'var(--c-info-text)' }} />;
     case 'lecturer_request_submitted':
-      return <UserAddOutlined style={{ color: '#f59e0b' }} />;
+      return <UserPlusIcon style={{ color: 'var(--c-warning-text)' }} />;
     case 'lecturer_request_reviewed':
-      return <SafetyCertificateOutlined style={{ color: '#059669' }} />;
+      return <ShieldCheckIcon style={{ color: 'var(--c-success-text)' }} />;
     case 'lesson_comment':
-      return <MessageOutlined style={{ color: '#2563eb' }} />;
+      return <MessageSquareIcon style={{ color: 'var(--c-info-text)' }} />;
     default:
-      return <BellOutlined />;
+      return <BellIcon />;
   }
 }
 
 export const NotificationBell: React.FC = () => {
+  const { t } = useTranslation('layout');
   const { token } = theme.useToken();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -173,17 +166,17 @@ export const NotificationBell: React.FC = () => {
         }}
       >
         <Text strong style={{ fontSize: 14 }}>
-          Notifications {unreadCount > 0 ? `(${unreadCount})` : ''}
+          {t('notifications.title')} {unreadCount > 0 ? `(${unreadCount})` : ''}
         </Text>
         <Button
           type="text"
           size="small"
-          icon={<CheckOutlined />}
+          icon={<CheckIcon />}
           disabled={unreadCount === 0}
           onClick={handleMarkAllRead}
           style={{ fontSize: 12 }}
         >
-          Mark all as read
+          {t('notifications.markAllRead')}
         </Button>
       </div>
 
@@ -194,9 +187,8 @@ export const NotificationBell: React.FC = () => {
           </div>
         ) : items.length === 0 ? (
           <div style={{ padding: '28px 16px' }}>
-            <Empty
-              image={Empty.PRESENTED_IMAGE_SIMPLE}
-              description="No notifications yet"
+            <EmptyState icon={<BellIcon />}
+              description={t('notifications.empty')}
             />
           </div>
         ) : (
@@ -220,7 +212,7 @@ export const NotificationBell: React.FC = () => {
                 cursor: 'pointer',
                 backgroundColor: item.is_read
                   ? token.colorBgContainer
-                  : '#f7fee7',
+                  : 'var(--c-success-bg)',
                 borderBottom: `1px solid ${token.colorBorderSecondary}`,
                 transition: 'background-color 0.15s ease',
               }}
@@ -264,7 +256,7 @@ export const NotificationBell: React.FC = () => {
                         width: 8,
                         height: 8,
                         borderRadius: '50%',
-                        backgroundColor: '#ef4444',
+                        backgroundColor: '#dc2626',
                         flexShrink: 0,
                       }}
                     />
@@ -283,7 +275,7 @@ export const NotificationBell: React.FC = () => {
                 </Text>
                 <Text
                   type="secondary"
-                  style={{ fontSize: 11, display: 'block', marginTop: 4 }}
+                  style={{ fontSize: 12, display: 'block', marginTop: 4 }}
                 >
                   {formatRelativeTime(item.created_at)}
                 </Text>
@@ -307,7 +299,7 @@ export const NotificationBell: React.FC = () => {
           padding: 0,
           borderRadius: 8,
           border: `1.5px solid ${token.colorBorder}`,
-          boxShadow: '2px 2px 0px 0px #262626',
+          boxShadow: 'var(--shadow-hard)',
           overflow: 'hidden',
         },
       }}
@@ -316,7 +308,7 @@ export const NotificationBell: React.FC = () => {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Notifications"
+          aria-label={t('notifications.title')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -334,7 +326,7 @@ export const NotificationBell: React.FC = () => {
             backgroundColor: 'transparent',
           }}
         >
-          <BellOutlined style={{ fontSize: 18, color: token.colorText }} />
+          <BellIcon style={{ fontSize: 18, color: token.colorText }} />
         </div>
       </Badge>
     </Popover>

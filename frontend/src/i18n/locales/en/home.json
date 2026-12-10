@@ -1,0 +1,226 @@
+{
+  "header": {
+    "menu": "Menu",
+    "nav": {
+      "courses": "Courses",
+      "teach": "Teach",
+      "faq": "FAQ"
+    },
+    "applicantPending": "Applicant Pending",
+    "userMenu": {
+      "accountSettings": "Account Settings",
+      "myOrders": "My Orders",
+      "adminDashboard": "Admin Dashboard",
+      "userManagement": "User Management",
+      "financePayouts": "Finance & Payouts",
+      "teachingWorkspace": "Teaching Workspace",
+      "revenueWallet": "Revenue & Wallet",
+      "myCourses": "My Courses",
+      "signOut": "Sign Out"
+    },
+    "signIn": "Sign In",
+    "getStartedFree": "Get Started Free"
+  },
+  "hero": {
+    "kicker": "Real tech skills, all in <hl>one place</hl>",
+    "titleLine1": "Learn to code",
+    "titleLine2": "for real",
+    "subtitle": "No more scattered learning. Every course is a complete project with <hl>a quiz after each chapter</hl>, <hl>a clear path</hl> and <hl>verified instructors</hl>.",
+    "startFree": "Start learning free",
+    "continueLearning": "Continue learning",
+    "tryNow": "Try it now",
+    "teach": "Teach on Edutech",
+    "vetted": "<strong>100%</strong> of instructors are verified",
+    "tryNote": "Try it right here, no account needed"
+  },
+  "heroQuiz": {
+    "bubble": "Pick an answer, you will see right away!",
+    "bubbleDone": "All done! Check your score.",
+    "correct": "Correct, nice work!",
+    "incorrect": "Not quite, see why below.",
+    "title": "Practice quiz.",
+    "subtitle_one": "{{count}} JavaScript question, no account needed",
+    "subtitle_other": "{{count}} JavaScript questions, no account needed",
+    "progress": "Question {{current}}/{{total}}",
+    "doneTitle": "You got {{score}}/{{total}} right",
+    "doneText": "Want to learn properly? JavaScript Basics is free.",
+    "doneCta": "Learn JavaScript free",
+    "keys": {
+      "choose": "Choose",
+      "retry": "Retry",
+      "next": "Continue",
+      "prev": "Previous"
+    },
+    "questions": [
+      {
+        "question": "What does \"5\" + 3 give?",
+        "options": [
+          "\"53\"",
+          "8",
+          "NaN",
+          "Error"
+        ],
+        "answer": 0,
+        "explain": "If one side is a string, + joins strings."
+      },
+      {
+        "question": "Which keyword declares a variable you cannot reassign?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "answer": 2,
+        "explain": "A const variable cannot be reassigned."
+      },
+      {
+        "question": "What does typeof null return?",
+        "options": [
+          "\"null\"",
+          "\"object\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 1,
+        "explain": "A historical JavaScript bug that is kept to this day."
+      },
+      {
+        "question": "What does [1, 2, 3].map(x => x * 2) give?",
+        "options": [
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "12",
+          "[3, 6, 9]"
+        ],
+        "answer": 1,
+        "explain": "map builds a new array from the function result of each item."
+      },
+      {
+        "question": "What does 0 === \"0\" give?",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1,
+        "explain": "=== also compares types: a number is not a string."
+      }
+    ],
+    "online_one": "{{count}} person learning now",
+    "online_other": "{{count}} people learning now"
+  },
+  "metrics": {
+    "publishedCourses": "Courses",
+    "lessons": "Lessons",
+    "registeredUsers": "Users",
+    "approvedInstructors": "Instructors",
+    "title": "On Edutech now."
+  },
+  "featured": {
+    "kicker": "Featured Courses",
+    "liveData_one": "● {{count}} course",
+    "liveData_other": "● {{count}} courses",
+    "title": "Real-World Courses, Built Deep",
+    "subtitle": "Each course is a complete project on tools used in production.",
+    "allLevels": "All Levels",
+    "noCoursesForLevel": "No {{level}} courses yet",
+    "free": "Free",
+    "defaultInstructor": "Edutech Instructor",
+    "defaultDescription": "A course with hands-on exercises and a complete project.",
+    "verifiedInstructor": "Verified Instructor",
+    "chapters_one": "{{count}} chapter",
+    "chapters_other": "{{count}} chapters",
+    "enrolled_one": "{{count}} student",
+    "enrolled_other": "{{count}} students",
+    "viewSyllabus": "View Syllabus",
+    "empty": "No courses yet",
+    "browseAll": "See all courses →",
+    "sort": {
+      "label": "Sort",
+      "default": "Default",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    }
+  },
+  "teach": {
+    "kicker": "For Instructors",
+    "title": "Are You a Senior Engineer or Educator?",
+    "titleAccent": "Share Your Craft.",
+    "description": "Apply to become an instructor and we will review your profile. Once approved, you can build courses and upload videos right on the platform.",
+    "apply": "Apply to Teach",
+    "guidelines": "Review Guidelines",
+    "steps": {
+      "1": {
+        "title": "Sign Up and Apply",
+        "description": "Choose the Lecturer role at signup, then submit your degree, CV and area of expertise."
+      },
+      "2": {
+        "title": "Wait for Review",
+        "description": "An administrator checks your profile."
+      },
+      "3": {
+        "title": "Publish and Earn",
+        "description": "Build courses, upload videos and guide students."
+      },
+      "heading": "Three Steps to Become an Instructor"
+    }
+  },
+  "faq": {
+    "kicker": "Answers",
+    "title": "Frequently Asked Questions",
+    "items": {
+      "1": {
+        "question": "How is Edutech different from ordinary video platforms?",
+        "answer": "Every course is a complete project split into chapters and lessons. Each chapter ends with a quiz so you know whether you really understood it, instead of just watching videos."
+      },
+      "2": {
+        "question": "Does it cost anything to learn?",
+        "answer": "Creating an account is free. Some courses are free, so you can enroll and start right away. Paid courses are a one-time payment with no time limit."
+      },
+      "3": {
+        "question": "How do I pay for a course?",
+        "answer": "You pay through PayOS by scanning a QR code or with a bank transfer. The course opens automatically once the payment goes through. Payment orders expire after a while, and if yours does you can simply create a new one."
+      },
+      "4": {
+        "question": "How are quizzes scored?",
+        "answer": "Each quiz has a passing score and a number of attempts set by the instructor. After you submit, you see your score and the correct answer to every question so you can review. Reaching the passing score marks the lesson as complete."
+      },
+      "5": {
+        "question": "Where is my learning progress saved?",
+        "answer": "Under My Courses. You see the completion percentage of each course, the lesson you left off at, your study time and your learning streak. To continue, just press Continue learning."
+      },
+      "6": {
+        "question": "Where can I ask when I do not understand a lesson?",
+        "answer": "Every lesson has a Discussion and Q&A section underneath. Post your question there and the instructor or other learners will answer."
+      },
+      "7": {
+        "question": "Can I learn on my phone?",
+        "answer": "Yes. The site works well on phones, tablets and computers. You can read lessons, take quizzes and track your progress on all three."
+      },
+      "8": {
+        "question": "How do I become an instructor?",
+        "answer": "Register an account as an instructor and submit your degree and a profile of your experience. An admin reviews each application. Once approved, you create courses and follow your learners and revenue. After the platform fee, revenue goes into your wallet and you send a payout request whenever you need it."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "A learning platform for engineers: real projects and a quiz after every chapter.",
+    "copyright": "© 2026 Edutech LMS",
+    "courses": {
+      "heading": "Courses",
+      "all": "All courses"
+    },
+    "support": {
+      "heading": "Support",
+      "faq": "FAQ",
+      "signIn": "Sign in",
+      "signUp": "Sign up"
+    },
+    "instructors": {
+      "heading": "Instructors",
+      "apply": "Become an instructor"
+    }
+  }
+}

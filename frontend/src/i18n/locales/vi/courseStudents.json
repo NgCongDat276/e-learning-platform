@@ -1,0 +1,141 @@
+{
+  "watchTime": {
+    "zero": "0 phút",
+    "seconds": "{{secs}} giây",
+    "minutesSeconds": "{{mins}} phút {{secs}} giây"
+  },
+  "drawer": {
+    "initialFallback": "H",
+    "courseCompletion": "Mức độ hoàn thành khóa học",
+    "lessonsCompleted": "Đã hoàn thành {{completed}}/{{total}} bài học",
+    "avgQuizScore": "Điểm kiểm tra trung bình",
+    "quizSubmissions": "Số bài kiểm tra đã nộp",
+    "totalGraded": "Tổng số lượt đã chấm điểm",
+    "noLessons": "Không tìm thấy bài học nào trong nội dung khóa học.",
+    "chapterTitle": "Chương {{number}}: {{title}}",
+    "watchedUpTo": "Đã xem đến {{value}}",
+    "notWatched": "Chưa xem",
+    "quizAttempts_other": "{{count}} lượt làm • Điểm cao nhất: {{score}}%",
+    "noQuizAttempt": "Chưa nộp bài kiểm tra nào",
+    "textLesson": "Bài học văn bản / tài liệu",
+    "notAttempted": "Chưa làm",
+    "passed": "Đạt ({{score}}%)",
+    "failed": "Không đạt ({{score}}%)"
+  },
+  "selfPaced": "Tự học",
+  "minutes_other": "{{count}} phút",
+  "loadFailed": "Không thể tải phân tích khóa học và danh sách học viên",
+  "unexpectedError": "Đã xảy ra lỗi không mong muốn khi tải dữ liệu",
+  "export": {
+    "noData": "Không có dữ liệu học viên để xuất",
+    "success": "Đã xuất báo cáo khóa học ra tệp CSV thành công"
+  },
+  "csv": {
+    "studentId": "Mã học viên",
+    "fullName": "Họ và tên",
+    "email": "Email",
+    "enrolledDate": "Ngày đăng ký",
+    "completedLessons": "Số bài đã hoàn thành",
+    "totalLessons": "Tổng số bài học",
+    "progress": "Tiến độ (%)",
+    "avgQuizScore": "Điểm kiểm tra trung bình (%)",
+    "passedQuizzes": "Số bài kiểm tra đạt",
+    "status": "Trạng thái",
+    "none": "Không có"
+  },
+  "status": {
+    "completed": "Hoàn thành",
+    "inProgress": "Đang học",
+    "notStarted": "Chưa bắt đầu"
+  },
+  "lessonType": {
+    "video": "Video",
+    "quiz": "Kiểm tra",
+    "text": "Văn bản"
+  },
+  "lessonColumns": {
+    "lesson": "Bài học",
+    "quizRules": "Điểm đạt: {{passingScore}}% • Số lượt làm tối đa: {{maxAttempts}}",
+    "duration": "Thời lượng: {{value}}",
+    "type": "Loại",
+    "views": "Lượt xem / Tham gia của học viên",
+    "students": "học viên",
+    "submissions_other": "{{count}} lượt nộp bài",
+    "markedCompleted_other": "{{count}} đã hoàn thành",
+    "completionRate": "Tỷ lệ hoàn thành",
+    "finished": "{{completed}}/{{total}} đã học xong",
+    "details": "Chỉ số chi tiết & phân tích bài kiểm tra",
+    "avgScore": "Điểm trung bình: {{value}}",
+    "passRate": "Tỷ lệ đạt: {{value}}",
+    "quizAnalytics": "Phân tích bài kiểm tra",
+    "avgWatch": "Xem trung bình: {{percent}}%",
+    "comments_other": "{{count}} bình luận"
+  },
+  "studentColumns": {
+    "student": "Học viên",
+    "enrolledLastActive": "Đăng ký & Hoạt động gần nhất",
+    "activity": "Hoạt động: {{value}}",
+    "lessonProgress": "Tiến độ bài học",
+    "lessonsOf": "{{completed}}/{{total}} bài học",
+    "quizPerformance": "Kết quả kiểm tra",
+    "noQuizzes": "Khóa học chưa có bài kiểm tra",
+    "avg": "Trung bình: {{value}}%",
+    "notAttempted": "Chưa làm",
+    "passedOf": "Đạt {{passed}} / {{total}} bài kiểm tra",
+    "status": "Trạng thái",
+    "action": "Thao tác",
+    "details": "Chi tiết"
+  },
+  "breadcrumb": {
+    "workspace": "Không gian giảng dạy",
+    "courseDetails": "Chi tiết khóa học",
+    "analytics": "Phân tích & Học viên"
+  },
+  "header": {
+    "backToCourses": "Quay lại danh sách khóa học",
+    "badge": "PHÂN TÍCH KHÓA HỌC",
+    "loadingTitle": "Đang tải phân tích khóa học...",
+    "title": "Phân tích khóa học",
+    "subtitle": "Xem lượt xem từng bài học, điểm trung bình và câu hỏi khó nhất của bài kiểm tra, cùng tiến độ từng học viên.",
+    "builder": "Trình xây dựng nội dung"
+  },
+  "kpi": {
+    "totalStudents": "Tổng số học viên",
+    "completedActive": "{{completed}} đã hoàn thành khóa • {{active}} đang hoạt động",
+    "avgProgress": "Tiến độ khóa học trung bình",
+    "chaptersLessons": "{{chapters}} chương • {{lessons}} bài học",
+    "avgQuizScore": "Điểm kiểm tra trung bình",
+    "passRate": "Tỷ lệ đạt {{rate}}% ({{attempts}} lượt làm)",
+    "quizzesConfigured_other": "{{count}} bài kiểm tra đã cấu hình",
+    "lessonComments": "Bình luận bài học",
+    "totalDiscussions": "Tổng số thảo luận hỏi đáp"
+  },
+  "tabs": {
+    "analytics": "1. Phân tích bài học & bài kiểm tra ({{total}})",
+    "students": "2. Danh sách học viên đã đăng ký ({{total}})"
+  },
+  "filters": {
+    "allLessons": "Tất cả bài học ({{total}})",
+    "videoLessons": "Bài học video ({{total}})",
+    "textLessons": "Văn bản / PDF ({{total}})",
+    "quizzes": "Bài kiểm tra ({{total}})",
+    "quizHint": "Bấm <b>Phân tích bài kiểm tra</b> ở hàng bài kiểm tra để xem điểm trung bình, tỷ lệ đạt và các câu sai nhiều nhất.",
+    "allStudents": "Tất cả học viên ({{total}})",
+    "inProgress": "Đang học ({{total}})",
+    "completed": "Hoàn thành ({{total}})",
+    "searchPlaceholder": "Tìm theo tên hoặc email học viên..."
+  },
+  "empty": {
+    "noLessons": "Không có bài học nào khớp với bộ lọc đã chọn.",
+    "noStudentsFiltered": "Không có học viên nào khớp với bộ lọc.",
+    "noStudents": "Chưa có học viên nào đăng ký",
+    "noStudentsHint": "Khi có học viên đăng ký, tiến độ và điểm kiểm tra của họ sẽ hiện ở đây."
+  },
+  "chapter": {
+    "label": "CHƯƠNG {{number}}",
+    "lessonCount_other": "{{count}} bài học"
+  },
+  "pagination": {
+    "showTotal": "{{from}}-{{to}} / {{total}} học viên"
+  }
+}

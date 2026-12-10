@@ -1,5 +1,6 @@
 import React from 'react';
 import { Typography, theme } from 'antd';
+import { useTranslation } from 'react-i18next';
 import type { QuizQuestionGridProps } from './types';
 
 const { Text } = Typography;
@@ -11,6 +12,7 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
   selectedAnswers,
   onSelectQuestion,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   return (
@@ -33,7 +35,7 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
           marginBottom: 12,
         }}
       >
-        Question Navigation Grid ({totalQuestions} Questions)
+        {t('quiz.grid.title', { count: totalQuestions })}
       </Text>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -49,13 +51,13 @@ export const QuizQuestionGrid: React.FC<QuizQuestionGridProps> = ({
                 width: 38,
                 height: 38,
                 borderRadius: 4,
-                border: `1px solid ${isCurrent ? '#262626' : hasAnswered ? '#a3e635' : token.colorBorder}`,
+                border: `1px solid ${isCurrent ? 'var(--c-text)' : hasAnswered ? '#a3e635' : token.colorBorder}`,
                 backgroundColor: isCurrent
-                  ? '#262626'
+                  ? 'var(--c-ink-fixed)'
                   : hasAnswered
-                    ? '#ecfccb'
+                    ? 'var(--c-success-bg)'
                     : token.colorBgContainer,
-                color: isCurrent ? '#ffffff' : hasAnswered ? '#3f6212' : token.colorText,
+                color: isCurrent ? '#ffffff' : hasAnswered ? 'var(--c-success-text)' : token.colorText,
                 fontWeight: 700,
                 fontSize: 13,
                 cursor: 'pointer',

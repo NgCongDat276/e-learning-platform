@@ -1,10 +1,8 @@
 import React from 'react';
 import { Typography, Button, Tag, Space, theme } from 'antd';
-import {
-  PlayCircleOutlined,
-  HistoryOutlined,
-  FileDoneOutlined,
-} from '@ant-design/icons';
+import { CirclePlayIcon, FileCheckIcon, HistoryIcon } from "../../../../components/icons";
+import { useTranslation } from 'react-i18next';
+import { getNumberLocale } from '../../../../i18n';
 import type { QuizOverviewProps } from './types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -20,6 +18,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
   onResumeAttempt,
   onViewReview,
 }) => {
+  const { t } = useTranslation('learning');
   const { token } = theme.useToken();
 
   const isPassed = studentSummary?.is_passed || isLessonCompleted;
@@ -52,23 +51,23 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             <Space size="small" style={{ marginBottom: 8 }}>
               <Tag
                 style={{
-                  backgroundColor: '#fef3c7',
-                  color: '#b45309',
-                  border: '1px solid #fde68a',
+                  backgroundColor: 'var(--c-warning-bg)',
+                  color: 'var(--c-warning-text)',
+                  border: '1px solid var(--c-warning-border)',
                   borderRadius: 9999,
                   fontWeight: 700,
                   textTransform: 'uppercase',
-                  fontSize: 11,
+                  fontSize: 12,
                 }}
               >
-                Diagnostic Quiz
+                {t('quiz.overview.tag')}
               </Tag>
               {isPassed && (
                 <Tag
                   color="success"
-                  style={{ borderRadius: 9999, fontWeight: 700, fontSize: 11 }}
+                  style={{ borderRadius: 9999, fontWeight: 700, fontSize: 12 }}
                 >
-                  Passed ✓
+                  {t('quiz.overview.passedBadge')}
                 </Tag>
               )}
             </Space>
@@ -91,39 +90,39 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               <Button
                 type="primary"
                 size="large"
-                icon={<PlayCircleOutlined />}
+                icon={<CirclePlayIcon />}
                 onClick={() => void onResumeAttempt(activeAttemptId)}
                 style={{
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: '#f59e0b',
-                  borderColor: '#262626',
+                  borderColor: 'var(--c-text)',
                   color: '#000000',
                   boxShadow: 'var(--shadow-hard)',
                   height: 44,
                   padding: '0 24px',
                 }}
               >
-                Resume In-Progress Quiz
+                {t('quiz.overview.resumeInProgress')}
               </Button>
             ) : canAttempt ? (
               <Button
                 type="primary"
                 size="large"
-                icon={<PlayCircleOutlined />}
+                icon={<CirclePlayIcon />}
                 onClick={() => void onStartAttempt()}
                 style={{
                   borderRadius: 4,
                   fontWeight: 700,
                   backgroundColor: token.colorPrimary,
-                  borderColor: '#262626',
-                  color: '#262626',
+                  borderColor: 'var(--c-text)',
+                  color: 'var(--c-ink-fixed)',
                   boxShadow: 'var(--shadow-hard)',
                   height: 44,
                   padding: '0 28px',
                 }}
               >
-                {myAttempts.length > 0 ? 'Retake Assessment' : 'Start Assessment'}
+                {myAttempts.length > 0 ? t('quiz.overview.retake') : t('quiz.overview.start')}
               </Button>
             ) : (
               <Button
@@ -131,7 +130,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                 size="large"
                 style={{ borderRadius: 4, fontWeight: 600, height: 44 }}
               >
-                Attempts Limit Reached
+                {t('quiz.overview.attemptsLimitReached')}
               </Button>
             )}
           </div>
@@ -157,10 +156,10 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Passing Benchmark
+              {t('quiz.overview.passingBenchmark')}
             </Text>
-            <Text strong style={{ fontSize: 18, color: '#059669' }}>
-              {quiz.passing_score}% Score
+            <Text strong style={{ fontSize: 18, color: 'var(--c-success-text)' }}>
+              {t('quiz.overview.passingScore', { score: quiz.passing_score })}
             </Text>
           </div>
 
@@ -173,12 +172,12 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Allocated Duration
+              {t('quiz.overview.allocatedDuration')}
             </Text>
             <Text strong style={{ fontSize: 18, color: token.colorText }}>
               {quiz.time_limit_minutes && quiz.time_limit_minutes > 0
-                ? `${quiz.time_limit_minutes} Minutes`
-                : 'Untimed'}
+                ? t('quiz.overview.minutes', { count: quiz.time_limit_minutes })
+                : t('quiz.overview.unlimited')}
             </Text>
           </div>
 
@@ -191,14 +190,14 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Attempts Allowance
+              {t('quiz.overview.attemptsAllowance')}
             </Text>
             <Text strong style={{ fontSize: 18, color: token.colorText }}>
-              {quiz.max_attempts > 0 ? `${quiz.max_attempts} Times` : 'Unlimited'}
+              {quiz.max_attempts > 0 ? t('quiz.overview.attemptsTimes', { count: quiz.max_attempts }) : t('quiz.overview.unlimited')}
             </Text>
             {quiz.max_attempts > 0 && (
               <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 2 }}>
-                ({Math.max(0, quiz.max_attempts - myAttempts.length)} remaining)
+                {t('quiz.overview.attemptsRemaining', { count: Math.max(0, quiz.max_attempts - myAttempts.length) })}
               </Text>
             )}
           </div>
@@ -212,7 +211,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 2 }}>
-              Best Record
+              {t('quiz.overview.bestRecord')}
             </Text>
             <Text
               strong
@@ -220,13 +219,13 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                 fontSize: 18,
                 color:
                   (studentSummary?.best_score || 0) >= quiz.passing_score
-                    ? '#059669'
+                    ? 'var(--c-success-text)'
                     : token.colorText,
               }}
             >
               {studentSummary?.best_score !== undefined
                 ? `${studentSummary.best_score}%`
-                : 'N/A'}
+                : t('quiz.overview.noBestScore')}
             </Text>
           </div>
         </div>
@@ -244,9 +243,9 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-            <HistoryOutlined style={{ fontSize: 18, color: token.colorPrimary }} />
+            <HistoryIcon style={{ fontSize: 18, color: token.colorPrimary }} />
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
-              Previous Assessment Attempts
+              {t('quiz.overview.previousAttempts')}
             </Title>
           </div>
 
@@ -268,7 +267,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
               >
                 <Space size="middle" wrap>
                   <Text strong style={{ fontSize: 15 }}>
-                    Attempt #{attempt.attempt_number}
+                    {t('quiz.overview.attemptNumber', { number: attempt.attempt_number })}
                   </Text>
                   <Tag
                     color={
@@ -281,17 +280,19 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                     style={{ borderRadius: 9999, fontWeight: 700 }}
                   >
                     {attempt.status === 'in_progress'
-                      ? 'IN PROGRESS'
+                      ? t('quiz.overview.statusInProgress')
                       : attempt.is_passed
-                        ? 'PASSED'
-                        : 'FAILED'}
+                        ? t('quiz.overview.statusPassed')
+                        : t('quiz.overview.statusFailed')}
                   </Tag>
                   {attempt.submitted_at && (
                     <Text type="secondary" style={{ fontSize: 13 }}>
-                      {new Date(attempt.submitted_at).toLocaleDateString()} at{' '}
-                      {new Date(attempt.submitted_at).toLocaleTimeString([], {
-                        hour: '2-digit',
-                        minute: '2-digit',
+                      {t('quiz.overview.submittedAt', {
+                        date: new Date(attempt.submitted_at).toLocaleDateString(getNumberLocale()),
+                        time: new Date(attempt.submitted_at).toLocaleTimeString(getNumberLocale(), {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        }),
                       })}
                     </Text>
                   )}
@@ -303,7 +304,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                       strong
                       style={{
                         fontSize: 18,
-                        color: attempt.is_passed ? '#059669' : '#dc2626',
+                        color: attempt.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                       }}
                     >
                       {attempt.score}%
@@ -313,7 +314,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                   {attempt.status === 'submitted' ? (
                     <Button
                       size="small"
-                      icon={<FileDoneOutlined />}
+                      icon={<FileCheckIcon />}
                       loading={loadingReview}
                       onClick={() => void onViewReview(attempt.id)}
                       style={{
@@ -322,7 +323,7 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         borderColor: token.colorBorder,
                       }}
                     >
-                      Review
+                      {t('quiz.overview.review')}
                     </Button>
                   ) : (
                     <Button
@@ -334,10 +335,10 @@ export const QuizOverview: React.FC<QuizOverviewProps> = ({
                         fontWeight: 700,
                         backgroundColor: '#f59e0b',
                         color: '#000000',
-                        borderColor: '#262626',
+                        borderColor: 'var(--c-text)',
                       }}
                     >
-                      Resume
+                      {t('quiz.overview.resume')}
                     </Button>
                   )}
                 </div>

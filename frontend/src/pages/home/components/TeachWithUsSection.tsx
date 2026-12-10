@@ -1,24 +1,26 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Row, Col, Typography, Tag, Button, theme } from 'antd';
-import { SolutionOutlined } from '@ant-design/icons';
+import { ClipboardListIcon } from "../../../components/icons";
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../context/useAuth';
 
 const { Title, Paragraph, Text } = Typography;
 
 export const TeachWithUsSection: React.FC = () => {
   const { token } = theme.useToken();
+  const { t } = useTranslation('home');
   const { isAuthenticated } = useAuth();
 
   return (
     <section id="teach-with-us" style={{ maxWidth: 1200, margin: '0 auto 80px', padding: '0 24px' }}>
       <div
         style={{
-          backgroundColor: '#262626',
+          backgroundColor: 'var(--c-ink-fixed)',
           color: '#fcfff7',
           borderRadius: token.borderRadiusLG,
           padding: '56px 48px',
-          border: '2px solid #262626',
+          border: '2px solid var(--c-ink-fixed)',
           boxShadow: '4px 4px 0 0 #a3e635',
         }}
       >
@@ -28,15 +30,15 @@ export const TeachWithUsSection: React.FC = () => {
               style={{
                 borderRadius: 9999,
                 fontWeight: 700,
-                fontSize: 11,
+                fontSize: 12,
                 backgroundColor: token.colorPrimary,
-                color: '#262626',
+                color: 'var(--c-ink-fixed)',
                 border: 'none',
                 marginBottom: 16,
                 textTransform: 'uppercase',
               }}
             >
-              Instructor Partnership Program
+              {t('teach.kicker')}
             </Tag>
             <Title
               level={2}
@@ -47,33 +49,38 @@ export const TeachWithUsSection: React.FC = () => {
                 margin: '0 0 16px 0',
               }}
             >
-              Are You a Senior Engineer or Educator?{' '}
+              {t('teach.title')}{' '}
               <span className="font-editorial" style={{ fontStyle: 'italic', color: token.colorPrimary }}>
-                Share Your Craft.
+                {t('teach.titleAccent')}
               </span>
             </Title>
             <Paragraph style={{ color: '#d4d4d4', fontSize: 16, lineHeight: 1.6, marginBottom: 28 }}>
-              We maintain the highest pedagogical standard in engineering education. Apply to become an instructor,
-              get your credentials reviewed by our team, and gain access to our unified course authoring studio and video pipelines.
+              {t('teach.description')}
             </Paragraph>
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <Link to={isAuthenticated ? '/profile' : '/register'}>
+              <Link
+                to={isAuthenticated ? '/profile' : '/register'}
+                style={{ display: 'inline-block', maxWidth: '100%' }}
+              >
                 <Button
                   type="primary"
                   size="large"
-                  icon={<SolutionOutlined />}
+                  icon={<ClipboardListIcon />}
                   style={{
-                    height: 46,
-                    padding: '0 28px',
+                    height: 'auto',
+                    minHeight: 46,
+                    maxWidth: '100%',
+                    whiteSpace: 'normal',
+                    padding: '8px 28px',
                     fontWeight: 600,
                     backgroundColor: token.colorPrimary,
                     borderColor: token.colorPrimary,
-                    color: '#262626',
+                    color: 'var(--c-ink-fixed)',
                     boxShadow: '2px 2px 0 0 #ffffff',
                   }}
                 >
-                  Apply to Teach on Edutech
+                  {t('teach.apply')}
                 </Button>
               </Link>
               <a href="#faq">
@@ -88,7 +95,7 @@ export const TeachWithUsSection: React.FC = () => {
                     fontWeight: 500,
                   }}
                 >
-                  Review Guidelines
+                  {t('teach.guidelines')}
                 </Button>
               </a>
             </div>
@@ -104,7 +111,7 @@ export const TeachWithUsSection: React.FC = () => {
               }}
             >
               <Title level={4} style={{ color: '#ffffff', fontSize: 16, marginBottom: 20 }}>
-                Three-Step Educator Onboarding
+                {t('teach.steps.heading')}
               </Title>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -115,7 +122,7 @@ export const TeachWithUsSection: React.FC = () => {
                       height: 28,
                       borderRadius: '50%',
                       backgroundColor: token.colorPrimary,
-                      color: '#262626',
+                      color: 'var(--c-ink-fixed)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -128,10 +135,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Register & Submit Portfolio
+                      {t('teach.steps.1.title')}
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Select Lecturer at signup and provide your degree, industry CV, and expertise domain.
+                      {t('teach.steps.1.description')}
                     </Text>
                   </div>
                 </div>
@@ -143,7 +150,7 @@ export const TeachWithUsSection: React.FC = () => {
                       height: 28,
                       borderRadius: '50%',
                       backgroundColor: token.colorPrimary,
-                      color: '#262626',
+                      color: 'var(--c-ink-fixed)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -156,10 +163,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Admin Verification & Review
+                      {t('teach.steps.2.title')}
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Our administration team audits candidate credentials to guarantee authentic industry depth.
+                      {t('teach.steps.2.description')}
                     </Text>
                   </div>
                 </div>
@@ -171,7 +178,7 @@ export const TeachWithUsSection: React.FC = () => {
                       height: 28,
                       borderRadius: '50%',
                       backgroundColor: token.colorPrimary,
-                      color: '#262626',
+                      color: 'var(--c-ink-fixed)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -184,10 +191,10 @@ export const TeachWithUsSection: React.FC = () => {
                   </div>
                   <div>
                     <Text strong style={{ color: '#ffffff', fontSize: 14, display: 'block' }}>
-                      Publish & Earn Revenue
+                      {t('teach.steps.3.title')}
                     </Text>
                     <Text style={{ color: '#a3a3a3', fontSize: 13 }}>
-                      Access the Instructor Studio, draft courses, organize video chapters, and mentor students.
+                      {t('teach.steps.3.description')}
                     </Text>
                   </div>
                 </div>

@@ -11,23 +11,15 @@ import {
   Avatar,
   Progress,
   Button,
-  Empty,
   Skeleton,
   Modal,
   App,
   theme,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import {
-  TrophyOutlined,
-  CheckCircleFilled,
-  CloseCircleFilled,
-  ClockCircleOutlined,
-  WarningOutlined,
-  UserOutlined,
-  EyeOutlined,
-  FileDoneOutlined,
-} from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import i18n, { getNumberLocale } from '../../../i18n';
+import { ChartColumnIcon, CircleCheckIcon, CircleXIcon, ClockIcon, EyeIcon, FileCheckIcon, HistoryIcon, SettingsIcon, TriangleAlertIcon, TrophyIcon, UserIcon } from "../../../components/icons";
 import {
   getTeacherQuizAnalyticsApi,
   getQuizAttemptResultApi,
@@ -37,6 +29,7 @@ import type {
   TeacherAttemptItem,
   QuizAttemptReviewData,
 } from '../../../types/quiz.types';
+import { EmptyState } from "../../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -51,13 +44,13 @@ const formatDurationSecs = (seconds?: number | null): string => {
   if (!seconds || seconds <= 0) return '—';
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  if (mins === 0) return `${secs}s`;
-  return `${mins}m ${secs}s`;
+  if (mins === 0) return i18n.t('quizAnalytics:duration.seconds', { secs });
+  return i18n.t('quizAnalytics:duration.minutesSeconds', { mins, secs });
 };
 
 const formatDateTime = (iso?: string | null): string => {
   if (!iso) return '—';
-  return new Date(iso).toLocaleString('en-US', {
+  return new Date(iso).toLocaleString(getNumberLocale(), {
     month: 'short',
     day: '2-digit',
     year: 'numeric',
@@ -72,6 +65,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
   lessonTitle,
   onClose,
 }) => {
+  const { t } = useTranslation('quizAnalytics');
   const { token } = theme.useToken();
   const { message } = App.useApp();
 
@@ -101,7 +95,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       })
       .catch(() => {
         if (!ignore) {
-          message.error('Failed to load quiz analytics');
+          message.error(i18n.t('quizAnalytics:loadFailed'));
         }
       })
       .finally(() => {
@@ -125,7 +119,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         setReviewModalOpen(true);
       }
     } catch {
-      message.error('Could not load student attempt answers');
+      message.error(t('loadAttemptFailed'));
     } finally {
       setLoadingReviewId(null);
     }
@@ -137,16 +131,16 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
 
   const columns: ColumnsType<TeacherAttemptItem> = [
     {
-      title: 'Learner',
+      title: t('columns.learner'),
       key: 'learner',
       render: (_, record) => (
         <Space size={10}>
           <Avatar
             size={34}
             src={record.user.avatar_url || undefined}
-            icon={!record.user.avatar_url ? <UserOutlined /> : undefined}
+            icon={!record.user.avatar_url ? <UserIcon /> : undefined}
             style={{
-              backgroundColor: '#fef9c3',
+              backgroundColor: 'var(--c-warning-bg)',
               color: token.colorText,
               border: `1px solid ${token.colorText}`,
               fontWeight: 700,
@@ -168,7 +162,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Attempt',
+      title: t('columns.attempt'),
       dataIndex: 'attempt_number',
       key: 'attempt_number',
       width: 90,
@@ -179,7 +173,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             margin: 0,
             borderRadius: 9999,
             fontWeight: 600,
-            backgroundColor: '#f5f5f4',
+            backgroundColor: 'var(--c-surface-alt)',
             borderColor: token.colorBorder,
             color: token.colorText,
           }}
@@ -189,7 +183,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
       ),
     },
     {
-      title: 'Score & Outcome',
+      title: t('columns.scoreOutcome'),
       key: 'score',
       width: 165,
       render: (_, record) => {
@@ -198,13 +192,13 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Tag
               style={{
                 borderRadius: 9999,
-                backgroundColor: '#fef3c7',
-                borderColor: '#fde68a',
-                color: '#b45309',
+                backgroundColor: 'var(--c-warning-bg)',
+                borderColor: 'var(--c-warning-border)',
+                color: 'var(--c-warning-text)',
                 fontWeight: 600,
               }}
             >
-              In Progress
+              {t('inProgress')}
             </Tag>
           );
         }
@@ -215,7 +209,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               strong
               style={{
                 fontSize: 15,
-                color: record.is_passed ? '#059669' : '#ef4444',
+                color: record.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
               }}
             >
               {record.score}%
@@ -223,45 +217,45 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Tag
               icon={
                 record.is_passed ? (
-                  <CheckCircleFilled />
+                  <CircleCheckIcon />
                 ) : (
-                  <CloseCircleFilled />
+                  <CircleXIcon />
                 )
               }
               style={{
                 margin: 0,
                 borderRadius: 9999,
                 fontWeight: 600,
-                fontSize: 11,
-                backgroundColor: record.is_passed ? '#dcfff1' : '#fef2f2',
-                borderColor: record.is_passed ? '#7ee2b8' : '#fecaca',
-                color: record.is_passed ? '#065f46' : '#b91c1c',
+                fontSize: 12,
+                backgroundColor: record.is_passed ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
+                borderColor: record.is_passed ? 'var(--c-success-border)' : 'var(--c-danger-border)',
+                color: record.is_passed ? 'var(--c-success-text)' : 'var(--c-danger-text)',
               }}
             >
-              {record.is_passed ? 'Passed' : 'Failed'}
+              {record.is_passed ? t('passed') : t('failed')}
             </Tag>
           </Space>
         );
       },
     },
     {
-      title: 'Duration & Submitted',
+      title: t('columns.durationSubmitted'),
       key: 'submitted_at',
       width: 175,
       render: (_, record) => (
         <div>
           <Text style={{ display: 'block', fontSize: 12.5 }}>
-            <ClockCircleOutlined style={{ marginRight: 5, color: '#737373' }} />
+            <ClockIcon style={{ marginRight: 5, color: 'var(--c-text-subtle)' }} />
             {formatDurationSecs(record.duration_seconds)}
           </Text>
-          <Text type="secondary" style={{ fontSize: 11.5 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {formatDateTime(record.submitted_at || record.started_at)}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Action',
+      title: t('columns.action'),
       key: 'action',
       width: 110,
       align: 'right',
@@ -269,17 +263,17 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         record.status === 'submitted' ? (
           <Button
             size="small"
-            icon={<EyeOutlined />}
+            icon={<EyeIcon />}
             loading={loadingReviewId === record.id}
             onClick={() => void handleOpenAttemptReview(record)}
             style={{
               borderRadius: 4,
               fontWeight: 600,
               borderColor: token.colorText,
-              boxShadow: '1px 1px 0px 0px #262626',
+              boxShadow: '1px 1px 0px 0px var(--c-shadow)',
             }}
           >
-            Answers
+            {t('answers')}
           </Button>
         ) : null,
     },
@@ -292,7 +286,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
           <div>
             <Text
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: 0.8,
@@ -300,7 +294,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 display: 'block',
               }}
             >
-              Quiz Assessment Analytics
+              {t('title')}
             </Text>
             <Title level={4} style={{ margin: 0, fontSize: 18 }}>
               {lessonTitle}
@@ -324,7 +318,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
         {loading ? (
           <Skeleton active paragraph={{ rows: 10 }} />
         ) : !analytics || !summary ? (
-          <Empty description="This quiz has not been configured yet." />
+          <EmptyState icon={<SettingsIcon />} description={t('notConfigured')} />
         ) : (
           <Space direction="vertical" size={24} style={{ width: '100%' }}>
             {/* 1. KPI Summary Row */}
@@ -335,18 +329,18 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
                   >
-                    Avg. Score
+                    {t('kpi.avgScore')}
                   </Text>
                   <Title
                     level={3}
@@ -354,11 +348,13 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   >
                     {summary.avg_score !== null ? `${summary.avg_score}%` : '—'}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Range:{' '}
-                    {summary.lowest_score !== null
-                      ? `${summary.lowest_score}% – ${summary.highest_score}%`
-                      : 'No data'}
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {t('kpi.range', {
+                      value:
+                        summary.lowest_score !== null
+                          ? `${summary.lowest_score}% – ${summary.highest_score}%`
+                          : t('kpi.noData'),
+                    })}
                   </Text>
                 </Card>
               </Col>
@@ -369,31 +365,33 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
                   >
-                    Pass Rate
+                    {t('kpi.passRate')}
                   </Text>
                   <Title
                     level={3}
                     style={{
                       margin: '4px 0 2px 0',
-                      color: '#059669',
+                      color: 'var(--c-success-text)',
                     }}
                   >
                     {summary.pass_rate !== null ? `${summary.pass_rate}%` : '—'}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    {summary.passed_students} / {summary.unique_students} students
-                    passed
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {t('kpi.passedStudents', {
+                      passed: summary.passed_students,
+                      total: summary.unique_students,
+                    })}
                   </Text>
                 </Card>
               </Col>
@@ -404,24 +402,24 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
                   >
-                    Total Attempts
+                    {t('kpi.totalAttempts')}
                   </Text>
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {summary.submitted_attempts}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Pass threshold: {summary.passing_score}%
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {t('kpi.passThreshold', { score: summary.passing_score })}
                   </Text>
                 </Card>
               </Col>
@@ -432,27 +430,28 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                   style={{
                     borderRadius: 8,
                     border: `1px solid ${token.colorText}`,
-                    boxShadow: '2px 2px 0px 0px #262626',
+                    boxShadow: '2px 2px 0px 0px var(--c-shadow)',
                   }}
                 >
                   <Text
                     type="secondary"
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       textTransform: 'uppercase',
                     }}
                   >
-                    Avg. Duration
+                    {t('kpi.avgDuration')}
                   </Text>
                   <Title level={3} style={{ margin: '4px 0 2px 0' }}>
                     {formatDurationSecs(summary.avg_duration_seconds)}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>
-                    Limit:{' '}
-                    {summary.time_limit_minutes
-                      ? `${summary.time_limit_minutes} mins`
-                      : 'No limit'}
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {t('kpi.limit', {
+                      value: summary.time_limit_minutes
+                        ? t('kpi.limitMinutes', { minutes: summary.time_limit_minutes })
+                        : t('kpi.noLimit'),
+                    })}
                   </Text>
                 </Card>
               </Col>
@@ -462,9 +461,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Card
               title={
                 <Space size={8}>
-                  <WarningOutlined style={{ color: '#f59e0b' }} />
+                  <TriangleAlertIcon style={{ color: 'var(--c-warning-text)' }} />
                   <Text strong style={{ fontSize: 15 }}>
-                    Most Missed Questions (Item Difficulty Analysis)
+                    {t('hardest.title')}
                   </Text>
                 </Space>
               }
@@ -472,13 +471,12 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorBorder}`,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
               }}
             >
               {hardestQuestions.length === 0 ? (
-                <Empty
-                  image={Empty.PRESENTED_IMAGE_SIMPLE}
-                  description="No submitted answers yet to analyze question difficulty."
+                <EmptyState icon={<ChartColumnIcon />}
+                  description={t('hardest.empty')}
                 />
               ) : (
                 <Space
@@ -492,7 +490,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                       style={{
                         padding: '12px 14px',
                         borderRadius: 6,
-                        backgroundColor: '#fcfff7',
+                        backgroundColor: 'var(--c-layout)',
                         border: `1px solid ${token.colorBorder}`,
                       }}
                     >
@@ -514,14 +512,14 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             borderRadius: 9999,
                             fontWeight: 700,
                             backgroundColor:
-                              q.incorrect_rate >= 50 ? '#fef2f2' : '#dcfff1',
+                              q.incorrect_rate >= 50 ? 'var(--c-danger-bg)' : 'var(--c-success-bg)',
                             borderColor:
-                              q.incorrect_rate >= 50 ? '#fecaca' : '#7ee2b8',
+                              q.incorrect_rate >= 50 ? 'var(--c-danger-border)' : 'var(--c-success-border)',
                             color:
-                              q.incorrect_rate >= 50 ? '#b91c1c' : '#065f46',
+                              q.incorrect_rate >= 50 ? 'var(--c-danger-text)' : 'var(--c-success-text)',
                           }}
                         >
-                          {q.incorrect_rate}% Incorrect
+                          {t('hardest.incorrect', { rate: q.incorrect_rate })}
                         </Tag>
                       </div>
 
@@ -538,24 +536,27 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                           <Tag
                             style={{
                               margin: 0,
-                              fontSize: 11,
+                              fontSize: 12,
                               borderRadius: 9999,
                             }}
                           >
-                            Topic: {q.topic}
+                            {t('hardest.topic', { topic: q.topic })}
                           </Tag>
                           <Tag
                             style={{
                               margin: 0,
-                              fontSize: 11,
+                              fontSize: 12,
                               borderRadius: 9999,
                               textTransform: 'capitalize',
                             }}
                           >
-                            {q.difficulty}
+                            {t(`difficulty.${q.difficulty}`, { defaultValue: q.difficulty })}
                           </Tag>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Correct: {q.correct_count}/{q.total_answered} responses
+                            {t('hardest.correct', {
+                              correct: q.correct_count,
+                              total: q.total_answered,
+                            })}
                           </Text>
                         </Space>
 
@@ -566,7 +567,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             strokeColor={
                               q.correct_rate >= 60 ? '#059669' : '#f59e0b'
                             }
-                            format={(p) => `${p}% Correct`}
+                            format={(p) => t('hardest.correctPercent', { percent: p })}
                           />
                         </div>
                       </div>
@@ -580,9 +581,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Card
               title={
                 <Space size={8}>
-                  <FileDoneOutlined />
+                  <FileCheckIcon />
                   <Text strong style={{ fontSize: 15 }}>
-                    Student Attempts History ({attempts.length})
+                    {t('history.title', { total: attempts.length })}
                   </Text>
                 </Space>
               }
@@ -590,7 +591,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
               style={{
                 borderRadius: 8,
                 border: `1px solid ${token.colorBorder}`,
-                boxShadow: '1px 1px 0px 0px #262626',
+                boxShadow: '1px 1px 0px 0px var(--c-shadow)',
                 overflow: 'hidden',
               }}
             >
@@ -602,9 +603,8 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                 size="middle"
                 locale={{
                   emptyText: (
-                    <Empty
-                      image={Empty.PRESENTED_IMAGE_SIMPLE}
-                      description="No students have taken this quiz yet."
+                    <EmptyState icon={<HistoryIcon />}
+                      description={t('history.empty')}
                     />
                   ),
                 }}
@@ -621,17 +621,20 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             <Text
               type="secondary"
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 display: 'block',
               }}
             >
-              Student Submission Review
+              {t('review.title')}
             </Text>
             <Title level={4} style={{ margin: 0, fontSize: 17 }}>
-              {reviewStudentName} — Attempt #{reviewDetail?.attempt_number} (
-              {reviewDetail?.score}%)
+              {t('review.heading', {
+                name: reviewStudentName,
+                number: reviewDetail?.attempt_number ?? '',
+                score: reviewDetail?.score ?? '',
+              })}
             </Title>
           </div>
         }
@@ -643,7 +646,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
             onClick={() => setReviewModalOpen(false)}
             style={{ borderRadius: 4, fontWeight: 600 }}
           >
-            Close
+            {t('common:actions.close')}
           </Button>,
         ]}
         width={680}
@@ -665,9 +668,9 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     padding: '14px 16px',
                     borderRadius: 8,
                     border: `1px solid ${
-                      q.is_correct ? '#7ee2b8' : '#fecaca'
+                      q.is_correct ? 'var(--c-success-border)' : 'var(--c-danger-border)'
                     }`,
-                    backgroundColor: q.is_correct ? '#f0fdf4' : '#fef2f2',
+                    backgroundColor: q.is_correct ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
                   }}
                 >
                   <div
@@ -679,19 +682,22 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                     }}
                   >
                     <Text strong style={{ fontSize: 14 }}>
-                      Question {index + 1}: {q.content}
+                      {t('review.question', { number: index + 1, content: q.content })}
                     </Text>
                     <Tag
                       style={{
                         margin: 0,
                         borderRadius: 9999,
                         fontWeight: 700,
-                        backgroundColor: q.is_correct ? '#dcfff1' : '#fee2e2',
-                        borderColor: q.is_correct ? '#7ee2b8' : '#fca5a5',
-                        color: q.is_correct ? '#065f46' : '#991b1b',
+                        backgroundColor: q.is_correct ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
+                        borderColor: q.is_correct ? 'var(--c-success-border)' : 'var(--c-danger-border)',
+                        color: q.is_correct ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                       }}
                     >
-                      {q.points_earned} / {q.points_snapshot} pt
+                      {t('review.points', {
+                        earned: q.points_earned,
+                        total: q.points_snapshot,
+                      })}
                     </Tag>
                   </div>
 
@@ -706,7 +712,7 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                         style={{
                           padding: '6px 10px',
                           borderRadius: 4,
-                          backgroundColor: '#ffffff',
+                          backgroundColor: 'var(--c-surface)',
                           border: `1px solid ${
                             opt.is_correct
                               ? '#059669'
@@ -735,33 +741,33 @@ export const QuizAnalyticsDrawer: React.FC<QuizAnalyticsDrawerProps> = ({
                             <Tag
                               style={{
                                 margin: 0,
-                                fontSize: 11,
+                                fontSize: 12,
                                 borderRadius: 9999,
                                 backgroundColor: opt.is_correct
-                                  ? '#dcfff1'
-                                  : '#fee2e2',
-                                color: opt.is_correct ? '#065f46' : '#991b1b',
+                                  ? 'var(--c-success-bg)'
+                                  : 'var(--c-danger-bg)',
+                                color: opt.is_correct ? 'var(--c-success-text)' : 'var(--c-danger-text)',
                                 borderColor: opt.is_correct
-                                  ? '#7ee2b8'
-                                  : '#fca5a5',
+                                  ? 'var(--c-success-border)'
+                                  : 'var(--c-danger-border)',
                               }}
                             >
-                              Selected
+                              {t('review.selected')}
                             </Tag>
                           )}
                           {opt.is_correct && (
                             <Tag
-                              icon={<TrophyOutlined />}
+                              icon={<TrophyIcon />}
                               style={{
                                 margin: 0,
-                                fontSize: 11,
+                                fontSize: 12,
                                 borderRadius: 9999,
-                                backgroundColor: '#dcfff1',
-                                color: '#065f46',
-                                borderColor: '#7ee2b8',
+                                backgroundColor: 'var(--c-success-bg)',
+                                color: 'var(--c-success-text)',
+                                borderColor: 'var(--c-success-border)',
                               }}
                             >
-                              Correct Answer
+                              {t('review.correctAnswer')}
                             </Tag>
                           )}
                         </Space>

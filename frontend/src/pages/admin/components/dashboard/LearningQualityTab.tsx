@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Card, Col, Input, Progress, Row, Space, Table, Tag, Typography, theme } from 'antd';
+import { Button, Card, Col, Input, Progress, Row, Space, Table, Tag, Typography, theme } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
-import { CheckCircleOutlined, FileTextOutlined, PlayCircleOutlined, QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import { CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, FileTextIcon, SearchIcon } from "../../../../components/icons";
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getAdminLearningQualityStatsApi } from '../../../../api/admin-stats.api';
 import type {
   LearningQualityQuery,
@@ -20,16 +21,17 @@ interface LearningQualityTabProps {
 
 const LESSON_TYPE_META: Record<
   'video' | 'quiz' | 'text',
-  { label: string; icon: React.ReactNode; color: string }
+  { labelKey: string; icon: React.ReactNode; color: string }
 > = {
-  video: { label: 'Video Lessons', icon: <PlayCircleOutlined />, color: '#2563eb' },
-  quiz: { label: 'Quiz Lessons', icon: <QuestionCircleOutlined />, color: '#059669' },
-  text: { label: 'Text Lessons', icon: <FileTextOutlined />, color: '#f59e0b' },
+  video: { labelKey: 'learningQuality.lessonType.video', icon: <CirclePlayIcon />, color: 'var(--c-info-text)' },
+  quiz: { labelKey: 'learningQuality.lessonType.quiz', icon: <CircleHelpIcon />, color: 'var(--c-success-text)' },
+  text: { labelKey: 'learningQuality.lessonType.text', icon: <FileTextIcon />, color: 'var(--c-warning-text)' },
 };
 
 export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
   timeRange,
 }) => {
+  const { t } = useTranslation('adminDashboard');
   const { token } = theme.useToken();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -77,7 +79,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
 
   const columns: ColumnsType<QuizQualityItem> = [
     {
-      title: 'Quiz / Lesson',
+      title: t('learningQuality.columns.quizLesson'),
       dataIndex: 'quizTitle',
       key: 'quizTitle',
       render: (_, record) => (
@@ -86,21 +88,21 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             {record.quizTitle}
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Course: {record.courseTitle}
+            {t('learningQuality.course')}: {record.courseTitle}
           </Text>
         </div>
       ),
     },
     {
-      title: 'Passing Score',
+      title: t('learningQuality.columns.passingScore'),
       dataIndex: 'passingScore',
       key: 'passingScore',
       align: 'right',
       width: 120,
-      render: (val: number) => `${val} pts`,
+      render: (val: number) => t('learningQuality.points', { count: val }),
     },
     {
-      title: 'Attempts (Period)',
+      title: t('learningQuality.columns.attemptsInPeriod'),
       dataIndex: 'attemptsInPeriod',
       key: 'attemptsInPeriod',
       sorter: true,
@@ -110,7 +112,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       render: (val: number) => <Text strong>{formatNumber(val)}</Text>,
     },
     {
-      title: 'Pass Rate',
+      title: t('learningQuality.passRate'),
       dataIndex: 'passRate',
       key: 'passRate',
       sorter: true,
@@ -121,7 +123,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
           style={{
             borderRadius: 9999,
             border: 'none',
-            backgroundColor: val >= 60 ? '#ecfdf5' : '#fef2f2',
+            backgroundColor: val >= 60 ? 'var(--c-success-bg)' : 'var(--c-danger-bg)',
             color: val >= 60 ? token.colorSuccess : token.colorError,
             fontWeight: 600,
           }}
@@ -131,7 +133,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       ),
     },
     {
-      title: 'Avg. Score',
+      title: t('learningQuality.avgScore'),
       dataIndex: 'averageScore',
       key: 'averageScore',
       sorter: true,
@@ -151,14 +153,14 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             style={{
               borderRadius: 8,
               border: `1px solid ${token.colorBorder}`,
-              backgroundColor: '#fcfff7',
+              backgroundColor: 'var(--c-layout)',
               height: '100%',
             }}
           >
             <Row gutter={12}>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Quiz Submissions
+                  {t('learningQuality.quizSubmissions')}
                 </Text>
                 <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
                   {formatNumber(summary?.quizAttemptsInPeriod ?? 0)}
@@ -166,7 +168,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
               </Col>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Pass Rate
+                  {t('learningQuality.passRate')}
                 </Text>
                 <div
                   style={{
@@ -176,13 +178,13 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
                     color: token.colorSuccess,
                   }}
                 >
-                  <CheckCircleOutlined style={{ marginRight: 4, fontSize: 16 }} />
+                  <CircleCheckIcon style={{ marginRight: 4, fontSize: 16 }} />
                   {summary?.quizPassRate ?? 0}%
                 </div>
               </Col>
               <Col span={8}>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Avg. Score
+                  {t('learningQuality.avgScore')}
                 </Text>
                 <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
                   {summary?.averageQuizScore ?? 0}
@@ -198,7 +200,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             style={{
               borderRadius: 8,
               border: `1px solid ${token.colorBorder}`,
-              backgroundColor: '#fcfff7',
+              backgroundColor: 'var(--c-layout)',
               height: '100%',
             }}
           >
@@ -217,7 +219,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
                     >
                       <Space size={4}>
                         <span style={{ color: meta.color }}>{meta.icon}</span>
-                        <Text>{meta.label}</Text>
+                        <Text>{t(meta.labelKey)}</Text>
                       </Space>
                       <Text strong>{item.completionRate}%</Text>
                     </div>
@@ -238,7 +240,9 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
       {/* Search + Quiz Table */}
       <Space wrap>
         <Input.Search
-          placeholder="Search by quiz, lesson, or course..."
+          enterButton={<Button aria-label={t('common:actions.search')} icon={<SearchIcon />} />}
+          aria-label={t('learningQuality.searchPlaceholder')}
+          placeholder={t('learningQuality.searchPlaceholder')}
           allowClear
           value={searchInput}
           onChange={(e) => {
@@ -252,7 +256,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
             setSearch(val.trim());
             setPage(1);
           }}
-          prefix={<SearchOutlined />}
+          prefix={<SearchIcon />}
           style={{ width: 300 }}
         />
       </Space>
@@ -270,7 +274,7 @@ export const LearningQualityTab: React.FC<LearningQualityTabProps> = ({
           total: data?.pagination?.total ?? 0,
           showSizeChanger: true,
           pageSizeOptions: ['5', '10', '20', '50'],
-          showTotal: (total) => `Total ${total} quizzes`,
+          showTotal: (total) => t('learningQuality.total', { count: total }),
         }}
       />
     </div>
