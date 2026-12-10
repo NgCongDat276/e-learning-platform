@@ -1,7 +1,7 @@
 import { Server as HttpServer } from "http";
 import { Server as SocketIOServer, Socket } from "socket.io";
 import { user_role } from "@prisma/client";
-import { envConfig } from "../../config/env.config";
+import { envConfig, getAllowedOrigins } from "../../config/env.config";
 import { verifyAccessToken } from "../utils/jwt.util";
 import { AuthUser } from "../types/express";
 
@@ -40,9 +40,7 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
     return ioInstance;
   }
 
-  const allowedOrigins = envConfig.FRONTEND_URL.split(",")
-    .map((origin) => origin.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
+  const allowedOrigins = getAllowedOrigins();
 
   ioInstance = new SocketIOServer(httpServer, {
     cors: {

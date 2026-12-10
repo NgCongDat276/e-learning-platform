@@ -46,3 +46,12 @@ export const envConfig = {
       Number(process.env.AI_MAX_QUESTIONS_PER_MINUTE) || 15,
   },
 } as const;
+
+/**
+ * Parse comma-separated FRONTEND_URL values into normalized origin strings.
+ */
+export function getAllowedOrigins(): string[] {
+  return envConfig.FRONTEND_URL.split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+}
