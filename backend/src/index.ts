@@ -10,8 +10,8 @@ const httpServer = http.createServer(app);
 
 initSocketServer(httpServer);
 
-httpServer.listen(PORT, () => {
-  console.log(`🚀 Server is running on http://localhost:${PORT}`);
+httpServer.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 Server is running on http://0.0.0.0:${PORT}`);
   console.log(`🔌 WebSocket (Socket.IO) server initialized`);
   console.log(`📚 Swagger Docs available at http://localhost:${PORT}/api-docs`);
   startPayoutScheduler();

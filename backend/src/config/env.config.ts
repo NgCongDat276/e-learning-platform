@@ -33,3 +33,12 @@ export const envConfig = {
   },
   FRONTEND_URL: process.env.FRONTEND_URL || "http://localhost:5173",
 } as const;
+
+/**
+ * Parse comma-separated FRONTEND_URL values into normalized origin strings.
+ */
+export function getAllowedOrigins(): string[] {
+  return envConfig.FRONTEND_URL.split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+}

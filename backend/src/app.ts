@@ -19,14 +19,23 @@ import revenueRoutes from "./modules/revenue/revenue.routes";
 import notificationsRoutes from "./modules/notifications/notifications.routes";
 import lessonResourcesRoutes from "./modules/lesson-resources/lesson-resources.routes";
 // Import các tiện ích và middleware từ common
+import { envConfig, getAllowedOrigins } from "./config/env.config";
 import { NotFoundError } from "./common/errors/app-error";
 import { errorHandler } from "./common/middlewares/error-handler";
 import { sendSuccess } from "./common/utils/api-response";
 
 const app: Express = express();
+const allowedOrigins = getAllowedOrigins();
+
+app.set("trust proxy", 1);
 
 // Middlewares cơ bản
-app.use(cors());
+app.use(
+  cors({
+    origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -41,8 +50,11 @@ const swaggerOptions: swaggerJsdoc.Options = {
     },
     servers: [
       {
-        url: "http://localhost:5000",
-        description: "Development Server",
+        url: "/",
+        description:
+          envConfig.NODE_ENV === "production"
+            ? "Production Server"
+            : "Development Server",
       },
     ],
   },
