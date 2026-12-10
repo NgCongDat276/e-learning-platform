@@ -32,4 +32,17 @@ export const envConfig = {
     CHECKSUM_KEY: process.env.PAYOS_CHECKSUM_KEY || "",
   },
   FRONTEND_URL: process.env.FRONTEND_URL || "http://localhost:5173",
+
+  AI: {
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY || "",
+    GEMINI_CHAT_MODEL: process.env.GEMINI_CHAT_MODEL || "gemini-2.5-flash",
+    GEMINI_EMBEDDING_MODEL:
+      process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001",
+    EMBEDDING_DIMENSIONS: Number(process.env.AI_EMBEDDING_DIMENSIONS) || 768,
+    GROQ_API_KEY: process.env.GROQ_API_KEY || "",
+    GROQ_WHISPER_MODEL:
+      process.env.GROQ_WHISPER_MODEL || "whisper-large-v3-turbo",
+    MAX_QUESTIONS_PER_MINUTE:
+      Number(process.env.AI_MAX_QUESTIONS_PER_MINUTE) || 15,
+  },
 } as const;
