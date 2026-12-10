@@ -12,6 +12,8 @@ services:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/lms_db?schema=public
       - JWT_SECRET=dev_jwt_secret_key_123
       - JWT_REFRESH_SECRET=dev_jwt_refresh_secret_key_123
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
     volumes:
       - ./backend:/app
       - /app/node_modules
@@ -19,7 +21,7 @@ services:
       - db
 
   db:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     container_name: course_db
     restart: always
     environment:
