@@ -4,11 +4,12 @@ import {
   NotFoundError,
   ForbiddenError,
 } from "../../common/errors/app-error";
-import type {
+import {
   CreateLessonInput,
   UpdateLessonInput,
   ReorderLessonsInput,
 } from "./lessons.schema";
+import { indexingService } from "../ai-tutor/ingestion/indexing.service";
 
 export class LessonsService {
   /**
@@ -116,6 +117,10 @@ export class LessonsService {
       },
     });
 
+    if (newLesson.lesson_content?.trim()) {
+      void indexingService.indexLessonTextAsync(newLesson.id);
+    }
+
     return newLesson;
   }
 
@@ -214,6 +219,10 @@ export class LessonsService {
         }),
       },
     });
+
+    if (input.lesson_content !== undefined) {
+      void indexingService.indexLessonTextAsync(updatedLesson.id);
+    }
 
     return updatedLesson;
   }

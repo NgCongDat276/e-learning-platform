@@ -38,6 +38,14 @@ router.patch(
   lessonResourcesController.updateResource,
 );
 
+// [POST] /lesson-resources/:resourceId/reindex - Kích hoạt index lại tài liệu (Giảng viên / Admin)
+router.post(
+  "/:resourceId/reindex",
+  authorize(user_role.lecturer, user_role.admin),
+  validate({ params: resourceIdParamSchema }),
+  lessonResourcesController.reindexResource,
+);
+
 // [DELETE] /lesson-resources/:resourceId - Xóa tài liệu (Giảng viên / Admin)
 router.delete(
   "/:resourceId",

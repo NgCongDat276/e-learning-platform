@@ -46,6 +46,19 @@ export class LessonResourcesController {
   }
 
   /**
+   * [POST] /lesson-resources/:resourceId/reindex - Kích hoạt index lại tài liệu
+   */
+  async reindexResource(req: Request, res: Response): Promise<Response> {
+    const resourceId = req.params.resourceId as string;
+    const updated = await lessonResourcesService.reindexResource(
+      resourceId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(res, updated, "Resource re-indexing started");
+  }
+
+  /**
    * [DELETE] /lesson-resources/:resourceId - Xóa tài liệu bài học
    */
   async deleteResource(req: Request, res: Response): Promise<Response> {

@@ -1,7 +1,12 @@
 import prisma from "../../prisma";
 import { enrollment_status, indexing_status, user_role } from "@prisma/client";
-import { ForbiddenError, NotFoundError } from "../../common/errors/app-error";
+import {
+  BadRequestError,
+  ForbiddenError,
+  NotFoundError,
+} from "../../common/errors/app-error";
 import { uploadService } from "../upload/upload.service";
+import { indexingService } from "../ai-tutor/ingestion/indexing.service";
 import type {
   CreateLessonResourceInput,
   UpdateLessonResourceInput,
@@ -171,7 +176,9 @@ export class LessonResourcesService {
       },
     });
 
-    // Phase 2 sẽ hook indexingService.indexResourceAsync(resource.id, userId) tại đây
+    if (input.include_in_ai) {
+      void indexingService.indexResourceAsync(resource.id, userId);
+    }
 
     return resource;
   }
@@ -226,7 +233,47 @@ export class LessonResourcesService {
       },
     });
 
-    // Phase 2 sẽ trigger lại indexing nếu turningOnAi === true
+    if (turningOnAi) {
+      void indexingService.indexResourceAsync(resourceId, userId);
+    }
+
+    return updated;
+  }
+
+  /**
+   * 3.5. Kích hoạt lập chỉ mục lại (Re-index) cho một tài liệu
+   */
+  async reindexResource(
+    resourceId: string,
+    userId: string,
+    userRole: user_role,
+  ) {
+    const resource = await prisma.lesson_resources.findUnique({
+      where: { id: resourceId },
+    });
+
+    if (!resource) {
+      throw new NotFoundError("Lesson resource not found");
+    }
+
+    await this.verifyLessonManageAccess(resource.lesson_id, userId, userRole);
+
+    if (!resource.include_in_ai) {
+      throw new BadRequestError(
+        "Cannot re-index a resource while include_in_ai is disabled",
+      );
+    }
+
+    const updated = await prisma.lesson_resources.update({
+      where: { id: resourceId },
+      data: {
+        indexing_status: indexing_status.pending,
+        indexing_error: null,
+        updated_at: new Date(),
+      },
+    });
+
+    void indexingService.indexResourceAsync(resourceId, userId);
 
     return updated;
   }

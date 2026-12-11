@@ -38,10 +38,6 @@ export class UploadService {
       Bucket: envConfig.R2.BUCKET_NAME,
       Key: objectKey,
       ContentType: contentType,
-      Metadata: {
-        "uploaded-by": userId,
-        "original-filename": encodeURIComponent(fileName),
-      },
     });
 
     // 3. Ký Presigned URL (hiệu lực trong 3600s = 1 tiếng cho video lớn)
