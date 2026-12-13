@@ -154,7 +154,11 @@
     "walkthroughTitle": "Ghi chú bài giảng",
     "documentTitle": "Tài liệu và slide bài học (PDF)",
     "documentHosting": "Lưu trên Cloudflare R2",
-    "openPdf": "Mở tài liệu PDF"
+    "openPdf": "Mở tài liệu PDF",
+    "materialsTitle": "Tài liệu đính kèm bài học",
+    "materialsCount_other": "{{count}} tệp",
+    "openMaterial": "Mở",
+    "downloadMaterial": "Tải về"
   },
   "video": {
     "notAttachedTitle": "Chưa có video",

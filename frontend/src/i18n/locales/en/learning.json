@@ -163,7 +163,12 @@
     "walkthroughTitle": "Lecture Notes",
     "documentTitle": "Lesson Document & Slides (PDF)",
     "documentHosting": "Hosted on Cloudflare R2",
-    "openPdf": "Open PDF Document"
+    "openPdf": "Open PDF Document",
+    "materialsTitle": "Lesson Materials & Downloads",
+    "materialsCount_one": "{{count}} file",
+    "materialsCount_other": "{{count}} files",
+    "openMaterial": "Open",
+    "downloadMaterial": "Download"
   },
   "video": {
     "notAttachedTitle": "No Video Yet",

@@ -8,9 +8,12 @@ import type {
   StreamChatResult,
 } from "./ai-provider.interface";
 
-const EMBEDDING_BATCH_SIZE = 50;
-const MAX_RETRIES = 3;
-const BASE_RETRY_DELAY_MS = 1000;
+const EMBEDDING_BATCH_SIZE = 40;
+const EMBEDDING_RPM_SAFE_LIMIT = 80; // Chừa biên an toàn dưới trần 100 RPM của Gemini Free Tier
+const EMBEDDING_WINDOW_MS = 62_000;
+const MAX_RETRIES = 4;
+const BASE_RETRY_DELAY_MS = 1500;
+const RATE_LIMIT_FALLBACK_DELAY_MS = 62_000;
 
 /**
  * Chuẩn hóa vector theo chuẩn L2 (unit vector) để phép đo Cosine Distance (<=>)
@@ -26,20 +29,57 @@ function l2Normalize(vector: number[]): number[] {
   return vector.map((v) => v / norm);
 }
 
-/**
- * Kiểm tra lỗi có phải dạng tạm thời (rate limit 429, quá tải 503, lỗi mạng) để retry
- */
-function isRetryableError(error: unknown): boolean {
+function isRateLimitError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const err = error as { status?: number; code?: string | number; message?: string };
-  if (err.status === 429 || err.status === 503 || err.status === 500) {
-    return true;
-  }
+  if (err.status === 429 || err.code === 429) return true;
   const msg = (err.message || "").toLowerCase();
   return (
     msg.includes("429") ||
     msg.includes("resource_exhausted") ||
     msg.includes("rate limit") ||
+    msg.includes("quota exceeded")
+  );
+}
+
+/**
+ * Đọc thời gian chờ từ thông báo lỗi của Google (ví dụ "Please retry in 42.5s" hoặc "retryDelay":"42s")
+ */
+function extractRetryDelayMs(error: unknown): number | null {
+  if (!error || typeof error !== "object") return null;
+  const msg = (error as { message?: string }).message || "";
+
+  const retryInMatch = /retry in\s+(\d+(?:\.\d+)?)\s*s/i.exec(msg);
+  if (retryInMatch) {
+    const secs = Number(retryInMatch[1]);
+    if (Number.isFinite(secs) && secs > 0) {
+      return Math.min(70_000, Math.ceil(secs * 1000) + 1500);
+    }
+  }
+
+  const retryDelayMatch = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/i.exec(msg);
+  if (retryDelayMatch) {
+    const secs = Number(retryDelayMatch[1]);
+    if (Number.isFinite(secs) && secs > 0) {
+      return Math.min(70_000, Math.ceil(secs * 1000) + 1500);
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Kiểm tra lỗi có phải dạng tạm thời (rate limit 429, quá tải 503, lỗi mạng) để retry
+ */
+function isRetryableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  if (isRateLimitError(error)) return true;
+  const err = error as { status?: number; code?: string | number; message?: string };
+  if (err.status === 503 || err.status === 500) {
+    return true;
+  }
+  const msg = (err.message || "").toLowerCase();
+  return (
     msg.includes("unavailable") ||
     msg.includes("econnreset") ||
     msg.includes("etimedout")
@@ -60,7 +100,14 @@ async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
       if (attempt === MAX_RETRIES || !isRetryableError(error)) {
         throw error;
       }
-      const delayMs = BASE_RETRY_DELAY_MS * Math.pow(2, attempt);
+
+      const delayMs = isRateLimitError(error)
+        ? (extractRetryDelayMs(error) ?? RATE_LIMIT_FALLBACK_DELAY_MS)
+        : BASE_RETRY_DELAY_MS * Math.pow(2, attempt);
+
+      console.warn(
+        `[GeminiProvider] Retryable error (attempt ${attempt + 1}/${MAX_RETRIES}), waiting ${Math.round(delayMs / 1000)}s...`,
+      );
       await sleep(delayMs);
     }
   }
@@ -83,7 +130,8 @@ export class GeminiProvider implements AIProvider {
   }
 
   /**
-   * Nhúng danh sách văn bản theo từng batch 50 đoạn bằng gemini-embedding-001 (768d)
+   * Nhúng danh sách văn bản theo từng batch 40 đoạn bằng gemini-embedding-001 (768d),
+   * tự động điều tiết tốc độ dưới trần 100 RPM của Free Tier để file lớn không bị lỗi 429.
    */
   async embedTexts(
     texts: string[],
@@ -93,9 +141,25 @@ export class GeminiProvider implements AIProvider {
 
     const ai = this.getClient();
     const allVectors: number[][] = [];
+    let windowStart = Date.now();
+    let sentInWindow = 0;
 
     for (let i = 0; i < texts.length; i += EMBEDDING_BATCH_SIZE) {
       const batch = texts.slice(i, i + EMBEDDING_BATCH_SIZE);
+
+      // Nếu gửi thêm batch này sẽ vượt ngưỡng an toàn trong cửa sổ 1 phút -> chờ qua cửa sổ mới
+      if (sentInWindow > 0 && sentInWindow + batch.length > EMBEDDING_RPM_SAFE_LIMIT) {
+        const elapsed = Date.now() - windowStart;
+        if (elapsed < EMBEDDING_WINDOW_MS) {
+          const waitMs = EMBEDDING_WINDOW_MS - elapsed;
+          console.log(
+            `[GeminiProvider] Pacing embedding requests (${sentInWindow} sent), waiting ${Math.ceil(waitMs / 1000)}s for next RPM window...`,
+          );
+          await sleep(waitMs);
+        }
+        windowStart = Date.now();
+        sentInWindow = 0;
+      }
 
       const response = await withRetry(() =>
         ai.models.embedContent({
@@ -107,6 +171,8 @@ export class GeminiProvider implements AIProvider {
           },
         }),
       );
+
+      sentInWindow += batch.length;
 
       const embeddings = response.embeddings ?? [];
       if (embeddings.length !== batch.length) {

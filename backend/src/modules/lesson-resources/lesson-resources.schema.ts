@@ -54,9 +54,50 @@ export const updateLessonResourceSchema = z
     },
   );
 
+export const transcriptSegmentSchema = z.object({
+  start: z.number().min(0, "Start time must be >= 0"),
+  end: z.number().min(0, "End time must be >= 0"),
+  text: z.string().trim().min(1, "Segment text cannot be empty"),
+});
+
+export const saveLessonTranscriptSchema = z
+  .object({
+    source: z.enum(["uploaded_subtitle", "manual"]),
+    subtitle_content: z.string().optional(),
+    subtitle_format: z.enum(["srt", "vtt"]).optional(),
+    raw_text: z.string().optional(),
+    segments: z.array(transcriptSegmentSchema).optional(),
+    language: z.string().trim().min(2).max(20).optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.source === "uploaded_subtitle") {
+      if (!data.subtitle_content || !data.subtitle_content.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["subtitle_content"],
+          message: "Subtitle content (.srt or .vtt) is required",
+        });
+      }
+      return;
+    }
+
+    const hasRawText = Boolean(data.raw_text && data.raw_text.trim());
+    const hasSegments = Boolean(data.segments && data.segments.length > 0);
+    if (!hasRawText && !hasSegments) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["raw_text"],
+        message: "Either raw_text or segments must be provided for manual transcript",
+      });
+    }
+  });
+
 export type CreateLessonResourceInput = z.infer<
   typeof createLessonResourceSchema
 >;
 export type UpdateLessonResourceInput = z.infer<
   typeof updateLessonResourceSchema
+>;
+export type SaveLessonTranscriptInput = z.infer<
+  typeof saveLessonTranscriptSchema
 >;

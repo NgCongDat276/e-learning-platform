@@ -70,6 +70,67 @@ export class LessonResourcesController {
     );
     return sendSuccess(res, null, "Lesson resource deleted successfully");
   }
+
+  /**
+   * [GET] /lesson-resources/lessons/:lessonId/transcript - Lấy transcript bài học
+   */
+  async getTranscript(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    const transcript = await lessonResourcesService.getTranscript(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(res, transcript, "Lesson transcript fetched successfully");
+  }
+
+  /**
+   * [POST] /lesson-resources/lessons/:lessonId/transcript/auto - Trích xuất transcript tự động từ video
+   */
+  async triggerAutoTranscribe(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    const transcript = await lessonResourcesService.triggerAutoTranscribe(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(
+      res,
+      transcript,
+      "Automatic video transcription started",
+    );
+  }
+
+  /**
+   * [PUT] /lesson-resources/lessons/:lessonId/transcript - Upload .srt/.vtt hoặc lưu transcript thủ công
+   */
+  async saveTranscript(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    const transcript = await lessonResourcesService.saveTranscript(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+      req.body,
+    );
+    return sendSuccess(
+      res,
+      transcript,
+      "Lesson transcript saved and queued for indexing",
+    );
+  }
+
+  /**
+   * [DELETE] /lesson-resources/lessons/:lessonId/transcript - Xóa transcript và chunks video_transcript
+   */
+  async deleteTranscript(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    await lessonResourcesService.deleteTranscript(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(res, null, "Lesson transcript deleted successfully");
+  }
 }
 
 export const lessonResourcesController = new LessonResourcesController();
