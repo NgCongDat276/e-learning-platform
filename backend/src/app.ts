@@ -18,6 +18,7 @@ import paymentsRoutes from "./modules/payments/payments.routes";
 import revenueRoutes from "./modules/revenue/revenue.routes";
 import notificationsRoutes from "./modules/notifications/notifications.routes";
 import lessonResourcesRoutes from "./modules/lesson-resources/lesson-resources.routes";
+import aiTutorRoutes from "./modules/ai-tutor/ai-tutor.routes";
 // Import các tiện ích và middleware từ common
 import { envConfig, getAllowedOrigins } from "./config/env.config";
 import { NotFoundError } from "./common/errors/app-error";
@@ -100,6 +101,7 @@ app.use("/payments", paymentsRoutes);
 app.use("/revenue", revenueRoutes);
 app.use("/notifications", notificationsRoutes);
 app.use("/lesson-resources", lessonResourcesRoutes);
+app.use("/ai-tutor", aiTutorRoutes);
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(
