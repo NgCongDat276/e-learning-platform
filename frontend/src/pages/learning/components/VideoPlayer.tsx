@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { forwardRef, useImperativeHandle, useRef } from "react";
 import { Typography } from "antd";
 import { CirclePlayIcon } from "../../../components/icons";
 import { useTranslation } from "react-i18next";
@@ -6,34 +6,88 @@ import type { ClassroomLesson } from "../../../types/enrollment.types";
 
 const { Title, Text } = Typography;
 
+export interface VideoPlayerHandle {
+  seekTo: (seconds: number) => void;
+}
+
 interface VideoPlayerProps {
   lesson: ClassroomLesson;
   onEnded: () => void;
   onSaveProgress: (position: number, durationSeconds?: number) => void;
+  initialSeekSeconds?: number | null;
+  onConsumedInitialSeek?: () => void;
 }
 
-export const VideoPlayer: React.FC<VideoPlayerProps> = ({
+export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(({
   lesson,
   onEnded,
   onSaveProgress,
-}) => {
+  initialSeekSeconds,
+  onConsumedInitialSeek,
+}, ref) => {
   const { t } = useTranslation("learning");
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const lastSavedTimeRef = useRef<number>(0);
 
-  // Khi tải xong metadata của video: tua tới last_watched_position và tự động đồng bộ thời lượng video
+  useImperativeHandle(
+    ref,
+    () => ({
+      seekTo: (seconds: number) => {
+        const video = videoRef.current;
+        if (!video) return;
+        const safeSeconds = Math.max(0, seconds);
+        const targetTime =
+          Number.isFinite(video.duration) && video.duration > 0
+            ? Math.min(safeSeconds, Math.max(0, video.duration - 0.5))
+            : safeSeconds;
+        video.currentTime = targetTime;
+        lastSavedTimeRef.current = targetTime;
+        containerRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+        void video.play().catch(() => {
+          // Trình duyệt có thể chặn autoplay nếu chưa có tương tác
+        });
+      },
+    }),
+    []
+  );
+
+  // Khi tải xong metadata của video: ưu tiên tua tới initialSeekSeconds (từ citation AI) hoặc last_watched_position
   const handleLoadedMetadata = () => {
     if (!videoRef.current) return;
     const duration = Math.round(videoRef.current.duration);
-    const pos = lesson.last_watched_position || 0;
-    if (pos > 0 && pos < videoRef.current.duration) {
-      videoRef.current.currentTime = pos;
-      lastSavedTimeRef.current = pos;
+
+    if (
+      initialSeekSeconds !== null &&
+      initialSeekSeconds !== undefined &&
+      initialSeekSeconds >= 0
+    ) {
+      const targetTime =
+        videoRef.current.duration > 0
+          ? Math.min(initialSeekSeconds, Math.max(0, videoRef.current.duration - 0.5))
+          : initialSeekSeconds;
+      videoRef.current.currentTime = targetTime;
+      lastSavedTimeRef.current = targetTime;
+      onConsumedInitialSeek?.();
+      containerRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      void videoRef.current.play().catch(() => {});
+    } else {
+      const pos = lesson.last_watched_position || 0;
+      if (pos > 0 && pos < videoRef.current.duration) {
+        videoRef.current.currentTime = pos;
+        lastSavedTimeRef.current = pos;
+      }
     }
 
     // Nếu thời lượng trong DB đang bị lệch so với độ dài thực của video, tự động đồng bộ ngay
     if (duration > 0 && Math.abs((lesson.duration_seconds || 0) - duration) > 1) {
-      onSaveProgress(pos, duration);
+      onSaveProgress(Math.floor(videoRef.current.currentTime), duration);
     }
   };
 
@@ -88,6 +142,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   return (
     <div
+      ref={containerRef}
       style={{
         width: "100%",
         backgroundColor: "#000000",
@@ -124,4 +179,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       </video>
     </div>
   );
-};
+});
+
+VideoPlayer.displayName = "VideoPlayer";

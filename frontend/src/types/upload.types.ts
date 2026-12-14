@@ -4,6 +4,7 @@ export type UploadFolder =
   | 'courses/thumbnails'
   | 'lessons/videos'
   | 'lessons/documents'
+  | 'lessons/subtitles'
   | 'users/avatars';
 
 export interface PresignedUrlRequest {

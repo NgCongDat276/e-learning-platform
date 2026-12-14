@@ -154,11 +154,44 @@
     "walkthroughTitle": "Ghi chú bài giảng",
     "documentTitle": "Tài liệu và slide bài học (PDF)",
     "documentHosting": "Lưu trên Cloudflare R2",
-    "openPdf": "Mở tài liệu PDF"
+    "openPdf": "Mở tài liệu PDF",
+    "materialsTitle": "Tài liệu đính kèm bài học",
+    "materialsCount_other": "{{count}} tệp",
+    "openMaterial": "Mở",
+    "downloadMaterial": "Tải về"
   },
   "video": {
     "notAttachedTitle": "Chưa có video",
     "notAttachedDescription": "Giảng viên chưa tải video lên cho bài học này.",
     "unsupported": "Trình duyệt của bạn không hỗ trợ phát video."
+  },
+  "aiTutor": {
+    "tabContent": "Nội dung khóa học",
+    "tabAiTutor": "Trợ lý AI",
+    "disabledDuringQuiz": "Trợ lý AI tạm khóa trong lúc làm bài kiểm tra",
+    "newChat": "Cuộc trò chuyện mới",
+    "newChatSuccess": "Đã bắt đầu cuộc trò chuyện mới",
+    "deleteSessionError": "Không thể tạo cuộc trò chuyện mới",
+    "loadError": "Không thể tải Trợ lý AI",
+    "sourcesSummary": "Nguồn:",
+    "docsCount_other": "{{count}} tài liệu",
+    "transcriptsCount_other": "{{count}} video",
+    "notesCount_other": "{{count}} ghi chú",
+    "emptyKnowledgeTitle": "Khóa học chưa có dữ liệu cho AI",
+    "emptyKnowledgeDesc": "Giảng viên chưa tải lên tài liệu hoặc trích xuất transcript video cho khóa học này.",
+    "welcomeTitle": "Hỏi bất cứ điều gì về khóa học này",
+    "welcomeSubtitle": "AI chỉ trả lời dựa trên tài liệu, ghi chú và nội dung video giảng viên cung cấp trong khóa học.",
+    "suggestedTitle": "Gợi ý câu hỏi",
+    "inputPlaceholder": "Đặt câu hỏi về khóa học... (Enter để gửi, Shift+Enter xuống dòng)",
+    "send": "Gửi",
+    "stop": "Dừng",
+    "thinking": "Đang xử lý...",
+    "sourcesLabel": "Trích dẫn:",
+    "pageShort": "Tr. {{page}}",
+    "lessonNotes": "Ghi chú bài học",
+    "jumpToVideoTooltip": "Mở {{lesson}} tại {{time}}",
+    "openDocTooltip": "Mở {{title}}",
+    "jumpToLessonTooltip": "Chuyển tới bài: {{lesson}}",
+    "assistantName": "Trợ lý AI"
   }
 }

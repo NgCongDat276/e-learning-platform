@@ -1,11 +1,19 @@
-import React, { useState } from "react";
-import { Typography, Space, Button, Tag, theme } from "antd";
-import { CircleCheckIcon, ClockIcon, FileTextIcon } from "../../../components/icons";
+import React, { useState, useEffect } from "react";
+import { Typography, Space, Button, Tag, Skeleton, theme } from "antd";
+import {
+  CircleCheckIcon,
+  ClockIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+} from "../../../components/icons";
 import { useTranslation } from "react-i18next";
+import { getLessonResourcesApi } from "../../../api/lesson-resource.api";
 import type {
   ClassroomLesson,
   ClassroomChapter,
 } from "../../../types/enrollment.types";
+import type { LessonResource } from "../../../types/ai-tutor.types";
 import { QuizEngine } from "./quizz_lesson";
 import { LessonCommentsSection } from "./comments";
 
@@ -17,12 +25,27 @@ const LESSON_TYPE_LABEL_KEYS: Record<string, string> = {
   quiz: "lessonContent.typeQuiz",
 };
 
+function formatFileSize(bytes?: number | null): string {
+  if (!bytes || bytes <= 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getFileExtensionLabel(fileName: string, mimeType: string): string {
+  const match = fileName.match(/\.([a-z0-9]+)$/i);
+  if (match) return match[1].toUpperCase();
+  if (mimeType === "application/pdf") return "PDF";
+  return "FILE";
+}
+
 interface LessonContentProps {
   lesson: ClassroomLesson;
   chapter: ClassroomChapter | null;
   togglingCompletion: boolean;
   onToggleComplete: () => void;
   formatDuration: (seconds?: number | null) => string;
+  onTakingQuizChange?: (taking: boolean) => void;
 }
 
 export const LessonContent: React.FC<LessonContentProps> = ({
@@ -31,15 +54,59 @@ export const LessonContent: React.FC<LessonContentProps> = ({
   togglingCompletion,
   onToggleComplete,
   formatDuration,
+  onTakingQuizChange,
 }) => {
   const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const [takingQuizLessonId, setTakingQuizLessonId] = useState<string | null>(
     null
   );
+  const [resourceState, setResourceState] = useState<{
+    lessonId: string | null;
+    items: LessonResource[];
+  }>({ lessonId: null, items: [] });
+
+  useEffect(() => {
+    if (lesson.lesson_type === "quiz") return;
+
+    let ignore = false;
+    const loadResources = async () => {
+      try {
+        const res = await getLessonResourcesApi(lesson.id);
+        if (!ignore) {
+          setResourceState({
+            lessonId: lesson.id,
+            items: res.success && res.data ? res.data : [],
+          });
+        }
+      } catch {
+        if (!ignore) {
+          setResourceState({ lessonId: lesson.id, items: [] });
+        }
+      }
+    };
+
+    void loadResources();
+
+    return () => {
+      ignore = true;
+    };
+  }, [lesson.id, lesson.lesson_type]);
+
+  const resources =
+    lesson.lesson_type === "quiz" || resourceState.lessonId !== lesson.id
+      ? []
+      : resourceState.items;
+  const loadingResources =
+    lesson.lesson_type !== "quiz" && resourceState.lessonId !== lesson.id;
 
   const isTakingQuiz =
     lesson.lesson_type === "quiz" && takingQuizLessonId === lesson.id;
+
+  const showLegacyTextPdf =
+    lesson.lesson_type === "text" &&
+    Boolean(lesson.content_url) &&
+    !resources.some((r) => r.file_url === lesson.content_url);
 
   return (
     <div style={{ marginTop: 0 }}>
@@ -205,8 +272,198 @@ export const LessonContent: React.FC<LessonContentProps> = ({
         </div>
       )}
 
-      {/* 3. Downloadable PDF / R2 Attachment */}
-      {lesson.lesson_type === "text" && lesson.content_url && (
+      {/* 3. Lesson Materials & Downloads (for both video & text lessons) */}
+      {lesson.lesson_type !== "quiz" &&
+        (loadingResources || resources.length > 0) && (
+          <div
+            style={{
+              backgroundColor: token.colorBgContainer,
+              border: `1px solid ${token.colorBorder}`,
+              borderRadius: 8,
+              padding: "20px 24px",
+              boxShadow: "1px 1px 0px 0px var(--c-shadow)",
+              marginBottom: 24,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 8,
+                marginBottom: 14,
+              }}
+            >
+              <Space size={8} align="center">
+                <FileTextIcon
+                  style={{ fontSize: 18, color: token.colorText }}
+                />
+                <Title
+                  level={4}
+                  style={{
+                    margin: 0,
+                    fontSize: 16,
+                    letterSpacing: -0.3,
+                  }}
+                >
+                  {t("lessonContent.materialsTitle")}
+                </Title>
+              </Space>
+
+              {!loadingResources && resources.length > 0 && (
+                <Tag
+                  style={{
+                    borderRadius: 9999,
+                    margin: 0,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    backgroundColor: token.colorBgLayout,
+                    color: token.colorText,
+                    border: `1px solid ${token.colorText}`,
+                  }}
+                >
+                  {t("lessonContent.materialsCount", {
+                    count: resources.length,
+                  })}
+                </Tag>
+              )}
+            </div>
+
+            {loadingResources ? (
+              <Skeleton active paragraph={{ rows: 2 }} title={false} />
+            ) : (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+                  gap: 12,
+                }}
+              >
+                {resources.map((resource) => {
+                  const ext = getFileExtensionLabel(
+                    resource.file_name,
+                    resource.mime_type
+                  );
+                  const isPdf =
+                    ext === "PDF" || resource.mime_type === "application/pdf";
+                  const sizeText = formatFileSize(resource.file_size);
+
+                  return (
+                    <div
+                      key={resource.id}
+                      style={{
+                        padding: "12px 14px",
+                        borderRadius: 8,
+                        border: `1px solid ${token.colorBorder}`,
+                        backgroundColor: token.colorBgLayout,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 12,
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 12,
+                          minWidth: 0,
+                          flex: 1,
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: 6,
+                            backgroundColor: isPdf
+                              ? "var(--c-success-bg)"
+                              : "var(--c-info-bg)",
+                            border: `1px solid ${
+                              isPdf
+                                ? "var(--c-success-border)"
+                                : "var(--c-info-border)"
+                            }`,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0,
+                          }}
+                        >
+                          <FileTextIcon
+                            style={{
+                              fontSize: 18,
+                              color: isPdf
+                                ? "var(--c-success-text)"
+                                : "var(--c-info-text)",
+                            }}
+                          />
+                        </div>
+
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <Text
+                            strong
+                            ellipsis={{ tooltip: resource.file_name }}
+                            style={{
+                              fontSize: 14,
+                              display: "block",
+                              color: token.colorText,
+                            }}
+                          >
+                            {resource.file_name}
+                          </Text>
+                          <Text type="secondary" style={{ fontSize: 12 }}>
+                            {sizeText ? `${ext} · ${sizeText}` : ext}
+                          </Text>
+                        </div>
+                      </div>
+
+                      <a
+                        href={resource.file_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ flexShrink: 0 }}
+                      >
+                        <Button
+                          size="small"
+                          type={isPdf ? "primary" : "default"}
+                          icon={isPdf ? <ExternalLinkIcon /> : <DownloadIcon />}
+                          style={
+                            isPdf
+                              ? {
+                                  borderRadius: 4,
+                                  fontWeight: 700,
+                                  backgroundColor: token.colorPrimary,
+                                  color: "var(--c-ink-fixed)",
+                                  border: `1px solid ${token.colorText}`,
+                                  boxShadow: "var(--shadow-hard)",
+                                }
+                              : {
+                                  borderRadius: 4,
+                                  fontWeight: 600,
+                                  backgroundColor: token.colorBgContainer,
+                                  color: token.colorText,
+                                  borderColor: token.colorText,
+                                  boxShadow: "1px 1px 0px 0px var(--c-shadow)",
+                                }
+                          }
+                        >
+                          {isPdf
+                            ? t("lessonContent.openMaterial")
+                            : t("lessonContent.downloadMaterial")}
+                        </Button>
+                      </a>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+      {/* 3b. Legacy Downloadable PDF / R2 Attachment (backward compatible) */}
+      {showLegacyTextPdf && lesson.content_url && (
         <div
           style={{
             backgroundColor: token.colorBgContainer,
@@ -281,9 +538,10 @@ export const LessonContent: React.FC<LessonContentProps> = ({
           lessonTitle={lesson.title}
           isLessonCompleted={lesson.is_completed}
           onLessonPassed={lesson.is_completed ? undefined : onToggleComplete}
-          onTakingStateChange={(taking) =>
-            setTakingQuizLessonId(taking ? lesson.id : null)
-          }
+          onTakingStateChange={(taking) => {
+            setTakingQuizLessonId(taking ? lesson.id : null);
+            onTakingQuizChange?.(taking);
+          }}
         />
       )}
 

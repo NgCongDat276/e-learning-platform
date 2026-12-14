@@ -9,6 +9,7 @@ import {
   resourceIdParamSchema,
   createLessonResourceSchema,
   updateLessonResourceSchema,
+  saveLessonTranscriptSchema,
 } from "./lesson-resources.schema";
 
 const router = Router();
@@ -30,12 +31,51 @@ router.post(
   lessonResourcesController.createResource,
 );
 
+// [GET] /lesson-resources/lessons/:lessonId/transcript - Xem transcript bài học
+router.get(
+  "/lessons/:lessonId/transcript",
+  validate({ params: lessonIdParamSchema }),
+  lessonResourcesController.getTranscript,
+);
+
+// [POST] /lesson-resources/lessons/:lessonId/transcript/auto - Trích xuất transcript tự động từ video
+router.post(
+  "/lessons/:lessonId/transcript/auto",
+  authorize(user_role.lecturer, user_role.admin),
+  validate({ params: lessonIdParamSchema }),
+  lessonResourcesController.triggerAutoTranscribe,
+);
+
+// [PUT] /lesson-resources/lessons/:lessonId/transcript - Lưu transcript (.srt/.vtt hoặc thủ công)
+router.put(
+  "/lessons/:lessonId/transcript",
+  authorize(user_role.lecturer, user_role.admin),
+  validate({ params: lessonIdParamSchema, body: saveLessonTranscriptSchema }),
+  lessonResourcesController.saveTranscript,
+);
+
+// [DELETE] /lesson-resources/lessons/:lessonId/transcript - Xóa transcript & chunks video
+router.delete(
+  "/lessons/:lessonId/transcript",
+  authorize(user_role.lecturer, user_role.admin),
+  validate({ params: lessonIdParamSchema }),
+  lessonResourcesController.deleteTranscript,
+);
+
 // [PATCH] /lesson-resources/:resourceId - Cập nhật tài liệu (Giảng viên / Admin)
 router.patch(
   "/:resourceId",
   authorize(user_role.lecturer, user_role.admin),
   validate({ params: resourceIdParamSchema, body: updateLessonResourceSchema }),
   lessonResourcesController.updateResource,
+);
+
+// [POST] /lesson-resources/:resourceId/reindex - Kích hoạt index lại tài liệu (Giảng viên / Admin)
+router.post(
+  "/:resourceId/reindex",
+  authorize(user_role.lecturer, user_role.admin),
+  validate({ params: resourceIdParamSchema }),
+  lessonResourcesController.reindexResource,
 );
 
 // [DELETE] /lesson-resources/:resourceId - Xóa tài liệu (Giảng viên / Admin)

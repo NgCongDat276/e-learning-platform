@@ -46,6 +46,19 @@ export class LessonResourcesController {
   }
 
   /**
+   * [POST] /lesson-resources/:resourceId/reindex - Kích hoạt index lại tài liệu
+   */
+  async reindexResource(req: Request, res: Response): Promise<Response> {
+    const resourceId = req.params.resourceId as string;
+    const updated = await lessonResourcesService.reindexResource(
+      resourceId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(res, updated, "Resource re-indexing started");
+  }
+
+  /**
    * [DELETE] /lesson-resources/:resourceId - Xóa tài liệu bài học
    */
   async deleteResource(req: Request, res: Response): Promise<Response> {
@@ -56,6 +69,67 @@ export class LessonResourcesController {
       req.user!.role as user_role,
     );
     return sendSuccess(res, null, "Lesson resource deleted successfully");
+  }
+
+  /**
+   * [GET] /lesson-resources/lessons/:lessonId/transcript - Lấy transcript bài học
+   */
+  async getTranscript(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    const transcript = await lessonResourcesService.getTranscript(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(res, transcript, "Lesson transcript fetched successfully");
+  }
+
+  /**
+   * [POST] /lesson-resources/lessons/:lessonId/transcript/auto - Trích xuất transcript tự động từ video
+   */
+  async triggerAutoTranscribe(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    const transcript = await lessonResourcesService.triggerAutoTranscribe(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(
+      res,
+      transcript,
+      "Automatic video transcription started",
+    );
+  }
+
+  /**
+   * [PUT] /lesson-resources/lessons/:lessonId/transcript - Upload .srt/.vtt hoặc lưu transcript thủ công
+   */
+  async saveTranscript(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    const transcript = await lessonResourcesService.saveTranscript(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+      req.body,
+    );
+    return sendSuccess(
+      res,
+      transcript,
+      "Lesson transcript saved and queued for indexing",
+    );
+  }
+
+  /**
+   * [DELETE] /lesson-resources/lessons/:lessonId/transcript - Xóa transcript và chunks video_transcript
+   */
+  async deleteTranscript(req: Request, res: Response): Promise<Response> {
+    const lessonId = req.params.lessonId as string;
+    await lessonResourcesService.deleteTranscript(
+      lessonId,
+      req.user!.id,
+      req.user!.role as user_role,
+    );
+    return sendSuccess(res, null, "Lesson transcript deleted successfully");
   }
 }
 

@@ -13,7 +13,7 @@ import {
   App,
   theme,
 } from 'antd';
-import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, BookIcon, BookOpenIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CloudUploadIcon, DatabaseIcon, FileTextIcon, PencilIcon, PlusIcon, SettingsIcon, Trash2Icon } from "../../components/icons";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, BookIcon, BookOpenIcon, CircleCheckIcon, CircleHelpIcon, CirclePlayIcon, ClockIcon, CloudUploadIcon, DatabaseIcon, FileTextIcon, PencilIcon, PlusIcon, SettingsIcon, Trash2Icon, ZapIcon } from "../../components/icons";
 import { useParams, Link } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
@@ -35,6 +35,7 @@ import { ChapterModal } from './components/ChapterModal';
 import { LessonModal } from './components/LessonModal';
 import { QuizConfigModal } from './components/QuizConfigModal';
 import { QuestionBankDrawer } from './components/QuestionBankDrawer';
+import { LessonKnowledgeDrawer } from './components/LessonKnowledgeDrawer';
 import { EmptyState } from "../../components/EmptyState";
 
 const { Title, Text, Paragraph } = Typography;
@@ -64,9 +65,18 @@ export const CourseBuilderPage: React.FC = () => {
   const [quizConfigModalOpen, setQuizConfigModalOpen] = useState<boolean>(false);
   const [quizLessonToConfigure, setQuizLessonToConfigure] = useState<Lesson | null>(null);
 
+  // Lesson Materials & AI Knowledge Drawer state
+  const [knowledgeDrawerOpen, setKnowledgeDrawerOpen] = useState<boolean>(false);
+  const [knowledgeLesson, setKnowledgeLesson] = useState<Lesson | null>(null);
+
   const handleOpenQuizConfig = (lesson: Lesson) => {
     setQuizLessonToConfigure(lesson);
     setQuizConfigModalOpen(true);
+  };
+
+  const handleOpenKnowledgeDrawer = (lesson: Lesson) => {
+    setKnowledgeLesson(lesson);
+    setKnowledgeDrawerOpen(true);
   };
 
   // Fetch course & chapters data
@@ -729,6 +739,25 @@ export const CourseBuilderPage: React.FC = () => {
                                 />
                               </Tooltip>
 
+                              {lesson.lesson_type !== 'quiz' && (
+                                <Tooltip title={t('lesson.manageKnowledge')}>
+                                  <Button
+                                    aria-label={t('lesson.manageKnowledge')}
+                                    size="small"
+                                    icon={<ZapIcon />}
+                                    onClick={() =>
+                                      handleOpenKnowledgeDrawer(lesson as unknown as Lesson)
+                                    }
+                                    style={{
+                                      borderRadius: 4,
+                                      backgroundColor: 'var(--c-success-bg)',
+                                      color: 'var(--c-success-text)',
+                                      borderColor: 'var(--c-success-border)',
+                                    }}
+                                  />
+                                </Tooltip>
+                              )}
+
                               {lesson.lesson_type === 'quiz' && (
                                 <Tooltip title={t('lesson.configureQuiz')}>
                                   <Button
@@ -831,6 +860,16 @@ export const CourseBuilderPage: React.FC = () => {
         onClose={() => setQuestionBankDrawerOpen(false)}
         courseId={course?.id || courseId || ''}
         courseTitle={course?.title || ''}
+      />
+
+      {/* Lesson Materials & AI Knowledge Drawer */}
+      <LessonKnowledgeDrawer
+        open={knowledgeDrawerOpen}
+        onClose={() => {
+          setKnowledgeDrawerOpen(false);
+          setKnowledgeLesson(null);
+        }}
+        lesson={knowledgeLesson}
       />
     </div>
   );

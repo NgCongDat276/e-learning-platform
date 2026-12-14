@@ -1,44 +1,67 @@
-import React from "react";
-import { Typography, Collapse, Tag, Drawer, theme } from "antd";
-import { CircleCheckIcon } from "../../../components/icons";
+import React, { useState } from "react";
+import { Typography, Collapse, Tag, Drawer, Tooltip, theme } from "antd";
+import {
+  BookOpenIcon,
+  CircleCheckIcon,
+  LockIcon,
+  ZapIcon,
+} from "../../../components/icons";
 import { useTranslation } from "react-i18next";
 import type {
   ClassroomLesson,
   ClassroomChapter,
 } from "../../../types/enrollment.types";
 import { useIsMobile } from "../../../hooks/useIsMobile";
+import { CourseAiTutorPanel } from "./ai-tutor";
 
 const { Title, Text } = Typography;
 
 interface LearningSidebarProps {
+  courseId: string;
   chapters: ClassroomChapter[];
   activeLessonId?: string;
   totalLessons: number;
   collapsed: boolean;
+  isTakingQuiz?: boolean;
   onSelectLesson: (lesson: ClassroomLesson) => void;
+  onJumpToCitation?: (lessonId: string, startSeconds: number | null) => void;
   onClose: () => void;
   formatDuration: (seconds?: number | null) => string;
 }
 
 export const LearningSidebar: React.FC<LearningSidebarProps> = ({
+  courseId,
   chapters,
   activeLessonId,
   totalLessons,
   collapsed,
+  isTakingQuiz = false,
   onSelectLesson,
+  onJumpToCitation,
   onClose,
   formatDuration,
 }) => {
   const { t } = useTranslation("learning");
   const { token } = theme.useToken();
   const isMobile = useIsMobile();
+  const [activeTab, setActiveTab] = useState<"content" | "ai">("content");
+  const [aiReady, setAiReady] = useState<boolean>(false);
 
-  const body = (
-    <>
+  const effectiveTab = isTakingQuiz ? "content" : activeTab;
+
+  const contentPanel = (
+    <div
+      style={{
+        display: effectiveTab === "content" ? "flex" : "none",
+        flexDirection: "column",
+        flex: 1,
+        minHeight: 0,
+      }}
+    >
       {/* Sidebar Header */}
       <div
         style={{
-          padding: "20px 20px 16px 20px",
+          padding: "16px 20px 14px 20px",
           borderBottom: `1px solid ${token.colorBorder}`,
           backgroundColor: "var(--c-surface-alt)",
         }}
@@ -53,7 +76,8 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
           type="secondary"
           style={{ fontSize: 12, marginTop: 4, display: "block" }}
         >
-          {t("sidebar.chapterCount", { count: chapters.length })} · {t("sidebar.lessonCount", { count: totalLessons })}
+          {t("sidebar.chapterCount", { count: chapters.length })} ·{" "}
+          {t("sidebar.lessonCount", { count: totalLessons })}
         </Text>
       </div>
 
@@ -196,7 +220,146 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
           })}
         />
       </div>
-    </>
+    </div>
+  );
+
+  const aiTabButton = (
+    <button
+      type="button"
+      disabled={isTakingQuiz}
+      onClick={() => {
+        if (!isTakingQuiz) setActiveTab("ai");
+      }}
+      style={{
+        flex: 1,
+        padding: "12px 10px",
+        border: "none",
+        borderBottom:
+          effectiveTab === "ai"
+            ? `2px solid ${token.colorText}`
+            : "2px solid transparent",
+        backgroundColor:
+          effectiveTab === "ai" ? token.colorBgContainer : "var(--c-surface-alt)",
+        color: isTakingQuiz
+          ? token.colorTextDisabled
+          : effectiveTab === "ai"
+            ? token.colorText
+            : token.colorTextSecondary,
+        fontWeight: effectiveTab === "ai" ? 700 : 600,
+        fontSize: 13,
+        cursor: isTakingQuiz ? "not-allowed" : "pointer",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 6,
+      }}
+    >
+      {isTakingQuiz ? (
+        <LockIcon style={{ fontSize: 14 }} />
+      ) : (
+        <ZapIcon
+          style={{
+            fontSize: 14,
+            color: aiReady ? "var(--c-success-text)" : undefined,
+          }}
+        />
+      )}
+      <span>{t("aiTutor.tabAiTutor")}</span>
+      {aiReady && !isTakingQuiz && (
+        <span
+          style={{
+            width: 7,
+            height: 7,
+            borderRadius: 9999,
+            backgroundColor: "#059669",
+            flexShrink: 0,
+          }}
+        />
+      )}
+    </button>
+  );
+
+  const body = (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        minHeight: 0,
+      }}
+    >
+      {/* Fixed 2-Tab Switcher */}
+      <div
+        style={{
+          display: "flex",
+          borderBottom: `1px solid ${token.colorBorder}`,
+          backgroundColor: "var(--c-surface-alt)",
+          flexShrink: 0,
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setActiveTab("content")}
+          style={{
+            flex: 1,
+            padding: "12px 10px",
+            border: "none",
+            borderRight: `1px solid ${token.colorBorder}`,
+            borderBottom:
+              effectiveTab === "content"
+                ? `2px solid ${token.colorText}`
+                : "2px solid transparent",
+            backgroundColor:
+              effectiveTab === "content"
+                ? token.colorBgContainer
+                : "var(--c-surface-alt)",
+            color:
+              effectiveTab === "content"
+                ? token.colorText
+                : token.colorTextSecondary,
+            fontWeight: effectiveTab === "content" ? 700 : 600,
+            fontSize: 13,
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+          }}
+        >
+          <BookOpenIcon style={{ fontSize: 14 }} />
+          <span>{t("aiTutor.tabContent")}</span>
+        </button>
+
+        {isTakingQuiz ? (
+          <Tooltip title={t("aiTutor.disabledDuringQuiz")}>
+            <div style={{ flex: 1, display: "flex" }}>{aiTabButton}</div>
+          </Tooltip>
+        ) : (
+          aiTabButton
+        )}
+      </div>
+
+      {/* Tab 1: Course Content */}
+      {contentPanel}
+
+      {/* Tab 2: AI Tutor (hidden & unmounted during active quiz) */}
+      {!isTakingQuiz && (
+        <div
+          style={{
+            display: effectiveTab === "ai" ? "flex" : "none",
+            flexDirection: "column",
+            flex: 1,
+            minHeight: 0,
+          }}
+        >
+          <CourseAiTutorPanel
+            courseId={courseId}
+            onJumpToCitation={onJumpToCitation}
+            onStatusLoaded={setAiReady}
+          />
+        </div>
+      )}
+    </div>
   );
 
   if (isMobile) {
@@ -205,8 +368,8 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
         open={!collapsed}
         onClose={onClose}
         placement="right"
-        size="85%"
-        styles={{ body: { padding: 0 } }}
+        size="88%"
+        styles={{ body: { padding: 0, height: "100%" } }}
       >
         {body}
       </Drawer>
@@ -218,12 +381,14 @@ export const LearningSidebar: React.FC<LearningSidebarProps> = ({
   return (
     <aside
       style={{
-        width: "23%",
-        minWidth: 360,
+        width: "26%",
+        minWidth: 380,
+        maxWidth: 460,
+        height: "100%",
         flexShrink: 0,
         backgroundColor: token.colorBgContainer, // #ffffff
         borderLeft: `1px solid ${token.colorBorder}`, // #e5e5e5
-        overflowY: "auto",
+        overflow: "hidden",
         display: "flex",
         flexDirection: "column",
         boxShadow: "-1px 0 3px 0 rgba(0, 0, 0, 0.02)",

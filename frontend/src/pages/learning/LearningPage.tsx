@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Result, Button, App, theme } from 'antd';
 import { LearningPageSkeleton } from '../../components/skeleton/LearningPageSkeleton';
 import { SkeletonRegion } from '../../components/skeleton/SkeletonRegion';
@@ -18,7 +18,7 @@ import type {
   ClassroomChapter,
 } from '../../types/enrollment.types';
 import { LearningHeader } from './components/LearningHeader';
-import { VideoPlayer } from './components/VideoPlayer';
+import { VideoPlayer, type VideoPlayerHandle } from './components/VideoPlayer';
 import { LessonContent } from './components/LessonContent';
 import { LearningSidebar } from './components/LearningSidebar';
 import { LearningFooter } from './components/LearningFooter';
@@ -41,6 +41,9 @@ export const LearningPage: React.FC = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(isMobile);
   const [togglingCompletion, setTogglingCompletion] = useState<boolean>(false);
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
+  const [isTakingQuiz, setIsTakingQuiz] = useState<boolean>(false);
+  const [pendingSeekSeconds, setPendingSeekSeconds] = useState<number | null>(null);
+  const videoPlayerRef = useRef<VideoPlayerHandle | null>(null);
 
   // Flatten all lessons across all chapters
   const allLessons = useMemo<ClassroomLesson[]>(() => {
@@ -239,8 +242,35 @@ export const LearningPage: React.FC = () => {
   // Navigate to another lesson
   const handleSelectLesson = (lesson: ClassroomLesson) => {
     if (activeLesson?.id === lesson.id) return;
+    setIsTakingQuiz(false);
+    setPendingSeekSeconds(null);
     navigate(`/courses/${slug}/learn/${lesson.id}`);
   };
+
+  // Nhảy tới đúng bài học & tua video theo trích dẫn từ AI Tutor
+  const handleJumpToCitation = useCallback(
+    (targetLessonId: string, startSeconds: number | null) => {
+      if (activeLesson?.id === targetLessonId) {
+        if (isMobile) {
+          setSidebarCollapsed(true);
+        }
+        if (startSeconds !== null && startSeconds >= 0) {
+          videoPlayerRef.current?.seekTo(startSeconds);
+        }
+        return;
+      }
+
+      setIsTakingQuiz(false);
+      setPendingSeekSeconds(
+        startSeconds !== null && startSeconds >= 0 ? startSeconds : null
+      );
+      navigate(`/courses/${slug}/learn/${targetLessonId}`);
+      if (isMobile) {
+        setSidebarCollapsed(true);
+      }
+    },
+    [activeLesson?.id, isMobile, navigate, slug]
+  );
 
   const closeSidebar = () => setSidebarCollapsed(true);
 
@@ -351,11 +381,13 @@ export const LearningPage: React.FC = () => {
     <div
       style={{
         minHeight: '100vh',
+        height: isMobile ? undefined : '100vh',
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: token.colorBgLayout, // #fcfff7 (Editorial Cream)
         color: token.colorText, // #262626 (Ink)
-        overflowX: 'hidden',
+        overflow: isMobile ? undefined : 'hidden',
+        overflowX: 'clip',
       }}
     >
       {/* 1. TOP HEADER */}
@@ -371,7 +403,14 @@ export const LearningPage: React.FC = () => {
       />
 
       {/* 2. MAIN LEARNING WORKSPACE AREA (Content + Sidebar) */}
-      <div style={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 64px)' }}>
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          minHeight: isMobile ? 'calc(100vh - 64px)' : 0,
+          overflow: isMobile ? undefined : 'hidden',
+        }}
+      >
         {/* 2.1 PRIMARY LESSON CONTENT VIEWPORT */}
         <main
           style={{
@@ -392,9 +431,12 @@ export const LearningPage: React.FC = () => {
               {/* 1. Full-width Theater Video Player (takes 100% width of remaining left space) */}
               {activeLesson.lesson_type === 'video' && (
                 <VideoPlayer
+                  ref={videoPlayerRef}
                   lesson={activeLesson}
                   onEnded={() => void handleVideoEnded()}
                   onSaveProgress={handleSaveProgress}
+                  initialSeekSeconds={pendingSeekSeconds}
+                  onConsumedInitialSeek={() => setPendingSeekSeconds(null)}
                 />
               )}
 
@@ -414,6 +456,7 @@ export const LearningPage: React.FC = () => {
                   togglingCompletion={togglingCompletion}
                   onToggleComplete={() => void handleToggleComplete()}
                   formatDuration={formatDuration}
+                  onTakingQuizChange={setIsTakingQuiz}
                 />
               </div>
 
@@ -427,13 +470,16 @@ export const LearningPage: React.FC = () => {
           )}
         </main>
 
-        {/* 2.2 RIGHT SIDEBAR (COURSE CONTENT TREE) */}
+        {/* 2.2 RIGHT SIDEBAR (COURSE CONTENT TREE + AI TUTOR) */}
         <LearningSidebar
+          courseId={classroomData.course.id}
           chapters={classroomData.chapters}
           activeLessonId={activeLesson?.id}
           totalLessons={totalLessons}
           collapsed={sidebarCollapsed}
+          isTakingQuiz={isTakingQuiz}
           onSelectLesson={handleSidebarSelectLesson}
+          onJumpToCitation={handleJumpToCitation}
           onClose={closeSidebar}
           formatDuration={formatDuration}
         />
