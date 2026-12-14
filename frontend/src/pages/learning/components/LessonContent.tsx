@@ -45,6 +45,7 @@ interface LessonContentProps {
   togglingCompletion: boolean;
   onToggleComplete: () => void;
   formatDuration: (seconds?: number | null) => string;
+  onTakingQuizChange?: (taking: boolean) => void;
 }
 
 export const LessonContent: React.FC<LessonContentProps> = ({
@@ -53,6 +54,7 @@ export const LessonContent: React.FC<LessonContentProps> = ({
   togglingCompletion,
   onToggleComplete,
   formatDuration,
+  onTakingQuizChange,
 }) => {
   const { t } = useTranslation("learning");
   const { token } = theme.useToken();
@@ -536,9 +538,10 @@ export const LessonContent: React.FC<LessonContentProps> = ({
           lessonTitle={lesson.title}
           isLessonCompleted={lesson.is_completed}
           onLessonPassed={lesson.is_completed ? undefined : onToggleComplete}
-          onTakingStateChange={(taking) =>
-            setTakingQuizLessonId(taking ? lesson.id : null)
-          }
+          onTakingStateChange={(taking) => {
+            setTakingQuizLessonId(taking ? lesson.id : null);
+            onTakingQuizChange?.(taking);
+          }}
         />
       )}
 
